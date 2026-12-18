@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List your business on Mersa</title>
+<meta name="description" content="Add your marine company, manufacturer or supplier to Mersa, the marine services directory. Free.">
+<meta property="og:title" content="List your business on Mersa">
+<meta property="og:description" content="Free listing in the marine services directory. Takes about 5 minutes.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A2A54;--sea:#00739E;--sea-d:#00587A;--ink:#10202F;--mute:#52627A;--line:#C9D6E2;--bg:#F4F7FA;--ok:#1E6B43;--err:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0}
+a{color:var(--sea-d)}
+header{background:var(--navy);color:#fff;padding:28px 20px 34px}
+.wrap{max-width:720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px Sora,sans-serif}
+.brand img{width:40px;height:40px;border-radius:11px}
+header h1{font-size:clamp(28px,6vw,40px);margin-top:22px}
+header p{color:#CFE6F2;margin:10px 0 0;max-width:560px}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.perks span{background:#16396B;border-radius:20px;padding:6px 12px;font-size:14px}
+main{padding:0 16px 48px;margin-top:-18px}
+section{background:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(10,42,84,.08)}
+section h2{font-size:19px}
+section>p.hint{color:var(--mute);margin:4px 0 0;font-size:14.5px}
+label{display:block;font-weight:600;font-size:14.5px;margin-top:16px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea,select{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+textarea{resize:vertical;min-height:96px}
+input:focus,textarea:focus,select:focus{outline:3px solid #9CCFE3;border-color:var(--sea)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{margin:0;font-weight:500}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;cursor:pointer;user-select:none;background:#fff}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+span{outline:3px solid #9CCFE3}
+.types span{border-radius:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--sea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--sea);background:#fff;color:var(--sea-d);font:700 15px Inter,sans-serif;cursor:pointer}
+.btn.primary{background:var(--sea);color:#fff;border-color:var(--sea);width:100%;min-height:56px;font-size:17px}
+.btn:disabled{opacity:.6;cursor:default}
+.drop{display:flex;align-items:center;gap:14px;margin-top:8px;border:1.5px dashed #9FB3C8;border-radius:14px;padding:12px;cursor:pointer;background:#FAFCFD}
+.drop:focus-within{outline:3px solid #9CCFE3}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.logo-prev{width:72px;height:72px;border-radius:16px;background:#E3EAF1;flex:none;object-fit:cover}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.photos figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#E3EAF1}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:16px;border:0;background:rgba(10,42,84,.85);color:#fff;font-size:16px;cursor:pointer}
+.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.ok{color:var(--ok);font-weight:600}
+.err{color:var(--err);font-weight:600}
+#errors{display:none;background:#FEECEB;border:1px solid #F4B4AE;color:#7A1A12;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.done{text-align:center;padding:40px 20px}
+.done .tick{width:84px;height:84px;border-radius:42px;background:#E8F6EE;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.progress{height:8px;background:#E3EAF1;border-radius:4px;margin-top:12px;overflow:hidden}
+.progress div{height:8px;width:0;background:var(--sea);transition:width .2s}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 32px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand"><img src="icon.png" alt="">Mersa</div>
+<h1>List your business on Mersa</h1>
+<p>Mersa is the directory where ship operators, captains and yards find marine service companies, manufacturers and suppliers. Fill in this form and we'll publish your page after a quick check.</p>
+<div class="perks"><span>Free listing</span><span>Calls and WhatsApp from customers</span><span>About 5 minutes</span></div>
+</div>
+</header>
+
+<main class="wrap">
+<form id="f" novalidate>
+<div id="errors" role="alert"></div>
+
+<section>
+<h2>Your business</h2>
+<label>Business name *<input type="text" name="name" maxlength="120" required autocomplete="organization"></label>
+<label style="margin-bottom:0">Type of business *</label>
+<div class="chips types" role="radiogroup" aria-label="Type of business">
+<label><input type="radio" name="type" value="company" checked><span>Service company</span></label>
+<label><input type="radio" name="type" value="manufacturer"><span>Manufacturer</span></label>
+<label><input type="radio" name="type" value="supplier"><span>Supplier</span></label>
+</div>
+<label style="margin-bottom:0">What do you offer? * <small>pick all that apply</small></label>
+<div class="chips" id="cats"></div>
+<label>About your business * <small>what you do, for which vessels, what makes you good</small>
+<textarea name="description" maxlength="3000" required></textarea></label>
+<label>Main services <small>one per line</small>
+<textarea name="services" maxlength="2000" placeholder="Drydocking up to 30,000 DWT&#10;Main engine overhaul&#10;Repairs at anchor"></textarea></label>
+<div class="grid">
+<label>Year founded<input type="number" name="founded" min="1850" max="2027" inputmode="numeric"></label>
+<label>Working hours<input type="text" name="hours" maxlength="120" placeholder="Sat–Thu, 8:00–18:00"></label>
+</div>
+<label class="check" style="margin-top:14px"><input type="checkbox" name="allDay"> We answer emergencies 24 hours, 7 days</label>
+</section>
+
+<section>
+<h2>Where you work</h2>
+<label style="margin-bottom:0">Ports you serve</label>
+<div class="chips" id="ports"></div>
+<label>Other ports <small>separated by commas</small><input type="text" name="otherPorts" maxlength="200"></label>
+<label style="margin-bottom:0">Class approvals <small>if any</small></label>
+<div class="chips" id="classes"></div>
+<label>Other approvals or certificates <small>e.g. ISO 9001, separated by commas</small><input type="text" name="otherClasses" maxlength="200"></label>
+</section>
+
+<section>
+<h2>How customers reach you</h2>
+<p class="hint">These appear on your Mersa page as Call, WhatsApp, Email and Website buttons.</p>
+<div class="grid">
+<label>Phone *<input type="tel" name="phone" maxlength="30" required autocomplete="tel" placeholder="+20 3 000 0000"></label>
+<label>WhatsApp<input type="tel" name="whatsapp" maxlength="30" placeholder="+20 100 000 0000"></label>
+<label>Email<input type="email" name="email" maxlength="120" autocomplete="email"></label>
+<label>Website<input type="url" name="website" maxlength="200" placeholder="www.example.com"></label>
+</div>
+<label>Address<input type="text" name="address" maxlength="200" autocomplete="street-address"></label>
+<div class="grid">
+<label>City *<input type="text" name="city" maxlength="80" required autocomplete="address-level2"></label>
+<label>Country *<input type="text" name="country" maxlength="80" required value="Egypt" autocomplete="country-name"></label>
+</div>
+<label style="margin-bottom:0">Location on the map <small>so customers get directions</small></label>
+<div class="loc">
+<button type="button" class="btn" id="geo">Use my current location</button>
+<span id="geoMsg" class="hint"></span>
+</div>
+<label>Or paste a Google Maps link to your business<input type="url" name="mapsLink" maxlength="500" placeholder="https://maps.google.com/..."></label>
+</section>
+
+<section>
+<h2>Logo and photos</h2>
+<p class="hint">Good photos of your yard, workshop, products or team get more calls.</p>
+<label class="drop"><input type="file" id="logoIn" accept="image/*"><img id="logoPrev" class="logo-prev" alt=""><span><b>Add your logo</b><br><small>Square images look best</small></span></label>
+<label class="drop"><input type="file" id="photoIn" accept="image/*" multiple><span><b>Add up to 4 photos</b><br><small>Tap to choose from your phone or computer</small></span></label>
+<div class="photos" id="photoGrid"></div>
+</section>
+
+<section>
+<h2>Contact person</h2>
+<p class="hint">Only the Mersa team sees this, in case we have a question.</p>
+<div class="grid">
+<label>Your name *<input type="text" name="contactName" maxlength="80" required autocomplete="name"></label>
+<label>Your role<input type="text" name="contactRole" maxlength="80" placeholder="Owner, manager…"></label>
+</div>
+<label>Your phone or WhatsApp<input type="tel" name="contactPhone" maxlength="30"></label>
+<label class="check" style="margin-top:18px"><input type="checkbox" name="consent" required> I represent this business and agree that Mersa publishes these details and photos. <a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Privacy policy</a></label>
+</section>
+
+<button class="btn primary" id="send" type="submit">Send my business details</button>
+<div class="progress" id="prog" hidden><div></div></div>
+<p id="status" class="hint" style="text-align:center"></p>
+</form>
+
+<section class="done" id="done" hidden>
+<div class="tick"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E6B43" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+<h2>Thank you! We received your details.</h2>
+<p>The Mersa team checks every business before publishing. We'll contact you if anything is missing.</p>
+<button type="button" class="btn" id="again">Send another business</button>
+</section>
+</main>
+<footer>Mersa · marine services directory · <a href="mailto:akramwael75@gmail.com">akramwael75@gmail.com</a></footer>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, doc, addDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyC04Ug5gdyrL2a37v7BYoZZKvaJB3Rzcxk',
+  authDomain: 'mersa-cda22.firebaseapp.com',
+  projectId: 'mersa-cda22',
+  storageBucket: 'mersa-cda22.firebasestorage.app',
+  messagingSenderId: '936293791302',
+  appId: '1:936293791302:web:f3d4b3e1bbc4b314567c47',
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const CATEGORIES = ['Ship repair & drydock','Spare parts','Engines & propulsion','Electronics & navigation','Ship chandlery','Safety & firefighting','Surveying & inspection','Bunkering & fuel','Diving & underwater','Shipping agency & logistics','Paints & coatings','Crewing & manning','Yacht & boat services','Other'];
+const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
+const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chips = (el, name, items) => { el.innerHTML = items.map((v) => `<label><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join(''); };
+chips($('cats'), 'cat', CATEGORIES);
+chips($('ports'), 'port', PORTS);
+chips($('classes'), 'cls', CLASSES);
+
+const form = $('f');
+let lat = null, lng = null, logo = null, photos = [];
+
+// ---- images: shrink in the browser so they fit the database ----
+function loadImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read that image')); };
+    img.src = url;
+  });
+}
+async function shrink(file, maxSide, maxChars, square) {
+  const img = await loadImage(file);
+  let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+  if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
+  let side = maxSide, q = 0.82, out = '';
+  for (let i = 0; i < 8; i++) {
+    const k = Math.min(1, side / Math.max(sw, sh));
+    const c = document.createElement('canvas');
+    c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    out = c.toDataURL('image/jpeg', q);
+    if (out.length <= maxChars) return out;
+    q = Math.max(0.5, q - 0.08); side = Math.round(side * 0.85);
+  }
+  return out;
+}
+$('logoIn').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { logo = await shrink(f, 400, 120000, true); $('logoPrev').src = logo; } catch (err) { alert(err.message); }
+});
+function drawPhotos() {
+  $('photoGrid').innerHTML = photos.map((p, i) => `<figure><img src="${p}" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`).join('');
+}
+$('photoGrid').addEventListener('click', (e) => {
+  const i = e.target.dataset?.i; if (i === undefined) return;
+  photos.splice(Number(i), 1); drawPhotos();
+});
+$('photoIn').addEventListener('change', async (e) => {
+  for (const f of [...e.target.files]) {
+    if (photos.length >= 4) break;
+    try { photos.push(await shrink(f, 1280, 420000, false)); } catch (err) { alert(err.message); }
+  }
+  e.target.value = ''; drawPhotos();
+});
+
+// ---- location ----
+$('geo').addEventListener('click', () => {
+  if (!navigator.geolocation) { $('geoMsg').textContent = 'Location is not available on this device.'; return; }
+  $('geoMsg').textContent = 'Finding you…';
+  navigator.geolocation.getCurrentPosition((p) => {
+    lat = +p.coords.latitude.toFixed(6); lng = +p.coords.longitude.toFixed(6);
+    $('geoMsg').innerHTML = `<span class="ok">✓ Location saved</span> (${lat}, ${lng})`;
+  }, () => { $('geoMsg').innerHTML = '<span class="err">Could not get your location.</span> Paste a Google Maps link instead.'; }, { enableHighAccuracy: true, timeout: 15000 });
+});
+function coordsFromLink(link) {
+  const m = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || link.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || link.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  return m ? [+m[1], +m[2]] : null;
+}
+
+// ---- submit ----
+const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
+function showErrors(errs) {
+  const box = $('errors');
+  if (!errs.length) { box.style.display = 'none'; return; }
+  box.innerHTML = '<b>Please fix:</b><ul style="margin:6px 0 0;padding-left:20px">' + errs.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  box.style.display = 'block'; box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(form);
+  const v = (k) => (fd.get(k) || '').toString().trim();
+  const cats = fd.getAll('cat');
+  const errs = [];
+  if (!v('name')) errs.push('Business name');
+  if (!cats.length) errs.push('Pick at least one thing you offer');
+  if (!v('description')) errs.push('About your business');
+  if (!v('phone')) errs.push('Phone');
+  if (!v('city')) errs.push('City');
+  if (!v('country')) errs.push('Country');
+  if (!v('contactName')) errs.push('Your name');
+  if (!fd.get('consent')) errs.push('Tick the box to agree to publishing');
+  if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) errs.push('Email looks wrong');
+  showErrors(errs);
+  if (errs.length) return;
+
+  let la = lat, ln = lng;
+  if (la === null && v('mapsLink')) { const c = coordsFromLink(v('mapsLink')); if (c) [la, ln] = c; }
+
+  const btn = $('send'), prog = $('prog'), bar = prog.firstElementChild, status = $('status');
+  btn.disabled = true; prog.hidden = false; bar.style.width = '10%'; status.textContent = 'Sending…';
+  try {
+    const cred = auth.currentUser ? { user: auth.currentUser } : await signInAnonymously(auth);
+    const data = {
+      uid: cred.user.uid, status: 'new', createdAt: serverTimestamp(),
+      name: v('name'), type: fd.get('type') || 'company', categories: cats,
+      description: v('description'),
+      services: v('services').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 30),
+      founded: v('founded'), hours: v('hours'), allDay: !!fd.get('allDay'),
+      ports: [...fd.getAll('port'), ...list(v('otherPorts'))].slice(0, 30),
+      classes: [...fd.getAll('cls'), ...list(v('otherClasses'))].slice(0, 20),
+      phone: v('phone'), whatsapp: v('whatsapp'), email: v('email'), website: v('website'),
+      address: v('address'), city: v('city'), country: v('country'),
+      lat: la, lng: ln, mapsLink: v('mapsLink'),
+      contactName: v('contactName'), contactRole: v('contactRole'), contactPhone: v('contactPhone'),
+      photoCount: photos.length,
+    };
+    if (logo) data.logo = logo;
+    const ref = await addDoc(collection(db, 'submissions'), data);
+    bar.style.width = '35%';
+    for (let i = 0; i < photos.length; i++) {
+      status.textContent = `Uploading photo ${i + 1} of ${photos.length}…`;
+      await setDoc(doc(db, 'submissions', ref.id, 'photos', String(i)), { data: photos[i] });
+      bar.style.width = `${35 + Math.round((65 * (i + 1)) / photos.length)}%`;
+    }
+    bar.style.width = '100%';
+    form.hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
+  } catch (err) {
+    console.error(err);
+    status.innerHTML = '<span class="err">Sending failed. Check your internet and try again.</span>';
+    btn.disabled = false; prog.hidden = true;
+  }
+});
+$('again').addEventListener('click', () => {
+  form.reset(); lat = lng = logo = null; photos = []; drawPhotos(); $('logoPrev').removeAttribute('src');
+  $('geoMsg').textContent = ''; $('status').textContent = ''; $('send').disabled = false; $('prog').hidden = true;
+  form.hidden = false; $('done').hidden = true; window.scrollTo(0, 0);
+});
+signInAnonymously(auth).catch(() => {});
+</script>
+</body>
+</html>

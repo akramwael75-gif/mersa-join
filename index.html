@@ -291,9 +291,9 @@ form.addEventListener('submit', async (e) => {
   const btn = $('send'), prog = $('prog'), bar = prog.firstElementChild, status = $('status');
   btn.disabled = true; prog.hidden = false; bar.style.width = '10%'; status.textContent = 'Sending…';
   try {
-    const cred = auth.currentUser ? { user: auth.currentUser } : await signInAnonymously(auth);
+    const user = await session();
     const data = {
-      uid: cred.user.uid, status: 'new', createdAt: serverTimestamp(),
+      uid: user.uid, status: 'new', createdAt: serverTimestamp(),
       name: v('name'), type: fd.get('type') || 'company', categories: cats,
       description: v('description'),
       services: v('services').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 30),
@@ -327,7 +327,11 @@ $('again').addEventListener('click', () => {
   $('geoMsg').textContent = ''; $('status').textContent = ''; $('send').disabled = false; $('prog').hidden = true;
   form.hidden = false; $('done').hidden = true; window.scrollTo(0, 0);
 });
-signInAnonymously(auth).catch(() => {});
+// Reuse this browser's earlier session instead of making a new one per visit.
+async function session() {
+  await auth.authStateReady();
+  return auth.currentUser || (await signInAnonymously(auth)).user;
+}
 </script>
 </body>
 </html>

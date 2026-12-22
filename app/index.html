@@ -356,6 +356,7 @@ const place = (c) => [c.city, c.country].filter(Boolean).join(', ');
 const webUrl = (u) => (!u ? '' : /^https?:\/\//i.test(u) ? u : `https://${u}`);
 const digits = (p) => String(p || '').replace(/[^\d+]/g, '');
 const short = (id) => '#' + String(id).slice(0, 8).toUpperCase();
+const formRef = (id) => 'MRS-' + String(id).slice(0, 6).toUpperCase();
 const ts = (v) => (v?.toDate ? v.toDate() : null);
 const fmtDate = (d) => (d ? d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' }) : '');
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2600); }
@@ -798,7 +799,7 @@ function viewForms(v) {
   const cols = [{ t: 'New forms', dot: '#C2253B', items: shown.filter(isNew) }, { t: 'Published', dot: '#1E8E50', items: shown.filter((d) => !isNew(d)) }];
   const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
   const card = (d) => { const s = d.data(), cat = (s.categories || [])[0], when = ts(s.createdAt);
-    return `<button class="tc" data-open="${esc(d.id)}"><div class="top">${cat ? `<span class="chip ${CAT_CHIP(cat)}">${esc(cat)}</span>` : '<span></span>'}<span class="id">${short(d.id)}</span></div>
+    return `<button class="tc" data-open="${esc(d.id)}"><div class="top">${cat ? `<span class="chip ${CAT_CHIP(cat)}">${esc(cat)}</span>` : '<span></span>'}<span class="id">${formRef(d.id)}</span></div>
 <div class="ttl" style="${isNew(d) ? '' : 'text-decoration:line-through;color:#5B6B7C'}">${esc(s.name)}${(s.photoCount || 0) ? `<span class="chip blue" style="font-size:11px">${s.photoCount} photo${s.photoCount > 1 ? 's' : ''}</span>` : ''}</div>
 <div class="d">${esc(s.description || '')}</div>
 <div class="ft">${logo({ name: s.name, logoData: s.logo })}<span>${esc(s.contactName || '')}${s.city ? ' • ' + esc(s.city) : ''}</span><span class="r">${isNew(d) ? (when ? 'Sent ' + fmtDate(when) : '') : '✓ Live'}</span></div></button>`; };
@@ -815,7 +816,7 @@ async function reviewForm(d) {
   const state = { logo: safeImg(s.logo) || null, photos: [], changed: true };
   try { state.photos = (await getDocs(collection(db, 'submissions', d.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data().data); } catch {}
   const contact = [s.contactName, s.contactRole, s.contactPhone].filter(Boolean).join(' · ');
-  const b = modal(`<div class="hd"><h2>Details &amp; edit: ${short(d.id)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
+  const b = modal(`<div class="hd"><h2>Details &amp; edit: ${formRef(d.id)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
 <div class="bd">${contact ? `<div class="alert ok" style="margin:0 0 12px">Sent by <b>${esc(contact)}</b>${published ? ' · already published' : ''}</div>` : ''}${s.mapsLink && s.lat == null ? `<p class="small muted">Map link given: <a href="${esc(webUrl(s.mapsLink))}" target="_blank" rel="noopener">open it</a> and copy the numbers into Latitude and Longitude.</p>` : ''}${editorHTML({ ...s, verified: false })}</div>
 <div class="fd"><button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button><span class="sp"></span><button class="btn" data-close>Cancel</button>${published ? `<a class="btn pri" href="#/c/${esc(s.companyId)}">Open live page</a>` : '<button class="btn pri" id="pub">Publish on Marsa</button>'}</div>`);
   mountUploads(b, state);

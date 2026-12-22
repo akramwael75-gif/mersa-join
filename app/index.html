@@ -445,7 +445,7 @@ function refresh() { const n = route().name; drawChrome(); if (['home', 'login',
 
 // ---------- routing + chrome ----------
 function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id] = h.split('/'); return { name: name || 'home', id }; }
-window.addEventListener('hashchange', () => { $('#modal').innerHTML = ''; render(); window.scrollTo(0, 0); closeSide(); });
+window.addEventListener('hashchange', () => { $('#modal').innerHTML = ''; S.cstats = {}; render(); window.scrollTo(0, 0); closeSide(); });
 const newForms = () => S.subs.filter((d) => d.data().status !== 'published').length;
 function drawChrome() {
   const r = route().name;
@@ -1038,8 +1038,10 @@ function gaps(c) { return CHECKS.filter(([, , ok]) => !ok(c)).map(([k, label]) =
 const scoreOf = (c) => Math.round(((CHECKS.length - gaps(c).length) / CHECKS.length) * 100);
 const needWork = () => S.companies.filter((c) => gaps(c).length).length;
 function updateMessage(c) {
-  const g = gaps(c).map((x) => x.label.toLowerCase());
-  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${g.join(', ')} helps customers choose you.` : ''}\n\nYou can update it here in 2 minutes (your current details are already filled in): ${FORM_URL}?update=${c.id}\n\nThank you!`;
+  const names = { WhatsApp: 'WhatsApp number', Email: 'email address', Ports: 'ports you serve', Products: 'products' };
+  const g = gaps(c).map((x) => names[x.label] || x.label.toLowerCase());
+  const list = g.length > 1 ? `${g.slice(0, -1).join(', ')} and ${g[g.length - 1]}` : g[0];
+  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${list} helps customers choose you.` : ''}\n\nYou can update it here in 2 minutes (your current details are already filled in): ${FORM_URL}?update=${c.id}\n\nThank you!`;
 }
 function viewHealth(v) {
   if (!S.admin) { v.innerHTML = '<div class="page"><div class="empty"><h3>Admins only</h3></div></div>'; return; }

@@ -242,6 +242,36 @@ h1,h2,h3{margin:0;line-height:1.2}
 .stars button.on{color:#F0A500}
 .review{padding:12px 0;border-bottom:1px solid #F0F3F6}.review:last-child{border:0}
 
+/* products, stats */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.pci{border:0;padding:0;aspect-ratio:4/3;background:#EEF3F8;cursor:zoom-in;display:block;width:100%}
+.pci img{width:100%;height:100%;object-fit:cover;display:block}
+.pci.none{display:flex;align-items:center;justify-content:center;color:#9FB3C8;cursor:default}
+.pcb{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;align-items:flex-start}
+.pcb b{font-size:14.5px;line-height:1.3}
+.pcb p{margin:0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcb .btn{margin-top:auto}
+.prow{display:grid;grid-template-columns:84px minmax(0,1fr) 40px;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;align-items:start}
+.prow .pimg{position:relative;width:84px;height:84px;border-radius:12px;border:1.5px dashed #9FB3C8;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;font-size:12px;color:var(--mute);font-weight:600}
+.prow .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prow .pimg input{position:absolute;opacity:0;width:1px}
+.prow .pf{display:grid;grid-template-columns:2fr 1fr;gap:6px}
+.prow .pf input,.prow .pf textarea{width:100%;border:1px solid #D5DEE7;border-radius:10px;padding:8px 10px;font-size:14px}
+.prow .pf textarea{grid-column:1/-1;min-height:50px;resize:vertical}
+.prow .pbtn{display:flex;flex-direction:column;gap:6px}
+.prow .pbtn .x{width:36px;height:36px}
+.prow .pbtn .x:disabled{opacity:.35}
+@media (max-width:600px){.prow{grid-template-columns:64px minmax(0,1fr)}.prow .pimg{width:64px;height:64px}.prow .pf{grid-template-columns:1fr}.prow .pbtn{grid-column:1/-1;flex-direction:row;justify-content:flex-end}}
+.plist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pli{display:flex;gap:10px;align-items:center;font-weight:500;font-size:13.5px;border:1px solid var(--line);border-radius:12px;padding:6px}
+.pli img,.pli>span:first-child:empty{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#EEF3F8;flex:none}
+.spark{display:flex;align-items:flex-end;gap:2px;height:54px;margin:14px 0 4px}
+.spark i{flex:1;background:#4FA3E0;border-radius:2px;min-height:2px}
+.spark i.z{background:#E3E9EF}
+.htbl td{vertical-align:middle}
+.htbl tr:hover td{cursor:default}
+
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(15,30,46,.45);backdrop-filter:blur(3px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
 .box{background:#fff;border-radius:22px;width:100%;max-width:680px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.25)}
@@ -309,7 +339,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, collection, doc, query, where, orderBy, onSnapshot, getDoc, getDocs, writeBatch, addDoc, runTransaction, increment, serverTimestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const fb = initializeApp({
@@ -328,7 +358,7 @@ const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', suppli
 const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E', '#334155', '#0E7490'];
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
-const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all' };
+const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps' };
 let cleanups = [];
 let map = null;
 let subsUnsub = null;
@@ -398,16 +428,20 @@ onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved'))
 }, () => { S.loaded = true; refresh(); });
 function watchSubs() {
   if (subsUnsub) { subsUnsub(); subsUnsub = null; }
-  S.subs = [];
+  S.subs = []; knownSubs = null;
   if (!S.admin) return;
-  subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs; refresh(); }, () => {});
+  subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs; noticeNewForms(snap.docs); refresh(); }, () => {});
 }
+let authSeen = false;
 onAuthStateChanged(auth, async (u) => {
-  S.user = u && !u.isAnonymous ? u : null; S.admin = false;
+  const nu = u && !u.isAnonymous ? u : null;
+  if (authSeen && (nu?.uid || '') === (S.user?.uid || '')) return; // e.g. the anonymous session used to count contacts
+  authSeen = true;
+  S.user = nu; S.admin = false; S.cstats = {};
   if (S.user) { try { S.admin = (await getDoc(doc(db, 'admins', S.user.uid))).exists(); } catch {} }
   watchSubs(); render();
 });
-function refresh() { const n = route().name; drawChrome(); if (['home', 'login', 'companies', 'map', 'forms'].includes(n) && !$('#modal').innerHTML) render(); }
+function refresh() { const n = route().name; drawChrome(); if (['home', 'login', 'companies', 'map', 'forms', 'health'].includes(n) && !$('#modal').innerHTML) render(); }
 
 // ---------- routing + chrome ----------
 function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id] = h.split('/'); return { name: name || 'home', id }; }
@@ -417,7 +451,7 @@ function drawChrome() {
   const r = route().name;
   const a = (key, href, ic, label, extra = '') => `<a href="${href}" class="${r === key ? 'on' : ''}">${I(IC[ic], 19)}${label}${extra}</a>`;
   $('#nav1').innerHTML = a('home', '#/', 'dash', 'Dashboard') + a('companies', '#/companies', 'list', 'Companies') + a('map', '#/map', 'map', 'Map')
-    + (S.admin ? a('forms', '#/forms', 'form', 'Forms', newForms() ? `<span class="badge">${newForms()}</span>` : '') + a('reports', '#/reports', 'flag', 'Reports') : '');
+    + (S.admin ? a('forms', '#/forms', 'form', 'Forms', newForms() ? `<span class="badge">${newForms()}</span>` : '') + a('health', '#/health', 'help', 'Missing info', needWork() ? `<span class="badge" style="background:#E07A1F">${needWork()}</span>` : '') + a('reports', '#/reports', 'flag', 'Reports') : '');
   $('#nav2').innerHTML = `<a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">${I(IC.help, 19)}Help &amp; privacy</a>`
     + (S.user ? `<button id="so">${I(IC.out, 19)}Sign out</button>` : `<a href="#/login" class="${r === 'login' ? 'on' : ''}">${I(IC.inn, 19)}Sign in</a>`);
   const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
@@ -447,6 +481,7 @@ function render() {
   if (r.name === 'map') return viewMap(v);
   if (r.name === 'forms') return viewForms(v);
   if (r.name === 'reports') return viewReports(v);
+  if (r.name === 'health') return viewHealth(v);
   if (r.name === 'account') return viewAccount(v);
   viewHome(v);
   if (r.name === 'login') openSignIn();
@@ -487,6 +522,7 @@ ${S.admin ? `<a class="kpi t3" href="#/forms"><span class="go">${I(IC.arrow, 15)
 <div class="panel"><div class="bars"><div><h2>By port</h2>${portCounts.length ? portCounts.map(([p, k], i) => bar(p, k, n, ['#C2253B', '#E07A1F', '#1769B0', '#00739E'][i])).join('') : '<p class="muted small">No ports yet</p>'}</div>
 <div><h2>By type</h2>${typeCounts.map(([t, k], i) => bar(t, k, n, ['#0B4F8A', '#7C3AED', '#1E8E50'][i])).join('')}</div></div></div>
 </div>
+${S.admin ? '<div class="g2" id="dcontacts"><div class="panel"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div></div>' : ''}
 <div class="g3">
 <div class="panel"><div class="ph2"><h2>Latest companies</h2>${S.admin ? `<button class="btn sm" id="addc">${I(IC.plus, 15)} Add company</button>` : ''}</div>
 <div class="people">${latest.length ? latest.map((c) => `<a class="it" href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span class="n"><b>${esc(c.name)}</b><small>${esc(TYPES[c.type] || 'Company')}${c.city ? ' • ' + esc(c.city) : ''}</small></span>${c.verified ? '<span class="chip blue">✓ Verified</span>' : c.allDay ? '<span class="chip amber">24/7</span>' : `<span class="chip gray">${esc(stars(c))}</span>`}</a>`).join('') : `<p class="muted">No companies yet.${S.admin ? ' Send the business form or add one.' : ''}</p>`}</div></div>
@@ -496,6 +532,7 @@ ${S.admin ? `<a class="kpi t3" href="#/forms"><span class="go">${I(IC.arrow, 15)
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewHome(v); });
   v.querySelectorAll('[data-f]').forEach((a) => a.addEventListener('click', () => { S.filter = a.dataset.f; }));
   $('#addc')?.addEventListener('click', () => editCompany(null));
+  if (S.admin) drawDashContacts();
 }
 function gauge(p) {
   const r = 80, cx = 100, cy = 100, a = Math.PI * (p / 100), x = cx - r * Math.cos(a), y = cy - r * Math.sin(a);
@@ -515,7 +552,7 @@ function filteredCompanies() {
     if (S.filter === 'verified' && !c.verified) return false;
     if (S.filter === '247' && !c.allDay) return false;
     if (CATS.includes(S.filter) && !(c.categories || []).includes(S.filter)) return false;
-    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || [])].join(' ').toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
+    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.productIndex || [])].join(' ').toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
     return true;
   }).sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || String(a.name).localeCompare(String(b.name)));
 }
@@ -547,8 +584,8 @@ function companyCard(c) {
 <div class="mt">${esc(TYPES[c.type] || 'Service company')}${c.city ? ' · ' + esc(c.city) : ''}${c.founded ? ' · Since ' + esc(c.founded) : ''}</div>
 <div class="d">${esc(c.description || (c.services || []).join(' • '))}</div>
 <div class="tags">${cats.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(x)}">${esc(x)}</span>`).join('')}${cats.length > 2 ? `<span class="chip gray">+${cats.length - 2}</span>` : ''}</div>
-<div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : '<span>No reviews yet</span>'}${nPorts ? `<span>· ⚓ ${nPorts} port${nPorts > 1 ? 's' : ''}</span>` : ''}</span>
-<span class="qa">${c.phone ? `<a href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
+<div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : '<span>No reviews yet</span>'}${c.productCount ? `<span>· ${c.productCount} product${c.productCount > 1 ? 's' : ''}</span>` : nPorts ? `<span>· ⚓ ${nPorts} port${nPorts > 1 ? 's' : ''}</span>` : ''}</span>
+<span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
 </div></article>`;
 }
 function viewCompanies(v) {
@@ -564,7 +601,7 @@ function viewCompanies(v) {
 <div class="toolbar"><div class="seg" role="tablist">${[['cards', 'kanban', 'Board'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].map(([k, ic, t]) => `<button role="tab" aria-selected="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${t}</button>`).join('')}</div>
 <div class="row"><select class="sel" id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>${S.q ? `<button class="btn sm" id="clrq">Search: “${esc(S.q)}” ✕</button>` : ''}</div></div>
 <div class="filters">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
-${!S.loaded ? '<div class="load">Loading…</div>' : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Company</th><th>Type</th><th>City</th><th>Services</th><th>Phone</th><th>Rating</th></tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<b>${esc(c.name)}</b>${c.verified ? VER : ''}</span></td><td>${esc(TYPES[c.type] || '')}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td></tr>`).join('')}</tbody></table></div>` : emptyBox())
+${!S.loaded ? '<div class="load">Loading…</div>' : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Company</th><th>Type</th><th>City</th><th>Services</th><th>Phone</th><th>Rating</th>${S.admin ? '<th>Contacts</th>' : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<b>${esc(c.name)}</b>${c.verified ? VER : ''}</span></td><td>${esc(TYPES[c.type] || '')}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyBox())
     : S.view === 'map' ? '<div class="mapbox" id="map"></div>'
     : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || '<p class="muted small" style="padding:0 6px">None yet</p>'}</div>`).join('')}</div>` : emptyBox()}
 </div>`;
@@ -576,6 +613,7 @@ ${!S.loaded ? '<div class="load">Loading…</div>' : S.view === 'table' ? (list.
   $('#addc')?.addEventListener('click', () => editCompany(null));
   $('#exp').addEventListener('click', () => exportCsv(list));
   mountCards(v);
+  if (S.admin && S.view === 'table') allContacts().then((all) => v.querySelectorAll('[data-cc]').forEach((td) => { const st = all[td.dataset.cc]; td.textContent = st ? `${st.month} this month` : '—'; }));
   if ($('#map')) drawMap($('#map'), list);
 }
 const emptyBox = () => `<div class="empty"><h3>${S.companies.length ? 'No companies match' : 'No companies listed yet'}</h3><p class="muted">${S.companies.length ? 'Try another filter, port or search.' : 'Send the business form to marine companies, then publish them from Forms.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`;
@@ -617,11 +655,11 @@ async function viewCompany(v, id) {
   const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
   const acts = [
-    c.phone && `<a class="btn pri" href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>`,
-    wa && `<a class="btn green" href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>`,
-    c.email && `<a class="btn" href="mailto:${esc(c.email)}">${I(IC.mail, 16)}Email</a>`,
-    c.website && `<a class="btn" href="${esc(webUrl(c.website))}" target="_blank" rel="noopener">${I(IC.globe, 16)}Website</a>`,
-    c.lat != null && `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}Directions</a>`,
+    c.phone && `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>`,
+    wa && `<a class="btn green" ${trk(c.id, 'whatsapp')} href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>`,
+    c.email && `<a class="btn" ${trk(c.id, 'email')} href="mailto:${esc(c.email)}">${I(IC.mail, 16)}Email</a>`,
+    c.website && `<a class="btn" ${trk(c.id, 'website')} href="${esc(webUrl(c.website))}" target="_blank" rel="noopener">${I(IC.globe, 16)}Website</a>`,
+    c.lat != null && `<a class="btn" ${trk(c.id, 'directions')} href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}Directions</a>`,
   ].filter(Boolean);
   const facts = [
     ['Type', esc(TYPES[c.type] || 'Service company')],
@@ -630,7 +668,7 @@ async function viewCompany(v, id) {
     ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : 'No reviews yet'],
   ];
   v.innerHTML = `<div class="page">
-<div class="row" style="margin-bottom:12px"><a class="btn sm" href="#/companies">← Companies</a><span class="muted small">${short(c.id)}</span><span style="flex:1"></span>${S.admin ? `<button class="btn sm pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div>
+<div class="row" style="margin-bottom:12px"><a class="btn sm" href="#/companies">← Companies</a><span class="muted small">${short(c.id)}</span><span style="flex:1"></span>${S.admin ? `<button class="btn sm" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn sm pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div>
 <div class="co-hero" id="hero"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg></div>
 <div class="co-top">
 <div class="co-head">${logo(c, 'xxl')}<div class="who"><div class="row"><h1>${esc(c.name)}</h1>${c.verified ? '<span class="chip blue">✓ Verified</span>' : ''}${c.allDay ? '<span class="chip amber">● Open 24/7</span>' : ''}</div>
@@ -641,6 +679,7 @@ async function viewCompany(v, id) {
 <div class="co-grid"><div class="stackp">
 ${c.description ? `<div class="panel"><h2>About ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(c.description)}</p></div>` : ''}
 <div id="gal"></div>
+<div id="prods"></div>
 ${(c.services || []).length ? `<div class="panel"><h2>Main services</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
 <div class="panel"><h2>Services offered</h2><div class="row">${(c.categories || []).map((x) => `<span class="chip ${CAT_CHIP(x)}">${esc(x)}</span>`).join('') || '<span class="muted small">Not given</span>'}</div>
 ${(c.ports || []).length ? `<h2 style="margin-top:18px">Ports served</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(x)}</span>`).join('')}</div>` : ''}
@@ -652,6 +691,7 @@ ${(c.classes || []).length ? `<h2 style="margin-top:18px">Class approvals and ce
 ${c.address ? `<p style="margin:12px 0 0"><span class="muted small">Address</span><br>${esc(c.address)}${c.city ? ', ' + esc(c.city) : ''}</p>` : ''}${c.email ? `<p style="margin:10px 0 0;overflow-wrap:anywhere"><span class="muted small">Email</span><br>${esc(c.email)}</p>` : ''}
 <p class="small muted" style="margin:14px 0 0">Mention Marsa when you call.</p></div>
 ${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>' : ''}
+${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div>' : ''}
 <div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + '<div><b>Verified by Marsa</b><br><span class="muted">The Marsa team checked this business and its contact details.</span></div>' : '<div><b>Not verified yet</b><br><span class="muted">The details come from the business itself.</span></div>'}</div>
 <p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
 </aside></div></div>`;
@@ -660,6 +700,7 @@ ${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id=
     try { if (navigator.share) await navigator.share({ title: c.name + ' on Marsa', url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
   });
   $('#edit')?.addEventListener('click', () => editCompany(c));
+  $('#ulink')?.addEventListener('click', async () => { const url = `${FORM_URL}?update=${c.id}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } });
   $('#report')?.addEventListener('click', () => reportDialog(c.id));
   if (c.lat != null) { drawMap($('#map'), [c]); map?.setView([c.lat, c.lng], 14); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
@@ -670,6 +711,8 @@ ${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id=
     $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => showPhoto(ph[+b.dataset.i])));
   }).catch(() => {});
   loadReviews(c);
+  drawProducts(c);
+  if (S.admin) drawCompanyStats(c);
 }
 async function loadReviews(c) {
   const box = $('#reviews'); if (!box) return;
@@ -784,7 +827,7 @@ async function editCompany(c) {
     if (!confirm(`Delete "${c.name}" with its photos and reviews for good?`)) return;
     try {
       const batch = writeBatch(db);
-      for (const sub of ['photos', 'reviews']) (await getDocs(collection(db, 'companies', c.id, sub))).docs.forEach((x) => batch.delete(x.ref));
+      for (const sub of ['photos', 'reviews', 'products']) (await getDocs(collection(db, 'companies', c.id, sub))).docs.forEach((x) => batch.delete(x.ref));
       batch.delete(doc(db, 'companies', c.id)); await batch.commit(); $('#modal').innerHTML = ''; toast('Company deleted'); location.hash = '#/companies';
     } catch (x) { err(b, `Could not delete (${x.code || x.message})`); }
   });
@@ -800,44 +843,242 @@ function viewForms(v) {
   const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
   const card = (d) => { const s = d.data(), cat = (s.categories || [])[0], when = ts(s.createdAt);
     return `<button class="tc" data-open="${esc(d.id)}"><div class="top">${cat ? `<span class="chip ${CAT_CHIP(cat)}">${esc(cat)}</span>` : '<span></span>'}<span class="id">${formRef(d.id)}</span></div>
-<div class="ttl" style="${isNew(d) ? '' : 'text-decoration:line-through;color:#5B6B7C'}">${esc(s.name)}${(s.photoCount || 0) ? `<span class="chip blue" style="font-size:11px">${s.photoCount} photo${s.photoCount > 1 ? 's' : ''}</span>` : ''}</div>
+<div class="ttl" style="${isNew(d) ? '' : 'text-decoration:line-through;color:#5B6B7C'}">${s.updateOf ? '<span class="chip amber" style="font-size:11px">Update</span>' : ''}${esc(s.name)}${s.productCount ? `<span class="chip gray" style="font-size:11px">${s.productCount} product${s.productCount > 1 ? 's' : ''}</span>` : ''}${(s.photoCount || 0) ? `<span class="chip blue" style="font-size:11px">${s.photoCount} photo${s.photoCount > 1 ? 's' : ''}</span>` : ''}</div>
 <div class="d">${esc(s.description || '')}</div>
 <div class="ft">${logo({ name: s.name, logoData: s.logo })}<span>${esc(s.contactName || '')}${s.city ? ' • ' + esc(s.city) : ''}</span><span class="r">${isNew(d) ? (when ? 'Sent ' + fmtDate(when) : '') : '✓ Live'}</span></div></button>`; };
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>Forms</h1><p>Businesses that filled in the Marsa form. Review, edit and publish.</p></div>
-<div class="row"><a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I(IC.wa, 16)} Send form on WhatsApp</a><button class="btn" id="copy">${I(IC.link, 16)} Copy form link</button></div></div>
+<div class="row">${'Notification' in window && Notification.permission !== 'granted' ? `<button class="btn" id="alerts">${I(IC.bell, 16)} Turn on alerts</button>` : ''}<a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I(IC.wa, 16)} Send form on WhatsApp</a><button class="btn" id="copy">${I(IC.link, 16)} Copy form link</button></div></div>
 ${subs.length ? `<div class="board two">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${col.t}<span>${col.items.length}</span></h3>${col.items.map(card).join('') || '<p class="muted small" style="padding:0 6px">Nothing here</p>'}</div>`).join('')}</div>`
     : `<div class="empty"><h3>No forms yet</h3><p class="muted">Send the form link to marine companies. Their details and photos appear here.</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the form</a></div>`}</div>`;
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(FORM_URL); toast('Form link copied'); } catch { toast(FORM_URL); } });
+  $('#alerts')?.addEventListener('click', async () => { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Alerts on. Keep this page open to get them.' : 'Alerts are blocked in this browser.'); viewForms(v); });
   v.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => reviewForm(subs.find((d) => d.id === b.dataset.open))));
 }
 async function reviewForm(d) {
   if (!d) return;
-  const s = d.data(), published = s.status === 'published';
+  const s = d.data(), published = s.status === 'published', target = s.updateOf ? S.companies.find((c) => c.id === s.updateOf) : null;
+  const isUpdate = !!s.updateOf;
   const state = { logo: safeImg(s.logo) || null, photos: [], changed: true };
+  let prods = [];
   try { state.photos = (await getDocs(collection(db, 'submissions', d.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data().data); } catch {}
+  try { prods = (await getDocs(collection(db, 'submissions', d.id, 'products'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data()); } catch {}
   const contact = [s.contactName, s.contactRole, s.contactPhone].filter(Boolean).join(' · ');
-  const b = modal(`<div class="hd"><h2>Details &amp; edit: ${formRef(d.id)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
-<div class="bd">${contact ? `<div class="alert ok" style="margin:0 0 12px">Sent by <b>${esc(contact)}</b>${published ? ' · already published' : ''}</div>` : ''}${s.mapsLink && s.lat == null ? `<p class="small muted">Map link given: <a href="${esc(webUrl(s.mapsLink))}" target="_blank" rel="noopener">open it</a> and copy the numbers into Latitude and Longitude.</p>` : ''}${editorHTML({ ...s, verified: false })}</div>
-<div class="fd"><button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button><span class="sp"></span><button class="btn" data-close>Cancel</button>${published ? `<a class="btn pri" href="#/c/${esc(s.companyId)}">Open live page</a>` : '<button class="btn pri" id="pub">Publish on Marsa</button>'}</div>`);
+  const label = isUpdate ? 'Apply update' : 'Publish on Marsa';
+  const b = modal(`<div class="hd"><h2>${isUpdate ? `Update for ${esc(target?.name || s.name)}` : 'Details &amp; edit'}: ${formRef(d.id)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
+<div class="bd">${isUpdate ? `<div class="alert" style="margin:0 0 12px;background:#FFF6E6;color:#7A4A06">${target ? `This changes the live page of <b>${esc(target.name)}</b>. Its reviews and rating stay.` : 'The page this update is for was not found. Publishing creates a new page.'}</div>` : ''}${contact ? `<div class="alert ok" style="margin:0 0 12px">Sent by <b>${esc(contact)}</b>${published ? ' · already published' : ''}</div>` : ''}${s.mapsLink && s.lat == null ? `<p class="small muted">Map link given: <a href="${esc(webUrl(s.mapsLink))}" target="_blank" rel="noopener">open it</a> and copy the numbers into Latitude and Longitude.</p>` : ''}${editorHTML({ ...s, verified: target ? !!target.verified : false })}
+${prods.length ? `<div class="f" style="margin-top:14px">Products (${prods.length})<div class="plist">${prods.map((p) => `<div class="pli">${safeImg(p.image) ? `<img src="${esc(p.image)}" alt="">` : '<span></span>'}<span><b>${esc(p.name)}</b>${p.partNo ? ` · <span class="muted">${esc(p.partNo)}</span>` : ''}<br><small class="muted">${esc(p.description || '')}</small></span></div>`).join('')}</div><span class="muted small">After publishing you can edit products with Manage products on the company page.</span></div>` : ''}</div>
+<div class="fd"><button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button><span class="sp"></span><button class="btn" data-close>Cancel</button>${published ? `<a class="btn pri" href="#/c/${esc(s.companyId)}">Open live page</a>` : `<button class="btn pri" id="pub">${label}</button>`}</div>`);
   mountUploads(b, state);
   $('#pub', b)?.addEventListener('click', async (e) => {
     const data = readEditor(b); if (!data.name) return err(b, 'Type the business name.');
-    e.target.disabled = true; e.target.textContent = 'Publishing…';
+    e.target.disabled = true; e.target.textContent = isUpdate ? 'Applying…' : 'Publishing…';
     try {
-      const ref = doc(collection(db, 'companies')); const batch = writeBatch(db);
-      batch.set(ref, { ...data, logoUrl: null, logoData: state.logo || null, photoCount: state.photos.length, mapsLink: s.mapsLink || '', status: 'approved', ownerId: S.user.uid, fromSubmission: d.id, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
+      const batch = writeBatch(db);
+      const ref = target ? doc(db, 'companies', target.id) : doc(collection(db, 'companies'));
+      const common = { ...data, logoData: state.logo || null, photoCount: state.photos.length, mapsLink: s.mapsLink || '', productCount: prods.length, productIndex: productIndex(prods) };
+      if (target) {
+        batch.update(ref, { ...common, updatedAt: serverTimestamp(), lastUpdateForm: d.id });
+        (await getDocs(collection(db, 'companies', target.id, 'photos'))).docs.forEach((p) => batch.delete(p.ref));
+      } else {
+        batch.set(ref, { ...common, logoUrl: null, status: 'approved', ownerId: S.user.uid, fromSubmission: d.id, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
+      }
       state.photos.forEach((p, i) => batch.set(doc(db, 'companies', ref.id, 'photos', String(i)), { data: p }));
+      await writeProducts(batch, ref.id, prods, !!target);
       batch.update(d.ref, { status: 'published', companyId: ref.id });
-      await batch.commit(); $('#modal').innerHTML = ''; toast('Published on Marsa'); location.hash = `#/c/${ref.id}`;
-    } catch (x) { e.target.disabled = false; e.target.textContent = 'Publish on Marsa'; err(b, `Could not publish (${x.code || x.message})`); }
+      await batch.commit(); delete S.cstats[ref.id]; $('#modal').innerHTML = ''; toast(target ? 'Update applied' : 'Published on Marsa'); location.hash = `#/c/${ref.id}`;
+    } catch (x) { e.target.disabled = false; e.target.textContent = label; err(b, `Could not ${isUpdate ? 'apply' : 'publish'} (${x.code || x.message})`); }
   });
   $('#del', b).addEventListener('click', async () => {
-    if (!confirm('Delete this form and its photos for good?')) return;
+    if (!confirm('Delete this form, its photos and products for good?')) return;
     try {
-      const batch = writeBatch(db); (await getDocs(collection(db, 'submissions', d.id, 'photos'))).docs.forEach((p) => batch.delete(p.ref)); batch.delete(d.ref);
+      const batch = writeBatch(db);
+      for (const sub of ['photos', 'products']) (await getDocs(collection(db, 'submissions', d.id, sub))).docs.forEach((p) => batch.delete(p.ref));
+      batch.delete(d.ref);
       await batch.commit(); $('#modal').innerHTML = ''; toast('Form deleted');
     } catch (x) { err(b, `Could not delete (${x.code || x.message})`); }
   });
+}
+
+// ---------- contact tracking ----------
+const KINDS = { call: 'Calls', whatsapp: 'WhatsApp', email: 'Emails', website: 'Website visits', directions: 'Directions' };
+const KIND_ONE = { call: ['call', 'calls'], whatsapp: ['WhatsApp message', 'WhatsApp messages'], email: ['email', 'emails'], website: ['website visit', 'website visits'], directions: ['directions request', 'directions requests'] };
+const kindText = (k, n) => `${n} ${KIND_ONE[k][n === 1 ? 0 : 1]}`;
+const KIND_COLOR = { call: '#0B4F8A', whatsapp: '#1E8E50', email: '#7C3AED', website: '#00739E', directions: '#E07A1F' };
+async function track(id, kind) {
+  if (S.admin || !id || !KINDS[kind]) return; // the admin's own test taps are not counted
+  const key = `marsa:t:${id}:${kind}`;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch {}
+  try {
+    await auth.authStateReady();
+    const u = auth.currentUser || (await signInAnonymously(auth)).user;
+    await addDoc(collection(db, 'companies', id, 'contacts'), { kind, at: serverTimestamp(), uid: u.uid });
+  } catch {}
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-track]'); if (a) track(a.dataset.cid, a.dataset.track); }, true);
+const trk = (id, kind) => `data-track="${kind}" data-cid="${esc(id)}"`;
+
+// Contact records of the last two months, per company (admin only), cached for 2 minutes.
+const monthStart = (d = new Date(), back = 0) => new Date(d.getFullYear(), d.getMonth() - back, 1);
+async function contactsOf(id, force) {
+  const hit = S.cstats[id];
+  if (hit && !force && Date.now() - hit.t < 120000) return hit;
+  const since = monthStart(new Date(), 1), m0 = monthStart();
+  const docs = (await getDocs(query(collection(db, 'companies', id, 'contacts'), where('at', '>=', since)))).docs.map((d) => d.data());
+  const st = { t: Date.now(), month: 0, last: 0, kinds: {}, days: {} };
+  for (const x of docs) {
+    const at = ts(x.at); if (!at) continue;
+    if (at >= m0) { st.month++; st.kinds[x.kind] = (st.kinds[x.kind] || 0) + 1; } else st.last++;
+    const day = at.toISOString().slice(0, 10); st.days[day] = (st.days[day] || 0) + 1;
+  }
+  S.cstats[id] = st; return st;
+}
+async function allContacts() { const out = {}; await Promise.all(S.companies.map(async (c) => { try { out[c.id] = await contactsOf(c.id); } catch { out[c.id] = null; } })); return out; }
+const monthName = (back = 0) => monthStart(new Date(), back).toLocaleDateString('en-GB', { month: 'long' });
+function statsMessage(c, st) {
+  const parts = Object.entries(st.kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${kindText(k, n)}`);
+  return `Hello ${c.name},\n\nThis is the Marsa team. In ${monthName()} so far, ${st.month} customer${st.month === 1 ? '' : 's'} contacted you through your Marsa page${parts.length ? ` (${parts.join(', ')})` : ''}.${st.last ? ` Last month: ${st.last}.` : ''}\n\nYour page: ${location.origin}${location.pathname}#/c/${c.id}\nKeep it up to date here: ${FORM_URL}?update=${c.id}`;
+}
+const waTo = (num, text) => `https://wa.me/${digits(num).replace('+', '')}?text=${encodeURIComponent(text)}`;
+async function drawCompanyStats(c) {
+  const box = $('#cstats'); if (!box) return;
+  let st; try { st = await contactsOf(c.id, true); } catch (e) { box.innerHTML = `<h2>Customer contacts</h2><p class="muted small">Could not load (${esc(e.code || e.message)}). Check the database rules.</p>`; return; }
+  const days = [...Array(30)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (29 - i)); const k = d.toISOString().slice(0, 10); return st.days[k] || 0; });
+  const mx = Math.max(1, ...days), diff = st.month - st.last;
+  const msg = statsMessage(c, st);
+  box.innerHTML = `<div class="ph2"><h2>Customer contacts</h2><span class="chip gray">Admin only</span></div>
+<div class="row" style="align-items:flex-end;gap:14px"><div><div style="font-size:34px;font-weight:800;line-height:1">${st.month}</div><span class="muted small">in ${monthName()}</span></div>
+<span class="chip ${diff >= 0 ? 'ok' : 'rose'}">${diff >= 0 ? '↗' : '↘'} ${st.last} last month</span></div>
+<div class="spark" aria-label="Contacts per day, last 30 days">${days.map((n) => `<i style="height:${n ? Math.max(12, (n / mx) * 100) : 4}%" class="${n ? '' : 'z'}" title="${n}"></i>`).join('')}</div>
+<div class="muted small" style="display:flex;justify-content:space-between"><span>30 days ago</span><span>Today</span></div>
+<div style="margin-top:10px">${Object.keys(KINDS).map((k) => bar(KINDS[k], st.kinds[k] || 0, st.month, KIND_COLOR[k])).join('')}</div>
+<div class="acts" style="margin-top:6px">${c.whatsapp || c.phone ? `<a class="btn green sm" href="${waTo(c.whatsapp || c.phone, msg)}" target="_blank" rel="noopener">${I(IC.wa, 15)}Send stats</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Your Marsa page this month')}&body=${encodeURIComponent(msg)}">${I(IC.mail, 15)}Email stats</a>` : ''}<button class="btn sm" id="copyStats">${I(IC.link, 15)}Copy</button></div>`;
+  $('#copyStats').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copied'); } catch { toast('Could not copy'); } });
+}
+async function drawDashContacts() {
+  const box = $('#dcontacts'); if (!box) return;
+  let all; try { all = await allContacts(); } catch { return; }
+  if (!$('#dcontacts')) return;
+  const rows = S.companies.map((c) => ({ c, st: all[c.id] })).filter((r) => r.st);
+  const total = rows.reduce((a, r) => a + r.st.month, 0), last = rows.reduce((a, r) => a + r.st.last, 0);
+  const kinds = {}; rows.forEach((r) => Object.entries(r.st.kinds).forEach(([k, n]) => { kinds[k] = (kinds[k] || 0) + n; }));
+  const top = rows.filter((r) => r.st.month).sort((a, b) => b.st.month - a.st.month).slice(0, 5);
+  box.innerHTML = `<div class="panel"><div class="ph2"><h2>Customer contacts in ${monthName()}</h2><span class="chip ${total >= last ? 'ok' : 'rose'}">${last} last month</span></div>
+<div class="row" style="gap:22px;align-items:flex-start"><div style="min-width:120px"><div style="font-size:40px;font-weight:800;line-height:1">${total}</div><span class="muted small">taps on Call, WhatsApp, Email, Website or Directions</span></div>
+<div style="flex:1 1 240px">${Object.keys(KINDS).map((k) => bar(KINDS[k], kinds[k] || 0, total, KIND_COLOR[k])).join('')}</div></div></div>
+<div class="panel"><h2>Most contacted companies</h2><div class="people">${top.length ? top.map((r) => `<a class="it" href="#/c/${esc(r.c.id)}">${logo(r.c, 'xl')}<span class="n"><b>${esc(r.c.name)}</b><small>${Object.entries(r.st.kinds).map(([k, n]) => `${kindText(k, n)}`).join(' · ')}</small></span><span class="chip blue">${r.st.month}</span></a>`).join('') : '<p class="muted small">No contacts yet this month. They appear when visitors tap Call or WhatsApp on a company.</p>'}</div></div>`;
+}
+
+// ---------- products ----------
+const productIndex = (list) => [...new Set(list.flatMap((p) => [p.name, p.partNo]).filter(Boolean).map((x) => String(x).toLowerCase().trim()))].slice(0, 200);
+async function loadProducts(id) { return (await getDocs(collection(db, 'companies', id, 'products'))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); }
+function productCard(c, p) {
+  const img = safeImg(p.image), num = c.whatsapp || c.phone;
+  const ask = `Hello ${c.name}, I found "${p.name}"${p.partNo ? ` (${p.partNo})` : ''} on Marsa. Is it available, and what is the price?`;
+  return `<div class="pc">${img ? `<button class="pci" data-img="${esc(p.id)}" aria-label="Open photo of ${esc(p.name)}"><img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy"></button>` : `<div class="pci none">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 26, 1.6)}</div>`}
+<div class="pcb"><b>${esc(p.name)}</b>${p.partNo ? `<span class="chip gray">${esc(p.partNo)}</span>` : ''}${p.description ? `<p>${esc(p.description)}</p>` : ''}
+${num ? `<a class="btn ${c.whatsapp ? 'green' : 'pri'} sm" ${trk(c.id, c.whatsapp ? 'whatsapp' : 'call')} href="${c.whatsapp ? waTo(c.whatsapp, ask) : 'tel:' + esc(digits(c.phone))}" ${c.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${I(c.whatsapp ? IC.wa : IC.phone, 14)}${c.whatsapp ? 'Ask on WhatsApp' : 'Call to ask'}</a>` : ''}</div></div>`;
+}
+async function drawProducts(c) {
+  const box = $('#prods'); if (!box) return;
+  let list = []; try { list = await loadProducts(c.id); } catch {}
+  if (!$('#prods')) return;
+  if (!list.length && !S.admin) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="panel"><div class="ph2"><h2>Products${list.length ? ` <span class="muted small">(${list.length})</span>` : ''}</h2><span class="row">${list.length > 6 ? '<input id="pq" type="search" placeholder="Search products" class="sel" style="height:36px;width:180px">' : ''}${S.admin ? `<button class="btn sm" id="mprods">${I(IC.edit, 14)} Manage products</button>` : ''}</span></div>
+<div class="pgrid" id="pgrid">${list.length ? list.map((p) => productCard(c, p)).join('') : '<p class="muted small">No products yet. Suppliers and manufacturers can list parts, equipment or boats here.</p>'}</div></div>`;
+  box.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => showPhoto(list.find((p) => p.id === b.dataset.img).image)));
+  $('#pq')?.addEventListener('input', (e) => { const q = e.target.value.toLowerCase(); $('#pgrid').querySelectorAll('.pc').forEach((el, i) => { const p = list[i]; el.hidden = !!q && ![p.name, p.partNo, p.description].join(' ').toLowerCase().includes(q); }); });
+  $('#mprods')?.addEventListener('click', () => manageProducts(c, list));
+}
+function productRows(list) {
+  return list.map((p, i) => `<div class="prow" data-i="${i}"><label class="pimg">${p.image ? `<img src="${esc(p.image)}" alt="">` : '+ Photo'}<input type="file" accept="image/*" data-pimg="${i}" aria-label="Photo of product ${i + 1}"></label>
+<div class="pf"><input data-pk="name" maxlength="120" placeholder="Product name *" value="${esc(p.name)}" aria-label="Product ${i + 1} name"><input data-pk="partNo" maxlength="80" placeholder="Model or part no." value="${esc(p.partNo)}" aria-label="Product ${i + 1} part number"><textarea data-pk="description" maxlength="400" placeholder="Short description" aria-label="Product ${i + 1} description">${esc(p.description)}</textarea></div>
+<div class="pbtn"><button type="button" class="x" data-up="${i}" aria-label="Move product ${i + 1} up" ${i ? '' : 'disabled'}>↑</button><button type="button" class="x" data-rm="${i}" aria-label="Remove product ${i + 1}">✕</button></div></div>`).join('');
+}
+function manageProducts(c, current) {
+  const list = current.map((p) => ({ name: p.name || '', partNo: p.partNo || '', description: p.description || '', image: safeImg(p.image) || null }));
+  const b = modal(`<div class="hd"><h2>Products: ${esc(c.name)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
+<div class="bd"><div id="prows"></div><button class="btn sm" id="padd" style="margin-top:10px">${I(IC.plus, 14)} Add product</button><div id="emsg"></div></div>
+<div class="fd"><span class="muted small" id="pcount"></span><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="psave">Save products</button></div>`);
+  const draw = () => { $('#prows', b).innerHTML = productRows(list) || '<p class="muted small">No products yet.</p>'; $('#pcount', b).textContent = `${list.length} product${list.length === 1 ? '' : 's'}`; $('#padd', b).hidden = list.length >= 40; };
+  draw();
+  $('#padd', b).addEventListener('click', () => { list.push({ name: '', partNo: '', description: '', image: null }); draw(); $('#prows', b).lastElementChild?.querySelector('input')?.focus(); });
+  $('#prows', b).addEventListener('input', (e) => { const k = e.target.dataset.pk; if (k) list[+e.target.closest('.prow').dataset.i][k] = e.target.value; });
+  $('#prows', b).addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-rm]')?.dataset.rm, up = e.target.closest('[data-up]')?.dataset.up;
+    if (rm !== undefined) { list.splice(+rm, 1); draw(); }
+    if (up !== undefined && +up > 0) { const i = +up; [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); }
+  });
+  $('#prows', b).addEventListener('change', async (e) => { const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return; try { list[+i].image = await shrink(e.target.files[0], 600, 160000, false); } catch (x) { toast(x.message); } draw(); });
+  $('#psave', b).addEventListener('click', async (e) => {
+    const clean = list.map((p) => ({ ...p, name: p.name.trim(), partNo: p.partNo.trim(), description: p.description.trim() })).filter((p) => p.name || p.partNo || p.description || p.image);
+    if (clean.some((p) => !p.name)) return err(b, 'Every product needs a name.');
+    e.target.disabled = true;
+    try { const batch = writeBatch(db); await writeProducts(batch, c.id, clean, true); batch.update(doc(db, 'companies', c.id), { productCount: clean.length, productIndex: productIndex(clean) }); await batch.commit(); $('#modal').innerHTML = ''; toast('Products saved'); viewCompany($('#view'), c.id); }
+    catch (x) { e.target.disabled = false; err(b, `Could not save (${x.code || x.message})`); }
+  });
+}
+async function writeProducts(batch, id, list, replace) {
+  if (replace) (await getDocs(collection(db, 'companies', id, 'products'))).docs.forEach((d) => batch.delete(d.ref));
+  list.forEach((p, i) => { const d = { name: p.name, partNo: p.partNo || '', description: p.description || '', order: i }; if (p.image) d.image = p.image; batch.set(doc(db, 'companies', id, 'products', 'p' + String(i).padStart(2, '0')), d); });
+}
+
+// ---------- missing info ----------
+const CHECKS = [
+  ['logo', 'Logo', (c) => !!(c.logoData || c.logoUrl)],
+  ['photos', 'Photos', (c) => (c.photoCount || 0) > 0],
+  ['desc', 'Description', (c) => (c.description || '').trim().length >= 60],
+  ['map', 'Map pin', (c) => c.lat != null && c.lng != null],
+  ['wa', 'WhatsApp', (c) => !!digits(c.whatsapp)],
+  ['email', 'Email', (c) => !!c.email],
+  ['hours', 'Working hours', (c) => !!c.hours || !!c.allDay],
+  ['ports', 'Ports', (c) => (c.ports || []).length > 0],
+  ['products', 'Products', (c) => c.type === 'company' || (c.productCount || 0) > 0],
+];
+function gaps(c) { return CHECKS.filter(([, , ok]) => !ok(c)).map(([k, label]) => ({ k, label })); }
+const scoreOf = (c) => Math.round(((CHECKS.length - gaps(c).length) / CHECKS.length) * 100);
+const needWork = () => S.companies.filter((c) => gaps(c).length).length;
+function updateMessage(c) {
+  const g = gaps(c).map((x) => x.label.toLowerCase());
+  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${g.join(', ')} helps customers choose you.` : ''}\n\nYou can update it here in 2 minutes (your current details are already filled in): ${FORM_URL}?update=${c.id}\n\nThank you!`;
+}
+function viewHealth(v) {
+  if (!S.admin) { v.innerHTML = '<div class="page"><div class="empty"><h3>Admins only</h3></div></div>'; return; }
+  const rows = S.companies.map((c) => ({ c, g: gaps(c), s: scoreOf(c) })).sort((a, b) => a.s - b.s || String(a.c.name).localeCompare(String(b.c.name)));
+  const shown = S.hfilter === 'all' ? rows : rows.filter((r) => r.g.length);
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + r.s, 0) / rows.length) : 0;
+  const counts = {}; rows.forEach((r) => r.g.forEach((x) => { counts[x.label] = (counts[x.label] || 0) + 1; }));
+  const common = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  v.innerHTML = `<div class="page"><div class="ph"><div><h1>Missing info</h1><p>What each company still needs on its page, and a one-tap request to the company with an update link.</p></div></div>
+<div class="kpis"><div class="kpi main"><div class="t">Average completeness</div><div class="v">${avg}%</div><div class="s">across ${rows.length} companies</div></div>
+<div class="kpi t1"><div class="t">Complete pages</div><div class="v">${rows.filter((r) => !r.g.length).length}</div><div class="s">nothing missing</div></div>
+<div class="kpi t2"><div class="t">Need work</div><div class="v">${rows.filter((r) => r.g.length).length}</div><div class="s">at least one gap</div></div>
+<div class="kpi t3"><div class="t">Most common gap</div><div class="v" style="font-size:22px;margin-top:12px">${common ? esc(common[0]) : '—'}</div><div class="s">${common ? `missing on ${common[1]} page${common[1] === 1 ? '' : 's'}` : 'all complete'}</div></div></div>
+<div class="toolbar" style="margin-top:16px"><div class="seg">${[['gaps', `Needs work (${rows.filter((r) => r.g.length).length})`], ['all', `All (${rows.length})`]].map(([k, t]) => `<button class="${(S.hfilter || 'gaps') === k ? 'on' : ''}" data-h="${k}">${t}</button>`).join('')}</div></div>
+${shown.length ? `<div class="scroll"><table class="tbl htbl"><thead><tr><th>Company</th><th>Complete</th><th>Missing</th><th>Ask the company</th></tr></thead><tbody>${shown.map(({ c, g, s }) => { const num = c.whatsapp || c.phone, msg = updateMessage(c); return `<tr><td><a class="row" style="flex-wrap:nowrap;text-decoration:none;color:inherit" href="#/c/${esc(c.id)}">${logo(c)}<span><b>${esc(c.name)}</b><br><small class="muted">${esc(TYPES[c.type] || '')}${c.city ? ' · ' + esc(c.city) : ''}</small></span></a></td>
+<td style="min-width:120px"><div class="bar" style="margin:0"><div class="l">${s}%</div><div class="tr"><b style="width:${s}%;background:${s >= 80 ? '#1E8E50' : s >= 50 ? '#E07A1F' : '#C2253B'}"></b></div></div></td>
+<td>${g.length ? g.map((x) => `<span class="chip rose" style="margin:2px">${esc(x.label)}</span>`).join('') : '<span class="chip ok">✓ Complete</span>'}</td>
+<td><span class="row" style="flex-wrap:nowrap">${num ? `<a class="btn green sm" href="${waTo(num, msg)}" target="_blank" rel="noopener" title="Send on WhatsApp">${I(IC.wa, 14)}</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Update your Marsa page')}&body=${encodeURIComponent(msg)}" title="Send by email">${I(IC.mail, 14)}</a>` : ''}<button class="btn sm" data-link="${esc(c.id)}" title="Copy update link">${I(IC.link, 14)}</button></span></td></tr>`; }).join('')}</tbody></table></div>`
+    : `<div class="empty"><h3>${rows.length ? 'Every page is complete' : 'No companies yet'}</h3><p class="muted">${rows.length ? 'Nice work.' : 'Publish companies from Forms first.'}</p></div>`}
+<p class="small muted" style="margin-top:12px">The update link opens the business form with the company's current details filled in. What they send arrives in Forms marked <b>Update</b>; publishing it changes the existing page.</p></div>`;
+  v.querySelectorAll('[data-h]').forEach((b) => b.addEventListener('click', () => { S.hfilter = b.dataset.h; viewHealth(v); }));
+  v.querySelectorAll('[data-link]').forEach((b) => b.addEventListener('click', async () => { const url = `${FORM_URL}?update=${b.dataset.link}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } }));
+}
+
+// ---------- new-form alerts in the admin app ----------
+let knownSubs = null;
+function noticeNewForms(docs) {
+  const ids = new Set(docs.map((d) => d.id));
+  if (knownSubs) {
+    const fresh = docs.filter((d) => !knownSubs.has(d.id) && d.data().status !== 'published');
+    for (const d of fresh) {
+      const s = d.data(), title = s.updateOf ? `Update from ${s.name}` : `New business form: ${s.name}`;
+      toast(title);
+      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
+    }
+  }
+  knownSubs = ids;
+  const n = docs.filter((d) => d.data().status !== 'published').length;
+  document.title = (n ? `(${n}) ` : '') + 'Marsa · marine services directory';
 }
 
 // ---------- reports ----------

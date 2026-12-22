@@ -136,6 +136,25 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .ph button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(15,30,46,.8);color:#fff;font-size:14px;cursor:pointer}
 .ph .slot{border:1.5px dashed #CBD5DF;background:#FAFCFD}
 
+/* products */
+.prods{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.prod{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px;align-items:start;background:#fff}
+.prod.bad{border-color:var(--err);background:#FFFBFB}
+.pimg{position:relative;width:96px;height:96px;border-radius:12px;border:1.5px dashed #9FB3C8;background:#FAFCFD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;overflow:hidden;font-size:11.5px;color:var(--mute);text-align:center;font-weight:600}
+.pimg:hover{border-color:var(--p2)}
+.pimg:focus-within{outline:3px solid #9CC7EC}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pimg input{position:absolute;opacity:0;width:1px;height:1px}
+.pf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.pf input{padding:10px 12px;font-size:14.5px}
+.pf textarea{grid-column:1/-1;min-height:58px;padding:10px 12px;font-size:14px}
+.prod .rm{width:36px;height:36px;border-radius:18px;border:0;background:#F3F6F9;cursor:pointer;color:var(--mute);font-size:15px}
+.prod .rm:hover{background:var(--err-l);color:var(--err)}
+.addp{margin-top:12px}
+@media (max-width:600px){.prod{grid-template-columns:72px minmax(0,1fr);position:relative}.pimg{width:72px;height:72px}.pf{grid-template-columns:minmax(0,1fr)}.prod .rm{position:absolute;top:8px;right:8px;width:30px;height:30px}}
+.upd{display:none;background:#FFF6E6;border:1px solid #F5D9A8;color:#7A4A06;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:14.5px}
+.updating .upd{display:block}
+
 /* consent + submit */
 .consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;background:#F7F9FB;border:1px solid var(--soft);border-radius:14px;padding:14px;font-size:14px;cursor:pointer}
 .consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--p)}
@@ -214,9 +233,9 @@ footer a{color:var(--mute)}
 <a class="help" href="mailto:akramwael75@gmail.com?subject=Marsa%20listing%20question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Need help?</a>
 </div></div>
 <div class="hero"><div class="in">
-<span class="eyebrow">FREE LISTING · ABOUT 5 MINUTES</span>
-<h1>Put your marine business in front of the people who need it</h1>
-<p>Marsa is the directory where ship operators, captains and yards find service companies, manufacturers and suppliers by port. Fill in your details once. We check them and publish your page.</p>
+<span class="eyebrow" id="eyebrow">FREE LISTING · ABOUT 5 MINUTES</span>
+<h1 id="heroTitle">Put your marine business in front of the people who need it</h1>
+<p id="heroText">Marsa is the directory where ship operators, captains and yards find service companies, manufacturers and suppliers by port. Fill in your details once. We check them and publish your page.</p>
 <div class="facts">
 <div><i>✓</i>Free, no fees</div>
 <div><i>☎</i>Customers call or WhatsApp you directly</div>
@@ -231,6 +250,7 @@ footer a{color:var(--mute)}
 <div class="layout" id="layout">
 <main>
 <form id="f" novalidate>
+<div class="upd" id="updBox"></div>
 <div id="errors" role="alert"></div>
 
 <section class="card s" id="s1">
@@ -294,7 +314,14 @@ footer a{color:var(--mute)}
 </section>
 
 <section class="card s" id="s5">
-<div class="sh"><span class="num">5</span><div><h2>Contact person</h2><p>Only the Marsa team sees this, in case we have a question.</p></div><span class="tag req">Required</span></div>
+<div class="sh"><span class="num">5</span><div><h2>Products</h2><p>For suppliers and manufacturers: parts, equipment or boats you sell. Customers can search them and ask about each one on WhatsApp.</p></div><span class="tag">Optional</span></div>
+<div class="prods" id="prods"></div>
+<button type="button" class="btn sm addp" id="addProd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a product</button>
+<span class="hint" id="prodHint">Up to 8 products. You can send more later.</span>
+</section>
+
+<section class="card s" id="s6">
+<div class="sh"><span class="num">6</span><div><h2>Contact person</h2><p>Only the Marsa team sees this, in case we have a question.</p></div><span class="tag req">Required</span></div>
 <div class="grid">
 <label class="f" data-k="contactName"><span class="lab"><span>Your name <em>*</em></span></span><span class="ctrl"><input type="text" name="contactName" maxlength="80" required autocomplete="name"></span><span class="msg">Type your name.</span></label>
 <label class="f"><span class="lab"><span>Your role</span></span><span class="ctrl"><input type="text" name="contactRole" maxlength="80" placeholder="Owner, manager…"></span></label>
@@ -304,7 +331,7 @@ footer a{color:var(--mute)}
 </section>
 
 <div class="card submit">
-<div class="txt"><b>Ready to send?</b><small>The Marsa team checks every business before publishing.</small></div>
+<div class="txt"><b id="readyTitle">Ready to send?</b><small>The Marsa team checks every business before publishing.</small></div>
 <button class="btn pri big" id="send" type="submit">Send my business details <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="progress" id="prog" hidden><div></div></div>
 <p id="status" class="or" style="margin:0;width:100%;text-align:center"></p>
@@ -321,7 +348,8 @@ footer a{color:var(--mute)}
 <li data-s="2"><a href="#s2"><i></i>Ports and approvals<span>Optional</span></a></li>
 <li data-s="3"><a href="#s3"><i></i>Contact and location<span>Required</span></a></li>
 <li data-s="4"><a href="#s4"><i></i>Logo and photos<span>Recommended</span></a></li>
-<li data-s="5"><a href="#s5"><i></i>Contact person<span>Required</span></a></li>
+<li data-s="5"><a href="#s5"><i></i>Products<span>Optional</span></a></li>
+<li data-s="6"><a href="#s6"><i></i>Contact person<span>Required</span></a></li>
 </ol>
 </div>
 <div class="card">
@@ -332,6 +360,7 @@ footer a{color:var(--mute)}
 <div class="meta" id="pvMeta">Service company</div>
 <div class="cs" id="pvCats"></div>
 <div class="d" id="pvDesc">Your description will appear here.</div>
+<div class="meta" id="pvProds" hidden></div>
 <div class="acts"><span id="pvCall" class="off">Call</span><span id="pvWa" class="off">WhatsApp</span></div>
 </div></div>
 <p class="or" style="margin:10px 0 0;font-size:12.5px">This is roughly how your page looks in the Marsa app.</p>
@@ -345,7 +374,7 @@ footer a{color:var(--mute)}
 
 <section class="card done" id="done" hidden>
 <div class="tick"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
-<h2>Thank you! We received your details.</h2>
+<h2 id="doneTitle">Thank you! We received your details.</h2>
 <p>The Marsa team checks every business before publishing. We'll contact you if anything is missing.</p>
 <div class="ref">Reference <code id="refId"></code></div>
 <ol class="next"><li>We review your details and photos.</li><li>We publish your page on Marsa.</li><li>Customers find you by port and service, and contact you directly.</li></ol>
@@ -357,7 +386,7 @@ footer a{color:var(--mute)}
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, doc, addDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyC04Ug5gdyrL2a37v7BYoZZKvaJB3Rzcxk',
@@ -374,6 +403,10 @@ const CATEGORIES = ['Ship repair & drydock','Spare parts','Engines & propulsion'
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
+// Google Apps Script that emails the Marsa admin when a form arrives (empty = no email).
+const ALERT_URL = '';
+const UPDATE_ID = new URLSearchParams(location.search).get('update');
+let SEND_LABEL = 'Send my business details ';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -383,7 +416,7 @@ chips($('ports'), 'port', PORTS);
 chips($('classes'), 'cls', CLASSES);
 
 const form = $('f');
-let lat = null, lng = null, logo = null, photos = [];
+let lat = null, lng = null, logo = null, photos = [], products = [];
 
 // ---- images: shrink in the browser so they fit the database ----
 function loadImage(file) {
@@ -450,6 +483,27 @@ for (const [id, fn] of [['logoDrop', (fs) => setLogo(fs[0])], ['photoDrop', addP
 }
 drawPhotos();
 
+// ---- products ----
+const MAX_PRODUCTS = 8;
+function drawProducts() {
+  $('prods').innerHTML = products.map((p, i) => `<div class="prod" data-pi="${i}">
+<label class="pimg">${p.image ? `<img src="${p.image}" alt="">` : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4z"/></svg>Add photo'}<input type="file" accept="image/*" data-pimg="${i}" aria-label="Photo of product ${i + 1}"></label>
+<div class="pf"><input type="text" data-pk="name" maxlength="120" placeholder="Product name *" value="${esc(p.name)}" aria-label="Product ${i + 1} name"><input type="text" data-pk="partNo" maxlength="80" placeholder="Model or part no." value="${esc(p.partNo)}" aria-label="Product ${i + 1} model or part number">
+<textarea data-pk="description" maxlength="400" placeholder="Short description: size, brand, what it fits" aria-label="Product ${i + 1} description">${esc(p.description)}</textarea></div>
+<button type="button" class="rm" data-prm="${i}" aria-label="Remove product ${i + 1}">✕</button></div>`).join('');
+  $('addProd').hidden = products.length >= MAX_PRODUCTS;
+  $('prodHint').textContent = products.length ? `${products.length} of ${MAX_PRODUCTS} products` : 'Up to 8 products. You can send more later.';
+}
+$('addProd').addEventListener('click', () => { products.push({ name: '', partNo: '', description: '', image: null }); drawProducts(); update(); $('prods').lastElementChild?.querySelector('input[type=text]')?.focus(); });
+$('prods').addEventListener('input', (e) => { const k = e.target.dataset.pk; if (!k) return; const i = +e.target.closest('.prod').dataset.pi; products[i][k] = e.target.value; e.target.closest('.prod').classList.remove('bad'); update(); });
+$('prods').addEventListener('click', (e) => { const i = e.target.closest('[data-prm]')?.dataset.prm; if (i === undefined) return; products.splice(+i, 1); drawProducts(); update(); });
+$('prods').addEventListener('change', async (e) => {
+  const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return;
+  try { products[+i].image = await shrink(e.target.files[0], 600, 160000, false); } catch (err) { alert(err.message); }
+  drawProducts(); update();
+});
+drawProducts();
+
 // ---- location ----
 $('geo').addEventListener('click', () => {
   if (!navigator.geolocation) { $('geoMsg').textContent = 'Location is not available on this device.'; return; }
@@ -475,7 +529,8 @@ function update() {
     2: !!(checked('port').length || val('otherPorts')),
     3: !!(val('phone') && val('city') && val('country')),
     4: !!(logo || photos.length),
-    5: !!(val('contactName') && form.elements.consent.checked),
+    5: products.length > 0 && products.every((p) => p.name.trim()),
+    6: !!(val('contactName') && form.elements.consent.checked),
   };
   const req = [val('name'), cats.length, val('description'), val('phone'), val('city'), val('country'), val('contactName'), form.elements.consent.checked];
   const extra = [done[2], logo, photos.length, val('whatsapp'), checked('cat').length > 0 && val('services')];
@@ -496,6 +551,8 @@ function update() {
   $('pv247').hidden = !form.elements.allDay.checked;
   $('pvCall').className = val('phone') ? '' : 'off';
   $('pvWa').className = val('whatsapp') ? 'wa' : 'off';
+  const np = products.filter((p) => p.name.trim()).length;
+  $('pvProds').hidden = !np; $('pvProds').textContent = `${np} product${np === 1 ? '' : 's'} in catalogue`;
   $('dcount').textContent = `${val('description').length} / 3000`;
 }
 form.addEventListener('input', (e) => { e.target.closest('.bad')?.classList.remove('bad'); update(); });
@@ -508,10 +565,10 @@ function showErrors(errs) {
   form.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
   const box = $('errors');
   if (!errs.length) { box.style.display = 'none'; return; }
-  errs.forEach(([k]) => form.querySelector(`[data-k="${k}"]`)?.classList.add('bad'));
+  errs.forEach(([k]) => (k.startsWith('prod') ? document.querySelector(`.prod[data-pi="${k.slice(4)}"]`) : form.querySelector(`[data-k="${k}"]`))?.classList.add('bad'));
   box.innerHTML = `<b>Please check ${errs.length === 1 ? 'one thing' : errs.length + ' things'} before sending:</b><ul>` + errs.map(([k, t]) => `<li><a href="#" data-go="${k}">${esc(t)}</a></li>`).join('') + '</ul>';
   box.style.display = 'block';
-  const first = form.querySelector(`[data-k="${errs[0][0]}"]`);
+  const k0 = errs[0][0], first = k0.startsWith('prod') ? document.querySelector(`.prod[data-pi="${k0.slice(4)}"]`) : form.querySelector(`[data-k="${k0}"]`);
   first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   setTimeout(() => first?.querySelector('input,textarea')?.focus({ preventScroll: true }), 400);
 }
@@ -534,6 +591,7 @@ form.addEventListener('submit', async (e) => {
   if (!v('country')) errs.push(['country', 'Country']);
   if (!v('contactName')) errs.push(['contactName', 'Your name']);
   if (!fd.get('consent')) errs.push(['consent', 'Tick the box to agree to publishing']);
+  products.forEach((p, i) => { if (!p.name.trim() && (p.partNo.trim() || p.description.trim() || p.image)) errs.push([`prod${i}`, `Product ${i + 1} needs a name`]); });
   showErrors(errs);
   if (errs.length) return;
 
@@ -557,7 +615,9 @@ form.addEventListener('submit', async (e) => {
       lat: la, lng: ln, mapsLink: v('mapsLink'),
       contactName: v('contactName'), contactRole: v('contactRole'), contactPhone: v('contactPhone'),
       photoCount: photos.length,
+      productCount: products.filter((p) => p.name.trim()).length,
     };
+    if (UPDATE_ID) data.updateOf = UPDATE_ID;
     if (logo) data.logo = logo;
     const ref = await addDoc(collection(db, 'submissions'), data);
     bar.style.width = '35%';
@@ -566,20 +626,73 @@ form.addEventListener('submit', async (e) => {
       await setDoc(doc(db, 'submissions', ref.id, 'photos', String(i)), { data: photos[i] });
       bar.style.width = `${35 + Math.round((65 * (i + 1)) / photos.length)}%`;
     }
+    const prods = products.filter((p) => p.name.trim());
+    for (let i = 0; i < prods.length; i++) {
+      status.textContent = `Saving product ${i + 1} of ${prods.length}…`;
+      const pd = { name: prods[i].name.trim(), partNo: prods[i].partNo.trim(), description: prods[i].description.trim() };
+      if (prods[i].image) pd.image = prods[i].image;
+      await setDoc(doc(db, 'submissions', ref.id, 'products', String(i)), pd);
+    }
     bar.style.width = '100%';
+    alertAdmin({ ref: 'MRS-' + ref.id.slice(0, 6).toUpperCase(), name: data.name, city: data.city, type: TYPES[data.type], photos: photos.length, products: prods.length, update: !!UPDATE_ID });
     $('refId').textContent = 'MRS-' + ref.id.slice(0, 6).toUpperCase();
     $('layout').hidden = true; $('mprog').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
   } catch (err) {
     console.error(err);
     status.innerHTML = '<span class="state-err">Sending failed. Check your internet and try again.</span>';
-    btn.disabled = false; btn.firstChild.textContent = 'Send my business details '; prog.hidden = true;
+    btn.disabled = false; btn.firstChild.textContent = SEND_LABEL; prog.hidden = true;
   }
 });
 $('again').addEventListener('click', () => {
-  form.reset(); lat = lng = logo = null; photos = []; drawPhotos(); drawLogo();
+  if (UPDATE_ID) { location.href = location.pathname; return; }
+  form.reset(); lat = lng = logo = null; photos = []; products = []; drawPhotos(); drawLogo(); drawProducts();
   $('geoMsg').textContent = 'Best done from your business premises'; $('status').textContent = ''; $('send').disabled = false; $('send').firstChild.textContent = 'Send my business details '; $('prog').hidden = true;
   $('layout').hidden = false; $('mprog').hidden = false; $('done').hidden = true; update(); window.scrollTo(0, 0);
 });
+// Tell the admin a form arrived. Fire and forget: the form is already saved.
+function alertAdmin(info) {
+  if (!ALERT_URL) return;
+  try { fetch(ALERT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(info) }); } catch {}
+}
+
+// ---- update mode: ?update=<companyId> fills the form from the live Marsa page ----
+async function loadUpdate(id) {
+  document.body.classList.add('updating');
+  $('updBox').textContent = 'Loading your current details…';
+  try {
+    const snap = await getDoc(doc(db, 'companies', id));
+    if (!snap.exists()) throw new Error('gone');
+    const c = snap.data();
+    $('eyebrow').textContent = 'UPDATE YOUR MARSA PAGE';
+    $('heroTitle').textContent = `Update ${c.name}`;
+    $('heroText').textContent = 'Your current details are filled in below. Change or add what you need, then send. The Marsa team reviews updates before they go live.';
+    $('updBox').innerHTML = `You're updating the Marsa page of <b>${esc(c.name)}</b>. Fields you leave as they are stay the same.`;
+    $('readyTitle').textContent = 'Ready to send your updates?';
+    SEND_LABEL = 'Send my updates '; $('send').firstChild.textContent = SEND_LABEL;
+    $('doneTitle').textContent = 'Thank you! We received your updates.';
+    document.title = `Update ${c.name} on Marsa`;
+    const setv = (n, v) => { const el = form.elements[n]; if (el && v != null) el.value = v; };
+    for (const k of ['name', 'description', 'founded', 'hours', 'phone', 'whatsapp', 'email', 'website', 'address', 'city', 'country']) setv(k, c[k]);
+    setv('services', (c.services || []).join('\n'));
+    const radio = form.querySelector(`input[name=type][value="${c.type || 'company'}"]`); if (radio) radio.checked = true;
+    const tick = (name, vals) => { const rest = []; for (const v of vals || []) { const box = [...form.querySelectorAll(`input[name=${name}]`)].find((x) => x.value === v); if (box) box.checked = true; else rest.push(v); } return rest; };
+    tick('cat', c.categories);
+    setv('otherPorts', tick('port', c.ports).join(', '));
+    setv('otherClasses', tick('cls', c.classes).join(', '));
+    form.elements.allDay.checked = !!c.allDay;
+    if (c.lat != null && c.lng != null) { lat = c.lat; lng = c.lng; $('geoMsg').innerHTML = `<span class="state-ok">✓ Location already on the map</span> (${lat}, ${lng})`; }
+    if (c.logoData) { logo = c.logoData; drawLogo(); }
+    const [ph, pr] = await Promise.all([getDocs(collection(db, 'companies', id, 'photos')), getDocs(collection(db, 'companies', id, 'products'))]);
+    photos = ph.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => d.data().data).filter(Boolean).slice(0, 4);
+    products = pr.docs.map((d) => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).slice(0, MAX_PRODUCTS)
+      .map((p) => ({ name: p.name || '', partNo: p.partNo || '', description: p.description || '', image: p.image || null }));
+    drawPhotos(); drawProducts(); update();
+  } catch {
+    $('updBox').innerHTML = 'We could not find that Marsa page. You can still send your details as a new listing below.';
+  }
+}
+if (UPDATE_ID) loadUpdate(UPDATE_ID);
+
 // Reuse this browser's earlier session instead of making a new one per visit.
 async function session() {
   await auth.authStateReady();

@@ -7,166 +7,352 @@
 <meta name="description" content="Add your marine company, manufacturer or supplier to Marsa, the marine services directory. Free.">
 <meta property="og:title" content="List your business on Marsa">
 <meta property="og:description" content="Free listing in the marine services directory. Takes about 5 minutes.">
-<meta property="og:image" content="icon.png">
+<meta property="og:image" content="https://akramwael75-gif.github.io/mersa-join/icon.png">
+<meta name="theme-color" content="#0A2A54">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0A2A54;--sea:#00739E;--sea-d:#00587A;--ink:#10202F;--mute:#52627A;--line:#C9D6E2;--bg:#F4F7FA;--ok:#1E6B43;--err:#B42318}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-h1,h2{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0}
-a{color:var(--sea-d)}
-header{background:var(--navy);color:#fff;padding:28px 20px 34px}
-.wrap{max-width:720px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font:700 20px Sora,sans-serif}
-.brand img{width:40px;height:40px;border-radius:11px}
-header h1{font-size:clamp(28px,6vw,40px);margin-top:22px}
-header p{color:#CFE6F2;margin:10px 0 0;max-width:560px}
-.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.perks span{background:#16396B;border-radius:20px;padding:6px 12px;font-size:14px}
-main{padding:0 16px 48px;margin-top:-18px}
-section{background:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(10,42,84,.08)}
-section h2{font-size:19px}
-section>p.hint{color:var(--mute);margin:4px 0 0;font-size:14.5px}
-label{display:block;font-weight:600;font-size:14.5px;margin-top:16px}
-label small{font-weight:400;color:var(--mute)}
-input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea,select{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
-textarea{resize:vertical;min-height:96px}
-input:focus,textarea:focus,select:focus{outline:3px solid #9CCFE3;border-color:var(--sea)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips label{margin:0;font-weight:500}
+:root{--navy:#0A2A54;--p:#0B4F8A;--p2:#1769B0;--pd:#083B68;--pl:#E8F1FA;--bg:#F3F6F9;--ink:#0F1E2E;--mute:#5B6B7C;--line:#D5DEE7;--soft:#E3E9EF;--ok:#15803D;--ok-l:#E8F6EC;--err:#C2253B;--err-l:#FDEFF1;--amber:#B45309;--amber-l:#FFF6E6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2}
+a{color:var(--p2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #9CC7EC;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* top + hero */
+.top{background:var(--navy);color:#fff}
+.bar{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.bar .sep{width:1px;height:22px;background:#2B4C78}
+.bar .sub{color:#B9D2EA;font-weight:600;font-size:14px}
+.bar .help{margin-left:auto;color:#D6E6F5;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #2B4C78;border-radius:20px;padding:7px 14px}
+.bar .help:hover{background:#12386A}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0A2A54 0%,#0B4F8A 65%,#1769B0 100%);color:#fff}
+.hero svg.waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:90px}
+.hero .in{max-width:1180px;margin:0 auto;padding:34px 24px 110px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;margin-top:16px;max-width:760px;letter-spacing:-.01em}
+.hero p{color:#D6E6F5;max-width:640px;margin:12px 0 0;font-size:16.5px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+.facts div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+.facts i{width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-style:normal}
+
+/* layout */
+.layout{max-width:1180px;margin:-82px auto 0;padding:0 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;position:relative}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);padding:0 14px 40px}}
+aside.rail{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:1000px){aside.rail{display:none}}
+.card{background:#fff;border:1px solid var(--soft);border-radius:20px;box-shadow:0 1px 2px rgba(15,30,46,.04),0 8px 24px rgba(15,30,46,.05)}
+
+/* sections */
+section.s{padding:24px 26px 26px;margin-bottom:16px;scroll-margin-top:80px}
+@media (max-width:600px){section.s{padding:20px 18px 22px}}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid #EEF2F6}
+.num{width:36px;height:36px;border-radius:12px;background:var(--pl);color:var(--p);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s,color .2s}
+.s.complete .num{background:var(--ok);color:#fff}
+.sh h2{font-size:19px;font-weight:800}
+.sh p{margin:3px 0 0;color:var(--mute);font-size:14px}
+.sh .tag{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 9px;background:#EEF2F6;color:#4A5C6E;white-space:nowrap}
+.sh .tag.req{background:var(--amber-l);color:var(--amber)}
+.f{display:block;margin-top:16px}
+.lab{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.lab em{font-style:normal;color:var(--err)}
+.lab small{font-weight:500;color:var(--mute);font-size:12.5px}
+.hint{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.ctrl{position:relative;margin-top:7px}
+.ctrl svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8A99A8;pointer-events:none}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.ctrl.ic input{padding-left:42px}
+textarea{resize:vertical;min-height:110px}
+input:hover,textarea:hover{border-color:#B6C4D2}
+input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 4px rgba(23,105,176,.14)}
+.bad input,.bad textarea,input.bad,textarea.bad{border-color:var(--err)!important;background:#FFFBFB}
+.bad .msg,.chipwrap.bad .msg{display:block}
+.msg{display:none;color:var(--err);font-size:13px;font-weight:600;margin-top:5px}
+.count{text-align:right;color:#8A99A8;font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* type cards */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:600px){.types{grid-template-columns:minmax(0,1fr)}}
+.types label{position:relative;cursor:pointer}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types .tc{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;height:100%;transition:border-color .15s,background .15s}
+.types .tc i{width:38px;height:38px;border-radius:11px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;flex:none;color:#4A5C6E}
+.types b{display:block;font-size:14.5px}
+.types small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px}
+.types input:checked+.tc{border-color:var(--p);background:#F5F9FD;box-shadow:0 0 0 3px rgba(11,79,138,.1)}
+.types input:checked+.tc i{background:var(--p);color:#fff}
+.types input:focus-visible+.tc{outline:3px solid #9CC7EC}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.chips label{position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;cursor:pointer;user-select:none;background:#fff}
-.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
-.chips input:focus-visible+span{outline:3px solid #9CCFE3}
-.types span{border-radius:12px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.check input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--sea)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--sea);background:#fff;color:var(--sea-d);font:700 15px Inter,sans-serif;cursor:pointer}
-.btn.primary{background:var(--sea);color:#fff;border-color:var(--sea);width:100%;min-height:56px;font-size:17px}
-.btn:disabled{opacity:.6;cursor:default}
-.drop{display:flex;align-items:center;gap:14px;margin-top:8px;border:1.5px dashed #9FB3C8;border-radius:14px;padding:12px;cursor:pointer;background:#FAFCFD}
-.drop:focus-within{outline:3px solid #9CCFE3}
+.chips span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:20px;cursor:pointer;user-select:none;background:#fff;font-weight:600;font-size:13.5px;color:#33475B;transition:all .12s}
+.chips span:hover{border-color:#9FB3C8}
+.chips input:checked+span{background:var(--p);border-color:var(--p);color:#fff}
+.chips input:checked+span::before{content:"✓";font-weight:800}
+.chips input:focus-visible+span{outline:3px solid #9CC7EC}
+
+/* switch row */
+.switch{display:flex;align-items:center;gap:14px;margin-top:18px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.switch input{position:absolute;opacity:0}
+.switch .tg{width:44px;height:26px;border-radius:13px;background:#CBD5DF;position:relative;flex:none;transition:background .15s}
+.switch .tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.switch input:checked~.tg{background:var(--p)}
+.switch input:checked~.tg::after{left:21px}
+.switch input:focus-visible~.tg{outline:3px solid #9CC7EC}
+.switch b{display:block;font-size:14.5px}
+.switch small{color:var(--mute);font-size:12.5px}
+
+/* location */
+.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;border:1.5px dashed #B6C4D2;border-radius:14px;padding:14px;background:#FAFCFD}
+.loc .or{color:var(--mute);font-size:13px}
+.state-ok{color:var(--ok);font-weight:700}
+.state-err{color:var(--err);font-weight:700}
+
+/* uploads */
+.media{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;margin-top:10px}
+@media (max-width:600px){.media{grid-template-columns:minmax(0,1fr)}}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:1.5px dashed #9FB3C8;border-radius:16px;padding:18px 14px;cursor:pointer;background:#FAFCFD;min-height:170px;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--p2);background:#F5F9FD}
+.drop:focus-within{outline:3px solid #9CC7EC}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-.logo-prev{width:72px;height:72px;border-radius:16px;background:#E3EAF1;flex:none;object-fit:cover}
-.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.photos figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#E3EAF1}
-.photos img{width:100%;height:100%;object-fit:cover;display:block}
-.photos button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:16px;border:0;background:rgba(10,42,84,.85);color:#fff;font-size:16px;cursor:pointer}
-.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
-.ok{color:var(--ok);font-weight:600}
-.err{color:var(--err);font-weight:600}
-#errors{display:none;background:#FEECEB;border:1px solid #F4B4AE;color:#7A1A12;border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.done{text-align:center;padding:40px 20px}
-.done .tick{width:84px;height:84px;border-radius:42px;background:#E8F6EE;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-.progress{height:8px;background:#E3EAF1;border-radius:4px;margin-top:12px;overflow:hidden}
-.progress div{height:8px;width:0;background:var(--sea);transition:width .2s}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 32px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.drop .ico{width:46px;height:46px;border-radius:14px;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center}
+.drop b{font-size:14.5px}
+.drop small{color:var(--mute);font-size:12.5px}
+.drop img.lp{width:110px;height:110px;border-radius:24px;object-fit:cover;box-shadow:0 4px 14px rgba(15,30,46,.15)}
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.ph figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#E3EAF1}
+.ph figure.cover::after{content:"Cover";position:absolute;left:6px;bottom:6px;background:rgba(15,30,46,.75);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(15,30,46,.8);color:#fff;font-size:14px;cursor:pointer}
+.ph .slot{border:1.5px dashed #CBD5DF;background:#FAFCFD}
+
+/* consent + submit */
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;background:#F7F9FB;border:1px solid var(--soft);border-radius:14px;padding:14px;font-size:14px;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--p)}
+.consent.bad{border-color:var(--err);background:var(--err-l)}
+.submit{padding:22px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.submit .txt{flex:1 1 240px}
+.submit .txt b{display:block;font-size:16px}
+.submit .txt small{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:24px;border:1.5px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);font-size:14.5px;white-space:nowrap}
+.btn.pri{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 6px 16px rgba(11,79,138,.28)}
+.btn.pri:hover{background:var(--pd)}
+.btn.big{min-height:54px;padding:0 28px;font-size:16px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13.5px}
+.btn:disabled{opacity:.6;cursor:default}
+.progress{height:8px;background:#E3EAF1;border-radius:4px;overflow:hidden;width:100%;margin-top:14px}
+.progress div{height:8px;width:0;background:linear-gradient(90deg,#0B4F8A,#4FA3E0);transition:width .25s}
+#errors{display:none;background:var(--err-l);border:1px solid #F2C4CB;color:#7A1A2A;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:14.5px}
+#errors ul{margin:6px 0 0;padding-left:20px}
+#errors a{color:inherit;font-weight:600}
+
+/* rail */
+.rail .card{padding:18px}
+.rail h3{font-size:13px;letter-spacing:.06em;color:#8A99A8;font-weight:700;margin-bottom:12px}
+.ring{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring b{font-size:15px}
+.ring small{display:block;color:var(--mute);font-size:12.5px}
+.steps{list-style:none;margin:0;padding:0}
+.steps a{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;text-decoration:none;color:#33475B;font-weight:600;font-size:14px}
+.steps a:hover{background:#F3F6F9}
+.steps i{width:22px;height:22px;border-radius:11px;border:2px solid #CBD5DF;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff}
+.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.done i::after{content:"✓";font-weight:800}
+.steps span{margin-left:auto;font-size:11.5px;color:#8A99A8;font-weight:600}
+.pv{border-radius:16px;overflow:hidden;border:1px solid var(--soft)}
+.pv .cv{height:86px;background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0);background-size:cover;background-position:center}
+.pv .bd{padding:0 14px 14px}
+.pv .lg{width:56px;height:56px;border-radius:15px;margin-top:-28px;border:3px solid #fff;background:#0B4F8A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(15,30,46,.15)}
+.pv .lg img{width:100%;height:100%;object-fit:cover}
+.pv h4{margin:8px 0 0;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pv .meta{color:var(--mute);font-size:12.5px;margin-top:2px}
+.pv .d{font-size:13px;color:#33475B;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pv .cs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--pl);color:var(--p)}
+.chip.amber{background:var(--amber-l);color:var(--amber)}
+.pv .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.pv .acts span{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--p);color:#fff}
+.pv .acts span.wa{background:#1E8E50}
+.pv .acts span.off{background:#EEF2F6;color:#8A99A8}
+.next{list-style:none;margin:0;padding:0;counter-reset:n}
+.next li{display:flex;gap:10px;font-size:13.5px;margin-bottom:10px;color:#33475B}
+.next li::before{counter-increment:n;content:counter(n);width:22px;height:22px;border-radius:11px;background:var(--pl);color:var(--p);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+
+/* mobile progress */
+.mprog{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--soft);box-shadow:0 -6px 20px rgba(15,30,46,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.mprog .row{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.mprog .progress{margin-top:6px;height:6px}
+@media (max-width:1000px){.mprog{display:block}body{padding-bottom:64px}}
+@media (max-width:600px){.bar .sub,.bar .sep{display:none}.bar{padding:12px 16px}.bar .help{white-space:nowrap}.hero .in{padding:24px 16px 96px}.facts{gap:10px;flex-direction:column}.layout{margin-top:-70px}.done{margin:-70px 14px 40px;padding:32px 20px}}
+
+/* done */
+.done{max-width:640px;margin:-82px auto 48px;padding:40px 30px;text-align:center;position:relative}
+.done .tick{width:88px;height:88px;border-radius:44px;background:var(--ok-l);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done h2{font-size:26px;font-weight:800}
+.done p{color:var(--mute);margin:10px auto 0;max-width:480px}
+.ref{display:inline-flex;gap:8px;align-items:center;margin-top:18px;background:#F3F6F9;border-radius:12px;padding:10px 16px;font-weight:700}
+.ref code{font:700 15px ui-monospace,monospace;color:var(--p)}
+.done .next{text-align:left;max-width:420px;margin:24px auto 0}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 32px}
+footer a{color:var(--mute)}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<div class="brand"><img src="icon.png" alt="">Marsa</div>
-<h1>List your business on Marsa</h1>
-<p>Marsa is the directory where ship operators, captains and yards find marine service companies, manufacturers and suppliers. Fill in this form and we'll publish your page after a quick check.</p>
-<div class="perks"><span>Free listing</span><span>Calls and WhatsApp from customers</span><span>About 5 minutes</span></div>
+<div class="top"><div class="bar">
+<a class="brand" href="app/"><img src="icon.png" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Business listing</span>
+<a class="help" href="mailto:akramwael75@gmail.com?subject=Marsa%20listing%20question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Need help?</a>
+</div></div>
+<div class="hero"><div class="in">
+<span class="eyebrow">FREE LISTING · ABOUT 5 MINUTES</span>
+<h1>Put your marine business in front of the people who need it</h1>
+<p>Marsa is the directory where ship operators, captains and yards find service companies, manufacturers and suppliers by port. Fill in your details once. We check them and publish your page.</p>
+<div class="facts">
+<div><i>✓</i>Free, no fees</div>
+<div><i>☎</i>Customers call or WhatsApp you directly</div>
+<div><i>⚓</i>Shown by port and service</div>
 </div>
-</header>
+</div>
+<svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c120 22 240 30 360 18S600 26 720 32s240 34 360 34 240-26 360-30v54H0z" fill="#F3F6F9" opacity=".35"/><path d="M0 66c160-18 320-22 480-8s320 22 480 10 320-24 480-18v40H0z" fill="#F3F6F9"/></svg>
+</div>
 
-<main class="wrap">
+<div class="mprog" id="mprog"><div class="row"><span>Your listing</span><span id="mpct">0% complete</span></div><div class="progress"><div id="mbar"></div></div></div>
+
+<div class="layout" id="layout">
+<main>
 <form id="f" novalidate>
 <div id="errors" role="alert"></div>
 
-<section>
-<h2>Your business</h2>
-<label>Business name *<input type="text" name="name" maxlength="120" required autocomplete="organization"></label>
-<label style="margin-bottom:0">Type of business *</label>
-<div class="chips types" role="radiogroup" aria-label="Type of business">
-<label><input type="radio" name="type" value="company" checked><span>Service company</span></label>
-<label><input type="radio" name="type" value="manufacturer"><span>Manufacturer</span></label>
-<label><input type="radio" name="type" value="supplier"><span>Supplier</span></label>
-</div>
-<label style="margin-bottom:0">What do you offer? * <small>pick all that apply</small></label>
-<div class="chips" id="cats"></div>
-<label>About your business * <small>what you do, for which vessels, what makes you good</small>
-<textarea name="description" maxlength="3000" required></textarea></label>
-<label>Main services <small>one per line</small>
-<textarea name="services" maxlength="2000" placeholder="Drydocking up to 30,000 DWT&#10;Main engine overhaul&#10;Repairs at anchor"></textarea></label>
+<section class="card s" id="s1">
+<div class="sh"><span class="num">1</span><div><h2>Your business</h2><p>The basics customers see first.</p></div><span class="tag req">Required</span></div>
+<label class="f" data-k="name"><span class="lab"><span>Business name <em>*</em></span></span>
+<span class="ctrl"><input type="text" name="name" maxlength="120" required autocomplete="organization" placeholder="e.g. Delta Marine Engineering"></span><span class="msg">Type the name of your business.</span></label>
+<div class="f"><span class="lab"><span>Type of business <em>*</em></span></span>
+<div class="types" role="radiogroup" aria-label="Type of business">
+<label><input type="radio" name="type" value="company" checked><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg></i><span><b>Service company</b><small>Repairs, surveys, diving, agency, crewing…</small></span></span></label>
+<label><input type="radio" name="type" value="manufacturer"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V4h6v17zM7 18h2M12 18h2M17 18h2"/></svg></i><span><b>Manufacturer</b><small>You build boats, equipment or parts</small></span></span></label>
+<label><input type="radio" name="type" value="supplier"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></i><span><b>Supplier</b><small>Spare parts, chandlery, paints, fuel…</small></span></span></label>
+</div></div>
+<div class="f chipwrap" data-k="cats"><span class="lab"><span>What do you offer? <em>*</em></span><small>Pick all that apply</small></span>
+<div class="chips" id="cats"></div><span class="msg">Pick at least one service.</span></div>
+<label class="f" data-k="description"><span class="lab"><span>About your business <em>*</em></span></span>
+<span class="hint">What you do, for which vessels, and what makes you good. Customers read this first.</span>
+<span class="ctrl"><textarea name="description" maxlength="3000" required placeholder="We repair main and auxiliary engines for cargo ships and tugs up to 20,000 DWT, alongside or at anchor…"></textarea></span>
+<div class="count" id="dcount">0 / 3000</div><span class="msg">Write a short description of your business.</span></label>
+<label class="f"><span class="lab"><span>Main services</span><small>One per line</small></span>
+<span class="ctrl"><textarea name="services" maxlength="2000" placeholder="Drydocking up to 30,000 DWT&#10;Main engine overhaul&#10;Repairs at anchor"></textarea></span></label>
 <div class="grid">
-<label>Year founded<input type="number" name="founded" min="1850" max="2027" inputmode="numeric"></label>
-<label>Working hours<input type="text" name="hours" maxlength="120" placeholder="Sat–Thu, 8:00–18:00"></label>
+<label class="f"><span class="lab"><span>Year founded</span></span><span class="ctrl"><input type="number" name="founded" min="1850" max="2027" inputmode="numeric" placeholder="e.g. 1998"></span></label>
+<label class="f"><span class="lab"><span>Working hours</span></span><span class="ctrl"><input type="text" name="hours" maxlength="120" placeholder="Sat–Thu, 8:00–18:00"></span></label>
 </div>
-<label class="check" style="margin-top:14px"><input type="checkbox" name="allDay"> We answer emergencies 24 hours, 7 days</label>
+<label class="switch"><input type="checkbox" name="allDay"><span class="tg" aria-hidden="true"></span><span><b>We answer emergencies 24/7</b><small>Your page gets an “Open 24/7” badge</small></span></label>
 </section>
 
-<section>
-<h2>Where you work</h2>
-<label style="margin-bottom:0">Ports you serve</label>
-<div class="chips" id="ports"></div>
-<label>Other ports <small>separated by commas</small><input type="text" name="otherPorts" maxlength="200"></label>
-<label style="margin-bottom:0">Class approvals <small>if any</small></label>
-<div class="chips" id="classes"></div>
-<label>Other approvals or certificates <small>e.g. ISO 9001, separated by commas</small><input type="text" name="otherClasses" maxlength="200"></label>
+<section class="card s" id="s2">
+<div class="sh"><span class="num">2</span><div><h2>Ports and approvals</h2><p>Customers search by port. Approvals build trust.</p></div><span class="tag">Optional</span></div>
+<div class="f"><span class="lab"><span>Ports you serve</span></span><div class="chips" id="ports"></div></div>
+<label class="f"><span class="lab"><span>Other ports</span><small>Separated by commas</small></span><span class="ctrl"><input type="text" name="otherPorts" maxlength="200" placeholder="e.g. Jeddah, Piraeus"></span></label>
+<div class="f"><span class="lab"><span>Class approvals</span><small>If any</small></span><div class="chips" id="classes"></div></div>
+<label class="f"><span class="lab"><span>Other approvals or certificates</span><small>Separated by commas</small></span><span class="ctrl"><input type="text" name="otherClasses" maxlength="200" placeholder="e.g. ISO 9001, ISO 14001"></span></label>
 </section>
 
-<section>
-<h2>How customers reach you</h2>
-<p class="hint">These appear on your Marsa page as Call, WhatsApp, Email and Website buttons.</p>
+<section class="card s" id="s3">
+<div class="sh"><span class="num">3</span><div><h2>Contact and location</h2><p>These become the Call, WhatsApp, Email and Directions buttons on your page.</p></div><span class="tag req">Required</span></div>
 <div class="grid">
-<label>Phone *<input type="tel" name="phone" maxlength="30" required autocomplete="tel" placeholder="+20 3 000 0000"></label>
-<label>WhatsApp<input type="tel" name="whatsapp" maxlength="30" placeholder="+20 100 000 0000"></label>
-<label>Email<input type="email" name="email" maxlength="120" autocomplete="email"></label>
-<label>Website<input type="url" name="website" maxlength="200" placeholder="www.example.com"></label>
+<label class="f" data-k="phone"><span class="lab"><span>Phone <em>*</em></span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input type="tel" name="phone" maxlength="30" required autocomplete="tel" placeholder="+20 3 000 0000"></span><span class="msg">Add a phone number customers can call.</span></label>
+<label class="f"><span class="lab"><span>WhatsApp</span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg><input type="tel" name="whatsapp" maxlength="30" placeholder="+20 100 000 0000"></span></label>
+<label class="f" data-k="email"><span class="lab"><span>Email</span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><input type="email" name="email" maxlength="120" autocomplete="email" placeholder="info@company.com"></span><span class="msg">That email address doesn't look right.</span></label>
+<label class="f"><span class="lab"><span>Website</span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><input type="url" name="website" maxlength="200" placeholder="www.company.com"></span></label>
 </div>
-<label>Address<input type="text" name="address" maxlength="200" autocomplete="street-address"></label>
+<label class="f"><span class="lab"><span>Street address</span></span><span class="ctrl"><input type="text" name="address" maxlength="200" autocomplete="street-address" placeholder="Building, street, area"></span></label>
 <div class="grid">
-<label>City *<input type="text" name="city" maxlength="80" required autocomplete="address-level2"></label>
-<label>Country *<input type="text" name="country" maxlength="80" required value="Egypt" autocomplete="country-name"></label>
+<label class="f" data-k="city"><span class="lab"><span>City <em>*</em></span></span><span class="ctrl"><input type="text" name="city" maxlength="80" required autocomplete="address-level2" placeholder="e.g. Alexandria"></span><span class="msg">Type your city.</span></label>
+<label class="f" data-k="country"><span class="lab"><span>Country <em>*</em></span></span><span class="ctrl"><input type="text" name="country" maxlength="80" required value="Egypt" autocomplete="country-name"></span><span class="msg">Type your country.</span></label>
 </div>
-<label style="margin-bottom:0">Location on the map <small>so customers get directions</small></label>
-<div class="loc">
-<button type="button" class="btn" id="geo">Use my current location</button>
-<span id="geoMsg" class="hint"></span>
-</div>
-<label>Or paste a Google Maps link to your business<input type="url" name="mapsLink" maxlength="500" placeholder="https://maps.google.com/..."></label>
+<div class="f"><span class="lab"><span>Location on the map</span><small>So customers get directions</small></span>
+<div class="loc"><button type="button" class="btn sm" id="geo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Use my current location</button><span id="geoMsg" class="or">Best done from your business premises</span></div></div>
+<label class="f"><span class="lab"><span>Or paste a Google Maps link</span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><input type="url" name="mapsLink" maxlength="500" placeholder="https://maps.google.com/…"></span></label>
 </section>
 
-<section>
-<h2>Logo and photos</h2>
-<p class="hint">Good photos of your yard, workshop, products or team get more calls.</p>
-<label class="drop"><input type="file" id="logoIn" accept="image/*"><img id="logoPrev" class="logo-prev" alt=""><span><b>Add your logo</b><br><small>Square images look best</small></span></label>
-<label class="drop"><input type="file" id="photoIn" accept="image/*" multiple><span><b>Add up to 4 photos</b><br><small>Tap to choose from your phone or computer</small></span></label>
-<div class="photos" id="photoGrid"></div>
+<section class="card s" id="s4">
+<div class="sh"><span class="num">4</span><div><h2>Logo and photos</h2><p>Pages with photos of the yard, workshop, products or team get more calls.</p></div><span class="tag">Recommended</span></div>
+<div class="media">
+<label class="drop" id="logoDrop"><input type="file" id="logoIn" accept="image/*"><span id="logoBox" style="display:contents"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 8h.01"/></svg></span><b>Add your logo</b><small>Square image, PNG or JPG</small></span></label>
+<div><label class="drop" id="photoDrop" style="min-height:120px"><input type="file" id="photoIn" accept="image/*" multiple><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg></span><b>Add up to 4 photos</b><small>Drag them here, or tap to choose. The first one is your cover.</small></label>
+<div class="ph" id="photoGrid"></div></div>
+</div>
 </section>
 
-<section>
-<h2>Contact person</h2>
-<p class="hint">Only the Marsa team sees this, in case we have a question.</p>
+<section class="card s" id="s5">
+<div class="sh"><span class="num">5</span><div><h2>Contact person</h2><p>Only the Marsa team sees this, in case we have a question.</p></div><span class="tag req">Required</span></div>
 <div class="grid">
-<label>Your name *<input type="text" name="contactName" maxlength="80" required autocomplete="name"></label>
-<label>Your role<input type="text" name="contactRole" maxlength="80" placeholder="Owner, manager…"></label>
+<label class="f" data-k="contactName"><span class="lab"><span>Your name <em>*</em></span></span><span class="ctrl"><input type="text" name="contactName" maxlength="80" required autocomplete="name"></span><span class="msg">Type your name.</span></label>
+<label class="f"><span class="lab"><span>Your role</span></span><span class="ctrl"><input type="text" name="contactRole" maxlength="80" placeholder="Owner, manager…"></span></label>
 </div>
-<label>Your phone or WhatsApp<input type="tel" name="contactPhone" maxlength="30"></label>
-<label class="check" style="margin-top:18px"><input type="checkbox" name="consent" required> I represent this business and agree that Marsa publishes these details and photos. <a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Privacy policy</a></label>
+<label class="f"><span class="lab"><span>Your phone or WhatsApp</span></span><span class="ctrl"><input type="tel" name="contactPhone" maxlength="30"></span></label>
+<label class="consent" data-k="consent"><input type="checkbox" name="consent" required><span>I represent this business and agree that Marsa publishes these details and photos. <a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Privacy policy</a></span></label>
 </section>
 
-<button class="btn primary" id="send" type="submit">Send my business details</button>
+<div class="card submit">
+<div class="txt"><b>Ready to send?</b><small>The Marsa team checks every business before publishing.</small></div>
+<button class="btn pri big" id="send" type="submit">Send my business details <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="progress" id="prog" hidden><div></div></div>
-<p id="status" class="hint" style="text-align:center"></p>
+<p id="status" class="or" style="margin:0;width:100%;text-align:center"></p>
+</div>
 </form>
+</main>
 
-<section class="done" id="done" hidden>
-<div class="tick"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E6B43" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+<aside class="rail" aria-label="Your progress and preview">
+<div class="card">
+<h3>YOUR PROGRESS</h3>
+<div class="ring"><svg width="58" height="58" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#E8F1FA" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#0B4F8A" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="pct">0% complete</b><small id="pctMsg">Start with your business name</small></div></div>
+<ol class="steps" id="steps">
+<li data-s="1"><a href="#s1"><i></i>Your business<span>Required</span></a></li>
+<li data-s="2"><a href="#s2"><i></i>Ports and approvals<span>Optional</span></a></li>
+<li data-s="3"><a href="#s3"><i></i>Contact and location<span>Required</span></a></li>
+<li data-s="4"><a href="#s4"><i></i>Logo and photos<span>Recommended</span></a></li>
+<li data-s="5"><a href="#s5"><i></i>Contact person<span>Required</span></a></li>
+</ol>
+</div>
+<div class="card">
+<h3>LIVE PREVIEW</h3>
+<div class="pv"><div class="cv" id="pvCover"></div><div class="bd">
+<div class="lg" id="pvLogo">?</div>
+<h4><span id="pvName">Your business name</span><span class="chip amber" id="pv247" hidden>24/7</span></h4>
+<div class="meta" id="pvMeta">Service company</div>
+<div class="cs" id="pvCats"></div>
+<div class="d" id="pvDesc">Your description will appear here.</div>
+<div class="acts"><span id="pvCall" class="off">Call</span><span id="pvWa" class="off">WhatsApp</span></div>
+</div></div>
+<p class="or" style="margin:10px 0 0;font-size:12.5px">This is roughly how your page looks in the Marsa app.</p>
+</div>
+<div class="card">
+<h3>WHAT HAPPENS NEXT</h3>
+<ol class="next"><li>You send this form.</li><li>The Marsa team checks your details.</li><li>Your page goes live. Customers call or WhatsApp you directly.</li></ol>
+</div>
+</aside>
+</div>
+
+<section class="card done" id="done" hidden>
+<div class="tick"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
 <h2>Thank you! We received your details.</h2>
 <p>The Marsa team checks every business before publishing. We'll contact you if anything is missing.</p>
-<button type="button" class="btn" id="again">Send another business</button>
+<div class="ref">Reference <code id="refId"></code></div>
+<ol class="next"><li>We review your details and photos.</li><li>We publish your page on Marsa.</li><li>Customers find you by port and service, and contact you directly.</li></ol>
+<div class="row"><a class="btn pri" href="app/">Open Marsa</a><button type="button" class="btn" id="again">Send another business</button></div>
 </section>
-</main>
-<footer>Marsa · marine services directory · <a href="mailto:akramwael75@gmail.com">akramwael75@gmail.com</a></footer>
+
+<footer>Marsa · marine services directory · <a href="mailto:akramwael75@gmail.com">akramwael75@gmail.com</a> · <a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Privacy</a></footer>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -187,9 +373,10 @@ const db = getFirestore(app);
 const CATEGORIES = ['Ship repair & drydock','Spare parts','Engines & propulsion','Electronics & navigation','Ship chandlery','Safety & firefighting','Surveying & inspection','Bunkering & fuel','Diving & underwater','Shipping agency & logistics','Paints & coatings','Crewing & manning','Yacht & boat services','Other'];
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
+const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const chips = (el, name, items) => { el.innerHTML = items.map((v) => `<label><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join(''); };
 chips($('cats'), 'cat', CATEGORIES);
 chips($('ports'), 'port', PORTS);
@@ -204,7 +391,7 @@ function loadImage(file) {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => { URL.revokeObjectURL(url); res(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read that image')); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read that image. Try a JPG or PNG.')); };
     img.src = url;
   });
 }
@@ -226,24 +413,42 @@ async function shrink(file, maxSide, maxChars, square) {
   }
   return out;
 }
-$('logoIn').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; if (!f) return;
-  try { logo = await shrink(f, 400, 120000, true); $('logoPrev').src = logo; } catch (err) { alert(err.message); }
-});
-function drawPhotos() {
-  $('photoGrid').innerHTML = photos.map((p, i) => `<figure><img src="${p}" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`).join('');
+async function setLogo(file) {
+  if (!file) return;
+  try { logo = await shrink(file, 400, 120000, true); drawLogo(); update(); } catch (err) { alert(err.message); }
 }
-$('photoGrid').addEventListener('click', (e) => {
-  const i = e.target.dataset?.i; if (i === undefined) return;
-  photos.splice(Number(i), 1); drawPhotos();
-});
-$('photoIn').addEventListener('change', async (e) => {
-  for (const f of [...e.target.files]) {
+function drawLogo() {
+  $('logoBox').innerHTML = logo
+    ? `<img class="lp" src="${logo}" alt="Your logo"><b>Logo added</b><small>Tap to change</small>`
+    : '<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 8h.01"/></svg></span><b>Add your logo</b><small>Square image, PNG or JPG</small>';
+}
+async function addPhotos(files) {
+  for (const f of [...files]) {
     if (photos.length >= 4) break;
+    if (!f.type.startsWith('image/')) continue;
     try { photos.push(await shrink(f, 1280, 420000, false)); } catch (err) { alert(err.message); }
+    drawPhotos();
   }
-  e.target.value = ''; drawPhotos();
+  update();
+}
+function drawPhotos() {
+  const slots = photos.map((p, i) => `<figure class="${i === 0 ? 'cover' : ''}"><img src="${p}" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`);
+  for (let i = photos.length; i < 4; i++) slots.push('<figure class="slot" aria-hidden="true"></figure>');
+  $('photoGrid').innerHTML = slots.join('');
+}
+$('logoIn').addEventListener('change', (e) => { setLogo(e.target.files[0]); e.target.value = ''; });
+$('photoIn').addEventListener('change', (e) => { addPhotos(e.target.files); e.target.value = ''; });
+$('photoGrid').addEventListener('click', (e) => {
+  const i = e.target.closest('button')?.dataset.i; if (i === undefined) return;
+  photos.splice(Number(i), 1); drawPhotos(); update();
 });
+for (const [id, fn] of [['logoDrop', (fs) => setLogo(fs[0])], ['photoDrop', addPhotos]]) {
+  const el = $(id);
+  el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); fn(e.dataTransfer.files); });
+}
+drawPhotos();
 
 // ---- location ----
 $('geo').addEventListener('click', () => {
@@ -251,37 +456,84 @@ $('geo').addEventListener('click', () => {
   $('geoMsg').textContent = 'Finding you…';
   navigator.geolocation.getCurrentPosition((p) => {
     lat = +p.coords.latitude.toFixed(6); lng = +p.coords.longitude.toFixed(6);
-    $('geoMsg').innerHTML = `<span class="ok">✓ Location saved</span> (${lat}, ${lng})`;
-  }, () => { $('geoMsg').innerHTML = '<span class="err">Could not get your location.</span> Paste a Google Maps link instead.'; }, { enableHighAccuracy: true, timeout: 15000 });
+    $('geoMsg').innerHTML = `<span class="state-ok">✓ Location saved</span> (${lat}, ${lng})`;
+  }, () => { $('geoMsg').innerHTML = '<span class="state-err">Could not get your location.</span> Paste a Google Maps link below instead.'; }, { enableHighAccuracy: true, timeout: 15000 });
 });
 function coordsFromLink(link) {
   const m = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || link.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || link.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
   return m ? [+m[1], +m[2]] : null;
 }
 
+// ---- progress + live preview ----
+const val = (k) => (form.elements[k]?.value || '').trim();
+const checked = (n) => [...form.querySelectorAll(`[name="${n}"]:checked`)].map((x) => x.value);
+const initials = (n) => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
+function update() {
+  const cats = checked('cat');
+  const done = {
+    1: !!(val('name') && cats.length && val('description')),
+    2: !!(checked('port').length || val('otherPorts')),
+    3: !!(val('phone') && val('city') && val('country')),
+    4: !!(logo || photos.length),
+    5: !!(val('contactName') && form.elements.consent.checked),
+  };
+  const req = [val('name'), cats.length, val('description'), val('phone'), val('city'), val('country'), val('contactName'), form.elements.consent.checked];
+  const extra = [done[2], logo, photos.length, val('whatsapp'), checked('cat').length > 0 && val('services')];
+  const pct = Math.round(((req.filter(Boolean).length / req.length) * 80) + ((extra.filter(Boolean).length / extra.length) * 20));
+  for (const [s, ok] of Object.entries(done)) { $('s' + s).classList.toggle('complete', ok); document.querySelector(`#steps li[data-s="${s}"]`).classList.toggle('done', ok); }
+  $('pct').textContent = $('mpct').textContent = `${pct}% complete`;
+  $('mbar').style.width = pct + '%';
+  $('ringArc').setAttribute('stroke-dasharray', `${pct} 100`);
+  const missing = !val('name') ? 'Start with your business name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your business' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
+  $('pctMsg').textContent = missing;
+  // preview
+  $('pvName').textContent = val('name') || 'Your business name';
+  $('pvMeta').textContent = [TYPES[form.elements.type.value], val('city')].filter(Boolean).join(' · ');
+  $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(initials(val('name')));
+  $('pvCover').style.backgroundImage = photos[0] ? `url("${photos[0]}")` : '';
+  $('pvCats').innerHTML = cats.slice(0, 3).map((c) => `<span class="chip">${esc(c)}</span>`).join('') + (cats.length > 3 ? `<span class="chip">+${cats.length - 3}</span>` : '');
+  $('pvDesc').textContent = val('description') || 'Your description will appear here.';
+  $('pv247').hidden = !form.elements.allDay.checked;
+  $('pvCall').className = val('phone') ? '' : 'off';
+  $('pvWa').className = val('whatsapp') ? 'wa' : 'off';
+  $('dcount').textContent = `${val('description').length} / 3000`;
+}
+form.addEventListener('input', (e) => { e.target.closest('.bad')?.classList.remove('bad'); update(); });
+form.addEventListener('change', (e) => { e.target.closest('.bad')?.classList.remove('bad'); update(); });
+update();
+
 // ---- submit ----
 const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
 function showErrors(errs) {
+  form.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
   const box = $('errors');
   if (!errs.length) { box.style.display = 'none'; return; }
-  box.innerHTML = '<b>Please fix:</b><ul style="margin:6px 0 0;padding-left:20px">' + errs.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
-  box.style.display = 'block'; box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  errs.forEach(([k]) => form.querySelector(`[data-k="${k}"]`)?.classList.add('bad'));
+  box.innerHTML = `<b>Please check ${errs.length === 1 ? 'one thing' : errs.length + ' things'} before sending:</b><ul>` + errs.map(([k, t]) => `<li><a href="#" data-go="${k}">${esc(t)}</a></li>`).join('') + '</ul>';
+  box.style.display = 'block';
+  const first = form.querySelector(`[data-k="${errs[0][0]}"]`);
+  first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => first?.querySelector('input,textarea')?.focus({ preventScroll: true }), 400);
 }
+$('errors').addEventListener('click', (e) => {
+  const k = e.target.dataset?.go; if (!k) return; e.preventDefault();
+  const el = form.querySelector(`[data-k="${k}"]`); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.querySelector('input,textarea')?.focus({ preventScroll: true });
+});
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(form);
   const v = (k) => (fd.get(k) || '').toString().trim();
   const cats = fd.getAll('cat');
   const errs = [];
-  if (!v('name')) errs.push('Business name');
-  if (!cats.length) errs.push('Pick at least one thing you offer');
-  if (!v('description')) errs.push('About your business');
-  if (!v('phone')) errs.push('Phone');
-  if (!v('city')) errs.push('City');
-  if (!v('country')) errs.push('Country');
-  if (!v('contactName')) errs.push('Your name');
-  if (!fd.get('consent')) errs.push('Tick the box to agree to publishing');
-  if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) errs.push('Email looks wrong');
+  if (!v('name')) errs.push(['name', 'Business name']);
+  if (!cats.length) errs.push(['cats', 'Pick at least one service you offer']);
+  if (!v('description')) errs.push(['description', 'About your business']);
+  if (!v('phone')) errs.push(['phone', 'Phone']);
+  if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) errs.push(['email', 'Email looks wrong']);
+  if (!v('city')) errs.push(['city', 'City']);
+  if (!v('country')) errs.push(['country', 'Country']);
+  if (!v('contactName')) errs.push(['contactName', 'Your name']);
+  if (!fd.get('consent')) errs.push(['consent', 'Tick the box to agree to publishing']);
   showErrors(errs);
   if (errs.length) return;
 
@@ -289,7 +541,7 @@ form.addEventListener('submit', async (e) => {
   if (la === null && v('mapsLink')) { const c = coordsFromLink(v('mapsLink')); if (c) [la, ln] = c; }
 
   const btn = $('send'), prog = $('prog'), bar = prog.firstElementChild, status = $('status');
-  btn.disabled = true; prog.hidden = false; bar.style.width = '10%'; status.textContent = 'Sending…';
+  btn.disabled = true; btn.firstChild.textContent = 'Sending… '; prog.hidden = false; bar.style.width = '10%'; status.textContent = 'Sending your details…';
   try {
     const user = await session();
     const data = {
@@ -315,17 +567,18 @@ form.addEventListener('submit', async (e) => {
       bar.style.width = `${35 + Math.round((65 * (i + 1)) / photos.length)}%`;
     }
     bar.style.width = '100%';
-    form.hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
+    $('refId').textContent = 'MRS-' + ref.id.slice(0, 6).toUpperCase();
+    $('layout').hidden = true; $('mprog').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
   } catch (err) {
     console.error(err);
-    status.innerHTML = '<span class="err">Sending failed. Check your internet and try again.</span>';
-    btn.disabled = false; prog.hidden = true;
+    status.innerHTML = '<span class="state-err">Sending failed. Check your internet and try again.</span>';
+    btn.disabled = false; btn.firstChild.textContent = 'Send my business details '; prog.hidden = true;
   }
 });
 $('again').addEventListener('click', () => {
-  form.reset(); lat = lng = logo = null; photos = []; drawPhotos(); $('logoPrev').removeAttribute('src');
-  $('geoMsg').textContent = ''; $('status').textContent = ''; $('send').disabled = false; $('prog').hidden = true;
-  form.hidden = false; $('done').hidden = true; window.scrollTo(0, 0);
+  form.reset(); lat = lng = logo = null; photos = []; drawPhotos(); drawLogo();
+  $('geoMsg').textContent = 'Best done from your business premises'; $('status').textContent = ''; $('send').disabled = false; $('send').firstChild.textContent = 'Send my business details '; $('prog').hidden = true;
+  $('layout').hidden = false; $('mprog').hidden = false; $('done').hidden = true; update(); window.scrollTo(0, 0);
 });
 // Reuse this browser's earlier session instead of making a new one per visit.
 async function session() {

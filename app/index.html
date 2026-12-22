@@ -149,6 +149,31 @@ h1,h2,h3{margin:0;line-height:1.2}
 .tc .d{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tc .ft{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--mute)}
 .tc .ft .r{margin-left:auto;font-weight:600;color:#33475B;white-space:nowrap}
+/* company cards */
+.cc{display:block;background:#fff;border-radius:16px;margin-bottom:12px;border:1px solid #E3E9EF;cursor:pointer;overflow:hidden;transition:box-shadow .15s,transform .15s;position:relative}
+.cc:hover{box-shadow:0 10px 26px rgba(15,30,46,.10);transform:translateY(-1px)}
+.cc:focus-visible{outline:3px solid #9CC7EC}
+.cc .cv{height:96px;background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0);background-size:cover;background-position:center;position:relative}
+.cc .cv.wave::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20c60-12 120-12 200 0s140 10 200-2v16H0z' fill='%2300739E' opacity='.7'/%3E%3C/svg%3E") center/100% 100%}
+.cc .badges{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;justify-content:flex-end}
+.cc .badges span{background:rgba(255,255,255,.95);color:var(--ink);font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cc .badges span.a{background:#FFF1DC;color:#9A4A07}
+.cc .bd{padding:0 14px 14px}
+.cc .hd{display:flex;gap:10px;align-items:flex-end;margin-top:-22px;position:relative}
+.cc .hd .lg{width:52px;height:52px;border-radius:14px;font-size:16px;border:3px solid #fff;box-shadow:0 3px 10px rgba(15,30,46,.15)}
+.cc .nm{font-weight:800;font-size:15.5px;margin-top:8px;display:flex;align-items:center;gap:5px;line-height:1.25}
+.cc .mt{font-size:12.5px;color:var(--mute);margin-top:2px}
+.cc .d{font-size:13px;color:#33475B;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.cc .tags .chip{font-size:11px;padding:2px 8px}
+.cc .ft{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #F0F3F6}
+.cc .rt{font-size:12.5px;font-weight:700;color:#33475B;display:flex;align-items:center;gap:4px}
+.cc .rt b{color:#F0A500}
+.cc .rt span{color:var(--mute);font-weight:500}
+.cc .qa{margin-left:auto;display:flex;gap:6px}
+.cc .qa a{width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;background:var(--pl);color:var(--p)}
+.cc .qa a.w{background:#E6F4EC;color:#1E8E50}
+.cc .qa a:hover{filter:brightness(.95)}
 .lg{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10.5px;font-weight:800;overflow:hidden;flex:none}
 .lg img{width:100%;height:100%;object-fit:cover}
 .lg.xl{width:44px;height:44px;border-radius:12px;font-size:15px}
@@ -163,12 +188,46 @@ h1,h2,h3{margin:0;line-height:1.2}
 .empty h3{margin-bottom:6px}
 
 /* company page */
-.co-hero{background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0);border-radius:22px;height:150px;position:relative;overflow:hidden}
+.co-hero{background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0);background-size:cover;background-position:center;border-radius:22px 22px 0 0;height:220px;position:relative;overflow:hidden}
+.co-hero.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,42,84,.05) 30%,rgba(10,42,84,.55))}
 .co-hero svg{position:absolute;inset:0;width:100%;height:100%}
-.co-head{display:flex;gap:16px;align-items:flex-end;margin:-48px 0 0 22px;position:relative;flex-wrap:wrap}
-.co-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin-top:18px;align-items:start}
+.co-top{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;padding:0 24px 20px}
+.co-head{display:flex;gap:18px;align-items:center;padding-top:14px;position:relative;flex-wrap:wrap}
+.co-head .lg.xxl{margin-top:-62px;align-self:flex-start}
+.co-head .who{flex:1 1 280px;padding-bottom:2px}
+.co-head h1{font-size:27px;font-weight:800;letter-spacing:-.01em}
+.co-head .cta{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+@media (max-width:700px){.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts4 div{background:#F6F9FC;border-radius:14px;padding:12px 14px}
+.facts4>div>span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.facts4 b{font-size:15.5px}
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin-top:14px;align-items:start}
 @media (max-width:1000px){.co-grid{grid-template-columns:minmax(0,1fr)}}
-.stackp>.panel+.panel,.stackp>div+.panel{margin-top:14px}
+.co-grid aside{position:sticky;top:84px}
+@media (max-width:1000px){.co-grid aside{position:static}}
+.svc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+@media (max-width:600px){.svc2{grid-template-columns:minmax(0,1fr)}}
+.mosaic{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:120px;gap:8px}
+.mosaic button{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#E3EAF1}
+.mosaic button:first-child{grid-row:span 2}
+.mosaic.one{grid-template-columns:1fr;grid-auto-rows:260px}
+.mosaic.one button:first-child{grid-row:auto}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.rsum{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid #F0F3F6}
+.rsum .big{text-align:center;min-width:96px}
+.rsum .big b{font-size:40px;font-weight:800;line-height:1}
+.rsum .big div{color:#F0A500;letter-spacing:2px}
+.rsum .big small{color:var(--mute);font-size:12px}
+.rsum .dist{flex:1 1 220px}
+.rsum .dist div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:3px 0}
+.rsum .dist i{flex:1;height:7px;border-radius:4px;background:#EDF1F5;overflow:hidden;display:block}
+.rsum .dist i b{display:block;height:7px;background:#F0A500;border-radius:4px}
+.trust{display:flex;gap:12px;align-items:flex-start;background:#F1F7FD;border:1px solid #D6E7F7;border-radius:16px;padding:14px;font-size:13.5px}
+.trust.no{background:#F7F9FB;border-color:var(--line)}
+.rv-av{width:36px;height:36px;border-radius:18px;background:#E8F1FA;color:var(--p);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.stackp{display:flex;flex-direction:column;gap:14px}
+.stackp>:empty{display:none}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .acts .btn{width:100%;border-radius:12px}
 .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
@@ -459,19 +518,45 @@ function filteredCompanies() {
     return true;
   }).sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || String(a.name).localeCompare(String(b.name)));
 }
+// first photo of a company, loaded once and only when its card is on screen
+const covers = new Map();
+async function coverOf(id) {
+  if (!covers.has(id)) covers.set(id, getDoc(doc(db, 'companies', id, 'photos', '0')).then((d) => safeImg(d.data()?.data)).catch(() => ''));
+  return covers.get(id);
+}
+const coverObs = new IntersectionObserver((ents) => ents.forEach(async (e) => {
+  if (!e.isIntersecting) return; coverObs.unobserve(e.target);
+  const src = await coverOf(e.target.dataset.cover); if (src) { e.target.style.backgroundImage = `url("${src}")`; e.target.classList.remove('wave'); }
+}), { rootMargin: '200px' });
+function mountCards(root) {
+  root.querySelectorAll('[data-cover]').forEach((el) => coverObs.observe(el));
+  root.querySelectorAll('.cc').forEach((card) => {
+    const go = () => { location.hash = `#/c/${card.dataset.id}`; };
+    card.addEventListener('click', (e) => { if (!e.target.closest('a')) go(); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) go(); });
+  });
+}
 function companyCard(c) {
-  const cat = (c.categories || [])[0];
-  return `<a class="tc" href="#/c/${esc(c.id)}"><div class="top">${cat ? `<span class="chip ${CAT_CHIP(cat)}">${esc(cat)}</span>` : '<span></span>'}<span class="id">${esc(c.city || short(c.id))}</span></div>
-<div class="ttl">${esc(c.name)}${c.verified ? VER : ''}${c.allDay ? '<span class="chip amber" style="font-size:11px">24/7</span>' : ''}</div>
+  const cats = c.categories || [], wa = digits(c.whatsapp), avg = c.ratingCount ? (c.ratingSum / c.ratingCount).toFixed(1) : '';
+  const nPorts = (c.ports || []).length;
+  return `<article class="cc" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">
+<div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}><div class="badges">${c.verified ? '<span>✓ Verified</span>' : ''}${c.allDay ? '<span class="a">● 24/7</span>' : ''}</div></div>
+<div class="bd"><div class="hd">${logo(c)}</div>
+<div class="nm">${esc(c.name)}${c.verified ? VER : ''}</div>
+<div class="mt">${esc(TYPES[c.type] || 'Service company')}${c.city ? ' · ' + esc(c.city) : ''}${c.founded ? ' · Since ' + esc(c.founded) : ''}</div>
 <div class="d">${esc(c.description || (c.services || []).join(' • '))}</div>
-<div class="ft">${logo(c)}<span>${esc(c.phone || c.whatsapp || '')}</span><span class="r">${esc(stars(c))}</span></div></a>`;
+<div class="tags">${cats.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(x)}">${esc(x)}</span>`).join('')}${cats.length > 2 ? `<span class="chip gray">+${cats.length - 2}</span>` : ''}</div>
+<div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : '<span>No reviews yet</span>'}${nPorts ? `<span>· ⚓ ${nPorts} port${nPorts > 1 ? 's' : ''}</span>` : ''}</span>
+<span class="qa">${c.phone ? `<a href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
+</div></article>`;
 }
 function viewCompanies(v) {
   const list = filteredCompanies();
   const count = (f) => S.companies.filter(f).length;
   const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const filters = [['all', `All (${S.companies.length})`], ['verified', `Verified (${count((c) => c.verified)})`], ['247', `Open 24/7 (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${c} (${k})`])];
-  const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
+  const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers' };
+  const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>Companies</h1><p>Find, compare and contact marine service companies.</p></div>
 <div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus, 16)} List your business</a>`}<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button></div></div>
@@ -480,7 +565,7 @@ function viewCompanies(v) {
 <div class="filters">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
 ${!S.loaded ? '<div class="load">Loading…</div>' : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Company</th><th>Type</th><th>City</th><th>Services</th><th>Phone</th><th>Rating</th></tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<b>${esc(c.name)}</b>${c.verified ? VER : ''}</span></td><td>${esc(TYPES[c.type] || '')}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td></tr>`).join('')}</tbody></table></div>` : emptyBox())
     : S.view === 'map' ? '<div class="mapbox" id="map"></div>'
-    : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.t)}s<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || '<p class="muted small" style="padding:0 6px">None yet</p>'}</div>`).join('')}</div>` : emptyBox()}
+    : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || '<p class="muted small" style="padding:0 6px">None yet</p>'}</div>`).join('')}</div>` : emptyBox()}
 </div>`;
   v.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { S.view = b.dataset.v; viewCompanies(v); }));
   v.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { S.filter = b.dataset.f; viewCompanies(v); }));
@@ -489,6 +574,7 @@ ${!S.loaded ? '<div class="load">Loading…</div>' : S.view === 'table' ? (list.
   $('#clrq')?.addEventListener('click', () => { S.q = ''; $('#gq').value = ''; viewCompanies(v); });
   $('#addc')?.addEventListener('click', () => editCompany(null));
   $('#exp').addEventListener('click', () => exportCsv(list));
+  mountCards(v);
   if ($('#map')) drawMap($('#map'), list);
 }
 const emptyBox = () => `<div class="empty"><h3>${S.companies.length ? 'No companies match' : 'No companies listed yet'}</h3><p class="muted">${S.companies.length ? 'Try another filter, port or search.' : 'Send the business form to marine companies, then publish them from Forms.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`;
@@ -526,8 +612,9 @@ async function viewCompany(v, id) {
   v.innerHTML = '<div class="load">Loading…</div>';
   let c;
   try { const d = await getDoc(doc(db, 'companies', id)); if (!d.exists()) throw 0; c = { id: d.id, ...d.data() }; }
-  catch { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
-  const wa = digits(c.whatsapp);
+  catch { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
+  const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
+  const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
   const acts = [
     c.phone && `<a class="btn pri" href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>`,
     wa && `<a class="btn green" href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>`,
@@ -535,34 +622,50 @@ async function viewCompany(v, id) {
     c.website && `<a class="btn" href="${esc(webUrl(c.website))}" target="_blank" rel="noopener">${I(IC.globe, 16)}Website</a>`,
     c.lat != null && `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}Directions</a>`,
   ].filter(Boolean);
+  const facts = [
+    ['Type', esc(TYPES[c.type] || 'Service company')],
+    ['Experience', years != null && years >= 0 ? `${years} year${years === 1 ? '' : 's'}` : c.founded ? 'Since ' + esc(c.founded) : '—'],
+    ['Ports served', (c.ports || []).length ? String(c.ports.length) : '—'],
+    ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : 'No reviews yet'],
+  ];
   v.innerHTML = `<div class="page">
-<div class="row" style="margin-bottom:12px"><a class="btn sm" href="#/companies">← Companies</a><span class="muted small">${short(c.id)}</span><span style="flex:1"></span>${S.admin ? `<button class="btn sm pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}<button class="btn sm" id="share">Copy link</button></div>
-<div class="co-hero"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M980 140V50M980 50h120M980 50l-50 28M1090 50v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M720 130h230l-26 22H746z" fill="#06203F"/><path d="M780 130v-26h60v26M850 130v-16h34v16" fill="#06203F"/><path d="M0 138c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg></div>
-<div class="co-head">${logo(c, 'xxl')}<div style="flex:1 1 280px;padding-bottom:4px"><div class="row"><h1 style="font-size:26px;font-weight:800">${esc(c.name)}</h1>${c.verified ? '<span class="chip blue">✓ Verified</span>' : ''}${c.allDay ? '<span class="chip amber">● Open 24/7</span>' : ''}</div>
-<div class="muted" style="margin-top:4px">${esc(TYPES[c.type] || 'Company')}${place(c) ? ' · ' + esc(place(c)) : ''}${c.founded ? ' · Since ' + esc(c.founded) : ''} · ${esc(stars(c))}</div></div></div>
+<div class="row" style="margin-bottom:12px"><a class="btn sm" href="#/companies">← Companies</a><span class="muted small">${short(c.id)}</span><span style="flex:1"></span>${S.admin ? `<button class="btn sm pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div>
+<div class="co-hero" id="hero"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg></div>
+<div class="co-top">
+<div class="co-head">${logo(c, 'xxl')}<div class="who"><div class="row"><h1>${esc(c.name)}</h1>${c.verified ? '<span class="chip blue">✓ Verified</span>' : ''}${c.allDay ? '<span class="chip amber">● Open 24/7</span>' : ''}</div>
+<div class="muted" style="margin-top:4px">${esc(TYPES[c.type] || 'Service company')}${place(c) ? ' · ' + esc(place(c)) : ''}${c.hours ? ' · ' + esc(c.hours) : ''}</div></div>
+<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}Share</button></div></div>
+<div class="facts4">${facts.map(([k, x]) => `<div><span>${k}</span><b>${x}</b></div>`).join('')}</div>
+</div>
 <div class="co-grid"><div class="stackp">
+${c.description ? `<div class="panel"><h2>About ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(c.description)}</p></div>` : ''}
 <div id="gal"></div>
-${c.description ? `<div class="panel"><h2>About</h2><p style="margin:0;white-space:pre-line">${esc(c.description)}</p></div>` : ''}
-${(c.services || []).length ? `<div class="panel"><h2>Main services</h2>${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div>` : ''}
+${(c.services || []).length ? `<div class="panel"><h2>Main services</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
 <div class="panel"><h2>Services offered</h2><div class="row">${(c.categories || []).map((x) => `<span class="chip ${CAT_CHIP(x)}">${esc(x)}</span>`).join('') || '<span class="muted small">Not given</span>'}</div>
-${(c.classes || []).length ? `<h2 style="margin-top:16px">Class approvals</h2><div class="row">${c.classes.map((x) => `<span class="chip blue">✓ ${esc(x)}</span>`).join('')}</div>` : ''}
-${(c.ports || []).length ? `<h2 style="margin-top:16px">Ports served</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(x)}</span>`).join('')}</div>` : ''}</div>
+${(c.ports || []).length ? `<h2 style="margin-top:18px">Ports served</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(x)}</span>`).join('')}</div>` : ''}
+${(c.classes || []).length ? `<h2 style="margin-top:18px">Class approvals and certificates</h2><div class="row">${c.classes.map((x) => `<span class="chip ok">✓ ${esc(x)}</span>`).join('')}</div>` : ''}</div>
 <div class="panel" id="reviews"><h2>Reviews</h2><p class="muted">Loading…</p></div>
 </div><aside class="stackp">
-<div class="panel"><h2>Contact</h2>${acts.length ? `<div class="acts">${acts.join('')}</div>` : '<p class="muted">No contact details.</p>'}
+<div class="panel"><h2>Contact ${esc(c.name)}</h2>${acts.length ? `<div class="acts">${acts.join('')}</div>` : '<p class="muted">No contact details.</p>'}
 <div class="kv" style="margin-top:14px">${c.phone ? `<div><span>Phone</span>${esc(c.phone)}</div>` : ''}${c.whatsapp ? `<div><span>WhatsApp</span>${esc(c.whatsapp)}</div>` : ''}${c.hours ? `<div><span>Working hours</span>${esc(c.hours)}</div>` : ''}${c.allDay ? '<div><span>Emergencies</span>24/7</div>' : ''}</div>
-${c.address ? `<p style="margin:12px 0 0"><span class="muted small">Address</span><br>${esc(c.address)}</p>` : ''}${c.email ? `<p style="margin:10px 0 0;overflow-wrap:anywhere"><span class="muted small">Email</span><br>${esc(c.email)}</p>` : ''}</div>
+${c.address ? `<p style="margin:12px 0 0"><span class="muted small">Address</span><br>${esc(c.address)}${c.city ? ', ' + esc(c.city) : ''}</p>` : ''}${c.email ? `<p style="margin:10px 0 0;overflow-wrap:anywhere"><span class="muted small">Email</span><br>${esc(c.email)}</p>` : ''}
+<p class="small muted" style="margin:14px 0 0">Mention Marsa when you call.</p></div>
 ${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>' : ''}
-${S.user && !S.admin ? '<p style="text-align:center"><button class="btn sm danger" id="report">Report this listing</button></p>' : ''}
+<div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + '<div><b>Verified by Marsa</b><br><span class="muted">The Marsa team checked this business and its contact details.</span></div>' : '<div><b>Not verified yet</b><br><span class="muted">The details come from the business itself.</span></div>'}</div>
+<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
 </aside></div></div>`;
-  $('#share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); toast('Link copied'); } catch { toast(location.href); } });
+  $('#share').addEventListener('click', async () => {
+    const url = location.href;
+    try { if (navigator.share) await navigator.share({ title: c.name + ' on Marsa', url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
+  });
   $('#edit')?.addEventListener('click', () => editCompany(c));
   $('#report')?.addEventListener('click', () => reportDialog(c.id));
   if (c.lat != null) { drawMap($('#map'), [c]); map?.setView([c.lat, c.lng], 14); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
     const ph = s.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => safeImg(d.data().data)).filter(Boolean);
     if (!ph.length || !$('#gal')) return;
-    $('#gal').innerHTML = `<div class="panel"><h2>Photos</h2><div class="gallery">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1}"></button>`).join('')}</div></div>`;
+    const hero = $('#hero'); hero.style.backgroundImage = `url("${ph[0]}")`; hero.classList.add('photo'); hero.innerHTML = '';
+    $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>Photos</h2><span class="muted small">${ph.length} photo${ph.length > 1 ? 's' : ''}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
     $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => showPhoto(ph[+b.dataset.i])));
   }).catch(() => {});
   loadReviews(c);
@@ -572,11 +675,14 @@ async function loadReviews(c) {
   let rs = []; try { rs = (await getDocs(collection(db, 'companies', c.id, 'reviews'))).docs.map((d) => ({ id: d.id, ...d.data() })); } catch {}
   rs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
   const mine = S.user && rs.find((r) => r.id === S.user.uid); let st = mine?.rating || 0;
-  box.innerHTML = `<h2>Reviews</h2>${S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
+  const dist = [5, 4, 3, 2, 1].map((n) => [n, rs.filter((r) => r.rating === n).length]);
+  const avg = rs.length ? rs.reduce((a, r) => a + (r.rating || 0), 0) / rs.length : 0;
+  const summary = rs.length ? `<div class="rsum"><div class="big"><b>${avg.toFixed(1)}</b><div>${'★'.repeat(Math.round(avg))}<span style="color:#CBD5DF">${'★'.repeat(5 - Math.round(avg))}</span></div><small>${rs.length} review${rs.length > 1 ? 's' : ''}</small></div><div class="dist">${dist.map(([n, k]) => `<div>${n} ★<i><b style="width:${(k / rs.length) * 100}%"></b></i>${k}</div>`).join('')}</div></div>` : '';
+  box.innerHTML = `<h2>Reviews</h2>${summary}${S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
 <label class="f">Comment<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
 <div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? '<button class="btn sm danger" id="rdel">Delete</button>' : ''}<span id="rmsg" class="small"></span></div></div>` : '<p><a href="#/login">Sign in</a> to write a review.</p>'}
-${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><b>${esc(r.userName || 'User')}</b><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:4px 0 0">${esc(r.comment)}</p>` : ''}</div>`).join('') : '<p class="muted">No reviews yet.</p>'}`;
+${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}</div>`).join('') : '<p class="muted">No reviews yet. Be the first to review this company.</p>'}`;
   const paint = () => box.querySelectorAll('[data-s]').forEach((b) => { b.classList.toggle('on', +b.dataset.s <= st); b.setAttribute('aria-checked', String(+b.dataset.s === st)); });
   paint(); box.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { st = +b.dataset.s; paint(); }));
   $('#rsave')?.addEventListener('click', async () => {

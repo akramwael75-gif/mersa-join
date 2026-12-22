@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mersa · marine services directory</title>
+<title>Marsa · marine services directory</title>
 <meta name="description" content="Find ship repair yards, spare parts suppliers, chandlers, surveyors and marine manufacturers. Call or WhatsApp in one tap.">
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,13 +166,13 @@ footer{color:var(--mute);font-size:14px;padding:24px 0 40px;text-align:center}
 <body>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="#/"><img src="../icon.png" alt="">Mersa</a>
+<a class="brand" href="#/"><img src="../icon.png" alt="">Marsa</a>
 <nav class="nav" id="nav"></nav>
 <div class="acct" id="acct"></div>
 </div>
 </header>
-<div id="view"><div class="load">Loading Mersa…</div></div>
-<footer>Mersa · marine services directory · <a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Privacy &amp; support</a></footer>
+<div id="view"><div class="load">Loading Marsa…</div></div>
+<footer>Marsa · marine services directory · <a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Privacy &amp; support</a></footer>
 <div id="modal"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -395,7 +395,7 @@ async function viewCompany(v, id) {
   let c;
   try {
     const d = await getDoc(doc(db, 'companies', id));
-    if (!d.exists()) { v.innerHTML = '<main class="wrap"><div class="empty"><h3>This company is not on Mersa</h3><a href="#/">Back to search</a></div></main>'; return; }
+    if (!d.exists()) { v.innerHTML = '<main class="wrap"><div class="empty"><h3>This company is not on Marsa</h3><a href="#/">Back to search</a></div></main>'; return; }
     c = { id: d.id, ...d.data() };
   } catch (e) { v.innerHTML = '<main class="wrap"><div class="empty"><h3>This listing is not public</h3><a href="#/">Back to search</a></div></main>'; return; }
   const wa = digits(c.whatsapp);
@@ -492,7 +492,7 @@ ${reviews.length ? reviews.map((r) => `<div class="review"><div class="row" styl
   });
 }
 function reportDialog(companyId) {
-  const b = modal(`<h2>Report this listing</h2><p class="muted">Tell the Mersa team what is wrong. Only admins see this.</p><label class="field">Reason<textarea id="rr" rows="4" maxlength="1000"></textarea></label><div class="row" style="margin-top:14px"><button class="btn fill" id="rs">Send report</button><button class="btn" data-close>Cancel</button></div>`);
+  const b = modal(`<h2>Report this listing</h2><p class="muted">Tell the Marsa team what is wrong. Only admins see this.</p><label class="field">Reason<textarea id="rr" rows="4" maxlength="1000"></textarea></label><div class="row" style="margin-top:14px"><button class="btn fill" id="rs">Send report</button><button class="btn" data-close>Cancel</button></div>`);
   $('#rs', b).addEventListener('click', async () => {
     const reason = $('#rr', b).value.trim(); if (!reason) return;
     await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: null, reason, createdAt: serverTimestamp() });
@@ -570,7 +570,7 @@ function viewAdmin(v, tab) {
   else adminReports(box);
 }
 function shareCard() {
-  const msg = `List your business on Mersa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
+  const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
   return `<div class="share"><div style="flex:1 1 300px"><b style="font-family:Sora;font-size:18px">Business form link</b><br><code>${esc(FORM_URL)}</code></div>
 <a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="copyform">Copy link</button><a class="btn ghost" href="${FORM_URL}" target="_blank" rel="noopener">Open form</a></div>`;
 }
@@ -598,7 +598,7 @@ ${row('Ports served', (s.ports || []).join(', '))}${row('Class approvals', (s.cl
 ${row('Phone', s.phone)}${row('WhatsApp', s.whatsapp)}${row('Email', s.email)}${row('Website', s.website)}${row('Address', s.address)}${row('Map location', s.lat != null ? `${s.lat}, ${s.lng}` : s.mapsLink ? 'Link given, no exact point: ' + s.mapsLink : '')}
 <div style="margin-top:18px;padding-top:12px;border-top:1px solid #EEF2F6"><b>Not published</b>${row('Contact person', [s.contactName, s.contactRole].filter(Boolean).join(', '))}${row('Contact phone', s.contactPhone)}</div>
 <label class="check"><input type="checkbox" id="ver"> <span>Mark as <b>Verified</b> (you checked their documents)</span></label>
-<div class="row" style="margin-top:18px">${s.status === 'published' ? `<a class="btn fill" href="#/c/${esc(s.companyId)}">Open published page</a>` : '<button class="btn fill" id="pub">Publish on Mersa</button>'}<button class="btn danger" id="del">Delete form</button><span id="pm" class="small"></span></div>`);
+<div class="row" style="margin-top:18px">${s.status === 'published' ? `<a class="btn fill" href="#/c/${esc(s.companyId)}">Open published page</a>` : '<button class="btn fill" id="pub">Publish on Marsa</button>'}<button class="btn danger" id="del">Delete form</button><span id="pm" class="small"></span></div>`);
   let photos = [];
   try {
     const ps = await getDocs(collection(db, 'submissions', d.id, 'photos'));
@@ -626,7 +626,7 @@ ${row('Phone', s.phone)}${row('WhatsApp', s.whatsapp)}${row('Email', s.email)}${
       photos.forEach((p, i) => batch.set(doc(db, 'companies', ref.id, 'photos', String(i)), { data: p }));
       batch.update(d.ref, { status: 'published', companyId: ref.id });
       await batch.commit();
-      closeModal(); toast('Published on Mersa'); location.hash = `#/c/${ref.id}`;
+      closeModal(); toast('Published on Marsa'); location.hash = `#/c/${ref.id}`;
     } catch (err) { e.target.disabled = false; $('#pm', b).innerHTML = `<span style="color:#A12B21">Could not publish (${esc(err.code || err.message)})</span>`; }
   });
   $('#del', b).addEventListener('click', async () => {

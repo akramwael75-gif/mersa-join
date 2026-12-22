@@ -136,6 +136,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .ph button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(15,30,46,.8);color:#fff;font-size:14px;cursor:pointer}
 .ph .slot{border:1.5px dashed #CBD5DF;background:#FAFCFD}
 
+/* specialities */
+.specg{margin-top:12px;padding:12px 14px;border:1px solid var(--soft);border-radius:14px;background:#FAFCFD}
+.specg .chips{margin-top:6px}
+.sgh{font-size:12.5px;font-weight:800;color:var(--p)}
+
 /* products */
 .prods{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .prod{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px;align-items:start;background:#fff}
@@ -265,6 +270,7 @@ footer a{color:var(--mute)}
 </div></div>
 <div class="f chipwrap" data-k="cats"><span class="lab"><span>What do you offer? <em>*</em></span><small>Pick all that apply</small></span>
 <div class="chips" id="cats"></div><span class="msg">Pick at least one service.</span></div>
+<div class="f" id="specWrap" hidden><span class="lab"><span>Your specialities</span><small>Customers find you by these</small></span><span class="hint">Pick what you do under each service you ticked.</span><div id="specs"></div></div>
 <label class="f" data-k="description"><span class="lab"><span>About your business <em>*</em></span></span>
 <span class="hint">What you do, for which vessels, and what makes you good. Customers read this first.</span>
 <span class="ctrl"><textarea name="description" maxlength="3000" required placeholder="We repair main and auxiliary engines for cargo ships and tugs up to 20,000 DWT, alongside or at anchor…"></textarea></span>
@@ -403,6 +409,7 @@ const CATEGORIES = ['Ship repair & drydock','Spare parts','Engines & propulsion'
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
+const SUBS = {"Ship repair & drydock": ["Drydocking", "Hull & steel work", "Welding", "Afloat repairs", "Tank cleaning"], "Spare parts": ["Engine parts", "Deck machinery parts", "Valves & fittings", "Filters", "Bearings & seals"], "Engines & propulsion": ["Main engines", "Auxiliary engines", "Turbochargers", "Propellers & shafts", "Gearboxes", "Pumps & compressors"], "Electronics & navigation": ["Radar", "GMDSS & radio", "ECDIS & charts", "Autopilot & gyro", "Electrical & automation"], "Ship chandlery": ["Provisions", "Bonded stores", "Deck & cabin stores", "Ropes & mooring"], "Safety & firefighting": ["Life-saving equipment", "Fire systems service", "Liferaft servicing", "Gas detection"], "Surveying & inspection": ["Class surveys", "Condition surveys", "Draft surveys", "NDT & thickness"], "Bunkering & fuel": ["Fuel oil", "Lubricants", "Fresh water", "Fuel testing"], "Diving & underwater": ["Hull inspection", "Hull cleaning", "Propeller polishing", "Underwater welding"], "Shipping agency & logistics": ["Port agency", "Customs clearance", "Crew change", "Freight forwarding"], "Paints & coatings": ["Antifouling", "Blasting & painting", "Coating inspection"], "Crewing & manning": ["Crew supply", "Training & certificates", "Medical checks"], "Yacht & boat services": ["Boat building", "Fibreglass repair", "Marina services", "Outboard engines"], "Other": []};
 // Google Apps Script that emails the Marsa admin when a form arrives (empty = no email).
 const ALERT_URL = 'https://script.google.com/macros/s/AKfycbxhAbaJL4fkBQeSJbk8vKV1IupCjDpJUMjt9rozB6y68cFy3YSxPuX6plDaZpYBo1kDDg/exec';
 const UPDATE_ID = new URLSearchParams(location.search).get('update');
@@ -414,6 +421,14 @@ const chips = (el, name, items) => { el.innerHTML = items.map((v) => `<label><in
 chips($('cats'), 'cat', CATEGORIES);
 chips($('ports'), 'port', PORTS);
 chips($('classes'), 'cls', CLASSES);
+// specialities appear under each ticked service
+function drawSpecs(extra = []) {
+  const keep = new Set([...form.querySelectorAll('[name="spec"]:checked')].map((x) => x.value).concat(extra));
+  const cats = [...form.querySelectorAll('[name="cat"]:checked')].map((x) => x.value).filter((c) => (SUBS[c] || []).length);
+  $('specWrap').hidden = !cats.length;
+  $('specs').innerHTML = cats.map((c) => `<div class="specg"><span class="sgh">${esc(c)}</span><div class="chips">${SUBS[c].map((sp) => `<label><input type="checkbox" name="spec" value="${esc(sp)}" ${keep.has(sp) ? 'checked' : ''}><span>${esc(sp)}</span></label>`).join('')}</div></div>`).join('');
+}
+$('cats').addEventListener('change', () => drawSpecs());
 
 const form = $('f');
 let lat = null, lng = null, logo = null, photos = [], products = [];
@@ -546,7 +561,8 @@ function update() {
   $('pvMeta').textContent = [TYPES[form.elements.type.value], val('city')].filter(Boolean).join(' · ');
   $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(initials(val('name')));
   $('pvCover').style.backgroundImage = photos[0] ? `url("${photos[0]}")` : '';
-  $('pvCats').innerHTML = cats.slice(0, 3).map((c) => `<span class="chip">${esc(c)}</span>`).join('') + (cats.length > 3 ? `<span class="chip">+${cats.length - 3}</span>` : '');
+  const sps = checked('spec'), tg = sps.length ? sps : cats;
+  $('pvCats').innerHTML = tg.slice(0, 3).map((c) => `<span class="chip">${esc(c)}</span>`).join('') + (tg.length > 3 ? `<span class="chip">+${tg.length - 3}</span>` : '');
   $('pvDesc').textContent = val('description') || 'Your description will appear here.';
   $('pv247').hidden = !form.elements.allDay.checked;
   $('pvCall').className = val('phone') ? '' : 'off';
@@ -605,6 +621,7 @@ form.addEventListener('submit', async (e) => {
     const data = {
       uid: user.uid, status: 'new', createdAt: serverTimestamp(),
       name: v('name'), type: fd.get('type') || 'company', categories: cats,
+      specialities: fd.getAll('spec').filter((sp) => cats.some((c) => (SUBS[c] || []).includes(sp))).slice(0, 40),
       description: v('description'),
       services: v('services').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 30),
       founded: v('founded'), hours: v('hours'), allDay: !!fd.get('allDay'),
@@ -645,7 +662,7 @@ form.addEventListener('submit', async (e) => {
 });
 $('again').addEventListener('click', () => {
   if (UPDATE_ID) { location.href = location.pathname; return; }
-  form.reset(); lat = lng = logo = null; photos = []; products = []; drawPhotos(); drawLogo(); drawProducts();
+  form.reset(); lat = lng = logo = null; photos = []; products = []; drawPhotos(); drawLogo(); drawProducts(); drawSpecs();
   $('geoMsg').textContent = 'Best done from your business premises'; $('status').textContent = ''; $('send').disabled = false; $('send').firstChild.textContent = 'Send my business details '; $('prog').hidden = true;
   $('layout').hidden = false; $('mprog').hidden = false; $('done').hidden = true; update(); window.scrollTo(0, 0);
 });
@@ -677,6 +694,7 @@ async function loadUpdate(id) {
     const radio = form.querySelector(`input[name=type][value="${c.type || 'company'}"]`); if (radio) radio.checked = true;
     const tick = (name, vals) => { const rest = []; for (const v of vals || []) { const box = [...form.querySelectorAll(`input[name=${name}]`)].find((x) => x.value === v); if (box) box.checked = true; else rest.push(v); } return rest; };
     tick('cat', c.categories);
+    drawSpecs(c.specialities || []);
     setv('otherPorts', tick('port', c.ports).join(', '));
     setv('otherClasses', tick('cls', c.classes).join(', '));
     form.elements.allDay.checked = !!c.allDay;

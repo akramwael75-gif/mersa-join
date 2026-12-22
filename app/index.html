@@ -242,6 +242,53 @@ h1,h2,h3{margin:0;line-height:1.2}
 .stars button.on{color:#F0A500}
 .review{padding:12px 0;border-bottom:1px solid #F0F3F6}.review:last-child{border:0}
 
+/* services drill-down */
+.crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:10px;color:var(--mute);flex-wrap:wrap}
+.crumb a{color:var(--p2);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb .cur{color:var(--ink)}.crumb .sep{color:#9FB3C8}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.st:hover{box-shadow:0 10px 24px rgba(15,30,46,.09);transform:translateY(-1px)}
+.st .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.st b{font-size:14.5px;line-height:1.25}.st small{color:var(--mute);font-size:12.5px}
+.st .go{position:absolute;right:14px;top:16px;color:#9FB3C8}
+.hero2{border-radius:22px;padding:22px 24px;color:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero2 .ic{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.hero2 h1{font-size:28px;font-weight:800}.hero2 p{margin:4px 0 0;color:rgba(255,255,255,.85);font-size:14.5px}
+.hero2>div:nth-child(2){flex:1 1 260px}
+.hero2 .stats{display:flex;gap:10px}.hero2 .stats div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;text-align:center;min-width:88px}.hero2 .stats b{display:block;font-size:22px}.hero2 .stats span{font-size:12px;color:rgba(255,255,255,.85)}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sub{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;transition:box-shadow .15s}
+.sub:hover{box-shadow:0 8px 20px rgba(15,30,46,.08)}
+.sub .n{width:46px;height:46px;border-radius:14px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.sub b{display:block;font-size:15px}.sub small{color:var(--mute);font-size:12.5px}
+.sub .chev{margin-left:auto;color:#9FB3C8}
+.sub.off{background:#FAFBFC;border-style:dashed}.sub.off .n{background:#EEF2F6;color:#9FB3C8}.sub.off b{color:#8A99A8}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cgrid .cc{margin:0}
+.tog{border:1px solid var(--line);background:#fff;border-radius:12px;height:40px;padding:0 12px;font-weight:600;font-size:13.5px;cursor:pointer;color:#33475B}
+.tog.on{background:var(--p);border-color:var(--p);color:#fff}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-weight:600;font-size:13px;text-decoration:none;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
+.fchip.on{background:var(--p);border-color:var(--p);color:#fff}
+.svcl{display:flex;flex-direction:column;gap:12px}
+.svci{display:flex;gap:12px;align-items:flex-start}
+.svci .ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.svcn{font-weight:700;color:var(--ink);text-decoration:none}.svcn:hover{color:var(--p2)}
+a.chip{text-decoration:none}
+.specg{margin-top:8px}
+.sbox{position:relative;flex:0 1 460px}
+.sbox .search{width:100%}
+.sug{position:absolute;left:0;right:0;top:50px;min-width:min(520px,92vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px rgba(15,30,46,.18);padding:8px;z-index:1200;max-height:70vh;overflow:auto}
+.sug h6{margin:8px 10px 4px;font-size:11.5px;letter-spacing:.06em;color:#8A99A8}
+.sug .o{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:12px;text-decoration:none;color:inherit}
+.sug .o:hover,.sug .o.on{background:#F1F7FD}
+.sug .o .ic,.sug .o .lg{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.sug .o b{font-size:14px;font-weight:700}.sug .o small{display:block;color:var(--mute);font-size:12.5px}
+.sug .o .k{margin-left:auto;font-size:12px;font-weight:700;color:var(--p);background:var(--pl);border-radius:9px;padding:3px 9px;white-space:nowrap}
+.sug .hint{padding:8px 10px 4px;font-size:12.5px;color:var(--mute);border-top:1px solid #F0F3F6;margin-top:4px}
+mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
+@media (max-width:560px){.tb-right .btn{flex:none}.tb-right a.iconbtn[href^="mailto"]{display:none}.topbar{gap:8px}}
+@media (max-width:700px){.hero2 .stats{width:100%}.hero2 .stats div{flex:1}.sbox{flex:1 1 auto}}
+
 /* products, stats */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
@@ -328,7 +375,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 <div class="mainwrap">
 <header class="topbar">
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search companies, services, ports…" aria-label="Search"></label>
+<div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search services, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
 </header>
 <div id="view"><div class="load">Loading Marsa…</div></div>
@@ -358,7 +405,7 @@ const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', suppli
 const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E', '#334155', '#0E7490'];
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
-const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps' };
+const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards' };
 let cleanups = [];
 let map = null;
 let subsUnsub = null;
@@ -372,7 +419,7 @@ const IC = {
   map: 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14', form: 'M7 3h10l4 4v14H3V3zM8 12h8M8 16h5', flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
   link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01',
   out: 'M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11', inn: 'M15 4h4v16h-4M10 17l5-5-5-5M15 12H4', mail: 'M3 6h18v12H3zM3 7l9 6 9-6', bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',
-  arrow: 'M7 17L17 7M9 7h8v8', plus: 'M12 5v14M5 12h14', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  arrow: 'M7 17L17 7M9 7h8v8', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', plus: 'M12 5v14M5 12h14', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   table: 'M3 5h18v14H3zM3 10h18M9 10v9', kanban: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z', down: 'M12 4v12M6 12l6 6 6-6M4 20h16', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
   wa: 'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z', globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', dir: 'M12 2l8 18-8-4-8 4z', edit: 'M4 20h4L20 8l-4-4L4 16zM14 6l4 4', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
 };
@@ -441,16 +488,16 @@ onAuthStateChanged(auth, async (u) => {
   if (S.user) { try { S.admin = (await getDoc(doc(db, 'admins', S.user.uid))).exists(); } catch {} }
   watchSubs(); render();
 });
-function refresh() { const n = route().name; drawChrome(); if (['home', 'login', 'companies', 'map', 'forms', 'health'].includes(n) && !$('#modal').innerHTML) render(); }
+function refresh() { const n = route().name; drawChrome(); if (['home', 'login', 'companies', 'map', 'forms', 'health', 'services', 's'].includes(n) && !$('#modal').innerHTML) render(); }
 
 // ---------- routing + chrome ----------
-function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id] = h.split('/'); return { name: name || 'home', id }; }
+function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id, sub] = h.split('/'); return { name: name || 'home', id, sub }; }
 window.addEventListener('hashchange', () => { $('#modal').innerHTML = ''; S.cstats = {}; render(); window.scrollTo(0, 0); closeSide(); });
 const newForms = () => S.subs.filter((d) => d.data().status !== 'published').length;
 function drawChrome() {
   const r = route().name;
-  const a = (key, href, ic, label, extra = '') => `<a href="${href}" class="${r === key ? 'on' : ''}">${I(IC[ic], 19)}${label}${extra}</a>`;
-  $('#nav1').innerHTML = a('home', '#/', 'dash', 'Dashboard') + a('companies', '#/companies', 'list', 'Companies') + a('map', '#/map', 'map', 'Map')
+  const a = (key, href, ic, label, extra = '', also = []) => `<a href="${href}" class="${r === key || also.includes(r) ? 'on' : ''}">${I(IC[ic], 19)}${label}${extra}</a>`;
+  $('#nav1').innerHTML = a('home', '#/', 'dash', 'Dashboard') + a('services', '#/services', 'grid', 'Services', '', ['s']) + a('companies', '#/companies', 'list', 'Companies') + a('map', '#/map', 'map', 'Map')
     + (S.admin ? a('forms', '#/forms', 'form', 'Forms', newForms() ? `<span class="badge">${newForms()}</span>` : '') + a('health', '#/health', 'help', 'Missing info', needWork() ? `<span class="badge" style="background:#E07A1F">${needWork()}</span>` : '') + a('reports', '#/reports', 'flag', 'Reports') : '');
   $('#nav2').innerHTML = `<a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">${I(IC.help, 19)}Help &amp; privacy</a>`
     + (S.user ? `<button id="so">${I(IC.out, 19)}Sign out</button>` : `<a href="#/login" class="${r === 'login' ? 'on' : ''}">${I(IC.inn, 19)}Sign in</a>`);
@@ -469,7 +516,21 @@ const side = $('#side'), scrim = $('#scrim');
 function closeSide() { side.classList.remove('open'); scrim.classList.remove('on'); }
 $('#burger').addEventListener('click', () => { side.classList.add('open'); scrim.classList.add('on'); });
 scrim.addEventListener('click', closeSide);
-$('#gq').addEventListener('keydown', (e) => { if (e.key === 'Enter') { S.q = e.target.value; if (route().name !== 'companies') location.hash = '#/companies'; else render(); } });
+const gq = $('#gq');
+gq.addEventListener('input', () => suggest(gq.value));
+gq.addEventListener('focus', () => suggest(gq.value));
+gq.addEventListener('keydown', (e) => {
+  const open = !$('#sug').hidden && sugItems.length;
+  if (e.key === 'ArrowDown' && open) { e.preventDefault(); sugIdx = Math.min(sugItems.length - 1, sugIdx + 1); paintSug(); }
+  else if (e.key === 'ArrowUp' && open) { e.preventDefault(); sugIdx = Math.max(-1, sugIdx - 1); paintSug(); }
+  else if (e.key === 'Escape') { $('#sug').hidden = true; }
+  else if (e.key === 'Enter') {
+    e.preventDefault(); $('#sug').hidden = true;
+    if (open && sugIdx >= 0) { location.hash = sugItems[sugIdx].href; gq.value = ''; return; }
+    S.q = gq.value; if (route().name !== 'companies') location.hash = '#/companies'; else render();
+  }
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.sbox')) $('#sug').hidden = true; else if (e.target.closest('#sug .o')) { $('#sug').hidden = true; gq.value = ''; } });
 
 function render() {
   drawChrome();
@@ -478,6 +539,8 @@ function render() {
   const r = route(), v = $('#view');
   if (r.name === 'c') return viewCompany(v, r.id);
   if (r.name === 'companies') return viewCompanies(v);
+  if (r.name === 'services') return viewServices(v);
+  if (r.name === 's') return r.sub ? viewSpeciality(v, r.id, r.sub) : viewService(v, r.id);
   if (r.name === 'map') return viewMap(v);
   if (r.name === 'forms') return viewForms(v);
   if (r.name === 'reports') return viewReports(v);
@@ -552,7 +615,7 @@ function filteredCompanies() {
     if (S.filter === 'verified' && !c.verified) return false;
     if (S.filter === '247' && !c.allDay) return false;
     if (CATS.includes(S.filter) && !(c.categories || []).includes(S.filter)) return false;
-    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.productIndex || [])].join(' ').toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
+    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].join(' ').toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
     return true;
   }).sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || String(a.name).localeCompare(String(b.name)));
 }
@@ -574,7 +637,8 @@ function mountCards(root) {
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) go(); });
   });
 }
-function companyCard(c) {
+function companyCard(c, pref) {
+  if (typeof pref !== 'string') pref = '';
   const cats = c.categories || [], wa = digits(c.whatsapp), avg = c.ratingCount ? (c.ratingSum / c.ratingCount).toFixed(1) : '';
   const nPorts = (c.ports || []).length;
   return `<article class="cc" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">
@@ -583,7 +647,7 @@ function companyCard(c) {
 <div class="nm">${esc(c.name)}${c.verified ? VER : ''}</div>
 <div class="mt">${esc(TYPES[c.type] || 'Service company')}${c.city ? ' · ' + esc(c.city) : ''}${c.founded ? ' · Since ' + esc(c.founded) : ''}</div>
 <div class="d">${esc(c.description || (c.services || []).join(' • '))}</div>
-<div class="tags">${cats.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(x)}">${esc(x)}</span>`).join('')}${cats.length > 2 ? `<span class="chip gray">+${cats.length - 2}</span>` : ''}</div>
+<div class="tags">${(() => { const sp = [...(c.specialities || [])].sort((a, b) => (b === pref || SUB_PARENT[b] === pref) - (a === pref || SUB_PARENT[a] === pref)), t = sp.length ? sp : cats; return t.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(SUB_PARENT[x] || x)}">${esc(x)}</span>`).join('') + (t.length > 2 ? `<span class="chip gray">+${t.length - 2}</span>` : ''); })()}</div>
 <div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : '<span>No reviews yet</span>'}${c.productCount ? `<span>· ${c.productCount} product${c.productCount > 1 ? 's' : ''}</span>` : nPorts ? `<span>· ⚓ ${nPorts} port${nPorts > 1 ? 's' : ''}</span>` : ''}</span>
 <span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
 </div></article>`;
@@ -681,7 +745,7 @@ ${c.description ? `<div class="panel"><h2>About ${esc(c.name)}</h2><p style="mar
 <div id="gal"></div>
 <div id="prods"></div>
 ${(c.services || []).length ? `<div class="panel"><h2>Main services</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
-<div class="panel"><h2>Services offered</h2><div class="row">${(c.categories || []).map((x) => `<span class="chip ${CAT_CHIP(x)}">${esc(x)}</span>`).join('') || '<span class="muted small">Not given</span>'}</div>
+<div class="panel"><h2>Services offered</h2>${(c.categories || []).length ? `<div class="svcl">${c.categories.map((x) => { const sp = (c.specialities || []).filter((s) => SUB_PARENT[s] === x); return `<div class="svci"><a class="ic" href="#/s/${slug(x)}" style="background:${CAT_META[x]?.[2] || '#EEF2F6'};color:${CAT_META[x]?.[1] || '#5B6B7C'}" aria-label="${esc(x)}">${CAT_META[x] ? catIcon(x, 18) : ''}</a><div><a href="#/s/${slug(x)}" class="svcn">${esc(x)}</a>${sp.length ? `<div class="row" style="gap:6px;margin-top:4px">${sp.map((s) => `<a class="chip ${CAT_CHIP(x)}" href="#/s/${slug(x)}/${slug(s)}">${esc(s)}</a>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>` : '<span class="muted small">Not given</span>'}
 ${(c.ports || []).length ? `<h2 style="margin-top:18px">Ports served</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(x)}</span>`).join('')}</div>` : ''}
 ${(c.classes || []).length ? `<h2 style="margin-top:18px">Class approvals and certificates</h2><div class="row">${c.classes.map((x) => `<span class="chip ok">✓ ${esc(x)}</span>`).join('')}</div>` : ''}</div>
 <div class="panel" id="reviews"><h2>Reviews</h2><p class="muted">Loading…</p></div>
@@ -755,6 +819,7 @@ function editorHTML(d) {
 <label class="f">Type<select name="type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${(d.type || 'company') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <label class="f">City<input name="city" maxlength="80" value="${esc(d.city)}"></label>
 <div class="f full">Services offered${chips('cat', CATS, d.categories || [])}</div>
+<div class="f full" id="specbox" data-sel="${esc(JSON.stringify(d.specialities || []))}"></div>
 <label class="f full">Detailed description<textarea name="description" maxlength="3000">${esc(d.description)}</textarea></label>
 <label class="f full">Main services <span class="muted small">(one per line)</span><textarea name="services" maxlength="2000">${esc((d.services || []).join('\n'))}</textarea></label>
 <div class="f full">Ports served${chips('port', PORTS, d.ports || [])}<input name="otherPorts" placeholder="Other ports, separated by commas" value="${esc(others(d.ports, PORTS))}" style="margin-top:8px"></div>
@@ -775,7 +840,7 @@ function readEditor(b) {
   const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
   const num = (s) => (s === '' || isNaN(+s) ? null : +s);
   const name = v('name');
-  return { name, nameLower: name.toLowerCase(), type: v('type') || 'company', city: v('city'), categories: all('cat'), description: v('description'),
+  return { name, nameLower: name.toLowerCase(), type: v('type') || 'company', city: v('city'), categories: all('cat'), specialities: all('spec').filter((x) => all('cat').includes(SUB_PARENT[x])), description: v('description'),
     services: v('services').split('\n').map((x) => x.trim()).filter(Boolean), ports: [...all('port'), ...list(v('otherPorts'))], classes: [...all('cls'), ...list(v('otherClasses'))],
     phone: v('phone'), whatsapp: v('whatsapp'), email: v('email'), website: v('website'), hours: v('hours'), founded: v('founded'), address: v('address'), country: v('country'),
     lat: num(v('lat')), lng: num(v('lng')), allDay: f('allDay').checked, verified: f('verified').checked };
@@ -806,7 +871,7 @@ async function editCompany(c) {
   const b = modal(`<div class="hd"><h2>${c ? `Details &amp; edit: ${short(c.id)}` : 'Add company'}</h2><button class="x" data-close aria-label="Close">✕</button></div>
 <div class="bd">${editorHTML(c || { verified: true })}</div>
 <div class="fd">${c ? `<button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button>` : ''}<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="save">${c ? 'Save changes' : 'Add company'}</button></div>`);
-  mountUploads(b, state);
+  mountUploads(b, state); mountSpecs(b);
   $('#save', b).addEventListener('click', async (e) => {
     const d = readEditor(b); if (!d.name) return err(b, 'Type the business name.');
     e.target.disabled = true;
@@ -868,7 +933,7 @@ async function reviewForm(d) {
 <div class="bd">${isUpdate ? `<div class="alert" style="margin:0 0 12px;background:#FFF6E6;color:#7A4A06">${target ? `This changes the live page of <b>${esc(target.name)}</b>. Its reviews and rating stay.` : 'The page this update is for was not found. Publishing creates a new page.'}</div>` : ''}${contact ? `<div class="alert ok" style="margin:0 0 12px">Sent by <b>${esc(contact)}</b>${published ? ' · already published' : ''}</div>` : ''}${s.mapsLink && s.lat == null ? `<p class="small muted">Map link given: <a href="${esc(webUrl(s.mapsLink))}" target="_blank" rel="noopener">open it</a> and copy the numbers into Latitude and Longitude.</p>` : ''}${editorHTML({ ...s, verified: target ? !!target.verified : false })}
 ${prods.length ? `<div class="f" style="margin-top:14px">Products (${prods.length})<div class="plist">${prods.map((p) => `<div class="pli">${safeImg(p.image) ? `<img src="${esc(p.image)}" alt="">` : '<span></span>'}<span><b>${esc(p.name)}</b>${p.partNo ? ` · <span class="muted">${esc(p.partNo)}</span>` : ''}<br><small class="muted">${esc(p.description || '')}</small></span></div>`).join('')}</div><span class="muted small">After publishing you can edit products with Manage products on the company page.</span></div>` : ''}</div>
 <div class="fd"><button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button><span class="sp"></span><button class="btn" data-close>Cancel</button>${published ? `<a class="btn pri" href="#/c/${esc(s.companyId)}">Open live page</a>` : `<button class="btn pri" id="pub">${label}</button>`}</div>`);
-  mountUploads(b, state);
+  mountUploads(b, state); mountSpecs(b);
   $('#pub', b)?.addEventListener('click', async (e) => {
     const data = readEditor(b); if (!data.name) return err(b, 'Type the business name.');
     e.target.disabled = true; e.target.textContent = isUpdate ? 'Applying…' : 'Publishing…';
@@ -1032,6 +1097,7 @@ const CHECKS = [
   ['email', 'Email', (c) => !!c.email],
   ['hours', 'Working hours', (c) => !!c.hours || !!c.allDay],
   ['ports', 'Ports', (c) => (c.ports || []).length > 0],
+  ['specs', 'Specialities', (c) => !(c.categories || []).some((x) => SUBS[x]?.length) || (c.specialities || []).length > 0],
   ['products', 'Products', (c) => c.type === 'company' || (c.productCount || 0) > 0],
 ];
 function gaps(c) { return CHECKS.filter(([, , ok]) => !ok(c)).map(([k, label]) => ({ k, label })); }
@@ -1082,6 +1148,136 @@ function noticeNewForms(docs) {
   const n = docs.filter((d) => d.data().status !== 'published').length;
   document.title = (n ? `(${n}) ` : '') + 'Marsa · marine services directory';
 }
+
+// ---------- services → specialities ----------
+const SUBS = {
+  'Ship repair & drydock': [['Drydocking', 'Docking, undocking, hull work in dock'], ['Hull & steel work', 'Plate renewal, structural repair'], ['Welding', 'Class-approved welders'], ['Afloat repairs', 'Repairs alongside or at anchor'], ['Tank cleaning', 'Cargo, fuel and ballast tanks']],
+  'Spare parts': [['Engine parts', 'Pistons, liners, injectors, bearings'], ['Deck machinery parts', 'Winches, windlasses, cranes'], ['Valves & fittings', 'Valves, flanges, pipes'], ['Filters', 'Fuel, oil and air filters'], ['Bearings & seals', 'Shaft seals, bearings, gaskets']],
+  'Engines & propulsion': [['Main engines', 'MAN B&W, Wärtsilä, Sulzer overhauls'], ['Auxiliary engines', 'Gensets, Caterpillar, Yanmar'], ['Turbochargers', 'ABB, MAN, Napier, Mitsubishi'], ['Propellers & shafts', 'Polishing, repair, alignment'], ['Gearboxes', 'Reverse and reduction gears'], ['Pumps & compressors', 'Overhaul and spare parts']],
+  'Electronics & navigation': [['Radar', 'Installation and repair'], ['GMDSS & radio', 'Radio surveys, VHF, MF/HF'], ['ECDIS & charts', 'ECDIS service, chart updates'], ['Autopilot & gyro', 'Gyro compass, autopilot'], ['Electrical & automation', 'Switchboards, PLC, motors']],
+  'Ship chandlery': [['Provisions', 'Fresh and dry food'], ['Bonded stores', 'Duty-free stores'], ['Deck & cabin stores', 'Consumables and tools'], ['Ropes & mooring', 'Ropes, wires, fenders']],
+  'Safety & firefighting': [['Life-saving equipment', 'Lifejackets, lifebuoys, EPIRB'], ['Fire systems service', 'CO2, extinguishers, detection'], ['Liferaft servicing', 'Annual liferaft service'], ['Gas detection', 'Portable and fixed detectors']],
+  'Surveying & inspection': [['Class surveys', 'Annual and special surveys'], ['Condition surveys', 'Pre-purchase, on/off hire'], ['Draft surveys', 'Cargo quantity by draft'], ['NDT & thickness', 'UT gauging, NDT']],
+  'Bunkering & fuel': [['Fuel oil', 'VLSFO, MGO, HFO'], ['Lubricants', 'Engine and system oils'], ['Fresh water', 'Water supply by barge or truck'], ['Fuel testing', 'Sampling and lab analysis']],
+  'Diving & underwater': [['Hull inspection', 'Underwater survey with video'], ['Hull cleaning', 'Cleaning and grooming'], ['Propeller polishing', 'In-water polishing'], ['Underwater welding', 'Repairs without docking']],
+  'Shipping agency & logistics': [['Port agency', 'Port calls and husbandry'], ['Customs clearance', 'Imports, spares in transit'], ['Crew change', 'Visas, transport, hotels'], ['Freight forwarding', 'Sea, air and land freight']],
+  'Paints & coatings': [['Antifouling', 'Hull antifouling systems'], ['Blasting & painting', 'Surface preparation and painting'], ['Coating inspection', 'Inspection and reports']],
+  'Crewing & manning': [['Crew supply', 'Officers and ratings'], ['Training & certificates', 'STCW courses'], ['Medical checks', 'Seafarer medicals']],
+  'Yacht & boat services': [['Boat building', 'New builds in GRP, steel, aluminium'], ['Fibreglass repair', 'GRP hull and deck repair'], ['Marina services', 'Berths, haul-out, storage'], ['Outboard engines', 'Sales and service']],
+  'Other': [],
+};
+const SUB_PARENT = Object.fromEntries(Object.entries(SUBS).flatMap(([c, list]) => list.map(([s]) => [s, c])));
+const CAT_META = {
+  'Ship repair & drydock': ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z', '#0B4F8A', '#E8F1FA', 'Drydocking, hull and steel work, welding and repairs afloat.'],
+  'Spare parts': ['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', '#B45309', '#FFF6E6', 'Engine, deck and machinery spare parts from local stock.'],
+  'Engines & propulsion': ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', '#C2253B', '#FDEFF1', 'Main and auxiliary engines, turbochargers, propellers and shafts.'],
+  'Electronics & navigation': ['M12 12l7-7M19.8 8A9 9 0 1 1 16 4.2M15.5 9.5A5 5 0 1 0 17 13M12 12h.01', '#7C3AED', '#F3EDFE', 'Radar, radio, ECDIS, autopilot and electrical systems.'],
+  'Ship chandlery': ['M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h8.2a2 2 0 0 0 2-1.6L21 8H6M9 21h.01M18 21h.01', '#15803D', '#E8F6EC', 'Provisions, bonded stores, deck and cabin stores, ropes.'],
+  'Safety & firefighting': ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', '#C2410C', '#FFF1E8', 'Life-saving equipment, fire systems and liferaft servicing.'],
+  'Surveying & inspection': ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3', '#0E7490', '#E6F6F9', 'Class, condition and draft surveys, thickness measurement.'],
+  'Bunkering & fuel': ['M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z', '#334155', '#EEF2F6', 'Fuel oil, lubricants, fresh water and fuel testing.'],
+  'Diving & underwater': ['M3 12h4l2-4 4 8 2-4h6', '#00739E', '#E5F4FA', 'Hull inspection and cleaning, propeller polishing, underwater repair.'],
+  'Shipping agency & logistics': ['M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', '#4338CA', '#EEF0FD', 'Port agency, customs clearance, crew change and freight.'],
+  'Paints & coatings': ['M4 4h14v5H4zM18 6h2v6h-8v3M10 15h4v6h-4z', '#BE185D', '#FCEDF4', 'Antifouling, blasting and painting, coating inspection.'],
+  'Crewing & manning': ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.7', '#0F766E', '#E6F5F3', 'Crew supply, training, certificates and medical checks.'],
+  'Yacht & boat services': ['M3 17l2 4h14l2-4zM12 3v12M12 4l7 9H12', '#1D4ED8', '#EAF0FE', 'Boat building, fibreglass repair, marinas and outboard engines.'],
+  'Other': ['M5 12h.01M12 12h.01M19 12h.01', '#5B6B7C', '#F1F4F7', 'Other marine services and suppliers.'],
+};
+const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const catBySlug = (s) => CATS.find((c) => slug(c) === s);
+const subBySlug = (c, s) => (SUBS[c] || []).find(([n]) => slug(n) === s);
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const inCat = (c, cat) => (c.categories || []).includes(cat);
+const hasSub = (c, sub) => (c.specialities || []).includes(sub);
+const scope = () => (S.port ? S.companies.filter((c) => inPort(c, S.port)) : S.companies);
+const catIcon = (cat, size = 22, color) => I(CAT_META[cat][0], size, 1.9).replace('currentColor', color || 'currentColor');
+const crumb = (parts) => `<nav class="crumb" aria-label="Breadcrumb">${parts.map(([t, h], i) => (i < parts.length - 1 ? `<a href="${h}">${esc(t)}</a><span class="sep" aria-hidden="true">›</span>` : `<span class="cur" aria-current="page">${esc(t)}</span>`)).join('')}</nav>`;
+const portSelect = () => `<select class="sel" id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>`;
+const rank = (a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount ? b.ratingSum / b.ratingCount : 0) - (a.ratingCount ? a.ratingSum / a.ratingCount : 0) || String(a.name).localeCompare(String(b.name));
+
+function viewServices(v) {
+  const list = scope();
+  v.innerHTML = `<div class="page">${crumb([['Services']])}
+<div class="ph"><div><h1>Services</h1><p>Choose what you need. Each service opens its own list of specialities.</p></div><div class="row">${portSelect()}</div></div>
+<div class="sgrid">${CATS.map((cat) => { const [, col, bg] = CAT_META[cat], n = list.filter((c) => inCat(c, cat)).length, k = SUBS[cat].length;
+    return `<a class="st" href="#/s/${slug(cat)}"><span class="go">${I('M9 6l6 6-6 6', 18)}</span><span class="ic" style="background:${bg};color:${col}">${catIcon(cat)}</span><b>${esc(cat)}</b><small>${plural(n, 'company', 'companies')}${k ? ' · ' + plural(k, 'speciality', 'specialities') : ''}</small></a>`; }).join('')}</div></div>`;
+  $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewServices(v); });
+}
+function viewService(v, catSlug) {
+  const cat = catBySlug(catSlug);
+  if (!cat) { v.innerHTML = `<div class="page"><div class="empty"><h3>Service not found</h3><a class="btn" href="#/services">All services</a></div></div>`; return; }
+  const [, col, bg, desc] = CAT_META[cat], list = scope().filter((c) => inCat(c, cat));
+  const top = [...list].sort(rank).slice(0, 3), subs = SUBS[cat];
+  v.innerHTML = `<div class="page">${crumb([['Services', '#/services'], [cat]])}
+<div class="hero2" style="background:linear-gradient(120deg,${col}EE,${col} 55%,${col}B3)"><span class="ic">${catIcon(cat, 32, '#fff')}</span><div><h1>${esc(cat)}</h1><p>${esc(desc)}</p></div>
+<div class="stats"><div><b>${list.length}</b><span>${list.length === 1 ? 'company' : 'companies'}</span></div><div><b>${list.filter((c) => c.verified).length}</b><span>verified</span></div><div><b>${list.filter((c) => c.allDay).length}</b><span>open 24/7</span></div></div></div>
+<div class="ph2" style="margin-top:18px"><h2 style="font-size:17px;margin:0">${subs.length ? 'Choose a speciality' : 'Companies'}</h2><span class="row">${portSelect()}<a class="btn sm" href="#/s/${slug(cat)}/all">See all ${plural(list.length, 'company', 'companies')}</a></span></div>
+${subs.length ? `<div class="subgrid">${subs.map(([s, hint]) => { const n = list.filter((c) => hasSub(c, s)).length;
+    return n ? `<a class="sub" href="#/s/${slug(cat)}/${slug(s)}"><span class="n" style="background:${bg};color:${col}">${n}</span><span><b>${esc(s)}</b><small>${esc(hint)}</small></span><span class="chev">${I('M9 6l6 6-6 6', 18)}</span></a>`
+      : `<a class="sub off" href="${FORM_URL}" target="_blank" rel="noopener"><span class="n">0</span><span><b>${esc(s)}</b><small>No companies yet · Be the first to list</small></span><span class="chev">${I('M9 6l6 6-6 6', 18)}</span></a>`; }).join('')}</div>` : ''}
+${top.length ? `<div class="ph2" style="margin-top:22px"><h2 style="font-size:17px;margin:0">Top rated in ${esc(cat)}</h2></div><div class="cgrid">${top.map((c) => companyCard(c, cat)).join('')}</div>` : `<div class="empty" style="margin-top:16px"><h3>No companies in ${esc(cat)} yet</h3><p class="muted">Know one? Send them the business form.</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`}</div>`;
+  $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewService(v, catSlug); });
+  mountCards(v);
+}
+function viewSpeciality(v, catSlug, subSlug) {
+  const cat = catBySlug(catSlug); const sub = cat && subSlug !== 'all' ? subBySlug(cat, subSlug) : null;
+  if (!cat || (subSlug !== 'all' && !sub)) { v.innerHTML = `<div class="page"><div class="empty"><h3>Not found</h3><a class="btn" href="#/services">All services</a></div></div>`; return; }
+  const [, col] = CAT_META[cat];
+  let list = scope().filter((c) => inCat(c, cat) && (!sub || hasSub(c, sub[0])));
+  if (S.sf247) list = list.filter((c) => c.allDay);
+  if (S.sfver) list = list.filter((c) => c.verified);
+  list.sort(rank);
+  const title = sub ? sub[0] : `All ${cat}`;
+  const siblings = SUBS[cat].map(([s]) => [s, scope().filter((c) => inCat(c, cat) && hasSub(c, s)).length]).filter(([, n]) => n);
+  v.innerHTML = `<div class="page">${crumb([['Services', '#/services'], [cat, `#/s/${slug(cat)}`], [title]])}
+<div class="ph"><div><h1>${esc(title)}</h1><p>${plural(list.length, 'company', 'companies')}${sub ? ` · ${esc(sub[1])}` : ''}${S.port ? ` · ${esc(S.port)}` : ''}</p></div>
+<div class="row">${portSelect()}<button class="tog ${S.sf247 ? 'on' : ''}" id="f247" aria-pressed="${!!S.sf247}">● Open 24/7</button><button class="tog ${S.sfver ? 'on' : ''}" id="fver" aria-pressed="${!!S.sfver}">✓ Verified</button>
+<div class="seg">${[['cards', 'Cards'], ['map', 'Map']].map(([k, t]) => `<button class="${(S.sview || 'cards') === k ? 'on' : ''}" data-sv="${k}">${t}</button>`).join('')}</div></div></div>
+${siblings.length ? `<div class="filters" style="justify-content:flex-start"><a class="fchip ${sub ? '' : 'on'}" href="#/s/${slug(cat)}/all">All</a>${siblings.map(([s, n]) => `<a class="fchip ${sub && sub[0] === s ? 'on' : ''}" href="#/s/${slug(cat)}/${slug(s)}">${esc(s)} (${n})</a>`).join('')}</div>` : ''}
+${!list.length ? `<div class="empty"><h3>No companies match</h3><p class="muted">${S.sf247 || S.sfver || S.port ? 'Try removing a filter or choosing All ports.' : 'Be the first to list in this speciality.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>`
+    : (S.sview || 'cards') === 'map' ? '<div class="mapbox" id="map"></div>' : `<div class="cgrid">${list.map((c) => companyCard(c, sub ? sub[0] : cat)).join('')}</div>`}</div>`;
+  $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewSpeciality(v, catSlug, subSlug); });
+  $('#f247').addEventListener('click', () => { S.sf247 = !S.sf247; viewSpeciality(v, catSlug, subSlug); });
+  $('#fver').addEventListener('click', () => { S.sfver = !S.sfver; viewSpeciality(v, catSlug, subSlug); });
+  v.querySelectorAll('[data-sv]').forEach((b) => b.addEventListener('click', () => { S.sview = b.dataset.sv; viewSpeciality(v, catSlug, subSlug); }));
+  mountCards(v);
+  if ($('#map')) drawMap($('#map'), list);
+}
+
+// speciality picker inside the admin editor: groups appear for each ticked service
+function mountSpecs(b) {
+  const box = $('#specbox', b); if (!box) return;
+  let chosen = []; try { chosen = JSON.parse(box.dataset.sel || '[]'); } catch {}
+  const draw = () => {
+    chosen = [...b.querySelectorAll('[name="spec"]:checked')].map((x) => x.value).concat(chosen.filter((s) => !b.querySelector(`[name="spec"][value="${CSS.escape(s)}"]`)));
+    const cats = [...b.querySelectorAll('[name="cat"]:checked')].map((x) => x.value).filter((c) => SUBS[c]?.length);
+    box.innerHTML = cats.length ? `Specialities <span class="muted small">(under each service)</span>${cats.map((c) => `<div class="specg"><span class="muted small" style="font-weight:700">${esc(c)}</span>${chips('spec', SUBS[c].map(([s]) => s), chosen)}</div>`).join('')}` : '';
+  };
+  b.querySelectorAll('[name="cat"]').forEach((x) => x.addEventListener('change', draw));
+  draw();
+}
+
+// ---------- search suggestions ----------
+let sugIdx = -1, sugItems = [];
+function suggest(q) {
+  const box = $('#sug'); q = q.trim().toLowerCase();
+  if (q.length < 2) { box.hidden = true; sugItems = []; return; }
+  const mark = (t) => esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), (m) => `<mark>${m}</mark>`);
+  const subs = Object.entries(SUBS).flatMap(([c, l]) => l.map(([s, h]) => ({ c, s, h }))).filter((x) => (x.s + ' ' + x.h).toLowerCase().includes(q)).slice(0, 4)
+    .map((x) => ({ href: `#/s/${slug(x.c)}/${slug(x.s)}`, ic: x.c, title: mark(x.s), sub: `in ${esc(x.c)}`, k: plural(S.companies.filter((c) => hasSub(c, x.s)).length, 'company', 'companies') }));
+  const cats = CATS.filter((c) => c.toLowerCase().includes(q)).slice(0, 2).map((c) => ({ href: `#/s/${slug(c)}`, ic: c, title: mark(c), sub: 'Service', k: plural(S.companies.filter((x) => inCat(x, c)).length, 'company', 'companies') }));
+  const prods = S.companies.flatMap((c) => (c.productIndex || []).filter((p) => p.includes(q)).slice(0, 1).map((p) => ({ href: `#/c/${c.id}`, prod: true, title: mark(p), sub: `${esc(c.name)}${c.city ? ' · ' + esc(c.city) : ''}`, k: 'Product' }))).slice(0, 3);
+  const comps = S.companies.filter((c) => [c.name, c.description, c.city].join(' ').toLowerCase().includes(q)).sort(rank).slice(0, 4)
+    .map((c) => ({ href: `#/c/${c.id}`, co: c, title: mark(c.name), sub: `${esc(TYPES[c.type] || '')}${c.city ? ' · ' + esc(c.city) : ''}`, k: c.verified ? '✓ Verified' : '' }));
+  const groups = [['SPECIALITIES', subs], ['SERVICES', cats], ['PRODUCTS', prods], ['COMPANIES', comps]].filter(([, l]) => l.length);
+  sugItems = groups.flatMap(([, l]) => l); sugIdx = -1;
+  let i = 0;
+  box.innerHTML = (groups.length ? groups.map(([h, l]) => `<h6>${h}</h6>${l.map((x) => { const n = i++; const ic = x.co ? logo(x.co) : x.prod ? `<span class="ic" style="background:#EEF3F8;color:#5B6B7C">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 18)}</span>` : `<span class="ic" style="background:${CAT_META[x.ic][2]};color:${CAT_META[x.ic][1]}">${catIcon(x.ic, 18)}</span>`;
+    return `<a class="o" href="${x.href}" data-i="${n}" role="option">${ic}<span><b>${x.title}</b><small>${x.sub}</small></span>${x.k ? `<span class="k">${esc(x.k)}</span>` : ''}</a>`; }).join('')}`).join('') : '<p class="muted small" style="padding:10px">No matches yet.</p>')
+    + `<div class="hint">Press Enter to see all results for “${esc(q)}”</div>`;
+  box.hidden = false;
+}
+function paintSug() { $('#sug').querySelectorAll('.o').forEach((o) => o.classList.toggle('on', +o.dataset.i === sugIdx)); }
 
 // ---------- reports ----------
 function viewReports(v) {

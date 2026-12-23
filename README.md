@@ -1,3 +1,7 @@
-# Marsa business form
+# Marsa
 
-The web form companies fill in to be listed on Marsa. Submissions go to Firebase and appear in the Marsa app under Admin > Forms.
+Marine services directory for Egypt.
+
+- `index.html` business form, `app/` the directory, `privacy/` privacy policy, rules and help
+- `mobile/` wraps the directory as an iPhone and Android app (`npm ci && npm run build`)
+- `tests/` automatic tests on an iPhone, an Android phone and a laptop, against a local test database

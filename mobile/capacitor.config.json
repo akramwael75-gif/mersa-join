@@ -1,0 +1,11 @@
+{
+  "appId": "com.akramwael.mersa",
+  "appName": "Marsa",
+  "webDir": "www",
+  "backgroundColor": "#F3F6F9",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0A3A73", "showSpinner": false },
+    "StatusBar": { "style": "LIGHT", "overlaysWebView": true }
+  }
+}

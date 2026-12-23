@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test';
+import { seed, person, get, put, list, userExists } from './db.mjs';
+
+let errors, outside;
+test.beforeEach(async ({ page }) => {
+  await seed(); errors = []; outside = new Set();
+  page.on('pageerror', (e) => errors.push(e.message));
+  // Nothing may leave the test computer. Photos and map pictures are the only things the app fetches from outside.
+  await page.route((u) => !['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http'), (r) => { outside.add(new URL(r.request().url()).hostname); return r.abort(); });
+});
+test.afterEach(() => {
+  expect(errors, 'errors on the page').toEqual([]);
+  expect([...outside].filter((h) => !/(^|\.)(images\.unsplash\.com|tile\.openstreetmap\.org)$/.test(h)), 'unexpected outside services').toEqual([]);
+});
+const open = async (page, hash = '') => { await page.goto('/index.html' + (hash ? '#/' + hash : '')); };
+async function signIn(page, email) {
+  await open(page, 'login'); const f = page.locator('#af');
+  await f.locator('[name=email]').fill(email); await f.locator('[name=pw]').fill('test-only-123'); await f.locator('.btn.pri').click();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
+}
+const go = (page, hash) => page.evaluate((h) => { location.hash = '#/' + h; }, hash);
+
+test('every screen opens and nothing sticks out sideways', async ({ page }) => {
+  for (const h of ['', 'services', 's/powering', 's/marina', 's/marine-toys', 'companies', 'map', 'c/engines']) {
+    await open(page, h); await expect(page.locator('#view')).not.toBeEmpty(); await page.waitForTimeout(400);
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(extra, `screen "${h || 'home'}" is wider than the phone`).toBeLessThanOrEqual(1);
+  }
+});
+test('visitor finds a company by searching and sees how to contact it', async ({ page }) => {
+  await open(page, 'companies'); await expect(page.locator('#view')).toContainText('Test Marina');
+  await expect(page.locator('#view')).toContainText('Test Engines Co'); await expect(page.locator('#view')).not.toContainText('Not Approved Yet');
+  await page.locator('#view').getByText('Test Engines Co').first().click();
+  await expect(page.locator('#view h1')).toContainText('Test Engines Co');
+  await expect(page.locator('a[href^="tel:"]:visible').first()).toBeVisible();
+  await expect(page.locator('a[href*="wa.me"]:visible').first()).toBeVisible();
+});
+test('privacy policy opens inside the app and leads back', async ({ page }) => {
+  await open(page); await page.locator('a[href^="privacy.html"]:visible').first().click();
+  await expect(page.locator('h1')).toContainText('Privacy'); await expect(page.locator('#delete')).toBeVisible(); await expect(page.locator('#rules')).toBeVisible();
+  await page.locator('#back').click(); await expect(page.locator('#view')).not.toBeEmpty();
+});
+test('visitor must sign in before reviewing', async ({ page }) => {
+  await open(page, 'c/engines'); await expect(page.locator('#reviews')).toContainText('Quick and careful work.');
+  await expect(page.locator('#reviews')).toContainText('Sign in'); await expect(page.locator('#rsave')).toHaveCount(0);
+});
+test('new account needs the rules ticked, then its email confirmed', async ({ page }) => {
+  await open(page, 'login'); await page.locator('#sw').click(); const f = page.locator('#af');
+  const fill = async () => { await f.locator('[name=name]').fill('Nour Test'); await f.locator('[name=email]').fill('nour@example.com'); await f.locator('[name=pw]').fill('test-only-123'); };
+  await fill(); await f.locator('.btn.pri').click(); await expect(page.locator('#modal')).toContainText('Tick the box');
+  await fill(); await f.locator('[name=terms]').check(); await f.locator('.btn.pri').click();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
+  await go(page, 'c/engines'); await expect(page.locator('#reviews')).toContainText(/confirm/i); await expect(page.locator('#rsave')).toHaveCount(0);
+});
+test('review: bad words and links refused, honest one saved and counted, then deleted', async ({ page }) => {
+  const id = await person('sara@example.com', 'Sara Test'); await signIn(page, 'sara@example.com'); await go(page, 'c/engines');
+  await page.locator('[data-s="4"]').click(); await page.locator('#rc').fill('this is shit'); await page.locator('#rsave').click();
+  await expect(page.locator('#rmsg')).toContainText('offensive');
+  await page.locator('#rc').fill('see https://spam.example'); await page.locator('#rsave').click(); await expect(page.locator('#rmsg')).toContainText('Links');
+  await page.locator('#rc').fill('Good service at the dock.'); await page.locator('#rsave').click();
+  await expect(page.locator('#reviews .review')).toHaveCount(2);
+  expect(await get('companies/engines')).toMatchObject({ ratingSum: 9, ratingCount: 2 });
+  await page.locator('#rdel').click(); await expect(page.locator('#reviews .review')).toHaveCount(1);
+  expect(await get('companies/engines')).toMatchObject({ ratingSum: 5, ratingCount: 1 }); expect(await get(`companies/engines/reviews/${id}`)).toBeNull();
+});
+test('report a review; the admin reads it and removes it', async ({ page }) => {
+  await person('sara@example.com', 'Sara Test'); await person('admin@example.com', 'Admin Test', { admin: true });
+  await signIn(page, 'sara@example.com'); await go(page, 'c/engines'); await page.locator('[data-rrep="someone"]').click();
+  await page.locator('#rr').fill('Not a real customer'); await page.locator('#rs').click(); await expect(page.locator('.toast')).toContainText('Report sent');
+  expect(await list('reports')).toMatchObject([{ companyId: 'engines', reviewUserId: 'someone', reason: 'Not a real customer' }]);
+  await go(page, 'account'); await page.locator('#out').click(); await expect.poll(() => page.evaluate(() => window.__auth.currentUser)).toBeNull();
+  await signIn(page, 'admin@example.com'); await go(page, 'reports');
+  await expect(page.locator('#view')).toContainText('Not a real customer'); await expect(page.locator('#view')).toContainText('Quick and careful work.');
+  await page.locator('[data-kill]').click(); await page.locator('#askyes').click(); await expect(page.locator('#view')).toContainText('No reports');
+  expect(await get('companies/engines/reviews/someone')).toBeNull(); expect(await get('companies/engines')).toMatchObject({ ratingSum: 0, ratingCount: 0 });
+});
+test('block a reviewer, still hidden after reopening, then unblock', async ({ page }) => {
+  await person('sara@example.com', 'Sara Test'); await signIn(page, 'sara@example.com'); await go(page, 'c/engines');
+  await page.locator('[data-rblk="someone"]').click(); await page.locator('#askyes').click(); await expect(page.locator('#reviews')).not.toContainText('Quick and careful');
+  await page.reload(); await expect(page.locator('#rsave')).toBeVisible(); await expect(page.locator('#reviews')).not.toContainText('Quick and careful');
+  await go(page, 'account'); await page.locator('#unblock').click(); await expect(page.locator('#unblock')).toHaveCount(0);
+  await go(page, 'c/engines'); await expect(page.locator('#reviews')).toContainText('Quick and careful');
+});
+test('delete my account: wrong password refused, right one removes everything', async ({ page }) => {
+  const id = await person('sara@example.com', 'Sara Test');
+  await put(`companies/engines/reviews/${id}`, { userId: id, userName: 'Sara Test', rating: 3, comment: 'ok', createdAt: new Date() });
+  const e = await get('companies/engines'); const { put: p } = await import('./db.mjs');
+  await p('companies/engines?updateMask.fieldPaths=ratingSum&updateMask.fieldPaths=ratingCount', { ratingSum: e.ratingSum + 3, ratingCount: 2 }); await put(`users/${id}`, { blocked: ['x'] });
+  await signIn(page, 'sara@example.com'); await page.locator('#delacc').click();
+  await page.locator('#delpw').fill('wrong-password'); await page.locator('#askyes').click(); await expect(page.locator('#askm')).not.toBeEmpty(); expect(await userExists('sara@example.com')).toBe(true);
+  await page.locator('#delpw').fill('test-only-123'); await page.locator('#askyes').click(); await expect(page.locator('.toast')).toContainText('deleted');
+  expect(await userExists('sara@example.com')).toBe(false); expect(await get(`users/${id}`)).toBeNull(); expect(await get(`companies/engines/reviews/${id}`)).toBeNull();
+  expect(await get('companies/engines')).toMatchObject({ ratingSum: 5, ratingCount: 1, name: 'Test Engines Co' });
+});
+test('the admin account cannot be deleted by mistake', async ({ page }) => {
+  await person('admin@example.com', 'Admin Test', { admin: true }); await signIn(page, 'admin@example.com');
+  await expect(page.locator('#view')).toContainText('Administrator'); await expect(page.locator('#delacc')).toHaveCount(0);
+});
+test('business form: missing details are pointed out, then it arrives for the admin', async ({ page }) => {
+  await page.goto('/form.html'); await page.locator('#send').click(); expect(await list('submissions')).toEqual([]);
+  await page.locator('[name=name]').fill('Form Test Co'); await page.locator('[name=cat]').first().check({ force: true });
+  await page.locator('textarea[name=description]').first().fill('We test forms.'); await page.locator('[name=phone]').fill('01000000000');
+  await page.locator('[name=city]').fill('Suez'); await page.locator('[name=contactName]').fill('Test Person'); await page.locator('[name=consent]').check({ force: true });
+  await page.locator('#send').click(); await expect(page.locator('#done')).toBeVisible();
+  expect(await list('submissions')).toMatchObject([{ name: 'Form Test Co', status: 'new', city: 'Suez' }]);
+});

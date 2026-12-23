@@ -245,6 +245,8 @@ div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:3
 /* services drill-down */
 .crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:10px;color:var(--mute);flex-wrap:wrap}
 .crumb a{color:var(--p2);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb .cur{color:var(--ink)}.crumb .sep{color:#9FB3C8}
+.ract{display:flex;gap:4px;margin:6px 0 0 38px}.ract button,.lnk{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5B6B7C;cursor:pointer;padding:8px;border-radius:10px}.ract button:hover,.lnk:hover{background:#EEF3F8;color:#0B4F8A}
+.acs{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.acs p{margin:2px 0 10px;color:var(--mute);font-size:14.5px}
 /* the topics sit in the side of a ship: brass portholes with real photos behind the glass */
 .pho{position:relative;display:block;flex:none;filter:drop-shadow(0 6px 9px rgba(0,8,22,.45))}.pho img{position:absolute;display:block}
 .pho img:first-child{left:17.5%;top:17.5%;width:65%;height:65%;border-radius:50%;object-fit:cover;background:#123F6E;transition:filter .3s}
@@ -512,8 +514,8 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, doc, query, where, orderBy, onSnapshot, getDoc, getDocs, writeBatch, addDoc, runTransaction, increment, serverTimestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail, sendEmailVerification, EmailAuthProvider, reauthenticateWithCredential, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, doc, query, where, orderBy, onSnapshot, getDoc, getDocs, writeBatch, addDoc, runTransaction, increment, serverTimestamp, deleteDoc, setDoc, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const fb = initializeApp({
   apiKey: 'AIzaSyC04Ug5gdyrL2a37v7BYoZZKvaJB3Rzcxk', authDomain: 'mersa-cda22.firebaseapp.com', projectId: 'mersa-cda22',
@@ -531,7 +533,7 @@ const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', suppli
 const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E', '#334155', '#0E7490'];
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
-const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards' };
+const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards', blocked: new Set() };
 let cleanups = [];
 let map = null;
 let subsUnsub = null;
@@ -619,8 +621,9 @@ onAuthStateChanged(auth, async (u) => {
   const nu = u && !u.isAnonymous ? u : null;
   if (authSeen && (nu?.uid || '') === (S.user?.uid || '')) return; // e.g. the anonymous session used to count contacts
   authSeen = true;
-  S.user = nu; S.admin = false; S.cstats = {};
+  S.user = nu; S.admin = false; S.cstats = {}; S.blocked = new Set();
   if (S.user) { try { S.admin = (await getDoc(doc(db, 'admins', S.user.uid))).exists(); } catch {} }
+  if (S.user) { try { S.blocked = new Set((await getDoc(doc(db, 'users', S.user.uid))).data()?.blocked || []); } catch {} }
   S.realAdmin = S.admin;
   try { if (S.realAdmin) localStorage.setItem('marsa:admin', '1'); else localStorage.removeItem('marsa:admin'); } catch {}
   if (S.realAdmin && !previewOn() && !/[?&]intro/.test(location.search)) document.getElementById('intro')?.remove();
@@ -641,7 +644,7 @@ function drawChrome() {
   const a = (key, href, ic, label, extra = '', also = []) => `<a href="${href}" class="${r === key || also.includes(r) ? 'on' : ''}">${I(IC[ic], 19)}${label}${extra}</a>`;
   $('#nav1').innerHTML = a('home', '#/', 'dash', 'Dashboard') + a('services', '#/services', 'grid', 'Sectors', '', ['s']) + a('companies', '#/companies', 'list', 'Companies') + a('map', '#/map', 'map', 'Map')
     + (S.admin ? a('forms', '#/forms', 'form', 'Forms', newForms() ? `<span class="badge">${newForms()}</span>` : '') + a('health', '#/health', 'help', 'Missing info', needWork() ? `<span class="badge" style="background:#E07A1F">${needWork()}</span>` : '') + a('reports', '#/reports', 'flag', 'Reports') : '');
-  $('#nav2').innerHTML = `<a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">${I(IC.help, 19)}Help &amp; privacy</a>`
+  $('#nav2').innerHTML = `<a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="../privacy/">${I(IC.help, 19)}Help &amp; privacy</a>`
     + (S.admin ? `<button id="pv">${I('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 19)}View as visitor</button>` : '')
     + (S.user ? `<button id="so">${I(IC.out, 19)}Sign out</button>` : `<a href="#/login" class="${r === 'login' ? 'on' : ''}">${I(IC.inn, 19)}Sign in</a>`);
   const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
@@ -734,7 +737,7 @@ ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or nig
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : ''}
 ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></button>`).join('')}</div>`)}
 <div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a><a href="https://unsplash.com" target="_blank" rel="noopener">More photos: Unsplash</a></footer></div>`;
+<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="../privacy/">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a><a href="https://unsplash.com" target="_blank" rel="noopener">More photos: Unsplash</a></footer></div>`;
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });
@@ -950,7 +953,7 @@ ${c.address ? `<p style="margin:12px 0 0"><span class="muted small">Address</spa
 ${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>' : ''}
 ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div>' : ''}
 <div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + '<div><b>Verified by Marsa</b><br><span class="muted">The Marsa team checked this business and its contact details.</span></div>' : '<div><b>Not verified yet</b><br><span class="muted">The details come from the business itself.</span></div>'}</div>
-<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
+<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="lnk" id="share">Share</button> · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
 </aside></div></div>`;
   if (!S.admin && acts.length) v.insertAdjacentHTML('beforeend', `<div class="cbar">${acts.slice(0, 2).join('')}</div>`);
   staggerIn(v);
@@ -960,6 +963,7 @@ ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   });
   $('#edit')?.addEventListener('click', () => editCompany(c));
   $('#ulink')?.addEventListener('click', async () => { const url = `${FORM_URL}?update=${c.id}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } });
+  $('#share')?.addEventListener('click', () => shareCompany(c));
   $('#report')?.addEventListener('click', () => reportDialog(c.id));
   if (c.lat != null) { drawMap($('#map'), [c]); map?.setView([c.lat, c.lng], 14); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
@@ -992,6 +996,7 @@ function mountConfirm(after) {
 async function loadReviews(c) {
   const box = $('#reviews'); if (!box) return;
   let rs = []; try { rs = (await getDocs(collection(db, 'companies', c.id, 'reviews'))).docs.map((d) => ({ id: d.id, ...d.data() })); } catch {}
+  rs = rs.filter((r) => !S.blocked.has(r.id));
   rs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
   const mine = S.user && rs.find((r) => r.id === S.user.uid); let st = mine?.rating || 0;
   const dist = [5, 4, 3, 2, 1].map((n) => [n, rs.filter((r) => r.rating === n).length]);
@@ -1001,11 +1006,14 @@ async function loadReviews(c) {
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
 <label class="f">Comment<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
 <div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? '<button class="btn sm danger" id="rdel">Delete</button>' : ''}<span id="rmsg" class="small"></span></div></div>` : '<p><a href="#/login">Sign in</a> to write a review.</p>'}
-${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}</div>`).join('') : '<p class="muted">No reviews yet. Be the first to review this company.</p>'}`;
+${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">Report</button><button data-rblk="${esc(r.id)}">Block ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : '<p class="muted">No reviews yet. Be the first to review this company.</p>'}`;
   mountConfirm(() => loadReviews(c));
+  box.querySelectorAll('[data-rrep]').forEach((b) => b.addEventListener('click', () => reportDialog(c.id, rs.find((r) => r.id === b.dataset.rrep))));
+  box.querySelectorAll('[data-rblk]').forEach((b) => b.addEventListener('click', () => { const r = rs.find((x) => x.id === b.dataset.rblk); askDialog(`Block ${r.userName || 'this person'}?`, 'You will no longer see their reviews. You can undo this in your account.', 'Block', async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: arrayUnion(r.id) }, { merge: true }); S.blocked.add(r.id); toast('Blocked'); loadReviews(c); }); }));
   const paint = () => box.querySelectorAll('[data-s]').forEach((b) => { b.classList.toggle('on', +b.dataset.s <= st); b.setAttribute('aria-checked', String(+b.dataset.s === st)); });
   paint(); box.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { st = +b.dataset.s; paint(); }));
   $('#rsave')?.addEventListener('click', async () => {
+    const bad = notAllowed($('#rc').value); if (bad) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bad}</span>`; return; }
     if (!st) { $('#rmsg').innerHTML = '<span style="color:#C2253B">Pick 1–5 stars first.</span>'; return; }
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
     try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); const old = ex.exists() ? ex.data().rating : 0; tx.update(cRef, { ratingSum: increment(st - old), ratingCount: increment(ex.exists() ? 0 : 1) }); tx.set(rRef, { userId: uid, userName: S.user.displayName || 'User', rating: st, comment: $('#rc').value.trim(), createdAt: serverTimestamp() }); }); toast('Review saved'); viewCompany($('#view'), c.id); }
@@ -1017,9 +1025,36 @@ ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not delete (${esc(e.code || e.message)})</span>`; }
   });
 }
-function reportDialog(companyId) {
-  const b = modal(`<div class="hd"><h2>Report this listing</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">Tell the Marsa team what is wrong. Only admins see this.</p><label class="f">Reason<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="rs">Send report</button></div>`);
-  $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast('Report sent. Thank you.'); } catch (e) { toast('Could not send: ' + (e.code || e.message)); } });
+// a first filter for reviews; everything else can be reported to the admin
+const BAD_WORDS = /\b(f+u+c+k\w*|sh[i1]t\w*|b[i1]tch\w*|assh\w+|bastard\w*|cunt\w*|wh[o0]re\w*|slut\w*|n[i1]gg\w+|fag(?:got)?s?|dickheads?|kos ?om\w*|sharm[ou]+t\w*)\b|(?:^|\s)كس ?[اأ]م|شرموط|متناك|منيوك|(?:^|\s)قحب/i;
+function notAllowed(t) {
+  if (BAD_WORDS.test(t)) return 'Please remove the offensive words, then post again.';
+  if (/https?:\/\/|www\./i.test(t)) return 'Links are not allowed in reviews.';
+  return '';
+}
+function askDialog(title, text, yes, run, extra = '') {
+  const b = modal(`<div class="hd"><h2>${esc(title)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p style="margin:0">${esc(text)}</p>${extra}<div id="askm" class="small" role="alert" style="color:#C2253B;margin-top:8px"></div></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn danger" id="askyes">${esc(yes)}</button></div>`);
+  $('#askyes', b).addEventListener('click', async (e) => { e.target.disabled = true; $('#askm').textContent = ''; try { await run(b); if ($('#askyes') === e.target) $('#modal').innerHTML = ''; } catch (x) { e.target.disabled = false; const m = $('#askm'); if (m) m.textContent = AUTH_MSG[x.code] || `That did not work (${x.code || x.message}). Try again.`; } });
+}
+// removes the person's reviews (and their share of each rating), block list and account
+async function deleteAccount(password) {
+  const u = S.user;
+  await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password));
+  for (const c of S.companies) {
+    const cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', u.uid);
+    if (!(await getDoc(rRef)).exists()) continue;
+    await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); });
+  }
+  await deleteDoc(doc(db, 'users', u.uid));
+  await deleteUser(u);
+}
+async function shareCompany(c) {
+  const url = `https://akramwael75-gif.github.io/mersa-join/app/#/c/${c.id}`, data = { title: c.name, text: `${c.name} on Marsa`, url };
+  try { if (window.marsaShare) await window.marsaShare(data); else if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
+}
+function reportDialog(companyId, review) {
+  const b = modal(`<div class="hd"><h2>${review ? 'Report this review' : 'Report this listing'}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">Tell the Marsa team what is wrong. Only admins see this.</p><label class="f">Reason<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="rs">Send report</button></div>`);
+  $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: review?.id || null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast('Report sent. Thank you.'); } catch (e) { toast('Could not send: ' + (e.code || e.message)); } });
 }
 
 // ---------- shared business editor (Add company, Details & edit, Review form) ----------
@@ -1515,8 +1550,13 @@ function viewReports(v) {
   v.innerHTML = '<div class="page"><div class="ph"><div><h1>Reports</h1><p>Listings and reviews that users reported.</p></div></div><div id="rl">' + loader() + '</div></div>';
   const un = onSnapshot(collection(db, 'reports'), (snap) => {
     const box = $('#rl'); if (!box) return; box.className = '';
-    box.innerHTML = snap.size ? `<div class="panel people">${snap.docs.map((d) => { const r = d.data(), c = S.companies.find((x) => x.id === r.companyId); return `<div class="it"><span class="av" style="background:#C2253B">!</span><span class="n"><b>${esc(c?.name || 'Listing ' + r.companyId)}</b><small style="white-space:pre-line">${esc(r.reason)}</small></span><a class="btn sm" href="#/c/${esc(r.companyId)}">View</a><button class="btn sm" data-done="${esc(d.id)}">Dismiss</button></div>`; }).join('')}</div>` : '<div class="empty"><h3>No reports</h3><p class="muted">All clear.</p></div>';
+    box.innerHTML = snap.size ? `<div class="panel people">${snap.docs.map((d) => { const r = d.data(), c = S.companies.find((x) => x.id === r.companyId); return `<div class="it" style="flex-wrap:wrap"><span class="av" style="background:#C2253B">!</span><span class="n"><b>${r.reviewUserId ? 'Review on ' : ''}${esc(c?.name || 'Listing ' + r.companyId)}</b><small style="white-space:pre-line">${esc(r.reason)}</small>${r.reviewUserId ? `<small data-rv="${esc(d.id)}" style="display:block;margin-top:6px;color:#33475B"></small>` : ''}</span><a class="btn sm" href="#/c/${esc(r.companyId)}">View</a>${r.reviewUserId ? `<button class="btn sm danger" data-kill="${esc(d.id)}">Remove review</button>` : ''}<button class="btn sm" data-done="${esc(d.id)}">Dismiss</button></div>`; }).join('')}</div>` : '<div class="empty"><h3>No reports</h3><p class="muted">All clear.</p></div>';
     box.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', async () => { await deleteDoc(doc(db, 'reports', b.dataset.done)); toast('Dismissed'); }));
+    box.querySelectorAll('[data-rv]').forEach(async (el) => { const r = snap.docs.find((d) => d.id === el.dataset.rv).data(); try { const x = await getDoc(doc(db, 'companies', r.companyId, 'reviews', r.reviewUserId)); el.textContent = x.exists() ? `${x.data().userName}: ${x.data().rating} stars. ${x.data().comment || 'No comment.'}` : 'This review is already gone.'; } catch {} });
+    box.querySelectorAll('[data-kill]').forEach((b) => b.addEventListener('click', () => { const r = snap.docs.find((d) => d.id === b.dataset.kill).data(); askDialog('Remove this review?', 'It disappears from the company page and its stars are taken out of the rating. This cannot be undone.', 'Remove review', async () => {
+      const cRef = doc(db, 'companies', r.companyId), rRef = doc(db, 'companies', r.companyId, 'reviews', r.reviewUserId);
+      await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); });
+      await deleteDoc(doc(db, 'reports', b.dataset.kill)); toast('Review removed'); }); }));
   }, () => {});
   cleanups.push(un);
 }
@@ -1532,7 +1572,7 @@ function openSignIn() {
 <p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? 'Use the email and password of your account' : 'Write reviews and report wrong listings'}</p>
 <form id="af" novalidate>${mode === 'up' ? '<label class="f">Your name<input name="name" autocomplete="name"></label>' : ''}
 <label class="f">Email<input name="email" type="email" autocomplete="email"></label><label class="f">Password<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>
-${mode === 'up' ? '<label class="check" style="margin-top:12px;text-align:left;font-weight:500;font-size:13px"><input type="checkbox" name="terms"> I agree to the terms: no spam, false or offensive content.</label>' : ''}
+${mode === 'up' ? '<label class="check" style="margin-top:12px;text-align:left;font-weight:500;font-size:13px"><input type="checkbox" name="terms"> <span>I agree to the <a href="../privacy/#rules">rules for reviews</a> and the <a href="../privacy/">privacy policy</a>: no spam, false or offensive content.</span></label>' : ''}
 ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px">${mode === 'in' ? 'Sign in' : 'Create account'}</button></form>
 <p class="small" style="margin:14px 0 0">${mode === 'in' ? 'New here? <button class="btn link sm" id="sw">Create an account</button> · <button class="btn link sm" id="fg" style="color:var(--mute)">Forgot password</button>' : 'Have an account? <button class="btn link sm" id="sw">Sign in</button>'}</p></div>`, 'signin');
     $('#sw', b).addEventListener('click', () => { mode = mode === 'in' ? 'up' : 'in'; draw(); });
@@ -1554,7 +1594,11 @@ function viewAccount(v) {
   if (!S.user) { location.hash = '#/login'; return; }
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>Account</h1><p>Your Marsa account.</p></div></div><div class="panel" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(S.user.displayName || S.user.email))}</span><div><b style="font-size:18px">${esc(S.user.displayName || 'Your account')}</b><div class="muted" style="overflow-wrap:anywhere">${esc(S.user.email)}</div></div></div>
 <p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : '<span class="chip blue">Member</span> You can write reviews and report listings.'}</p>${mustConfirm() ? confirmBox() : ''}
-<p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><button class="btn" id="out">Sign out</button></div></div>`;
+<p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">Sign out</button><a class="btn" href="../privacy/">Privacy and help</a></div>
+${S.blocked.size ? `<div class="acs"><b>Blocked people</b><p>${plural(S.blocked.size, 'person', 'people')} blocked. You do not see their reviews.</p><button class="btn sm" id="unblock">Unblock everyone</button></div>` : ''}
+${S.admin ? '' : '<div class="acs"><b>Delete my account</b><p>Removes your account and your reviews for good.</p><button class="btn sm danger" id="delacc">Delete my account</button></div>'}</div></div>`;
+  $('#unblock')?.addEventListener('click', async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast('Everyone is unblocked'); viewAccount(v); });
+  $('#delacc')?.addEventListener('click', () => askDialog('Delete your account?', 'Your account and all your reviews are removed now. This cannot be undone. Enter your password to confirm.', 'Delete for good', async (b) => { await deleteAccount($('#delpw', b).value); $('#modal').innerHTML = ''; location.hash = '#/'; toast('Your account is deleted'); }, '<label class="f" style="margin-top:14px">Password<input type="password" id="delpw" autocomplete="current-password"></label>'));
   $('#out').addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; });
   mountConfirm(() => viewAccount(v));
 }

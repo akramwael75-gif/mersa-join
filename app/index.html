@@ -547,7 +547,7 @@ function refresh() { const n = route().name; drawChrome(); if (['home', 'login',
 
 // ---------- routing + chrome ----------
 function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id, sub] = h.split('/'); return { name: name || 'home', id, sub }; }
-let animNext = true;
+let animNext = true, lastAnim = 0;
 window.addEventListener('hashchange', () => { $('#modal').innerHTML = ''; S.cstats = {}; animNext = true; render(); window.scrollTo(0, 0); closeSide(); });
 const newForms = () => S.subs.filter((d) => d.data().status !== 'published').length;
 function drawChrome() {
@@ -593,7 +593,7 @@ function render() {
   if (map) { map.remove(); map = null; }
   cleanups.forEach((f) => f()); cleanups = [];
   const r = route(), v = $('#view');
-  const anim = animNext && S.loaded; if (S.loaded) animNext = false;
+  const anim = S.loaded && (animNext || Date.now() - lastAnim < 1500); if (anim && animNext) lastAnim = Date.now(); if (S.loaded) animNext = false;
   if (anim) requestAnimationFrame(() => staggerIn(v));
   if (r.name === 'c') return viewCompany(v, r.id);
   if (r.name === 'companies') return viewCompanies(v);

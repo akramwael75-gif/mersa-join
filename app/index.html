@@ -517,19 +517,19 @@ var L=T.map(function(c,i){var w=Math.ceil((x.measureText(c).width*z+dep*2+8)*D),
 var S=[0,1,2,3,4].map(function(){var c=document.createElement('canvas');c.width=c.height=48;var g=c.getContext('2d');for(var i=0;i<90;i++){var h=Math.random()*6.283,u=Math.pow(Math.random(),.62)*19;g.globalAlpha=.10+.5*Math.random()*(1-u/24);g.fillStyle='#fff';g.beginPath();g.arc(24+Math.cos(h)*u,24+Math.sin(h)*u,.7+Math.random()*3.1,0,6.3);g.fill();}return c;});
 var trail=[],drops=[],done={},lay=document.createElement('canvas');lay.width=cv.width;lay.height=cv.height;var y2=lay.getContext('2d'),lastX=null;
 function swell(px,t){var s=left(t)+bl*.06,d=s-px,a=0;if(full&&d>-bl*.1&&t<K.b0+K.bT+900){var fade=Math.min(1,Math.max(0,(K.b0+K.bT+900-t)/900));a=d<0?Math.exp(-d*d/(bl*bl*.004)):Math.exp(-d/(fh*2.1))*(.62+.38*Math.cos(d/(fh*.36)));a*=fade;}return a;}
-function water(px,t){return wl+Math.sin(px/fh*2.3+t*.0021)*fh*.018+Math.sin(px/fh*5.1-t*.0033)*fh*.010-swell(px,t)*fh*.20;}
+function water(px,t){return wl+Math.sin(px/fh*2.3+t*.0021)*fh*.026+Math.sin(px/fh*5.1-t*.0033)*fh*.014-swell(px,t)*fh*.24;}
 function back(u){u=Math.min(1,Math.max(0,u));var c=1.5;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);}
 function foam(g,px,py,w,h,al){g.globalAlpha=al;g.drawImage(S[Math.random()*5|0],px-w/2,py-h/2,w,h);}
 function fr(now){if(!el.isConnected)return;if(st===null)st=now;var t=now-st,lx=left(t),i,q;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);y2.setTransform(D,0,0,D,0,0);y2.clearRect(0,0,W,H);
 // letters, hidden below the moving water line
 y2.save();y2.beginPath();y2.moveTo(0,0);y2.lineTo(0,water(0,t));for(q=0;q<=W+6;q+=6)y2.lineTo(q,water(q,t));y2.lineTo(W,0);y2.closePath();y2.clip();
-T.forEach(function(c,i){var u=(t-born[i])/820;if(u<=0)return;var r=back(u),bob=Math.sin(t*.0021+i*1.1)*fh*.012*Math.min(1,u);y2.drawImage(L[i],ox+adv[i]*z-4,wl-fh+fh*.10-6+(1-r)*fh*1.2+bob,L[i].width/D,L[i].height/D);if(!done[i]){done[i]=1;for(q=0;q<34;q++)drops.push([cen[i]+(Math.random()-.5)*fh*.75,wl-fh*.02,(Math.random()-.5)*fh*.0011,-(.5+Math.random())*fh*.0026,t,.6+Math.random()*fh*.016]);}});y2.restore();
+T.forEach(function(c,i){var u=(t-born[i])/820;if(u<=0)return;var r=back(u),bob=Math.sin(t*.0021+i*1.1)*fh*.012*Math.min(1,u);y2.drawImage(L[i],ox+adv[i]*z-4,wl-fh+fh*.10-6+(1-r)*fh*1.2+bob,L[i].width/D,L[i].height/D);if(!done[i]){done[i]=1;for(q=0;q<70;q++)drops.push([cen[i]+(Math.random()-.5)*fh*.75,wl-fh*.02,(Math.random()-.5)*fh*.0011,-(.5+Math.random())*fh*.0026,t,.5+Math.random()*Math.random()*fh*.011]);}});y2.restore();
 // soft, rippling reflection under the letters
 for(q=0;q<fh*.62;q+=3){x.globalAlpha=.30*(1-q/(fh*.62));var sy=(wl-q*1.35)*D;if(sy>3)x.drawImage(lay,0,sy,lay.width,3*D,Math.sin(q*.35+t*.004)*(1.5+q*.03),wl+q+fh*.02,W,3.2);}x.globalAlpha=1;x.drawImage(lay,0,0,W,H);
 // foam and shading along the wave behind the yacht, and where the letters meet the water
 for(q=0;q<W;q+=Math.max(5,fh*.045)){var a=swell(q,t);if(a>.05){var wy=water(q,t);foam(x,q+Math.random()*4,wy+fh*.02,fh*(.14+.22*a),fh*(.07+.10*a),Math.min(.9,a*.95));}}
-T.forEach(function(c,i){var u=(t-born[i])/820;if(u<=0)return;var hw=x.measureText?L[i].width/D*.5:20;for(q=0;q<7;q++)foam(x,cen[i]+(Math.random()-.5)*hw*2,water(cen[i],t)+fh*.012,fh*.17,fh*.05,Math.max(.22,.75-u*.35));});
-drops=drops.filter(function(d){return t-d[4]<1200;});x.fillStyle='#fff';drops.forEach(function(d){var e=t-d[4],py=d[1]+d[3]*e+fh*.0000034*e*e;if(py<wl+4){x.globalAlpha=.9*(1-e/1200);x.beginPath();x.arc(d[0]+d[2]*e,py,d[5],0,6.3);x.fill();}});
+T.forEach(function(c,i){var u=(t-born[i])/820;if(u<=0)return;var hw=x.measureText?L[i].width/D*.5:20;for(q=0;q<13;q++){var fx=cen[i]+(Math.random()-.5)*hw*2.1;foam(x,fx,water(fx,t)+fh*.014,fh*(.12+Math.random()*.10),fh*.055,Math.max(.42,.85-u*.3));}});
+drops=drops.filter(function(d){return t-d[4]<1200;});x.fillStyle='#fff';drops.forEach(function(d){var e=t-d[4],py=d[1]+d[3]*e+fh*.0000034*e*e;if(py<wl+4){x.globalAlpha=.75*(1-e/1200);x.beginPath();x.arc(d[0]+d[2]*e,py,d[5],0,6.3);x.fill();}});
 // the yacht: wake on the water, reflection, hull, bow wave
 if(full&&t<K.b0+K.bT+1500){if(t<K.b0+K.bT){for(q=0;q<3;q++)trail.push([lx+bl*(.03+Math.random()*.10),by+(Math.random()-.35)*bl*.045,t,.7+Math.random()*.8,Math.random()*5|0]);}
 trail=trail.filter(function(d){return t-d[2]<1500;});trail.forEach(function(d){var e=(t-d[2])/1500,w=bl*.11*d[3]*(1+1.5*e);x.globalAlpha=.75*(1-e);x.drawImage(S[d[4]],d[0]-w/2,d[1]-w*.14+e*bl*.02,w,w*.30);});

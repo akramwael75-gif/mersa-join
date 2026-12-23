@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marsa · marine services directory</title>
-<meta name="description" content="Find ship repair yards, spare parts suppliers, chandlers, surveyors and marine manufacturers. Call or WhatsApp in one tap.">
+<meta name="description" content="Find boat and yacht builders, engines, equipment, service centers and naval architects in Egypt. Call or WhatsApp in one tap.">
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -245,11 +245,14 @@ div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:3
 /* services drill-down */
 .crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:10px;color:var(--mute);flex-wrap:wrap}
 .crumb a{color:var(--p2);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb .cur{color:var(--ink)}.crumb .sep{color:#9FB3C8}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.stm{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;padding-right:24px}.stm>span:last-child{display:grid;gap:2px}
+.stl{display:flex;flex-wrap:wrap;gap:8px}.stl a{background:#F1F5F9;color:#24384D;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:600;text-decoration:none}.stl a:hover{background:#E1EBF5;color:#0B4F8A}
+.stl i{font-style:normal;color:#0B4F8A;margin-left:7px;font-weight:800}
 .st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
 .st:hover{box-shadow:0 10px 24px rgba(15,30,46,.09);transform:translateY(-1px)}
 .st .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.st b{font-size:14.5px;line-height:1.25}.st small{color:var(--mute);font-size:12.5px}
+.st b{font-size:16.5px;line-height:1.25}.st small{color:var(--mute);font-size:12.5px}
 .st .go{position:absolute;right:14px;top:16px;color:#9FB3C8}
 .hero2{border-radius:22px;padding:22px 24px;color:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero2 .ic{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
@@ -378,11 +381,10 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vnav a:hover{background:#F3F6F9}.vnav a.on{background:var(--pl);color:var(--p)}
 .visitor .page{width:100%;max-width:1296px;margin:0 auto;padding-top:22px}
 .vlist{border-color:var(--line)!important;color:var(--p)!important}
-.vhero{position:relative;background:linear-gradient(180deg,#0A2A54,#0B4F6E);color:#fff;padding:64px 28px 104px;min-height:clamp(440px,33vw,640px);display:flex;align-items:center}
+.vhero{position:relative;background:linear-gradient(180deg,#0C376C,#062B5E);color:#fff;padding:64px 28px 104px;min-height:clamp(440px,33vw,640px);display:flex;align-items:center}
 .vhero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:#F3F6F9}
-/* photo: Chris Pagan, Unsplash (free licence) */
-.vph{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1568347877321-f8935c7dc5a3?w=1920&q=55&auto=format") 0 47%/114% auto no-repeat}
-.vph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,28,58,.86),rgba(7,28,58,.62) 38%,rgba(7,28,58,.08) 66%,rgba(7,28,58,0))}
+/* photo: Ivan Ragozin, Unsplash (free licence) */
+.vph{position:absolute;inset:0 0 0 21%;background:url("https://images.unsplash.com/photo-1592285081254-0440a6601fea?w=3200&q=75&auto=format") 0 52%/139% auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
 .vhero .scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px}
 .vin{position:relative;width:100%;max-width:1240px;margin:0 auto;z-index:5}.vin>*{max-width:640px}
 .vin h1{font-size:clamp(28px,4.4vw,46px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
@@ -398,7 +400,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vsh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px}
 .vsh h2{font-size:21px;font-weight:800}.vsh p{margin:4px 0 0;color:var(--mute)}
 .vsh>a{font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 0}
-.vcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .vcat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:inherit;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
 .vcat:hover{box-shadow:0 10px 24px rgba(15,30,46,.09)}
 .vcat .ic{grid-row:span 2;width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center}
@@ -430,10 +432,10 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .vcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .vports{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(230px,40vw,400px);background:linear-gradient(180deg,#0A2A54,#1C4F6B 75%)}.vph{top:auto;height:clamp(310px,54vw,540px);background-size:100% auto;background-position:0 45%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vph::after{display:none}}
+@media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(210px,36vw,360px)}.vph{inset:auto 0 0;height:clamp(310px,54vw,540px);background-size:130% auto;background-position:0 61%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){
-  .vhero{display:block;min-height:0;padding:28px 16px 214px;background:linear-gradient(180deg,#0A2A54,#1C4F6B 75%)}.vhero .scene{height:22px}
-  .vph{top:auto;height:330px;background-image:url("https://images.unsplash.com/photo-1568347877321-f8935c7dc5a3?w=1000&q=55&auto=format");background-size:auto 480px;background-position:calc(50% + 6px) -52px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 42%);mask-image:linear-gradient(180deg,transparent,#000 42%)}.vph::after{display:none}
+  .vhero{display:block;min-height:0;padding:28px 16px 214px;background:linear-gradient(180deg,#0A2A54,#0B4F8A 75%)}.vhero .scene{height:22px}
+  .vph{inset:auto 0 0;height:330px;background-image:url("https://images.unsplash.com/photo-1592285081254-0440a6601fea?w=1800&q=72&auto=format");background-size:auto 480px;background-position:38% -58px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
   .vin p{font-size:15.5px;margin:10px 0 18px}
   .vsearch{flex-wrap:wrap}#slot{flex:1 1 100%}.vsearch select{flex:1;border-left:0;height:46px}.vsearch .btn{flex:1}
   .visitor .filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:4px -16px 14px;padding:2px 16px;scrollbar-width:none}.visitor .filters>*{flex:none;white-space:nowrap}
@@ -527,7 +529,7 @@ const db = getFirestore(fb);
 const FORM_URL = 'https://akramwael75-gif.github.io/mersa-join/';
 const SUPPORT = 'akramwael75@gmail.com';
 
-const CATS = ['Ship repair & drydock', 'Spare parts', 'Engines & propulsion', 'Electronics & navigation', 'Ship chandlery', 'Safety & firefighting', 'Surveying & inspection', 'Bunkering & fuel', 'Diving & underwater', 'Shipping agency & logistics', 'Paints & coatings', 'Crewing & manning', 'Yacht & boat services', 'Other'];
+const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture'];
 const PORTS = ['Alexandria', 'Dekheila', 'Abu Qir', 'Damietta', 'Port Said', 'East Port Said', 'Suez', 'Ain Sokhna', 'Safaga', 'Hurghada'];
 const CLASSES = ['DNV', 'ABS', 'Bureau Veritas', "Lloyd's Register", 'ClassNK', 'RINA', 'Korean Register', 'Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
@@ -606,13 +608,13 @@ async function shrink(file, maxSide, maxChars, square) {
 
 // ---------- data ----------
 onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved')), (snap) => {
-  S.companies = snap.docs.map((d) => ({ id: d.id, ...d.data() })); S.loaded = true; refresh();
+  S.companies = snap.docs.map((d) => modern({ id: d.id, ...d.data() })); S.loaded = true; refresh();
 }, () => { S.loaded = true; refresh(); });
 function watchSubs() {
   if (subsUnsub) { subsUnsub(); subsUnsub = null; }
   S.subs = []; knownSubs = null;
   if (!S.admin) return;
-  subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs; noticeNewForms(snap.docs); refresh(); }, () => {});
+  subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs.map((d) => ({ id: d.id, ref: d.ref, data: () => modern(d.data()) })); noticeNewForms(S.subs); refresh(); }, () => {});
 }
 let authSeen = false;
 function previewOn() { try { return sessionStorage.getItem('marsa:visitor') === '1'; } catch { return false; } }
@@ -724,10 +726,10 @@ function viewVisitor(v) {
   const ports = PORTS.map((p) => [p, S.companies.filter((c) => inPort(c, p)).length]).sort((a, b) => b[1] - a[1]);
   const at = S.port ? ` in ${esc(S.port)}` : '';
   const sec = (t, sub, href, link, body) => `<section class="vs"><div class="vsh"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${link}</a>` : ''}</div>${body}</section>`;
-  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="Cargo ship at sea"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
+  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="Yacht at sea"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
 <div class="vin"><h1>What does your vessel need?</h1><p>Find marine companies by port and service, then call or WhatsApp them directly.</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select><button class="btn pri" id="vgo">Search</button></div>
-<div class="vq"><button data-now>Open 24/7</button>${['Turbochargers', 'Hull cleaning', 'Provisions', 'Liferaft servicing'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${x}</a>`).join('')}</div></div></div>
+<div class="vq"><button data-now>Open 24/7</button>${['Outboard', 'Steering system', 'Air conditioning', 'Service center'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${x}</a>`).join('')}</div></div></div>
 <div class="page vpage">
 ${sec(`Services${at}`, '', '#/services', 'All services', `<div class="vcats">${cats.map(([c, n]) => { const [, col, bg] = CAT_META[c]; return `<a class="vcat" href="#/s/${slug(c)}"><span class="ic" style="background:${bg};color:${col}">${catIcon(c, 24)}</span><b>${esc(c)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></a>`; }).join('')}</div>`)}
 ${!S.loaded ? loader() : ''}
@@ -735,7 +737,7 @@ ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or nig
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : ''}
 ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></button>`).join('')}</div>`)}
 <div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, your harbour for marine services</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/sfjS-FglvU4" target="_blank" rel="noopener">Photo: Chris Pagan</a></footer></div>`;
+<footer class="vfoot"><span>Marsa, your harbour for marine services</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a></footer></div>`;
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });
@@ -1364,37 +1366,31 @@ function noticeNewForms(docs) {
 
 // ---------- services → specialities ----------
 const SUBS = {
-  'Ship repair & drydock': [['Drydocking', 'Docking, undocking, hull work in dock'], ['Hull & steel work', 'Plate renewal, structural repair'], ['Welding', 'Class-approved welders'], ['Afloat repairs', 'Repairs alongside or at anchor'], ['Tank cleaning', 'Cargo, fuel and ballast tanks']],
-  'Spare parts': [['Engine parts', 'Pistons, liners, injectors, bearings'], ['Deck machinery parts', 'Winches, windlasses, cranes'], ['Valves & fittings', 'Valves, flanges, pipes'], ['Filters', 'Fuel, oil and air filters'], ['Bearings & seals', 'Shaft seals, bearings, gaskets']],
-  'Engines & propulsion': [['Main engines', 'MAN B&W, Wärtsilä, Sulzer overhauls'], ['Auxiliary engines', 'Gensets, Caterpillar, Yanmar'], ['Turbochargers', 'ABB, MAN, Napier, Mitsubishi'], ['Propellers & shafts', 'Polishing, repair, alignment'], ['Gearboxes', 'Reverse and reduction gears'], ['Pumps & compressors', 'Overhaul and spare parts']],
-  'Electronics & navigation': [['Radar', 'Installation and repair'], ['GMDSS & radio', 'Radio surveys, VHF, MF/HF'], ['ECDIS & charts', 'ECDIS service, chart updates'], ['Autopilot & gyro', 'Gyro compass, autopilot'], ['Electrical & automation', 'Switchboards, PLC, motors']],
-  'Ship chandlery': [['Provisions', 'Fresh and dry food'], ['Bonded stores', 'Duty-free stores'], ['Deck & cabin stores', 'Consumables and tools'], ['Ropes & mooring', 'Ropes, wires, fenders']],
-  'Safety & firefighting': [['Life-saving equipment', 'Lifejackets, lifebuoys, EPIRB'], ['Fire systems service', 'CO2, extinguishers, detection'], ['Liferaft servicing', 'Annual liferaft service'], ['Gas detection', 'Portable and fixed detectors']],
-  'Surveying & inspection': [['Class surveys', 'Annual and special surveys'], ['Condition surveys', 'Pre-purchase, on/off hire'], ['Draft surveys', 'Cargo quantity by draft'], ['NDT & thickness', 'UT gauging, NDT']],
-  'Bunkering & fuel': [['Fuel oil', 'VLSFO, MGO, HFO'], ['Lubricants', 'Engine and system oils'], ['Fresh water', 'Water supply by barge or truck'], ['Fuel testing', 'Sampling and lab analysis']],
-  'Diving & underwater': [['Hull inspection', 'Underwater survey with video'], ['Hull cleaning', 'Cleaning and grooming'], ['Propeller polishing', 'In-water polishing'], ['Underwater welding', 'Repairs without docking']],
-  'Shipping agency & logistics': [['Port agency', 'Port calls and husbandry'], ['Customs clearance', 'Imports, spares in transit'], ['Crew change', 'Visas, transport, hotels'], ['Freight forwarding', 'Sea, air and land freight']],
-  'Paints & coatings': [['Antifouling', 'Hull antifouling systems'], ['Blasting & painting', 'Surface preparation and painting'], ['Coating inspection', 'Inspection and reports']],
-  'Crewing & manning': [['Crew supply', 'Officers and ratings'], ['Training & certificates', 'STCW courses'], ['Medical checks', 'Seafarer medicals']],
-  'Yacht & boat services': [['Boat building', 'New builds in GRP, steel, aluminium'], ['Fibreglass repair', 'GRP hull and deck repair'], ['Marina services', 'Berths, haul-out, storage'], ['Outboard engines', 'Sales and service']],
-  'Other': [],
+  'Boats & yachts': [['Egyptian-made boats', 'Boats built in Egypt'], ['Egyptian-made yachts', 'Yachts built in Egypt'], ['International brands', 'Imported boats and yachts']],
+  'Powering': [['Inboard', 'Engines fitted inside the hull'], ['Outboard', 'Engines mounted on the transom'], ['Inboard/outboard', 'Sterndrive engines'], ['Electric', 'Electric motors and drives']],
+  'Equipment': [['Propulsion system', 'Propellers, shafts and gearboxes'], ['Steering system', 'Hydraulic, cable and electric steering'], ['Electrical', 'Wiring, panels, batteries and lighting'], ['Air conditioning', 'Marine air conditioning and cooling'], ['Deck equipment', 'Winches, anchors, cleats and ropes'], ['Fresh water', 'Tanks, pumps and water makers'], ['Grey & black water', 'Waste tanks, pumps and toilets'], ['Sound system', 'Marine audio and speakers'], ['Upholstery material', 'Fabrics, foam and marine leather']],
+  'Service & maintenance': [['Service center', 'Workshops and yards'], ['Individual technician', 'Independent specialists who come to you']],
+  'Naval architecture': [['Design office', 'Hull design, drawings and calculations'], ['Classification society', 'Class rules, approval and certificates']],
 };
 const SUB_PARENT = Object.fromEntries(Object.entries(SUBS).flatMap(([c, list]) => list.map(([s]) => [s, c])));
+// companies and forms saved before the topics changed are shown under the closest new topic;
+// the saved record itself only changes when someone edits it
+const OLD_CATS = {"Ship repair & drydock": "Service & maintenance", "Spare parts": "Equipment", "Engines & propulsion": "Powering", "Electronics & navigation": "Equipment", "Ship chandlery": "Equipment", "Safety & firefighting": "Equipment", "Surveying & inspection": "Naval architecture", "Bunkering & fuel": "Service & maintenance", "Diving & underwater": "Service & maintenance", "Shipping agency & logistics": "Service & maintenance", "Paints & coatings": "Equipment", "Crewing & manning": "Service & maintenance", "Yacht & boat services": "Boats & yachts", "Other": ""};
+const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Steering system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center"};
+function modern(d) {
+  const old = d.categories || [], os = d.specialities || [];
+  if (old.every((c) => CATS.includes(c)) && os.every((x) => SUB_PARENT[x])) return d;
+  const sp = [...new Set(os.map((x) => (SUB_PARENT[x] ? x : OLD_SUBS[x])).filter(Boolean))];
+  let cats = [...new Set([...old.map((c) => (CATS.includes(c) ? c : OLD_CATS[c])), ...sp.map((x) => SUB_PARENT[x])].filter(Boolean))];
+  if (!cats.length && old.length) cats = ['Service & maintenance'];
+  return { ...d, categories: cats, specialities: sp };
+}
 const CAT_META = {
-  'Ship repair & drydock': ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z', '#0B4F8A', '#E8F1FA', 'Drydocking, hull and steel work, welding and repairs afloat.'],
-  'Spare parts': ['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', '#B45309', '#FFF6E6', 'Engine, deck and machinery spare parts from local stock.'],
-  'Engines & propulsion': ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', '#C2253B', '#FDEFF1', 'Main and auxiliary engines, turbochargers, propellers and shafts.'],
-  'Electronics & navigation': ['M12 12l7-7M19.8 8A9 9 0 1 1 16 4.2M15.5 9.5A5 5 0 1 0 17 13M12 12h.01', '#7C3AED', '#F3EDFE', 'Radar, radio, ECDIS, autopilot and electrical systems.'],
-  'Ship chandlery': ['M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h8.2a2 2 0 0 0 2-1.6L21 8H6M9 21h.01M18 21h.01', '#15803D', '#E8F6EC', 'Provisions, bonded stores, deck and cabin stores, ropes.'],
-  'Safety & firefighting': ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', '#C2410C', '#FFF1E8', 'Life-saving equipment, fire systems and liferaft servicing.'],
-  'Surveying & inspection': ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3', '#0E7490', '#E6F6F9', 'Class, condition and draft surveys, thickness measurement.'],
-  'Bunkering & fuel': ['M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z', '#334155', '#EEF2F6', 'Fuel oil, lubricants, fresh water and fuel testing.'],
-  'Diving & underwater': ['M3 12h4l2-4 4 8 2-4h6', '#00739E', '#E5F4FA', 'Hull inspection and cleaning, propeller polishing, underwater repair.'],
-  'Shipping agency & logistics': ['M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', '#4338CA', '#EEF0FD', 'Port agency, customs clearance, crew change and freight.'],
-  'Paints & coatings': ['M4 4h14v5H4zM18 6h2v6h-8v3M10 15h4v6h-4z', '#BE185D', '#FCEDF4', 'Antifouling, blasting and painting, coating inspection.'],
-  'Crewing & manning': ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.7', '#0F766E', '#E6F5F3', 'Crew supply, training, certificates and medical checks.'],
-  'Yacht & boat services': ['M3 17l2 4h14l2-4zM12 3v12M12 4l7 9H12', '#1D4ED8', '#EAF0FE', 'Boat building, fibreglass repair, marinas and outboard engines.'],
-  'Other': ['M5 12h.01M12 12h.01M19 12h.01', '#5B6B7C', '#F1F4F7', 'Other marine services and suppliers.'],
+  'Boats & yachts': ['M3 17l2 4h14l2-4zM12 3v12M12 4l7 9H12', '#1D4ED8', '#EAF0FE', 'Egyptian-made boats and yachts, and international brands.'],
+  'Powering': ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', '#C2253B', '#FDEFF1', 'Inboard, outboard, inboard/outboard and electric engines.'],
+  'Equipment': ['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', '#B45309', '#FFF6E6', 'Every system on board, from steering to sound.'],
+  'Service & maintenance': ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z', '#0B4F8A', '#E8F1FA', 'Service centers and individual technicians for repairs and upkeep.'],
+  'Naval architecture': ['M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 7L5 21M13 7l6 14M7.6 15h8.8', '#0F766E', '#E6F5F3', 'Boat and ship design, plans and classification.'],
 };
 const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catBySlug = (s) => CATS.find((c) => slug(c) === s);
@@ -1411,9 +1407,9 @@ const rank = (a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingC
 function viewServices(v) {
   const list = scope();
   v.innerHTML = `<div class="page">${crumb([['Services']])}
-<div class="ph"><div><h1>Services</h1><p>Choose what you need. Each service opens its own list of specialities.</p></div><div class="row">${portSelect()}</div></div>
-<div class="sgrid">${CATS.map((cat) => { const [, col, bg] = CAT_META[cat], n = list.filter((c) => inCat(c, cat)).length, k = SUBS[cat].length;
-    return `<a class="st" href="#/s/${slug(cat)}"><span class="go">${I('M9 6l6 6-6 6', 18)}</span><span class="ic" style="background:${bg};color:${col}">${catIcon(cat)}</span><b>${esc(cat)}</b><small>${plural(n, 'company', 'companies')}${k ? ' · ' + plural(k, 'speciality', 'specialities') : ''}</small></a>`; }).join('')}</div></div>`;
+<div class="ph"><div><h1>Services</h1><p>Choose a topic, or go straight to the part you need.</p></div><div class="row">${portSelect()}</div></div>
+<div class="sgrid">${CATS.map((cat) => { const [, col, bg] = CAT_META[cat], n = list.filter((c) => inCat(c, cat)).length;
+    return `<div class="st"><a class="stm" href="#/s/${slug(cat)}"><span class="go">${I('M9 6l6 6-6 6', 18)}</span><span class="ic" style="background:${bg};color:${col}">${catIcon(cat)}</span><span><b>${esc(cat)}</b><small>${n ? plural(n, 'company', 'companies') : 'No companies yet'}</small></span></a><div class="stl">${SUBS[cat].map(([x]) => { const k = list.filter((c) => inCat(c, cat) && hasSub(c, x)).length; return `<a href="#/s/${slug(cat)}/${slug(x)}">${esc(x)}${k ? `<i>${k}</i>` : ''}</a>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewServices(v); });
 }
 function viewService(v, catSlug) {

@@ -68,7 +68,7 @@ test('report a review; the admin reads it and removes it', async ({ page }) => {
   await signIn(page, 'sara@example.com'); await go(page, 'c/engines'); await page.locator('[data-rrep="someone"]').click();
   await page.locator('#rr').fill('Not a real customer'); await page.locator('#rs').click(); await expect(page.locator('.toast').last()).toContainText('Report sent');
   expect(await list('reports')).toMatchObject([{ companyId: 'engines', reviewUserId: 'someone', reason: 'Not a real customer' }]);
-  await go(page, 'account'); await page.locator('#out').click(); await expect.poll(() => page.evaluate(() => window.__auth.currentUser)).toBeNull();
+  await go(page, 'account'); await page.locator('#out').click(); await expect.poll(() => page.evaluate(() => window.__auth.currentUser)).toBeNull(); await expect(page).toHaveURL(/#\/$/);
   await signIn(page, 'admin@example.com'); await go(page, 'reports');
   await expect(page.locator('#view')).toContainText('Not a real customer'); await expect(page.locator('#view')).toContainText('Quick and careful work.');
   await page.locator('[data-kill]').click(); await page.locator('#askyes').click(); await expect(page.locator('#view')).toContainText('No reports');

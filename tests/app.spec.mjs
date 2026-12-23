@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { seed, person, get, put, list, userExists } from './db.mjs';
 
-let errors, outside;
+let errors, outside, offline;
 test.beforeEach(async ({ page }) => {
-  await seed(); errors = []; outside = new Set();
+  await seed(); errors = []; outside = new Set(); offline = false;
   page.on('pageerror', (e) => errors.push(e.message));
   // Nothing may leave the test computer. Map pictures are the only thing the app fetches from outside.
   await page.route((u) => !['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http'), (r) => { outside.add(new URL(r.request().url()).hostname); return r.abort(); });
 });
 test.afterEach(() => {
   expect(errors, 'errors on the page').toEqual([]);
-  expect([...outside].filter((h) => !/(^|\.)tile\.openstreetmap\.org$/.test(h)), 'unexpected outside services').toEqual([]);
+  expect([...outside].filter((h) => !(offline && h === 'www.google.com') && !/(^|\.)tile\.openstreetmap\.org$/.test(h)), 'unexpected outside services').toEqual([]);
 });
 const open = async (page, hash = '') => { await page.goto('/index.html' + (hash ? '#/' + hash : '')); };
 async function signIn(page, email) {
@@ -107,6 +107,7 @@ test('business form: missing details are pointed out, then it arrives for the ad
 
 // ---------- without internet ----------
 const cut = async (page) => { // the app's own files stay (they are on the phone); the database and everything else is gone
+  offline = true; // Firebase then asks www.google.com whether the internet is back
   await page.route(/127\.0\.0\.1:(8080|9099)/, (r) => r.abort());
   await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'onLine', { get: () => !window.__cut, configurable: true })); await page.addInitScript(() => { window.__cut = true; });
 };

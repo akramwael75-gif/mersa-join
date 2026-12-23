@@ -66,7 +66,7 @@ test('review: bad words and links refused, honest one saved and counted, then de
 test('report a review; the admin reads it and removes it', async ({ page }) => {
   await person('sara@example.com', 'Sara Test'); await person('admin@example.com', 'Admin Test', { admin: true });
   await signIn(page, 'sara@example.com'); await go(page, 'c/engines'); await page.locator('[data-rrep="someone"]').click();
-  await page.locator('#rr').fill('Not a real customer'); await page.locator('#rs').click(); await expect(page.locator('.toast')).toContainText('Report sent');
+  await page.locator('#rr').fill('Not a real customer'); await page.locator('#rs').click(); await expect(page.locator('.toast').last()).toContainText('Report sent');
   expect(await list('reports')).toMatchObject([{ companyId: 'engines', reviewUserId: 'someone', reason: 'Not a real customer' }]);
   await go(page, 'account'); await page.locator('#out').click(); await expect.poll(() => page.evaluate(() => window.__auth.currentUser)).toBeNull();
   await signIn(page, 'admin@example.com'); await go(page, 'reports');
@@ -88,7 +88,7 @@ test('delete my account: wrong password refused, right one removes everything', 
   await p('companies/engines?updateMask.fieldPaths=ratingSum&updateMask.fieldPaths=ratingCount', { ratingSum: e.ratingSum + 3, ratingCount: 2 }); await put(`users/${id}`, { blocked: ['x'] });
   await signIn(page, 'sara@example.com'); await page.locator('#delacc').click();
   await page.locator('#delpw').fill('wrong-password'); await page.locator('#askyes').click(); await expect(page.locator('#askm')).not.toBeEmpty(); expect(await userExists('sara@example.com')).toBe(true);
-  await page.locator('#delpw').fill('test-only-123'); await page.locator('#askyes').click(); await expect(page.locator('.toast')).toContainText('deleted');
+  await page.locator('#delpw').fill('test-only-123'); await page.locator('#askyes').click(); await expect(page.locator('.toast').last()).toContainText('deleted');
   expect(await userExists('sara@example.com')).toBe(false); expect(await get(`users/${id}`)).toBeNull(); expect(await get(`companies/engines/reviews/${id}`)).toBeNull();
   expect(await get('companies/engines')).toMatchObject({ ratingSum: 5, ratingCount: 1, name: 'Test Engines Co' });
 });

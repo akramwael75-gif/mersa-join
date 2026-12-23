@@ -697,7 +697,7 @@ function render() {
   $('.topbar').insertBefore(sbox, $('#tbr')); // the search box moves into the visitor home; put it back before redrawing
   drawChrome(); drawVisitorNav();
   document.body.classList.remove('on-home');
-  if (map) { map.remove(); map = null; }
+  dropMap();
   cleanups.forEach((f) => f()); cleanups = [];
   const r = route(), v = $('#view');
   const anim = S.loaded && (animNext || Date.now() - lastAnim < 1500); if (anim && animNext) lastAnim = Date.now(); if (S.loaded) animNext = false;
@@ -886,10 +886,11 @@ function exportCsv(list) {
 }
 
 // ---------- map ----------
+function dropMap() { if (map) { map.stop(); map.remove(); map = null; } }
 function drawMap(el, list) {
-  if (map) { map.remove(); map = null; }
+  dropMap();
   if (!window.L) { el.innerHTML = '<p class="load">The map could not load.</p>'; return; }
-  map = L.map(el, { scrollWheelZoom: true }).setView([29.5, 31.5], 6);
+  map = L.map(el, { scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false }).setView([29.5, 31.5], 6);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   const pts = [];
   for (const c of list) {
@@ -897,8 +898,8 @@ function drawMap(el, list) {
     L.circleMarker([c.lat, c.lng], { radius: 9, color: '#fff', weight: 3, fillColor: c.allDay ? '#E07A1F' : '#0B4F8A', fillOpacity: 1 }).addTo(map)
       .bindPopup(`<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a><br>${esc(TYPES[c.type] || '')}${c.allDay ? ' · 24/7' : ''}`);
   }
-  if (pts.length === 1) map.setView(pts[0], 13); else if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 13 });
-  setTimeout(() => map?.invalidateSize(), 60);
+  if (pts.length === 1) map.setView(pts[0], 13, { animate: false }); else if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 13, animate: false });
+  setTimeout(() => map?.invalidateSize({ animate: false }), 60);
 }
 function viewMap(v) {
   const n = S.companies.filter((c) => c.lat != null).length;
@@ -908,10 +909,11 @@ function viewMap(v) {
 
 // ---------- company page ----------
 async function viewCompany(v, id) {
-  v.innerHTML = loader();
+  dropMap(); v.innerHTML = loader();
   let c;
   try { const d = await getDoc(doc(db, 'companies', id)); if (!d.exists()) throw 0; c = { id: d.id, ...d.data() }; }
   catch { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
+  if (route().name !== 'c' || route().id !== id) return; // the person already moved on
   const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
   const acts = [
@@ -965,7 +967,7 @@ ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   $('#ulink')?.addEventListener('click', async () => { const url = `${FORM_URL}?update=${c.id}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } });
   $('#share')?.addEventListener('click', () => shareCompany(c));
   $('#report')?.addEventListener('click', () => reportDialog(c.id));
-  if (c.lat != null) { drawMap($('#map'), [c]); map?.setView([c.lat, c.lng], 14); }
+  if (c.lat != null) { drawMap($('#map'), [c]); map?.setView([c.lat, c.lng], 14, { animate: false }); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
     const ph = s.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => safeImg(d.data().data)).filter(Boolean);
     if (!ph.length || !$('#gal')) return;

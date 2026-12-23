@@ -594,7 +594,7 @@ function render() {
   cleanups.forEach((f) => f()); cleanups = [];
   const r = route(), v = $('#view');
   const anim = S.loaded && (animNext || Date.now() - lastAnim < 1500); if (anim && animNext) lastAnim = Date.now(); if (S.loaded) animNext = false;
-  if (anim) requestAnimationFrame(() => staggerIn(v));
+  if (anim) queueMicrotask(() => staggerIn(v));
   if (r.name === 'c') return viewCompany(v, r.id);
   if (r.name === 'companies') return viewCompanies(v);
   if (r.name === 'services') return viewServices(v);

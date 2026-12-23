@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marsa · marine services directory</title>
 <meta name="description" content="Find boat and yacht builders, engines, equipment, service centers and naval architects in Egypt. Call or WhatsApp in one tap.">
-<link rel="icon" href="../favicon.png">
+<link rel="icon" href="../favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -324,29 +324,32 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
 
 
 /* ---------- opening screen ---------- */
-#intro{position:fixed;inset:0;z-index:5000;overflow:hidden;background:radial-gradient(ellipse at 52% 42%,#0E3768 0%,#061C3A 55%,#030F22 100%);display:flex;align-items:center;justify-content:center;animation:introOut .4s ease 1.6s forwards;cursor:pointer}
-#intro .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 22%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff7,transparent),radial-gradient(1.5px 1.5px at 85% 35%,#fff6,transparent),radial-gradient(1px 1px at 40% 10%,#fff6,transparent),radial-gradient(1px 1px at 60% 30%,#fff5,transparent)}
-#intro .lh{position:absolute;left:8vw;bottom:13vh;width:70px;height:150px;z-index:2}
-#intro .beam{position:absolute;left:calc(8vw + 35px);bottom:calc(13vh + 128px - 18vmax);width:170vmax;height:36vmax;transform-origin:0 50%;animation:sweep 1.35s cubic-bezier(.45,.05,.35,1) .1s both;z-index:1;overflow:visible}
-@keyframes sweep{0%{transform:rotate(-40deg);opacity:0}12%{opacity:1}100%{transform:rotate(10deg);opacity:.75}}
-@media (max-aspect-ratio:1/1){@keyframes sweep{0%{transform:rotate(-80deg);opacity:0}12%{opacity:1}100%{transform:rotate(-32deg);opacity:.75}}}
-#intro .core{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:-6vh}
-#intro .mark{width:112px;height:112px;opacity:.12;filter:brightness(.45);animation:lit .55s ease .5s forwards}
-@keyframes lit{to{opacity:1;filter:brightness(1) drop-shadow(0 0 30px rgba(255,236,170,.55))}}
-#intro .name{font-weight:800;font-size:40px;letter-spacing:.02em;color:#fff;opacity:0;transform:translateY(8px);animation:up .45s ease .85s forwards}
-#intro .tag{color:#B9D2EA;font-size:15.5px;opacity:0;transform:translateY(8px);animation:up .45s ease 1.02s forwards}
-@keyframes up{to{opacity:1;transform:none}}
-#intro .sea{position:absolute;left:0;right:0;bottom:0;height:16vh;background:#04152B;z-index:2}
-#intro .sea::before,#intro .sea::after{content:"";position:absolute;left:-40px;right:-40px;top:-14px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5q5-5 10 0t10 0 10 0 10 0V10H0z' fill='%234FA3E0'/%3E%3C/svg%3E") repeat-x;background-size:40px 14px;opacity:.35;animation:waveX 2.4s linear infinite}
-#intro .sea::after{top:-6px;opacity:.6;animation-duration:3.2s;animation-direction:reverse}
-@keyframes waveX{to{transform:translateX(40px)}}
-#intro.short{animation-delay:.55s}
-#intro.short .beam,#intro.short .lh{display:none}
-#intro.short .mark{opacity:1;filter:none;animation:pop .35s ease both}
+#intro{position:fixed;inset:0;z-index:5000;cursor:pointer;animation:lift .85s cubic-bezier(.7,0,.25,1) 3.3s forwards}
+#intro .sheet{position:absolute;inset:0;overflow:hidden;background:#06305F}
+#intro .foot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 40%;animation:drift 5s ease-out both}
+#intro video.foot{opacity:0;transition:opacity .5s;animation:none}#intro video.on{opacity:1}
+#intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,56,.12) 30%,rgba(4,26,56,.72) 78%)}
+#intro .core{position:absolute;left:0;right:0;top:52%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+#intro .mark{width:clamp(112px,17vh,168px);height:auto;border-radius:23%;box-shadow:0 18px 50px rgba(2,14,34,.45);animation:pop .5s cubic-bezier(.2,1.3,.4,1) .3s both}
+#intro .mm{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw .95s cubic-bezier(.6,0,.2,1) .65s forwards}
+#intro .s1,#intro .s2{transform-box:fill-box;transform-origin:50% 100%;animation:hoist .55s cubic-bezier(.2,1.25,.4,1) 1.4s both}#intro .s2{animation-delay:1.55s}
+#intro .w1{animation:swell 2.6s ease-in-out infinite alternate}#intro .w2{animation:swell 3.4s ease-in-out infinite alternate-reverse}
+#intro .name{font-weight:800;font-size:clamp(34px,6vh,54px);letter-spacing:-.01em;color:#fff;margin-top:16px;line-height:1.1;animation:up .5s ease 1.75s both}
+#intro .tag{color:#DCEBF9;font-size:16.5px;margin-top:6px;animation:up .5s ease 1.95s both}
+#intro .skipb{position:absolute;right:18px;top:18px;border:0;border-radius:16px;background:rgba(4,26,56,.5);color:#fff;font:600 14px inherit;font-family:inherit;padding:9px 16px;cursor:pointer}
+#intro .edge{position:absolute;left:0;right:0;top:calc(100% - 1px);width:100%;height:70px;display:block}
+#intro.short{animation-delay:.8s;animation-duration:.6s}#intro.short .skipb{display:none}
+#intro.short .mark{animation-delay:0s;animation-duration:.35s}#intro.short .mm{animation:none;stroke-dashoffset:0}#intro.short .s1,#intro.short .s2{animation-delay:.12s;animation-duration:.4s}
 #intro.short .name,#intro.short .tag{animation-delay:.1s;animation-duration:.3s}
-@keyframes pop{from{transform:scale(.85);opacity:0}}
-#intro.skip{animation:introOut .2s ease forwards}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
+#intro.skip{animation:lift .45s ease-in forwards}
+@keyframes lift{to{transform:translateY(calc(-100% - 72px));visibility:hidden}}
+@keyframes drift{from{transform:scale(1.1)}to{transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes hoist{from{opacity:0;transform:scaleY(0)}}
+@keyframes waveX{to{transform:translateX(40px)}}
+@keyframes swell{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
 
 /* ---------- in-app motion ---------- */
 .rise{animation:rise .5s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--b,0ms) + var(--i,0) * 50ms)}
@@ -400,7 +403,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vsh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px}
 .vsh h2{font-size:21px;font-weight:800}.vsh p{margin:4px 0 0;color:var(--mute)}
 .vsh>a{font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 0}
-.vcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.vcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .vcat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:inherit;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
 .vcat:hover{box-shadow:0 10px 24px rgba(15,30,46,.09)}
 .vcat .ic{grid-row:span 2;width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center}
@@ -487,14 +490,19 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 </style>
 </head>
 <body class="visitor">
-<div id="intro" role="presentation"><div class="stars"></div><svg class="beam" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bmg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFEFB0" stop-opacity=".9"/><stop offset=".3" stop-color="#FFEFB0" stop-opacity=".38"/><stop offset=".7" stop-color="#FFEFB0" stop-opacity=".1"/><stop offset="1" stop-color="#FFEFB0" stop-opacity="0"/></linearGradient><filter id="bmb"><feGaussianBlur stdDeviation="3"/></filter></defs><polygon points="0,100 1000,40 1000,160" fill="url(#bmg)" filter="url(#bmb)"/></svg><svg class="lh" viewBox="0 0 70 150" aria-hidden="true"><circle cx="35" cy="22" r="9" fill="#FFF3C4"/><circle cx="35" cy="22" r="16" fill="#FFE9A0" opacity=".35"/><path d="M24 12h22l-3-7H27z" fill="#C2253B"/><path d="M25 14h20v16H25z" fill="none" stroke="#E3E9EF" stroke-width="2.5"/><path d="M20 30h30v5H20z" fill="#E3E9EF"/><path d="M24 35h22l6 95H18z" fill="#F4F6F8"/><path d="M23.3 50h23.4l1.3 18H22zM21.2 86h27.6l1.4 20H19.8z" fill="#C2253B"/><path d="M8 130h54l6 20H2z" fill="#1E3350"/></svg><div class="core"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2A54"/><stop offset="1" stop-color="#00739E"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#ig)"/><path d="M302 599.6 A270 270 0 1 1 722 599.6 L530 836 Q512 862 494 836 Z" fill="#fff"/><path d="M362 520 C368 430 380 350 402 282 L512 412 L622 282 C644 350 656 430 662 520 L592 520 L582 398 L512 482 L442 398 L432 520 Z" fill="#0A2A54"/><path d="M380 568 q33 -24 66 0 t66 0 t66 0 t66 0" fill="none" stroke="#00739E" stroke-width="26" stroke-linecap="round"/><path d="M413 622 q33 -24 66 0 t66 0 t66 0" fill="none" stroke="#00739E" stroke-width="26" stroke-linecap="round"/></svg><div class="name">Marsa</div><div class="tag">Your harbour for marine services</div></div><div class="sea"></div></div>
-<script>(function(){var el=document.getElementById('intro');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}if(localStorage.getItem('marsa:intro'))el.classList.add('short');localStorage.setItem('marsa:intro','1');}catch(e){}el.addEventListener('click',function(){el.classList.add('skip');});el.addEventListener('animationend',function(e){if(e.target===el)el.remove();});setTimeout(function(){if(el.parentNode)el.remove();},2600);})();</script>
+<div id="intro" aria-hidden="true"><div class="sheet"><img class="foot" src="https://images.pexels.com/videos/15398522/4k-wallpaper-above-sea-adriatic-sea-aegean-sea-15398522.jpeg?auto=compress&w=1600" alt="" onerror="this.remove()"><div class="shade"></div><div class="core"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C86DC"/><stop offset="1" stop-color="#07306A"/></linearGradient><clipPath id="mr"><rect width="512" height="512" rx="116"/></clipPath></defs><g clip-path="url(#mr)"><rect width="512" height="512" fill="url(#mg)"/><path class="s1" d="M250 70c-40 46-68 98-78 146l78 34z" fill="#FFC23D" stroke="#FFC23D" stroke-width="8" stroke-linejoin="round"/><path class="s2" d="M272 112c28 32 50 68 60 104l-60 28z" fill="#FFD98A" stroke="#FFD98A" stroke-width="8" stroke-linejoin="round"/><path class="mm" d="M116 470V194L256 334 396 194v276" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><path class="w1" d="M-158 392c46-30 92-30 138 0s92 30 138 0 92-30 138 0 92 30 138 0 92-30 138 0v200H-158z" fill="#2CC3DC"/><path class="w2" d="M-158 428c46-28 92-28 138 0s92 28 138 0 92-28 138 0 92 28 138 0 92-28 138 0v200H-158z" fill="#052B59"/></g></svg><div class="name">Marsa</div><div class="tag">Your harbour for marine services</div></div><button class="skipb" tabindex="-1">Skip</button></div><svg class="edge" viewBox="0 0 1440 70" preserveAspectRatio="xMidYMin slice"><path d="M0 0h1440v26q-90 40-180 0t-180 0-180 0-180 0-180 0-180 0-180 0-180 0z" fill="#062144"/></svg></div>
+<script>(function(){var el=document.getElementById('intro'),end=4200;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
+// the full opening plays once a day (add ?intro to the address to see it again); later visits get a one-second version
+var day=new Date().toDateString(),again=/[?&]intro/.test(location.search);if(!again&&localStorage.getItem('marsa:intro')===day){el.classList.add('short');end=1450;}localStorage.setItem('marsa:intro',day);}catch(e){}
+if(end>2000&&!(navigator.connection&&navigator.connection.saveData)){var v=document.createElement('video');v.className='foot';v.muted=true;v.playsInline=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+v.src='https://videos.pexels.com/video-files/15398522/15398522-'+(innerWidth>700?'hd_1280_720':'sd_960_540')+'_30fps.mp4';v.addEventListener('playing',function(){v.classList.add('on');});el.querySelector('.shade').before(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}
+window.introEnds=performance.now()+end-600;el.addEventListener('click',function(){el.classList.add('skip');window.introEnds=0;});el.addEventListener('animationend',function(e){if(e.target===el)el.remove();});setTimeout(function(){if(el.parentNode)el.remove();},end+900);})();</script>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
 <div class="shell">
 <aside class="side" id="side">
-<a class="brand" href="#/"><img src="../icon.png" alt="">Marsa</a>
+<a class="brand" href="#/"><img src="../icon.png?v=2" alt="">Marsa</a>
 <div class="grp">MENU</div>
 <nav class="nav" id="nav1"></nav>
 <div class="grp">GENERAL</div>
@@ -504,7 +512,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 <div class="scrim" id="scrim"></div>
 <div class="mainwrap">
 <header class="topbar">
-<a class="brand vbrand" href="#/"><img src="../icon.png" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
+<a class="brand vbrand" href="#/"><img src="../icon.png?v=2" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search services, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
@@ -529,7 +537,7 @@ const db = getFirestore(fb);
 const FORM_URL = 'https://akramwael75-gif.github.io/mersa-join/';
 const SUPPORT = 'akramwael75@gmail.com';
 
-const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture'];
+const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture', 'Marina'];
 const PORTS = ['Alexandria', 'Dekheila', 'Abu Qir', 'Damietta', 'Port Said', 'East Port Said', 'Suez', 'Ain Sokhna', 'Safaga', 'Hurghada'];
 const CLASSES = ['DNV', 'ABS', 'Bureau Veritas', "Lloyd's Register", 'ClassNK', 'RINA', 'Korean Register', 'Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
@@ -570,7 +578,7 @@ const fmtDate = (d) => (d ? d.toLocaleDateString('en-GB', { day: '2-digit', mont
 const loader = (t = 'Loading…') => `<div class="load"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div>${t}</div>`;
 const RISE = '.vcat, .vjoin, .kpi, .g2 > .panel, .g3 > .panel, .st, .sub, .hero2, .cc, .tc, .col, .co-top, .co-grid .stackp > *, .scroll, .empty, .pc';
 function staggerIn(root) {
-  const intro = document.getElementById('intro'), base = intro ? (intro.classList.contains('short') ? 500 : 1500) : 0;
+  const base = document.getElementById('intro') ? Math.max(0, Math.round((window.introEnds || 0) - performance.now())) : 0;
   [...root.querySelectorAll(RISE)].slice(0, 18).forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--b', base + 'ms'); el.classList.add('rise'); });
 }
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2600); }
@@ -737,7 +745,7 @@ ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or nig
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : ''}
 ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></button>`).join('')}</div>`)}
 <div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, your harbour for marine services</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a></footer></div>`;
+<footer class="vfoot"><span>Marsa, your harbour for marine services</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a><a href="https://www.pexels.com/video/drone-footage-of-a-yacht-sailing-in-the-blue-sea-15398522/" target="_blank" rel="noopener">Video: Pexels</a></footer></div>`;
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });
@@ -1356,7 +1364,7 @@ function noticeNewForms(docs) {
     for (const d of fresh) {
       const s = d.data(), title = s.updateOf ? `Update from ${s.name}` : `New business form: ${s.name}`;
       toast(title);
-      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
+      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=2', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
     }
   }
   knownSubs = ids;
@@ -1371,12 +1379,13 @@ const SUBS = {
   'Equipment': [['Propulsion system', 'Propellers, shafts and gearboxes'], ['Steering system', 'Hydraulic, cable and electric steering'], ['Electrical', 'Wiring, panels, batteries and lighting'], ['Air conditioning', 'Marine air conditioning and cooling'], ['Deck equipment', 'Winches, anchors, cleats and ropes'], ['Fresh water', 'Tanks, pumps and water makers'], ['Grey & black water', 'Waste tanks, pumps and toilets'], ['Sound system', 'Marine audio and speakers'], ['Upholstery material', 'Fabrics, foam and marine leather']],
   'Service & maintenance': [['Service center', 'Workshops and yards'], ['Individual technician', 'Independent specialists who come to you']],
   'Naval architecture': [['Design office', 'Hull design, drawings and calculations'], ['Classification society', 'Class rules, approval and certificates']],
+  'Marina': [['Marina location', 'Marinas, berths and moorings'], ['Marina equipment', 'Pontoons, fenders, boat lifts and shore power']],
 };
 const SUB_PARENT = Object.fromEntries(Object.entries(SUBS).flatMap(([c, list]) => list.map(([s]) => [s, c])));
 // companies and forms saved before the topics changed are shown under the closest new topic;
 // the saved record itself only changes when someone edits it
 const OLD_CATS = {"Ship repair & drydock": "Service & maintenance", "Spare parts": "Equipment", "Engines & propulsion": "Powering", "Electronics & navigation": "Equipment", "Ship chandlery": "Equipment", "Safety & firefighting": "Equipment", "Surveying & inspection": "Naval architecture", "Bunkering & fuel": "Service & maintenance", "Diving & underwater": "Service & maintenance", "Shipping agency & logistics": "Service & maintenance", "Paints & coatings": "Equipment", "Crewing & manning": "Service & maintenance", "Yacht & boat services": "Boats & yachts", "Other": ""};
-const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Steering system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center"};
+const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Steering system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center", "Marina services": "Marina location"};
 function modern(d) {
   const old = d.categories || [], os = d.specialities || [];
   if (old.every((c) => CATS.includes(c)) && os.every((x) => SUB_PARENT[x])) return d;
@@ -1391,6 +1400,7 @@ const CAT_META = {
   'Equipment': ['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', '#B45309', '#FFF6E6', 'Every system on board, from steering to sound.'],
   'Service & maintenance': ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z', '#0B4F8A', '#E8F1FA', 'Service centers and individual technicians for repairs and upkeep.'],
   'Naval architecture': ['M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 7L5 21M13 7l6 14M7.6 15h8.8', '#0F766E', '#E6F5F3', 'Boat and ship design, plans and classification.'],
+  'Marina': ['M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 22V8M5 12H2a10 10 0 0 0 20 0h-3', '#4338CA', '#EEF0FD', 'Marinas along the coast, and the equipment that runs them.'],
 };
 const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catBySlug = (s) => CATS.find((c) => slug(c) === s);
@@ -1508,7 +1518,7 @@ function openSignIn() {
   let mode = 'in';
   const draw = (msg = '') => {
     const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
-<img src="../icon.png" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
+<img src="../icon.png?v=2" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
 <p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? 'Use the email and password of your account' : 'Write reviews and report wrong listings'}</p>
 <form id="af" novalidate>${mode === 'up' ? '<label class="f">Your name<input name="name" autocomplete="name"></label>' : ''}
 <label class="f">Email<input name="email" type="email" autocomplete="email"></label><label class="f">Password<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>

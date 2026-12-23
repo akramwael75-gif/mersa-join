@@ -7,9 +7,9 @@
 <meta name="description" content="Add your marine company, manufacturer or supplier to Marsa, the marine services directory. Free.">
 <meta property="og:title" content="List your business on Marsa">
 <meta property="og:description" content="Free listing in the marine services directory. Takes about 5 minutes.">
-<meta property="og:image" content="https://akramwael75-gif.github.io/mersa-join/icon.png">
+<meta property="og:image" content="https://akramwael75-gif.github.io/mersa-join/icon.png?v=2">
 <meta name="theme-color" content="#0A2A54">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -234,7 +234,7 @@ footer a{color:var(--mute)}
 </head>
 <body>
 <div class="top"><div class="bar">
-<a class="brand" href="app/"><img src="icon.png" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Business listing</span>
+<a class="brand" href="app/"><img src="icon.png?v=2" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Business listing</span>
 <a class="help" href="mailto:akramwael75@gmail.com?subject=Marsa%20listing%20question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Need help?</a>
 </div></div>
 <div class="hero"><div class="in">
@@ -405,14 +405,14 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const CATEGORIES = ["Boats & yachts", "Powering", "Equipment", "Service & maintenance", "Naval architecture"];
+const CATEGORIES = ["Boats & yachts", "Powering", "Equipment", "Service & maintenance", "Naval architecture", "Marina"];
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
-const SUBS = {"Boats & yachts": ["Egyptian-made boats", "Egyptian-made yachts", "International brands"], "Powering": ["Inboard", "Outboard", "Inboard/outboard", "Electric"], "Equipment": ["Propulsion system", "Steering system", "Electrical", "Air conditioning", "Deck equipment", "Fresh water", "Grey & black water", "Sound system", "Upholstery material"], "Service & maintenance": ["Service center", "Individual technician"], "Naval architecture": ["Design office", "Classification society"]};
+const SUBS = {"Boats & yachts": ["Egyptian-made boats", "Egyptian-made yachts", "International brands"], "Powering": ["Inboard", "Outboard", "Inboard/outboard", "Electric"], "Equipment": ["Propulsion system", "Steering system", "Electrical", "Air conditioning", "Deck equipment", "Fresh water", "Grey & black water", "Sound system", "Upholstery material"], "Service & maintenance": ["Service center", "Individual technician"], "Naval architecture": ["Design office", "Classification society"], "Marina": ["Marina location", "Marina equipment"]};
 // topics used before Dec 2026, for companies updating an older page
 const OLD_CATS = {"Ship repair & drydock": "Service & maintenance", "Spare parts": "Equipment", "Engines & propulsion": "Powering", "Electronics & navigation": "Equipment", "Ship chandlery": "Equipment", "Safety & firefighting": "Equipment", "Surveying & inspection": "Naval architecture", "Bunkering & fuel": "Service & maintenance", "Diving & underwater": "Service & maintenance", "Shipping agency & logistics": "Service & maintenance", "Paints & coatings": "Equipment", "Crewing & manning": "Service & maintenance", "Yacht & boat services": "Boats & yachts", "Other": ""};
-const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Steering system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center"};
+const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Steering system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center", "Marina services": "Marina location"};
 // Google Apps Script that emails the Marsa admin when a form arrives (empty = no email).
 const ALERT_URL = 'https://script.google.com/macros/s/AKfycbxhAbaJL4fkBQeSJbk8vKV1IupCjDpJUMjt9rozB6y68cFy3YSxPuX6plDaZpYBo1kDDg/exec';
 const UPDATE_ID = new URLSearchParams(location.search).get('update');

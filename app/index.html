@@ -347,13 +347,6 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
 
 
 /* ---------- opening screen ---------- */
-#intro{position:fixed;inset:0;z-index:5000;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#3BA7E8,#BFE3F6 49.8%,#1D6E95 50%,#0C4561);transition:opacity .6s ease,transform .6s ease}
-#intro .foot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-#intro video.foot{opacity:0;transition:opacity .5s}#intro video.on{opacity:1}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro .tag{position:absolute;left:24px;right:24px;top:72%;text-align:center;text-wrap:balance;color:#fff;font-size:clamp(19px,2.3vw,30px);line-height:1.3;font-weight:700;text-shadow:0 2px 14px rgba(3,34,54,.65);animation:up .7s ease 4.1s both}
-#intro .skipb{position:absolute;right:18px;top:18px;border:0;border-radius:16px;background:rgba(5,50,82,.45);color:#fff;font:600 14px inherit;font-family:inherit;padding:9px 16px;cursor:pointer}
-#intro.short .skipb{display:none}#intro.short .tag{animation-delay:.55s;animation-duration:.35s}#intro.out{opacity:0;transform:scale(1.05);pointer-events:none}
 @keyframes waveX{to{transform:translateX(40px)}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 
@@ -491,58 +484,6 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 </style>
 </head>
 <body class="visitor">
-<div id="intro" aria-hidden="true"><img class="foot" src="https://images.pexels.com/videos/11676228/mar-olas-11676228.jpeg?auto=compress&w=1600" alt="" onerror="this.remove()"><canvas></canvas><div class="tag">The Egyptian hub for the marine industry</div><button class="skipb" tabindex="-1">Skip</button></div>
-<script>(function(){var el=document.getElementById('intro'),end=6700;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
-// the admin goes straight in (unless they are viewing as a visitor)
-if(!/[?&]intro/.test(location.search)&&localStorage.getItem('marsa:admin')&&sessionStorage.getItem('marsa:visitor')!=='1'){el.remove();return;}
-// the full opening plays once a day (add ?intro to the address to see it again); later visits get a short version
-var day=new Date().toDateString(),again=/[?&]intro/.test(location.search);if(!again&&localStorage.getItem('marsa:intro')===day){el.classList.add('short');end=1900;}localStorage.setItem('marsa:intro',day);}catch(e){}
-var full=end>2500,cv=el.querySelector('canvas'),leave=function(){if(!el.classList.contains('out')){el.classList.add('out');window.introEnds=0;setTimeout(function(){el.remove();},620);}};
-window.introEnds=performance.now()+end-200;el.addEventListener('click',leave);setTimeout(leave,end+1200);
-if(full&&!(navigator.connection&&navigator.connection.saveData)){var v=document.createElement('video');v.className='foot';v.muted=true;v.playsInline=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
-v.src='https://videos.pexels.com/video-files/11676228/11676228-'+(innerWidth>700?'hd_1280_720':'sd_960_540')+'_30fps.mp4';v.addEventListener('playing',function(){v.classList.add('on');});cv.before(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}
-// a real yacht (cut out of a photo) sails past, and the letters of Marsa come up out of its waves one by one
-var HULL=[[369.5,362],[380,357.5],[393,354],[399,351.5],[404,352.5],[428,351.5],[431,350],[423,347],[440,343.7],[460,342],[449,338],[462,334.3],[477,332.8],[479,328],[470,323.8],[482,323.2],[497,324.3],[501,319.5],[505,320],[505,316],[501,310.5],[506,308],[504.8,302],[506.5,292],[508.8,292],[510.2,299.5],[514,299.8],[517,302.5],[513,308],[511.4,309],[513,317.5],[515.5,318],[519.5,318.5],[521.5,322],[527.5,322.5],[529,318.6],[533,318.6],[535,322.6],[541,322.6],[546.5,321.4],[543,325],[538.5,329],[545,331],[546,325.8],[562,326.3],[563.5,331],[572,334.2],[572,337],[583,337.2],[586,338.8],[583,346.5],[575.5,347],[574.5,352],[590,353.2],[592.5,357.5],[592.5,366],[595,367.4],[594,370],[580,371.3],[560,374],[530,378.5],[500,382.8],[470,385.8],[440,388.2],[411,391],[404,385.5],[393,376.5],[383,368.5],[372,364.2]],boat=null;
-function cut(ph){var z=ph.width/232,c=document.createElement('canvas'),g=c.getContext('2d');c.width=ph.width;c.height=Math.ceil(108*z);g.translate(c.width,0);g.scale(-z,z);g.translate(-366,-287);g.beginPath();HULL.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.closePath();g.clip();g.drawImage(ph,366,287,232,232*ph.height/ph.width);
-// the yacht's own name is painted over with the hull beside it
-g.drawImage(ph,(488-366)*z,(351.6-287)*z,13*z,6.2*z,474.5,352.2,13,6.2);boat=c;}
-function go(){try{var W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight,D=Math.min(2,window.devicePixelRatio||1),x=cv.getContext('2d'),F='800 100px "Plus Jakarta Sans",system-ui,sans-serif',T='Marsa'.split(''),st=null,i;cv.width=W*D;cv.height=H*D;
-x.font=F;var adv=[],tot=0;T.forEach(function(c,i){adv.push(tot);tot=x.measureText('Marsa'.slice(0,i+1)).width;});var ah=(x.measureText('M').actualBoundingBoxAscent)||72,z=Math.min(W*.86/tot,H*.36/ah),fh=ah*z,ox=(W-tot*z)/2,wl=H*.5+fh*.52,bl=Math.min(W*.42,560)<250?Math.min(250,W*.66):Math.min(W*.42,560),by=wl+fh*.16,dep=Math.max(3,fh*.055);
-var cen=T.map(function(c,i){return ox+(adv[i]+x.measureText(c).width/2)*z;});
-var K=full?{b0:250,bT:4700}:{b0:0,bT:0},from=-bl*1.05,to=W+bl*.12;
-function left(t){return from+(to-from)*Math.min(1,Math.max(0,(t-K.b0)/K.bT));}
-var born=T.map(function(c,i){return full?K.b0+K.bT*(cen[i]+fh*.10-bl*.04-from)/(to-from):120+i*90;});
-// each letter is painted once, with a thick side so it looks solid
-var L=T.map(function(c,i){var w=Math.ceil((x.measureText(c).width*z+dep*2+8)*D),h=Math.ceil((fh*1.12+dep+8)*D),o=document.createElement('canvas'),g=o.getContext('2d');o.width=w;o.height=h;g.scale(D,D);g.translate(4,fh+6);g.font=F;for(var k=dep;k>0;k-=.7){g.save();g.translate(k,k*.55);g.scale(z,z);g.fillStyle=k>dep*.6?'#4F86AE':'#79A9CB';g.fillText(c,0,0);g.restore();}g.scale(z,z);var q=g.createLinearGradient(0,-ah,0,0);q.addColorStop(0,'#FFFFFF');q.addColorStop(1,'#DDEBF6');g.fillStyle=q;g.fillText(c,0,0);return o;});
-var S=[0,1,2,3,4].map(function(){var c=document.createElement('canvas');c.width=c.height=48;var g=c.getContext('2d');for(var i=0;i<90;i++){var h=Math.random()*6.283,u=Math.pow(Math.random(),.62)*19;g.globalAlpha=.10+.5*Math.random()*(1-u/24);g.fillStyle='#fff';g.beginPath();g.arc(24+Math.cos(h)*u,24+Math.sin(h)*u,.7+Math.random()*3.1,0,6.3);g.fill();}return c;});
-var trail=[],drops=[],done={},lay=document.createElement('canvas');lay.width=cv.width;lay.height=cv.height;var y2=lay.getContext('2d'),lastX=null;
-function swell(px,t){var s=left(t)+bl*.06,d=s-px,a=0;if(full&&d>-bl*.1&&t<K.b0+K.bT+900){var fade=Math.min(1,Math.max(0,(K.b0+K.bT+900-t)/900));a=d<0?Math.exp(-d*d/(bl*bl*.004)):Math.exp(-d/(fh*2.1))*(.62+.38*Math.cos(d/(fh*.36)));a*=fade;}return a;}
-function water(px,t){return wl+Math.sin(px/fh*2.3+t*.0021)*fh*.026+Math.sin(px/fh*5.1-t*.0033)*fh*.014-swell(px,t)*fh*.24;}
-function back(u){u=Math.min(1,Math.max(0,u));var c=1.5;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);}
-function foam(g,px,py,w,h,al){g.globalAlpha=al;g.drawImage(S[Math.random()*5|0],px-w/2,py-h/2,w,h);}
-function fr(now){if(!el.isConnected)return;if(st===null)st=now;var t=now-st,lx=left(t),i,q;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);y2.setTransform(D,0,0,D,0,0);y2.clearRect(0,0,W,H);
-// letters, hidden below the moving water line
-y2.save();y2.beginPath();y2.moveTo(0,0);y2.lineTo(0,water(0,t));for(q=0;q<=W+6;q+=6)y2.lineTo(q,water(q,t));y2.lineTo(W,0);y2.closePath();y2.clip();
-T.forEach(function(c,i){var u=(t-born[i])/820;if(u<=0)return;var r=back(u),bob=Math.sin(t*.0021+i*1.1)*fh*.012*Math.min(1,u);y2.drawImage(L[i],ox+adv[i]*z-4,wl-fh+fh*.10-6+(1-r)*fh*1.2+bob,L[i].width/D,L[i].height/D);if(!done[i]){done[i]=1;for(q=0;q<70;q++)drops.push([cen[i]+(Math.random()-.5)*fh*.75,wl-fh*.02,(Math.random()-.5)*fh*.0011,-(.5+Math.random())*fh*.0026,t,.5+Math.random()*Math.random()*fh*.011]);}});y2.restore();
-// soft, rippling reflection under the letters
-for(q=0;q<fh*.62;q+=3){x.globalAlpha=.30*(1-q/(fh*.62));var sy=(wl-q*1.35)*D;if(sy>3)x.drawImage(lay,0,sy,lay.width,3*D,Math.sin(q*.35+t*.004)*(1.5+q*.03),wl+q+fh*.02,W,3.2);}x.globalAlpha=1;x.drawImage(lay,0,0,W,H);
-// foam and shading along the wave behind the yacht, and where the letters meet the water
-for(q=0;q<W;q+=Math.max(5,fh*.045)){var a=swell(q,t);if(a>.05){var wy=water(q,t);foam(x,q+Math.random()*4,wy+fh*.02,fh*(.14+.22*a),fh*(.07+.10*a),Math.min(.9,a*.95));}}
-T.forEach(function(c,i){var u=(t-born[i])/820;if(u<=0)return;var hw=x.measureText?L[i].width/D*.5:20;for(q=0;q<13;q++){var fx=cen[i]+(Math.random()-.5)*hw*2.1;foam(x,fx,water(fx,t)+fh*.014,fh*(.12+Math.random()*.10),fh*.055,Math.max(.42,.85-u*.3));}});
-drops=drops.filter(function(d){return t-d[4]<1200;});x.fillStyle='#fff';drops.forEach(function(d){var e=t-d[4],py=d[1]+d[3]*e+fh*.0000034*e*e;if(py<wl+4){x.globalAlpha=.75*(1-e/1200);x.beginPath();x.arc(d[0]+d[2]*e,py,d[5],0,6.3);x.fill();}});
-// the yacht: wake on the water, reflection, hull, bow wave
-if(full&&t<K.b0+K.bT+1500){if(t<K.b0+K.bT){for(q=0;q<3;q++)trail.push([lx+bl*(.03+Math.random()*.10),by+(Math.random()-.35)*bl*.045,t,.7+Math.random()*.8,Math.random()*5|0]);}
-trail=trail.filter(function(d){return t-d[2]<1500;});trail.forEach(function(d){var e=(t-d[2])/1500,w=bl*.11*d[3]*(1+1.5*e);x.globalAlpha=.75*(1-e);x.drawImage(S[d[4]],d[0]-w/2,d[1]-w*.14+e*bl*.02,w,w*.30);});
-if(boat&&lx<W){var bh=bl*boat.height/boat.width,cx=lx+bl*.414,ro=-.088+Math.sin(t*.0026)*.010,bo=Math.sin(t*.0031)*bl*.006;
-x.save();x.globalAlpha=.24;x.translate(cx,by);x.scale(1,-.42);x.rotate(.10);x.drawImage(boat,-bl*.414,-bh*.87,bl,bh);x.restore();
-x.save();x.translate(cx,by+bo);x.rotate(ro);x.drawImage(boat,-bl*.414,-bh*.87,bl,bh);x.restore();
-for(q=0;q<16;q++){var f=q/15,wv=f>.72?1.6:1;foam(x,lx+bl*(.02+f*.80)+Math.random()*5,by+bl*(.004+.010*Math.random()),bl*.09*wv,bl*.030*wv,.62);}
-for(q=0;q<6;q++)foam(x,lx+bl*(.76+Math.random()*.10),by-bl*(.012*Math.random()),bl*.10,bl*.05,.75);}}
-x.globalAlpha=1;if(t>=end-600&&t>1300){leave();}requestAnimationFrame(fr);}
-var tg=el.querySelector('.tag');tg.style.top=(wl+Math.max(fh*.42,46))+'px';requestAnimationFrame(fr);}catch(e){leave();}}
-var begun=0,once=function(){if(!begun){begun=1;go();}},ready=0,both=function(){if(++ready===2)once();};
-if(full){var ph=new Image();ph.onload=function(){try{cut(ph);}catch(e){}both();};ph.onerror=both;ph.src='https://images.unsplash.com/photo-1592285081254-0440a6601fea?rect=2000,1568,1268,590&w='+(innerWidth*Math.min(2,window.devicePixelRatio||1)>1100?1268:800)+'&q=82&auto=format';}else ready=1;
-try{document.fonts.load('800 100px "Plus Jakarta Sans"','Marsa').then(both,both);}catch(e){both();}setTimeout(once,1500);})();</script>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
@@ -793,7 +734,7 @@ ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or nig
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : ''}
 ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></button>`).join('')}</div>`)}
 <div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a><a href="https://www.pexels.com/video/11676228/" target="_blank" rel="noopener">Video: Pexels</a><a href="https://unsplash.com" target="_blank" rel="noopener">More photos: Unsplash</a></footer></div>`;
+<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a><a href="https://unsplash.com" target="_blank" rel="noopener">More photos: Unsplash</a></footer></div>`;
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });

@@ -733,7 +733,7 @@ function render() {
   if (r.name === 'account') return viewAccount(v);
   if (!authSeen) { v.innerHTML = loader(); return; } // don't flash either home before we know who this is
   if (S.admin) viewHome(v); else { viewVisitor(v); if (typing) gq.focus(); }
-  if (r.name === 'login') openSignIn();
+  if (r.name === 'login' && (S.user || !$('#af'))) openSignIn(); // never redraw a form someone is typing in
 }
 
 // ---------- visitor home ----------
@@ -1591,6 +1591,7 @@ function openSignIn() {
   if (S.user) { location.hash = '#/account'; return; }
   let mode = 'in';
   const draw = (msg = '') => {
+    const old = $('#af'), kept = old && { name: old.elements.name?.value, email: old.elements.email.value, pw: old.elements.pw.value, terms: old.elements.terms?.checked };
     const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
 <img src="../icon.png?v=3" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
 <p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? 'Use the email and password of your account' : 'Write reviews and report wrong listings'}</p>
@@ -1599,6 +1600,7 @@ function openSignIn() {
 ${mode === 'up' ? '<label class="check" style="margin-top:12px;text-align:left;font-weight:500;font-size:13px"><input type="checkbox" name="terms"> <span>I agree to the <a href="../privacy/#rules">rules for reviews</a> and the <a href="../privacy/">privacy policy</a>: no spam, false or offensive content.</span></label>' : ''}
 ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px">${mode === 'in' ? 'Sign in' : 'Create account'}</button></form>
 <p class="small" style="margin:14px 0 0">${mode === 'in' ? 'New here? <button class="btn link sm" id="sw">Create an account</button> · <button class="btn link sm" id="fg" style="color:var(--mute)">Forgot password</button>' : 'Have an account? <button class="btn link sm" id="sw">Sign in</button>'}</p></div>`, 'signin');
+    if (kept) { const f = $('#af', b).elements; if (f.name && kept.name) f.name.value = kept.name; f.email.value = kept.email; f.pw.value = kept.pw; if (f.terms) f.terms.checked = !!kept.terms; }
     $('#sw', b).addEventListener('click', () => { mode = mode === 'in' ? 'up' : 'in'; draw(); });
     $('#fg', b)?.addEventListener('click', async () => { const em = $('#af', b).email.value.trim(); if (!em) return draw('<div class="alert err">Type your email first.</div>'); try { await sendPasswordResetEmail(auth, em); draw('<div class="alert ok">Password reset email sent.</div>'); } catch (e) { draw(`<div class="alert err">${esc(AUTH_MSG[e.code] || e.message)}</div>`); } });
     $('#af', b).addEventListener('submit', async (e) => {

@@ -48,7 +48,8 @@ test('new account needs the rules ticked, then its email confirmed', async ({ pa
   await open(page, 'login'); await page.locator('#sw').click(); const f = page.locator('#af');
   const fill = async () => { await f.locator('[name=name]').fill('Nour Test'); await f.locator('[name=email]').fill('nour@example.com'); await f.locator('[name=pw]').fill('test-only-123'); };
   await fill(); await f.locator('.btn.pri').click(); await expect(page.locator('#modal')).toContainText('Tick the box');
-  await fill(); await f.locator('[name=terms]').check(); await f.locator('.btn.pri').click();
+  await expect(f.locator('[name=email]')).toHaveValue('nour@example.com'); // a mistake must not wipe the form
+  await f.locator('[name=terms]').check(); await f.locator('.btn.pri').click();
   await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
   await go(page, 'c/engines'); await expect(page.locator('#reviews')).toContainText(/confirm/i); await expect(page.locator('#rsave')).toHaveCount(0);
 });

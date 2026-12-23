@@ -509,7 +509,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, collection, doc, query, where, orderBy, onSnapshot, getDoc, getDocs, writeBatch, addDoc, runTransaction, increment, serverTimestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const fb = initializeApp({
@@ -971,6 +971,22 @@ ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   drawProducts(c);
   if (S.admin) drawCompanyStats(c);
 }
+// people confirm their email before they can review (the database rules check this too)
+const mustConfirm = () => !!S.user && !S.admin && !S.user.emailVerified;
+const confirmBox = () => `<div class="alert" style="background:#FFF6E6;color:#7A4A06;margin:0 0 10px"><b>Confirm your email to write reviews</b><br>Open the link we sent to ${esc(S.user.email)}. Check your spam folder too.<div class="row" style="margin-top:10px"><button class="btn pri sm" id="vdone">I've confirmed it</button><button class="btn sm" id="vsend">Send the email again</button></div><div id="vmsg" class="small" role="status"></div></div>`;
+function mountConfirm(after) {
+  const say = (t) => { const m = $('#vmsg'); if (m) { m.textContent = t; m.style.marginTop = '8px'; } };
+  $('#vsend')?.addEventListener('click', async (e) => {
+    e.target.disabled = true;
+    try { await sendEmailVerification(S.user); say('Sent. It can take a minute to arrive.'); }
+    catch (x) { say(x.code === 'auth/too-many-requests' ? 'We already sent it recently. Wait a few minutes, then try again.' : `Could not send it (${x.code || x.message}).`); }
+    setTimeout(() => { e.target.disabled = false; }, 20000);
+  });
+  $('#vdone')?.addEventListener('click', async () => {
+    try { await S.user.reload(); if (S.user.emailVerified) { await S.user.getIdToken(true); toast('Email confirmed'); after(); } else say('Not confirmed yet. Open the link in the email, then try again.'); }
+    catch (x) { say(`Could not check (${x.code || x.message}).`); }
+  });
+}
 async function loadReviews(c) {
   const box = $('#reviews'); if (!box) return;
   let rs = []; try { rs = (await getDocs(collection(db, 'companies', c.id, 'reviews'))).docs.map((d) => ({ id: d.id, ...d.data() })); } catch {}
@@ -979,11 +995,12 @@ async function loadReviews(c) {
   const dist = [5, 4, 3, 2, 1].map((n) => [n, rs.filter((r) => r.rating === n).length]);
   const avg = rs.length ? rs.reduce((a, r) => a + (r.rating || 0), 0) / rs.length : 0;
   const summary = rs.length ? `<div class="rsum"><div class="big"><b>${avg.toFixed(1)}</b><div>${'★'.repeat(Math.round(avg))}<span style="color:#CBD5DF">${'★'.repeat(5 - Math.round(avg))}</span></div><small>${rs.length} review${rs.length > 1 ? 's' : ''}</small></div><div class="dist">${dist.map(([n, k]) => `<div>${n} ★<i><b style="width:${(k / rs.length) * 100}%"></b></i>${k}</div>`).join('')}</div></div>` : '';
-  box.innerHTML = `<h2>Reviews</h2>${summary}${S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
+  box.innerHTML = `<h2>Reviews</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
 <label class="f">Comment<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
 <div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? '<button class="btn sm danger" id="rdel">Delete</button>' : ''}<span id="rmsg" class="small"></span></div></div>` : '<p><a href="#/login">Sign in</a> to write a review.</p>'}
 ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}</div>`).join('') : '<p class="muted">No reviews yet. Be the first to review this company.</p>'}`;
+  mountConfirm(() => loadReviews(c));
   const paint = () => box.querySelectorAll('[data-s]').forEach((b) => { b.classList.toggle('on', +b.dataset.s <= st); b.setAttribute('aria-checked', String(+b.dataset.s === st)); });
   paint(); box.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { st = +b.dataset.s; paint(); }));
   $('#rsave')?.addEventListener('click', async () => {
@@ -1507,8 +1524,8 @@ ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px"
       if (!email || !pw) return draw('<div class="alert err">Type your email and password.</div>');
       if (mode === 'up' && !f.terms.checked) return draw('<div class="alert err">Tick the box to agree to the terms.</div>');
       const btn = f.querySelector('.btn.pri'); btn.disabled = true; btn.textContent = 'Please wait…';
-      try { if (mode === 'up') { const cr = await createUserWithEmailAndPassword(auth, email, pw); await updateProfile(cr.user, { displayName: f.name.value.trim() }); S.user = cr.user; } else await signInWithEmailAndPassword(auth, email, pw);
-        $('#modal').innerHTML = ''; location.hash = '#/account'; toast(mode === 'up' ? 'Account created' : 'Signed in'); }
+      try { if (mode === 'up') { const cr = await createUserWithEmailAndPassword(auth, email, pw); await updateProfile(cr.user, { displayName: f.name.value.trim() }); S.user = cr.user; sendEmailVerification(cr.user).catch(() => {}); } else await signInWithEmailAndPassword(auth, email, pw);
+        $('#modal').innerHTML = ''; location.hash = '#/account'; toast(mode === 'up' ? 'Account created. Check your email to confirm it.' : 'Signed in'); }
       catch (x) { draw(`<div class="alert err">${esc(AUTH_MSG[x.code] || x.message)}<br><small>Error code: ${esc(x.code || 'unknown')}</small></div>`); }
     });
   };
@@ -1517,9 +1534,10 @@ ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px"
 function viewAccount(v) {
   if (!S.user) { location.hash = '#/login'; return; }
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>Account</h1><p>Your Marsa account.</p></div></div><div class="panel" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(S.user.displayName || S.user.email))}</span><div><b style="font-size:18px">${esc(S.user.displayName || 'Your account')}</b><div class="muted" style="overflow-wrap:anywhere">${esc(S.user.email)}</div></div></div>
-<p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : '<span class="chip blue">Member</span> You can write reviews and report listings.'}</p>
+<p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : '<span class="chip blue">Member</span> You can write reviews and report listings.'}</p>${mustConfirm() ? confirmBox() : ''}
 <p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><button class="btn" id="out">Sign out</button></div></div>`;
   $('#out').addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; });
+  mountConfirm(() => viewAccount(v));
 }
 
 // pull down at the top of a page to refresh (touch screens)

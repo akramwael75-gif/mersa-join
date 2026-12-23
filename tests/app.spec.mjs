@@ -5,12 +5,12 @@ let errors, outside;
 test.beforeEach(async ({ page }) => {
   await seed(); errors = []; outside = new Set();
   page.on('pageerror', (e) => errors.push(e.message));
-  // Nothing may leave the test computer. Photos and map pictures are the only things the app fetches from outside.
+  // Nothing may leave the test computer. Map pictures are the only thing the app fetches from outside.
   await page.route((u) => !['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http'), (r) => { outside.add(new URL(r.request().url()).hostname); return r.abort(); });
 });
 test.afterEach(() => {
   expect(errors, 'errors on the page').toEqual([]);
-  expect([...outside].filter((h) => !/(^|\.)(images\.unsplash\.com|tile\.openstreetmap\.org)$/.test(h)), 'unexpected outside services').toEqual([]);
+  expect([...outside].filter((h) => !/(^|\.)tile\.openstreetmap\.org$/.test(h)), 'unexpected outside services').toEqual([]);
 });
 const open = async (page, hash = '') => { await page.goto('/index.html' + (hash ? '#/' + hash : '')); };
 async function signIn(page, email) {
@@ -103,4 +103,25 @@ test('business form: missing details are pointed out, then it arrives for the ad
   await page.locator('[name=city]').fill('Suez'); await page.locator('[name=contactName]').fill('Test Person'); await page.locator('[name=consent]').check({ force: true });
   await page.locator('#send').click(); await expect(page.locator('#done')).toBeVisible();
   expect(await list('submissions')).toMatchObject([{ name: 'Form Test Co', status: 'new', city: 'Suez' }]);
+});
+
+// ---------- without internet ----------
+const cut = async (page) => { // the app's own files stay (they are on the phone); the database and everything else is gone
+  await page.route(/127\.0\.0\.1:(8080|9099)/, (r) => r.abort());
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'onLine', { get: () => !window.__cut, configurable: true })); await page.addInitScript(() => { window.__cut = true; });
+};
+test('reopened without internet: saved companies, details and photos still show', async ({ page }) => {
+  await person('sara@example.com', 'Sara Test'); await signIn(page, 'sara@example.com');
+  await go(page, 'companies'); await expect(page.locator('#view')).toContainText('Test Engines Co'); await expect(page.locator('#net')).toBeHidden(); await page.waitForTimeout(800);
+  await cut(page); await page.goto('/index.html?2#/companies');
+  await expect(page.locator('#net')).toContainText('Showing saved companies'); await expect(page.locator('#view')).toContainText('Test Marina');
+  await go(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co'); await expect(page.locator('a[href^="tel:"]:visible').first()).toBeVisible();
+  await expect(page.locator('#map')).toContainText('needs internet'); await expect(page.locator('#view')).not.toContainText('not on Marsa');
+  await page.locator('#report').click(); await page.locator('#rr').fill('x'); await page.locator('#rs').click(); await expect(page.locator('.toast').last()).toContainText('need internet');
+  await go(page, 'services'); await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.pho img')].length && [...document.querySelectorAll('.pho img')].every((i) => i.naturalWidth > 0))).toBe(true);
+});
+test('first opening without internet says so, then loads by itself when it returns', async ({ page }) => {
+  await cut(page); await open(page, 'companies'); await expect(page.locator('#net')).toContainText('No internet'); await expect(page.locator('#view')).toContainText('Connect once', { timeout: 25000 });
+  await page.unroute(/127\.0\.0\.1:(8080|9099)/); await page.evaluate(() => { window.__cut = false; dispatchEvent(new Event('online')); });
+  await expect(page.locator('#view')).toContainText('Test Engines Co', { timeout: 30000 }); await expect(page.locator('#net')).toBeHidden();
 });

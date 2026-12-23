@@ -21,6 +21,18 @@ app = must(app, 'content="width=device-width, initial-scale=1"', 'content="width
 app = must(app, '</head>', '<link rel="stylesheet" href="native.css"></head>');
 app = must(app, '../privacy/', 'privacy.html').replaceAll('../icon.png', 'icon.png').replaceAll('../favicon.png', 'favicon.png');
 app = app.replace('<script type="module">', '<script type="module" src="native.js"></script>\n<script type="module">');
+// The sector and home photos live inside the app, so they show without internet
+mkdirSync(`${out}/photos`); let photos = 0, wanted = 0;
+async function photo(id, params, name) {
+  const to = `photos/${name}.webp`; wanted++;
+  for (let i = 0; i < 3; i++) try { const r = await fetch(`https://images.unsplash.com/photo-${id}?${params}&fm=webp`); if (!r.ok) throw new Error(r.status); writeFileSync(`${out}/${to}`, Buffer.from(await r.arrayBuffer())); photos++; return; } catch (e) { if (i === 2) console.warn('Photo not downloaded:', id, e.message); }
+}
+const art = [...app.matchAll(/^  '[^']+': \['(\d+-\w+)', '([^']*)', '(\d+-\w+)', '[^']*'\],$/gm)]; if (art.length < 7) throw new Error('Sector photos not found');
+await Promise.all([...art.flatMap(([, a, crop, b]) => [photo(a, `w=240&h=240&fit=crop&crop=focalpoint${crop}&q=75`, 'i-' + a), photo(b, 'w=1200&q=72', 'p-' + b)]), photo('1592285081254-0440a6601fea', 'w=1800&q=72', 'home')]);
+if (photos === wanted) {
+  app = app.replace(/https:\/\/images\.unsplash\.com\/photo-\$\{TOPIC_ART\[cat\]\[0\]\}\?[^"]*/, 'photos/i-${TOPIC_ART[cat][0]}.webp').replace(/https:\/\/images\.unsplash\.com\/photo-\$\{TOPIC_ART\[cat\]\[2\]\}\?[^`]*/, 'photos/p-${TOPIC_ART[cat][2]}.webp').replace(/https:\/\/images\.unsplash\.com\/photo-1592285081254-0440a6601fea\?[^'")]*/g, 'photos/home.webp');
+  if (app.includes('images.unsplash.com')) throw new Error('A photo still comes from the internet');
+} else if (process.env.CI) throw new Error('Photos missing');
 if (test) app = app.replace(/const FORM_URL = '[^']*'/, "const FORM_URL = 'form.html'");
 writeFileSync(`${out}/index.html`, app);
 writeFileSync(`${out}/privacy.html`, must(readFileSync('../privacy/index.html', 'utf8'), '../app/', 'index.html').replaceAll('../', '').replace('</head>', '<link rel="stylesheet" href="font.css"></head>'));
@@ -40,7 +52,7 @@ import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, con
 import { initializeFirestore, persistentLocalCache, connectFirestoreEmulator } from 'firebase/firestore';
 // inside the app: stay signed in, and keep the directory readable without internet
 export function getAuth(app) { const a = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); ${test ? "connectAuthEmulator(a, 'http://127.0.0.1:9099', { disableWarnings: true }); window.__auth = a;" : ''} return a; }
-export function getFirestore(app) { const d = initializeFirestore(app, ${test ? '{}' : '{ localCache: persistentLocalCache() }'}); ${test ? "connectFirestoreEmulator(d, '127.0.0.1', 8080); window.__db = d;" : ''} return d; }`;
+export function getFirestore(app) { const d = initializeFirestore(app, { localCache: persistentLocalCache() }); ${test ? "connectFirestoreEmulator(d, '127.0.0.1', 8080); window.__db = d;" : ''} return d; }`;
 writeFileSync('.fb-entry.js', entry);
 await build({ entryPoints: ['.fb-entry.js'], outfile: `${out}/fb.js`, bundle: true, format: 'esm', minify: !test, target: 'es2020', logLevel: 'warning' });
 await build({ entryPoints: ['native.js'], outfile: `${out}/native.js`, bundle: true, format: 'esm', minify: !test, target: 'es2020', logLevel: 'warning' });

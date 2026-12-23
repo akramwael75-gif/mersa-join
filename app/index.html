@@ -373,6 +373,8 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 @keyframes buoy{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(5px) rotate(5deg)}}
 
 /* ---------- visitor ---------- */
+#net{background:#0F1E2E;color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:8px 16px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));border-radius:999px;z-index:940;white-space:nowrap;box-shadow:0 6px 20px rgba(8,30,60,.25)}
+#net[hidden]{display:none}
 #peek{display:flex;align-items:center;gap:12px;background:#FFF1D6;color:#7A4A06;padding:7px 16px;justify-content:center;font-size:13.5px;font-weight:600}
 #peek[hidden]{display:none}
 #peek button{border:0;background:#7A4A06;color:#fff;border-radius:14px;padding:6px 14px;font-weight:700;cursor:pointer}
@@ -486,6 +488,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 </style>
 </head>
 <body class="visitor">
+<div id="net" role="status" hidden><span></span></div>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
@@ -533,7 +536,7 @@ const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', suppli
 const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E', '#334155', '#0E7490'];
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
-const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards', blocked: new Set() };
+const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards', blocked: new Set(), offline: !navigator.onLine };
 let cleanups = [];
 let map = null;
 let subsUnsub = null;
@@ -604,9 +607,26 @@ async function shrink(file, maxSide, maxChars, square) {
 }
 
 // ---------- data ----------
-onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved')), (snap) => {
-  S.companies = snap.docs.map((d) => modern({ id: d.id, ...d.data() })); S.loaded = true; refresh();
+let fromSaved = true, netTimer = null;
+onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved')), { includeMetadataChanges: true }, (snap) => {
+  const first = !S.loaded, changed = first || snap.docChanges().length > 0;
+  fromSaved = snap.metadata.fromCache;
+  S.companies = snap.docs.map((d) => modern({ id: d.id, ...d.data() })); S.loaded = true; if (changed) refresh(); checkNet();
 }, () => { S.loaded = true; refresh(); });
+// Offline when the phone says so, or when only saved data has answered for a few seconds
+function checkNet() {
+  clearTimeout(netTimer); netTimer = null;
+  if (!navigator.onLine) setOffline(true); else if (!fromSaved) setOffline(false); else netTimer = setTimeout(() => setOffline(fromSaved), 5000);
+}
+function setOffline(off) {
+  $('#net').hidden = !off; $('#net span').textContent = S.companies.length ? 'No internet. Showing saved companies.' : 'No internet';
+  if (S.offline === off) return; S.offline = off;
+  if (off) { refresh(); return; }
+  if (route().name === 'c' ? !$('#rc')?.value && !$('#modal').innerHTML : true) { if (route().name === 'c') render(); else refresh(); }
+}
+// for anything that must reach the server now: says so instead of waiting without an answer
+function needNet() { if (S.offline || !navigator.onLine) { toast('You need internet for this'); return true; } return false; }
+addEventListener('online', checkNet); addEventListener('offline', checkNet); setTimeout(checkNet, 0);
 function watchSubs() {
   if (subsUnsub) { subsUnsub(); subsUnsub = null; }
   S.subs = []; knownSubs = null;
@@ -876,7 +896,7 @@ ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll
   if (S.admin && S.view === 'table') allContacts().then((all) => v.querySelectorAll('[data-cc]').forEach((td) => { const st = all[td.dataset.cc]; td.textContent = st ? `${st.month} this month` : '—'; }));
   if ($('#map')) drawMap($('#map'), list);
 }
-const emptyBox = () => `<div class="empty"><h3>${S.companies.length ? 'No companies match' : 'No companies listed yet'}</h3><p class="muted">${S.companies.length ? 'Try another filter, port or search.' : 'Send the business form to marine companies, then publish them from Forms.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`;
+const emptyBox = () => S.offline && !S.companies.length ? '<div class="empty"><h3>No internet</h3><p class="muted">Connect once and the companies stay saved on your phone.</p></div>' : `<div class="empty"><h3>${S.companies.length ? 'No companies match' : 'No companies listed yet'}</h3><p class="muted">${S.companies.length ? 'Try another filter, port or search.' : 'Send the business form to marine companies, then publish them from Forms.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`;
 function exportCsv(list) {
   const cols = ['name', 'type', 'categories', 'description', 'services', 'ports', 'classes', 'hours', 'allDay', 'founded', 'phone', 'whatsapp', 'email', 'website', 'address', 'city', 'country', 'lat', 'lng', 'verified'];
   const cell = (v) => { let s = Array.isArray(v) ? v.join('; ') : v == null ? '' : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -889,6 +909,7 @@ function exportCsv(list) {
 function dropMap() { if (map) { map.stop(); map.remove(); map = null; } }
 function drawMap(el, list) {
   dropMap();
+  if (S.offline) { el.innerHTML = '<p class="load">The map needs internet.</p>'; return; }
   if (!window.L) { el.innerHTML = '<p class="load">The map could not load.</p>'; return; }
   map = L.map(el, { scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false }).setView([29.5, 31.5], 6);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
@@ -911,8 +932,10 @@ function viewMap(v) {
 async function viewCompany(v, id) {
   dropMap(); v.innerHTML = loader();
   let c;
-  try { const d = await getDoc(doc(db, 'companies', id)); if (!d.exists()) throw 0; c = { id: d.id, ...d.data() }; }
-  catch { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
+  const saved = () => S.companies.find((x) => x.id === id);
+  if (S.offline) c = saved();
+  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = '<div class="page"><div class="empty"><h3>No internet</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; } }
+  if (!c) { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
   if (route().name !== 'c' || route().id !== id) return; // the person already moved on
   const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
@@ -955,14 +978,10 @@ ${c.address ? `<p style="margin:12px 0 0"><span class="muted small">Address</spa
 ${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>' : ''}
 ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div>' : ''}
 <div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + '<div><b>Verified by Marsa</b><br><span class="muted">The Marsa team checked this business and its contact details.</span></div>' : '<div><b>Not verified yet</b><br><span class="muted">The details come from the business itself.</span></div>'}</div>
-<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="lnk" id="share">Share</button> · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
+<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
 </aside></div></div>`;
   if (!S.admin && acts.length) v.insertAdjacentHTML('beforeend', `<div class="cbar">${acts.slice(0, 2).join('')}</div>`);
   staggerIn(v);
-  $('#share').addEventListener('click', async () => {
-    const url = location.href;
-    try { if (navigator.share) await navigator.share({ title: c.name + ' on Marsa', url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
-  });
   $('#edit')?.addEventListener('click', () => editCompany(c));
   $('#ulink')?.addEventListener('click', async () => { const url = `${FORM_URL}?update=${c.id}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } });
   $('#share')?.addEventListener('click', () => shareCompany(c));
@@ -1004,6 +1023,7 @@ async function loadReviews(c) {
   const dist = [5, 4, 3, 2, 1].map((n) => [n, rs.filter((r) => r.rating === n).length]);
   const avg = rs.length ? rs.reduce((a, r) => a + (r.rating || 0), 0) / rs.length : 0;
   const summary = rs.length ? `<div class="rsum"><div class="big"><b>${avg.toFixed(1)}</b><div>${'★'.repeat(Math.round(avg))}<span style="color:#CBD5DF">${'★'.repeat(5 - Math.round(avg))}</span></div><small>${rs.length} review${rs.length > 1 ? 's' : ''}</small></div><div class="dist">${dist.map(([n, k]) => `<div>${n} ★<i><b style="width:${(k / rs.length) * 100}%"></b></i>${k}</div>`).join('')}</div></div>` : '';
+  if (S.offline && !rs.length) { box.innerHTML = '<h2>Reviews</h2><p class="muted">Reviews need internet.</p>'; return; }
   box.innerHTML = `<h2>Reviews</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
 <label class="f">Comment<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
@@ -1015,6 +1035,7 @@ ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify
   const paint = () => box.querySelectorAll('[data-s]').forEach((b) => { b.classList.toggle('on', +b.dataset.s <= st); b.setAttribute('aria-checked', String(+b.dataset.s === st)); });
   paint(); box.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { st = +b.dataset.s; paint(); }));
   $('#rsave')?.addEventListener('click', async () => {
+    if (needNet()) return;
     const bad = notAllowed($('#rc').value); if (bad) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bad}</span>`; return; }
     if (!st) { $('#rmsg').innerHTML = '<span style="color:#C2253B">Pick 1–5 stars first.</span>'; return; }
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
@@ -1022,6 +1043,7 @@ ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not save (${esc(e.code || e.message)})</span>`; }
   });
   $('#rdel')?.addEventListener('click', async () => {
+    if (needNet()) return;
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
     try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); }); toast('Review deleted'); viewCompany($('#view'), c.id); }
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not delete (${esc(e.code || e.message)})</span>`; }
@@ -1036,7 +1058,7 @@ function notAllowed(t) {
 }
 function askDialog(title, text, yes, run, extra = '') {
   const b = modal(`<div class="hd"><h2>${esc(title)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p style="margin:0">${esc(text)}</p>${extra}<div id="askm" class="small" role="alert" style="color:#C2253B;margin-top:8px"></div></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn danger" id="askyes">${esc(yes)}</button></div>`);
-  $('#askyes', b).addEventListener('click', async (e) => { e.target.disabled = true; $('#askm').textContent = ''; try { await run(b); if ($('#askyes') === e.target) $('#modal').innerHTML = ''; } catch (x) { e.target.disabled = false; const m = $('#askm'); if (m) m.textContent = AUTH_MSG[x.code] || `That did not work (${x.code || x.message}). Try again.`; } });
+  $('#askyes', b).addEventListener('click', async (e) => { if (needNet()) return; e.target.disabled = true; $('#askm').textContent = ''; try { await run(b); if ($('#askyes') === e.target) $('#modal').innerHTML = ''; } catch (x) { e.target.disabled = false; const m = $('#askm'); if (m) m.textContent = AUTH_MSG[x.code] || `That did not work (${x.code || x.message}). Try again.`; } });
 }
 // removes the person's reviews (and their share of each rating), block list and account
 async function deleteAccount(password) {
@@ -1056,7 +1078,7 @@ async function shareCompany(c) {
 }
 function reportDialog(companyId, review) {
   const b = modal(`<div class="hd"><h2>${review ? 'Report this review' : 'Report this listing'}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">Tell the Marsa team what is wrong. Only admins see this.</p><label class="f">Reason<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="rs">Send report</button></div>`);
-  $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: review?.id || null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast('Report sent. Thank you.'); } catch (e) { toast('Could not send: ' + (e.code || e.message)); } });
+  $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason || needNet()) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: review?.id || null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast('Report sent. Thank you.'); } catch (e) { toast('Could not send: ' + (e.code || e.message)); } });
 }
 
 // ---------- shared business editor (Add company, Details & edit, Review form) ----------
@@ -1599,7 +1621,7 @@ function viewAccount(v) {
 <p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">Sign out</button><a class="btn" href="../privacy/">Privacy and help</a></div>
 ${S.blocked.size ? `<div class="acs"><b>Blocked people</b><p>${plural(S.blocked.size, 'person', 'people')} blocked. You do not see their reviews.</p><button class="btn sm" id="unblock">Unblock everyone</button></div>` : ''}
 ${S.admin ? '' : '<div class="acs"><b>Delete my account</b><p>Removes your account and your reviews for good.</p><button class="btn sm danger" id="delacc">Delete my account</button></div>'}</div></div>`;
-  $('#unblock')?.addEventListener('click', async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast('Everyone is unblocked'); viewAccount(v); });
+  $('#unblock')?.addEventListener('click', async () => { if (needNet()) return; await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast('Everyone is unblocked'); viewAccount(v); });
   $('#delacc')?.addEventListener('click', () => askDialog('Delete your account?', 'Your account and all your reviews are removed now. This cannot be undone. Enter your password to confirm.', 'Delete for good', async (b) => { await deleteAccount($('#delpw', b).value); $('#modal').innerHTML = ''; location.hash = '#/'; toast('Your account is deleted'); }, '<label class="f" style="margin-top:14px">Password<input type="password" id="delpw" autocomplete="current-password"></label>'));
   $('#out').addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; });
   mountConfirm(() => viewAccount(v));

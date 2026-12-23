@@ -378,17 +378,20 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vnav a:hover{background:#F3F6F9}.vnav a.on{background:var(--pl);color:var(--p)}
 .visitor .page{width:100%;max-width:1296px;margin:0 auto;padding-top:22px}
 .vlist{border-color:var(--line)!important;color:var(--p)!important}
-.vhero{position:relative;background:linear-gradient(180deg,#0A2A54,#0B4F8A 70%,#1769B0);color:#fff;padding:58px 28px 132px}
-.vhero .scene{overflow:visible;position:absolute;left:0;right:0;bottom:-3px;width:100%;height:210px}
-.vin{position:relative;max-width:820px;margin:0 auto;text-align:center;z-index:5}
+.vhero{position:relative;background:linear-gradient(180deg,#0A2A54,#0B4F6E);color:#fff;padding:64px 28px 104px;min-height:clamp(440px,33vw,640px);display:flex;align-items:center;overflow:hidden}
+/* photo: Chris Pagan, Unsplash (free licence) */
+.vph{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1568347877321-f8935c7dc5a3?w=1920&q=55&auto=format") 0 47%/114% auto no-repeat}
+.vph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,28,58,.86),rgba(7,28,58,.62) 38%,rgba(7,28,58,.08) 66%,rgba(7,28,58,0))}
+.vhero .scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px}
+.vin{position:relative;width:100%;max-width:1240px;margin:0 auto;z-index:5}.vin>*{max-width:640px}
 .vin h1{font-size:clamp(28px,4.4vw,46px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.vin p{margin:12px auto 24px;color:#D6E6F5;font-size:17px;max-width:560px;text-wrap:balance}
+.vin p{margin:12px 0 24px;color:#E3EEF8;font-size:17px;max-width:560px;text-wrap:balance}
 .vsearch{display:flex;gap:6px;align-items:center;background:#fff;border-radius:20px;padding:7px;box-shadow:0 18px 44px rgba(3,15,34,.32);color:var(--ink);text-align:left}
 #slot{flex:1}#slot .sbox{width:100%}#slot .search{border:0;height:46px}
 .vsearch select{border:0;border-left:1px solid var(--line);background:#fff;height:34px;padding:0 10px;font-weight:600}
 .vsearch .btn{min-height:46px;border-radius:14px;padding:0 24px;box-shadow:none}
-.vq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.vq a,.vq button{background:rgba(255,255,255,.13);border:0;color:#fff;border-radius:18px;padding:8px 14px;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer}
+.vq{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.vq a,.vq button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:18px;padding:8px 14px;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer}
 .vq a:hover,.vq button:hover{background:rgba(255,255,255,.24)}
 .vs{margin-bottom:38px}
 .vsh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px}
@@ -427,8 +430,9 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .vports{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
-  .vhero{padding:28px 16px 104px}.vhero .scene{height:150px}
-  .vin p{font-size:15.5px;margin:10px auto 18px}
+  .vhero{display:block;min-height:0;padding:28px 16px 214px;background:linear-gradient(180deg,#0A2A54,#1C4F6B 75%)}.vhero .scene{height:22px}
+  .vph{top:auto;height:330px;background-image:url("https://images.unsplash.com/photo-1568347877321-f8935c7dc5a3?w=1000&q=55&auto=format");background-size:auto 480px;background-position:calc(50% + 6px) -52px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 42%);mask-image:linear-gradient(180deg,transparent,#000 42%)}.vph::after{display:none}
+  .vin p{font-size:15.5px;margin:10px 0 18px}
   .vsearch{flex-wrap:wrap}#slot{flex:1 1 100%}.vsearch select{flex:1;border-left:0;height:46px}.vsearch .btn{flex:1}
   .visitor .filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:4px -16px 14px;padding:2px 16px;scrollbar-width:none}.visitor .filters>*{flex:none;white-space:nowrap}
   .visitor .ph .btn.pri[href]{display:none}
@@ -718,10 +722,7 @@ function viewVisitor(v) {
   const ports = PORTS.map((p) => [p, S.companies.filter((c) => inPort(c, p)).length]).sort((a, b) => b[1] - a[1]);
   const at = S.port ? ` in ${esc(S.port)}` : '';
   const sec = (t, sub, href, link, body) => `<section class="vs"><div class="vsh"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${link}</a>` : ''}</div>${body}</section>`;
-  v.innerHTML = `<div class="vhero"><svg class="scene" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<g fill="none" stroke="#2F6FA8" stroke-width="7"><path d="M1290 250V110h96M1290 110l-34 26M1366 110v44"/><path d="M190 250V130H94M190 130l34 24M112 130v38"/></g>
-<g transform="translate(110 46) scale(.8)"><path d="M850 226h330l-34 40H884z" fill="#061C3A"/><path d="M880 196h46v30h-46zM930 196h46v30h-46z" fill="#C2253B"/><path d="M980 196h46v30h-46zM905 166h46v28h-46z" fill="#F0B429"/><path d="M955 166h46v28h-46z" fill="#4FA3E0"/><path d="M1070 162h62v64h-62z" fill="#E8F1FA"/><path d="M1080 174h42v9h-42z" fill="#0B4F8A"/><path d="M1096 140h14v22h-14z" fill="#C2253B"/></g>
-<path d="M0 258q60-16 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V300H0z" fill="#1769B0"/><path d="M0 276q60-14 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V330H0z" fill="#F3F6F9"/></svg>
+  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="Cargo ship at sea"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
 <div class="vin"><h1>What does your vessel need?</h1><p>Find marine companies by port and service, then call or WhatsApp them directly.</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select><button class="btn pri" id="vgo">Search</button></div>
 <div class="vq"><button data-now>Open 24/7</button>${['Turbochargers', 'Hull cleaning', 'Provisions', 'Liferaft servicing'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${x}</a>`).join('')}</div></div></div>
@@ -732,7 +733,7 @@ ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or nig
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : ''}
 ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></button>`).join('')}</div>`)}
 <div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, your harbour for marine services</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a></footer></div>`;
+<footer class="vfoot"><span>Marsa, your harbour for marine services</span><a href="mailto:${SUPPORT}">Contact us</a><a href="https://claude.ai/artifact/YSHyGdGxj4VSkEcAt6Wn4J" target="_blank" rel="noopener">Help and privacy</a><a href="https://unsplash.com/photos/sfjS-FglvU4" target="_blank" rel="noopener">Photo: Chris Pagan</a></footer></div>`;
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });

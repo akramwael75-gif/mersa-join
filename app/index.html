@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marsa · marine services directory</title>
 <meta name="description" content="Find boat and yacht builders, engines, equipment, service centers and naval architects in Egypt. Call or WhatsApp in one tap.">
-<link rel="icon" href="../favicon.png?v=2">
+<link rel="icon" href="../favicon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -248,6 +248,7 @@ div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:3
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .stm{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;padding-right:24px}.stm>span:last-child{display:grid;gap:2px}
 .stl{display:flex;flex-wrap:wrap;gap:8px}.stl a{background:#F1F5F9;color:#24384D;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:600;text-decoration:none}.stl a:hover{background:#E1EBF5;color:#0B4F8A}
+.std{margin:0;color:var(--mute);font-size:14px;line-height:1.5}.stl:empty{display:none}
 .stl i{font-style:normal;color:#0B4F8A;margin-left:7px;font-weight:800}
 .st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
 .st:hover{box-shadow:0 10px 24px rgba(15,30,46,.09);transform:translateY(-1px)}
@@ -324,30 +325,25 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
 
 
 /* ---------- opening screen ---------- */
-#intro{position:fixed;inset:0;z-index:5000;cursor:pointer;animation:lift .85s cubic-bezier(.7,0,.25,1) 3.3s forwards}
+#intro{position:fixed;inset:0;z-index:5000;cursor:pointer;animation:lift .85s cubic-bezier(.7,0,.25,1) 4s forwards}
 #intro .sheet{position:absolute;inset:0;overflow:hidden;background:#06305F}
 #intro .foot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 40%;animation:drift 5s ease-out both}
 #intro video.foot{opacity:0;transition:opacity .5s;animation:none}#intro video.on{opacity:1}
 #intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,56,.12) 30%,rgba(4,26,56,.72) 78%)}
-#intro .core{position:absolute;left:0;right:0;top:52%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
-#intro .mark{width:clamp(112px,17vh,168px);height:auto;border-radius:23%;box-shadow:0 18px 50px rgba(2,14,34,.45);animation:pop .5s cubic-bezier(.2,1.3,.4,1) .3s both}
-#intro .mm{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw .95s cubic-bezier(.6,0,.2,1) .65s forwards}
-#intro .s1,#intro .s2{transform-box:fill-box;transform-origin:50% 100%;animation:hoist .55s cubic-bezier(.2,1.25,.4,1) 1.4s both}#intro .s2{animation-delay:1.55s}
-#intro .w1{animation:swell 2.6s ease-in-out infinite alternate}#intro .w2{animation:swell 3.4s ease-in-out infinite alternate-reverse}
+#intro .core{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+#intro .mark{width:clamp(132px,21vh,210px);aspect-ratio:1;overflow:hidden;position:relative;background:#3E86CC;border-radius:23%;box-shadow:0 18px 50px rgba(2,14,34,.45);animation:pop .5s cubic-bezier(.2,1.3,.4,1) .3s both}
+#intro .mark img,#intro .mark video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#intro .mark.film img{visibility:hidden}
 #intro .name{font-weight:800;font-size:clamp(34px,6vh,54px);letter-spacing:-.01em;color:#fff;margin-top:16px;line-height:1.1;animation:up .5s ease 1.75s both}
 #intro .tag{color:#DCEBF9;font-size:16.5px;margin-top:6px;animation:up .5s ease 1.95s both}
 #intro .skipb{position:absolute;right:18px;top:18px;border:0;border-radius:16px;background:rgba(4,26,56,.5);color:#fff;font:600 14px inherit;font-family:inherit;padding:9px 16px;cursor:pointer}
 #intro .edge{position:absolute;left:0;right:0;top:calc(100% - 1px);width:100%;height:70px;display:block}
 #intro.short{animation-delay:.8s;animation-duration:.6s}#intro.short .skipb{display:none}
-#intro.short .mark{animation-delay:0s;animation-duration:.35s}#intro.short .mm{animation:none;stroke-dashoffset:0}#intro.short .s1,#intro.short .s2{animation-delay:.12s;animation-duration:.4s}
+#intro.short .mark{animation-delay:0s;animation-duration:.35s}
 #intro.short .name,#intro.short .tag{animation-delay:.1s;animation-duration:.3s}
 #intro.skip{animation:lift .45s ease-in forwards}
 @keyframes lift{to{transform:translateY(calc(-100% - 72px));visibility:hidden}}
 @keyframes drift{from{transform:scale(1.1)}to{transform:none}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes hoist{from{opacity:0;transform:scaleY(0)}}
 @keyframes waveX{to{transform:translateX(40px)}}
-@keyframes swell{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 
@@ -490,19 +486,22 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 </style>
 </head>
 <body class="visitor">
-<div id="intro" aria-hidden="true"><div class="sheet"><img class="foot" src="https://images.pexels.com/videos/15398522/4k-wallpaper-above-sea-adriatic-sea-aegean-sea-15398522.jpeg?auto=compress&w=1600" alt="" onerror="this.remove()"><div class="shade"></div><div class="core"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C86DC"/><stop offset="1" stop-color="#07306A"/></linearGradient><clipPath id="mr"><rect width="512" height="512" rx="116"/></clipPath></defs><g clip-path="url(#mr)"><rect width="512" height="512" fill="url(#mg)"/><path class="s1" d="M250 70c-40 46-68 98-78 146l78 34z" fill="#FFC23D" stroke="#FFC23D" stroke-width="8" stroke-linejoin="round"/><path class="s2" d="M272 112c28 32 50 68 60 104l-60 28z" fill="#FFD98A" stroke="#FFD98A" stroke-width="8" stroke-linejoin="round"/><path class="mm" d="M116 470V194L256 334 396 194v276" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><path class="w1" d="M-158 392c46-30 92-30 138 0s92 30 138 0 92-30 138 0 92 30 138 0 92-30 138 0v200H-158z" fill="#2CC3DC"/><path class="w2" d="M-158 428c46-28 92-28 138 0s92 28 138 0 92-28 138 0 92 28 138 0 92-28 138 0v200H-158z" fill="#052B59"/></g></svg><div class="name">Marsa</div><div class="tag">Your harbour for marine services</div></div><button class="skipb" tabindex="-1">Skip</button></div><svg class="edge" viewBox="0 0 1440 70" preserveAspectRatio="xMidYMin slice"><path d="M0 0h1440v26q-90 40-180 0t-180 0-180 0-180 0-180 0-180 0-180 0-180 0z" fill="#062144"/></svg></div>
-<script>(function(){var el=document.getElementById('intro'),end=4200;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
+<div id="intro" aria-hidden="true"><div class="sheet"><img class="foot" src="https://images.pexels.com/videos/15398522/4k-wallpaper-above-sea-adriatic-sea-aegean-sea-15398522.jpeg?auto=compress&w=1600" alt="" onerror="this.remove()"><div class="shade"></div><div class="core"><div class="mark"><img src="logo-end.jpg" alt=""></div><div class="name">Marsa</div><div class="tag">Your harbour for marine services</div></div><button class="skipb" tabindex="-1">Skip</button></div><svg class="edge" viewBox="0 0 1440 70" preserveAspectRatio="xMidYMin slice"><path d="M0 0h1440v26q-90 40-180 0t-180 0-180 0-180 0-180 0-180 0-180 0-180 0z" fill="#062144"/></svg></div>
+<script>(function(){var el=document.getElementById('intro'),end=4900;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
 // the full opening plays once a day (add ?intro to the address to see it again); later visits get a one-second version
 var day=new Date().toDateString(),again=/[?&]intro/.test(location.search);if(!again&&localStorage.getItem('marsa:intro')===day){el.classList.add('short');end=1450;}localStorage.setItem('marsa:intro',day);}catch(e){}
 if(end>2000&&!(navigator.connection&&navigator.connection.saveData)){var v=document.createElement('video');v.className='foot';v.muted=true;v.playsInline=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
 v.src='https://videos.pexels.com/video-files/15398522/15398522-'+(innerWidth>700?'hd_1280_720':'sd_960_540')+'_30fps.mp4';v.addEventListener('playing',function(){v.classList.add('on');});el.querySelector('.shade').before(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if(end>2000){var k=el.querySelector('.mark'),m=document.createElement('video');m.muted=true;m.playsInline=true;m.setAttribute('muted','');m.setAttribute('playsinline','');m.preload='auto';m.src='logo-rise.mp4';k.classList.add('film');k.appendChild(m);
+// if the logo film can't start, the finished logo is shown instead
+var plain=function(){k.classList.remove('film');m.remove();},late=setTimeout(plain,1600);m.addEventListener('playing',function(){clearTimeout(late);});m.addEventListener('error',plain);setTimeout(function(){var q=m.play();if(q&&q.catch)q.catch(plain);},450);}
 window.introEnds=performance.now()+end-600;el.addEventListener('click',function(){el.classList.add('skip');window.introEnds=0;});el.addEventListener('animationend',function(e){if(e.target===el)el.remove();});setTimeout(function(){if(el.parentNode)el.remove();},end+900);})();</script>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
 <div class="shell">
 <aside class="side" id="side">
-<a class="brand" href="#/"><img src="../icon.png?v=2" alt="">Marsa</a>
+<a class="brand" href="#/"><img src="../icon.png?v=3" alt="">Marsa</a>
 <div class="grp">MENU</div>
 <nav class="nav" id="nav1"></nav>
 <div class="grp">GENERAL</div>
@@ -512,7 +511,7 @@ window.introEnds=performance.now()+end-600;el.addEventListener('click',function(
 <div class="scrim" id="scrim"></div>
 <div class="mainwrap">
 <header class="topbar">
-<a class="brand vbrand" href="#/"><img src="../icon.png?v=2" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
+<a class="brand vbrand" href="#/"><img src="../icon.png?v=3" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search services, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
@@ -537,7 +536,7 @@ const db = getFirestore(fb);
 const FORM_URL = 'https://akramwael75-gif.github.io/mersa-join/';
 const SUPPORT = 'akramwael75@gmail.com';
 
-const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture', 'Marina'];
+const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture', 'Marina', 'Marine toys'];
 const PORTS = ['Alexandria', 'Dekheila', 'Abu Qir', 'Damietta', 'Port Said', 'East Port Said', 'Suez', 'Ain Sokhna', 'Safaga', 'Hurghada'];
 const CLASSES = ['DNV', 'ABS', 'Bureau Veritas', "Lloyd's Register", 'ClassNK', 'RINA', 'Korean Register', 'Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
@@ -1364,7 +1363,7 @@ function noticeNewForms(docs) {
     for (const d of fresh) {
       const s = d.data(), title = s.updateOf ? `Update from ${s.name}` : `New business form: ${s.name}`;
       toast(title);
-      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=2', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
+      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=3', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
     }
   }
   knownSubs = ids;
@@ -1374,18 +1373,19 @@ function noticeNewForms(docs) {
 
 // ---------- services → specialities ----------
 const SUBS = {
-  'Boats & yachts': [['Egyptian-made boats', 'Boats built in Egypt'], ['Egyptian-made yachts', 'Yachts built in Egypt'], ['International brands', 'Imported boats and yachts']],
+  'Boats & yachts': [['Egyptian-made boats', 'Boats built in Egypt'], ['Egyptian-made yachts', 'Yachts built in Egypt'], ['Egyptian-made RIBs', 'Rigid inflatable boats built in Egypt'], ['International brands', 'Imported boats and yachts']],
   'Powering': [['Inboard', 'Engines fitted inside the hull'], ['Outboard', 'Engines mounted on the transom'], ['Inboard/outboard', 'Sterndrive engines'], ['Electric', 'Electric motors and drives']],
-  'Equipment': [['Propulsion system', 'Propellers, shafts and gearboxes'], ['Steering system', 'Hydraulic, cable and electric steering'], ['Electrical', 'Wiring, panels, batteries and lighting'], ['Air conditioning', 'Marine air conditioning and cooling'], ['Deck equipment', 'Winches, anchors, cleats and ropes'], ['Fresh water', 'Tanks, pumps and water makers'], ['Grey & black water', 'Waste tanks, pumps and toilets'], ['Sound system', 'Marine audio and speakers'], ['Upholstery material', 'Fabrics, foam and marine leather']],
+  'Equipment': [['Propulsion system', 'Propellers, shafts and gearboxes'], ['Steering system', 'Hydraulic, cable and electric steering'], ['Electrical', 'Wiring, panels, batteries and lighting'], ['Air conditioning', 'Marine air conditioning and cooling'], ['Deck equipment', 'Winches, anchors, cleats and ropes'], ['Fresh water', 'Tanks, pumps and water makers'], ['Grey & black water', 'Waste tanks, pumps and toilets'], ['Sound system', 'Marine audio and speakers'], ['Upholstery material', 'Fabrics, foam and marine leather'], ['Navigation system', 'GPS, radar, sonar and autopilot'], ['Life-saving equipment', 'Lifejackets, liferafts, flares and lifebuoys']],
   'Service & maintenance': [['Service center', 'Workshops and yards'], ['Individual technician', 'Independent specialists who come to you']],
   'Naval architecture': [['Design office', 'Hull design, drawings and calculations'], ['Classification society', 'Class rules, approval and certificates']],
   'Marina': [['Marina location', 'Marinas, berths and moorings'], ['Marina equipment', 'Pontoons, fenders, boat lifts and shore power']],
+  'Marine toys': [],
 };
 const SUB_PARENT = Object.fromEntries(Object.entries(SUBS).flatMap(([c, list]) => list.map(([s]) => [s, c])));
 // companies and forms saved before the topics changed are shown under the closest new topic;
 // the saved record itself only changes when someone edits it
 const OLD_CATS = {"Ship repair & drydock": "Service & maintenance", "Spare parts": "Equipment", "Engines & propulsion": "Powering", "Electronics & navigation": "Equipment", "Ship chandlery": "Equipment", "Safety & firefighting": "Equipment", "Surveying & inspection": "Naval architecture", "Bunkering & fuel": "Service & maintenance", "Diving & underwater": "Service & maintenance", "Shipping agency & logistics": "Service & maintenance", "Paints & coatings": "Equipment", "Crewing & manning": "Service & maintenance", "Yacht & boat services": "Boats & yachts", "Other": ""};
-const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Steering system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center", "Marina services": "Marina location"};
+const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Outboard engines": "Outboard", "Propellers & shafts": "Propulsion system", "Gearboxes": "Propulsion system", "Autopilot & gyro": "Navigation system", "Electrical & automation": "Electrical", "Deck machinery parts": "Deck equipment", "Ropes & mooring": "Deck equipment", "Boat building": "Egyptian-made boats", "Drydocking": "Service center", "Hull & steel work": "Service center", "Afloat repairs": "Service center", "Fibreglass repair": "Service center", "Radar": "Navigation system", "GMDSS & radio": "Navigation system", "ECDIS & charts": "Navigation system", "Life-saving equipment": "Life-saving equipment", "Liferaft servicing": "Life-saving equipment", "Marina services": "Marina location"};
 function modern(d) {
   const old = d.categories || [], os = d.specialities || [];
   if (old.every((c) => CATS.includes(c)) && os.every((x) => SUB_PARENT[x])) return d;
@@ -1395,12 +1395,13 @@ function modern(d) {
   return { ...d, categories: cats, specialities: sp };
 }
 const CAT_META = {
-  'Boats & yachts': ['M3 17l2 4h14l2-4zM12 3v12M12 4l7 9H12', '#1D4ED8', '#EAF0FE', 'Egyptian-made boats and yachts, and international brands.'],
+  'Boats & yachts': ['M3 17l2 4h14l2-4zM12 3v12M12 4l7 9H12', '#1D4ED8', '#EAF0FE', 'Egyptian-made boats, yachts and RIBs, and international brands.'],
   'Powering': ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', '#C2253B', '#FDEFF1', 'Inboard, outboard, inboard/outboard and electric engines.'],
   'Equipment': ['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', '#B45309', '#FFF6E6', 'Every system on board, from steering to sound.'],
   'Service & maintenance': ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z', '#0B4F8A', '#E8F1FA', 'Service centers and individual technicians for repairs and upkeep.'],
   'Naval architecture': ['M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 7L5 21M13 7l6 14M7.6 15h8.8', '#0F766E', '#E6F5F3', 'Boat and ship design, plans and classification.'],
   'Marina': ['M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 22V8M5 12H2a10 10 0 0 0 20 0h-3', '#4338CA', '#EEF0FD', 'Marinas along the coast, and the equipment that runs them.'],
+  'Marine toys': ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9', '#0E7490', '#E6F6F9', 'Jet skis, towables, paddle boards, sea scooters and more.'],
 };
 const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catBySlug = (s) => CATS.find((c) => slug(c) === s);
@@ -1419,7 +1420,7 @@ function viewServices(v) {
   v.innerHTML = `<div class="page">${crumb([['Services']])}
 <div class="ph"><div><h1>Services</h1><p>Choose a topic, or go straight to the part you need.</p></div><div class="row">${portSelect()}</div></div>
 <div class="sgrid">${CATS.map((cat) => { const [, col, bg] = CAT_META[cat], n = list.filter((c) => inCat(c, cat)).length;
-    return `<div class="st"><a class="stm" href="#/s/${slug(cat)}"><span class="go">${I('M9 6l6 6-6 6', 18)}</span><span class="ic" style="background:${bg};color:${col}">${catIcon(cat)}</span><span><b>${esc(cat)}</b><small>${n ? plural(n, 'company', 'companies') : 'No companies yet'}</small></span></a><div class="stl">${SUBS[cat].map(([x]) => { const k = list.filter((c) => inCat(c, cat) && hasSub(c, x)).length; return `<a href="#/s/${slug(cat)}/${slug(x)}">${esc(x)}${k ? `<i>${k}</i>` : ''}</a>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
+    return `<div class="st"><a class="stm" href="#/s/${slug(cat)}"><span class="go">${I('M9 6l6 6-6 6', 18)}</span><span class="ic" style="background:${bg};color:${col}">${catIcon(cat)}</span><span><b>${esc(cat)}</b><small>${n ? plural(n, 'company', 'companies') : 'No companies yet'}</small></span></a>${SUBS[cat].length ? '<div class="stl">' : `<p class="std">${esc(CAT_META[cat][3])}</p><div class="stl">`}${SUBS[cat].map(([x]) => { const k = list.filter((c) => inCat(c, cat) && hasSub(c, x)).length; return `<a href="#/s/${slug(cat)}/${slug(x)}">${esc(x)}${k ? `<i>${k}</i>` : ''}</a>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewServices(v); });
 }
 function viewService(v, catSlug) {
@@ -1518,7 +1519,7 @@ function openSignIn() {
   let mode = 'in';
   const draw = (msg = '') => {
     const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
-<img src="../icon.png?v=2" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
+<img src="../icon.png?v=3" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
 <p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? 'Use the email and password of your account' : 'Write reviews and report wrong listings'}</p>
 <form id="af" novalidate>${mode === 'up' ? '<label class="f">Your name<input name="name" autocomplete="name"></label>' : ''}
 <label class="f">Email<input name="email" type="email" autocomplete="email"></label><label class="f">Password<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>

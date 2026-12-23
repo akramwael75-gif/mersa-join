@@ -720,7 +720,7 @@ function render() {
 function viewVisitor(v) {
   document.body.classList.add('on-home');
   const list = scope(), when = (c) => ts(c.createdAt) || 0;
-  const cats = CATS.filter((c) => c !== 'Other').map((c) => [c, list.filter((x) => inCat(x, c)).length]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const cats = CATS.filter((c) => c !== 'Other').map((c) => [c, list.filter((x) => inCat(x, c)).length]);
   const now = list.filter((c) => c.allDay).sort(rank).slice(0, 3);
   const fresh = list.filter((c) => !now.includes(c)).sort((a, b) => when(b) - when(a)).slice(0, 3);
   const ports = PORTS.map((p) => [p, S.companies.filter((c) => inPort(c, p)).length]).sort((a, b) => b[1] - a[1]);

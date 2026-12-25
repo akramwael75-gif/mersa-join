@@ -18,6 +18,7 @@ let app = local(readFileSync('../app/index.html', 'utf8'));
 app = must(app, 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet/leaflet.css');
 app = must(app, 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'leaflet/leaflet.js');
 app = must(app, 'content="width=device-width, initial-scale=1"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"');
+app = app.replace(/<!--web-only-->[^]*?<!--\/web-only-->\n?/g, '');
 app = must(app, '</head>', '<link rel="stylesheet" href="native.css"></head>');
 app = must(app, '../privacy/', 'privacy.html').replaceAll('../icon.png', 'icon.png').replaceAll('../favicon.png', 'favicon.png');
 app = app.replace('<script type="module">', '<script type="module" src="native.js"></script>\n<script type="module">');

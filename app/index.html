@@ -377,7 +377,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 @keyframes buoy{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(5px) rotate(5deg)}}
 
 /* ---------- visitor ---------- */
-#net{background:#0F1E2E;color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:8px 16px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));border-radius:999px;z-index:940;white-space:nowrap;box-shadow:0 6px 20px rgba(8,30,60,.25)}
+#net{background:#0F1E2E;color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:8px 16px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom));border-radius:999px;z-index:940;white-space:nowrap;box-shadow:0 6px 20px rgba(8,30,60,.25)}
 #net[hidden]{display:none}
 #peek{display:flex;align-items:center;gap:12px;background:#FFF1D6;color:#7A4A06;padding:7px 16px;justify-content:center;font-size:13.5px;font-weight:600}
 #peek[hidden]{display:none}
@@ -426,15 +426,15 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .visitor.on-home .tb-right{margin-left:auto}
   .visitor #tbr>.btn.pri{display:none}
   .visitor:not(.on-home) #tbr{display:none}
-  .visitor #view{padding-bottom:76px}
-  .visitor .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .visitor #view{padding-bottom:104px}
+  .visitor .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:max(18px,calc(env(safe-area-inset-bottom) - 6px));z-index:950;background:#fff;border:1px solid var(--line);border-radius:24px;padding:5px 6px;box-shadow:0 10px 28px rgba(7,30,64,.18)}
   .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:#5B6B7C;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
   .bnav a.on{color:var(--p)}.bnav a.on svg{stroke-width:2.6}
-  .visitor .cbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:960;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .visitor .cbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:960;background:#fff;border-top:1px solid var(--line);padding:10px 16px max(22px,calc(4px + env(safe-area-inset-bottom)))}
   .cbar .btn{flex:1;min-height:48px}
   .visitor.on-company .bnav{display:none}
   .visitor.on-company .co-head .cta .btn:not(#share){display:none}
-  .toast{bottom:88px}
+  .toast{bottom:108px}
   .vcats{grid-template-columns:repeat(2,minmax(0,1fr))}.vcats .vcat{aspect-ratio:1/1.12}.vcats .vcat:first-child{grid-column:1/-1;aspect-ratio:1.75}.vcats .lab b{font-size:15.5px}.vcats .vcat:first-child .lab b{font-size:19px}
   .vports{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -929,7 +929,7 @@ function drawMap(el, list) {
 function fitMap() { // on phones the map ends just above the bottom bar
   const box = $('.mapbox'), bar = $('.bnav'); if (!box || route().name !== 'map') return;
   if (!bar?.offsetHeight) { box.style.height = box.style.minHeight = ''; return; }
-  box.style.minHeight = '260px'; box.style.height = `${Math.max(260, innerHeight - (box.getBoundingClientRect().top + scrollY) - bar.offsetHeight - 14)}px`;
+  box.style.minHeight = '260px'; box.style.height = `${Math.max(260, innerHeight - (box.getBoundingClientRect().top + scrollY) - (innerHeight - bar.getBoundingClientRect().top) - 12)}px`;
 }
 addEventListener('resize', () => { fitMap(); map?.invalidateSize({ animate: false }); });
 function viewMap(v) {

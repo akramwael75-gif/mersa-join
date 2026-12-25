@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marsa · marine services directory</title>
 <meta name="description" content="Find boat and yacht builders, engines, equipment, service centers and naval architects in Egypt. Call or WhatsApp in one tap.">
-<link rel="icon" href="../favicon.png?v=3">
+<link rel="icon" href="../favicon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -247,20 +247,19 @@ div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:3
 .crumb a{color:var(--p2);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb .cur{color:var(--ink)}.crumb .sep{color:#9FB3C8}
 .ract{display:flex;gap:4px;margin:6px 0 0 38px}.ract button,.lnk{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5B6B7C;cursor:pointer;padding:8px;border-radius:10px}.ract button:hover,.lnk:hover{background:#EEF3F8;color:#0B4F8A}
 .acs{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.acs p{margin:2px 0 10px;color:var(--mute);font-size:14.5px}
-/* the topics sit in the side of a ship: brass portholes with real photos behind the glass */
-.pho{position:relative;display:block;flex:none;filter:drop-shadow(0 6px 9px rgba(0,8,22,.45))}.pho img{position:absolute;display:block}
-.pho img:first-child{left:17.5%;top:17.5%;width:65%;height:65%;border-radius:50%;object-fit:cover;background:#123F6E;transition:filter .3s}
-.pho .ring{inset:0;width:100%;height:100%}
-.pho::after{content:"";position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;background:linear-gradient(128deg,rgba(255,255,255,.42) 8%,rgba(255,255,255,.08) 34%,transparent 35%,transparent 62%,rgba(255,255,255,.12) 63%,transparent 80%);box-shadow:inset 0 4px 10px rgba(0,10,25,.55)}
-.hull{position:relative;border-radius:30px 30px 18px 18px;margin-bottom:18px;background:linear-gradient(180deg,#fff 0 9px,#C9973F 9px 12px,transparent 12px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 180px),linear-gradient(0deg,#8C2430 0 11px,#fff 11px 14px,transparent 14px),linear-gradient(180deg,#0D3F78,#072A56);box-shadow:0 16px 34px rgba(7,30,64,.22);color:#fff}
-.tps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:28px 12px 26px}
-.tp,.vcat{border:0;background:none;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:4px 4px 6px;border-radius:18px;position:relative;text-decoration:none}
-.tp .pho,.vcat .pho{margin-bottom:9px;transition:transform .35s cubic-bezier(.2,1.2,.4,1),filter .3s}
-.tp b,.vcat b{font-size:14.5px;line-height:1.25;text-wrap:balance}.tp small,.vcat small{color:#BFD8EF;font-size:12.5px}
-.tp:hover .pho,.vcat:hover .pho{transform:scale(1.06)}
-.tp[aria-selected=false] .pho img:first-child{filter:brightness(.82) saturate(.9)}.tp:hover .pho img:first-child{filter:none}
-.tp[aria-selected=true] .pho{transform:scale(1.13);filter:drop-shadow(0 0 16px rgba(255,205,110,.75))}.tp[aria-selected=true] b{color:#FFD98A}
-.tp:focus-visible,.vcat:focus-visible{outline:3px solid #FFD98A;outline-offset:-2px}
+/* the sectors: photo cards with the wave of the logo running across them */
+.pho{position:relative;display:block;flex:none;overflow:hidden;border-radius:26%;background:#123F6E;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 10px 22px rgba(4,22,48,.28)}.pho img{display:block;width:100%;height:100%;object-fit:cover}
+.hull{margin-bottom:18px}
+.tps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:8px 0 6px}
+.tp,.vcat{border:0;padding:0;font:inherit;color:#fff;cursor:pointer;display:block;position:relative;overflow:hidden;aspect-ratio:2/3;min-width:0;border-radius:22px;background:#062444;text-align:left;text-decoration:none;box-shadow:0 8px 20px rgba(7,30,64,.16);transition:box-shadow .25s,translate .25s}
+.tp .pho,.vcat .pho{position:absolute;inset:0 0 70px;width:auto;height:auto;border-radius:0;box-shadow:none}.tp .pho img,.vcat .pho img{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.tp::before,.vcat::before{content:"";position:absolute;z-index:1;left:-1px;right:-1px;bottom:65px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%230B4F8A'/%3E%3Cstop offset='.5' stop-color='%2312B2C2'/%3E%3Cstop offset='1' stop-color='%235FEBDC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 22C32 2 66 2 100 15s70 14 100-7V40H0z' fill='url(%23g)'/%3E%3Cpath d='M0 31C34 9 68 10 102 23s68 12 98-6V41H0z' fill='%23062444'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.lab{position:absolute;z-index:2;left:14px;right:10px;bottom:3px;height:72px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.lab b{font-size:14.5px;line-height:1.2;font-weight:700}.lab small{color:#9FD9E6;font-size:12.5px;line-height:1.2}
+.tp:hover,.vcat:hover{translate:0 -4px;box-shadow:0 16px 30px rgba(7,30,64,.26)}.tp:hover .pho img,.vcat:hover .pho img{transform:scale(1.07)}
+.tp[aria-selected=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #12B2C2,0 14px 28px rgba(9,110,140,.3)}.tp[aria-selected=true] .lab b{color:#7DF0E3}
+.tp:focus-visible,.vcat:focus-visible{outline:3px solid #0B4F8A;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.tp,.vcat,.tp .pho img,.vcat .pho img{transition:none}}
 .stage{display:grid;grid-template-columns:minmax(300px,38%) 1fr;background:#fff;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 14px 40px rgba(11,42,84,.09)}
 .sph{background-size:cover;background-color:#0A3A73;min-height:430px;display:flex;align-items:flex-end;color:#fff;position:relative}
 .sph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,58,0) 25%,rgba(6,28,58,.86))}
@@ -276,7 +275,7 @@ div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:3
 .slc a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border-radius:16px;padding:8px;background:#F5F8FB;min-width:0}.slc a:hover{background:#E8F0F8}.slc span{min-width:0}.slc a b{display:block;font-size:14.5px;line-height:1.3}.slc a small{color:var(--mute);font-size:12.5px}
 @keyframes sFade{from{opacity:.25}}
 @keyframes sUp{from{opacity:0;transform:translateY(8px)}}
-@media (max-width:1080px){.tps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:30px 12px 26px;scrollbar-width:none}.tps::-webkit-scrollbar{display:none}.tp{flex:0 0 126px;scroll-snap-align:center}}
+@media (max-width:1080px){.tps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 8px 18px;margin:0 -8px;scrollbar-width:none}.tps::-webkit-scrollbar{display:none}.tp{flex:0 0 140px;scroll-snap-align:center}}
 @media (max-width:820px){.stage{grid-template-columns:1fr}.sph{min-height:230px}.sph h2{font-size:26px}.sph>div{padding:20px}.sls{padding:10px}.sln{min-height:220px}}
 .hero2{border-radius:22px;padding:22px 24px;color:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero2 .ic{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
@@ -406,7 +405,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vsh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px}
 .vsh h2{font-size:21px;font-weight:800}.vsh p{margin:4px 0 0;color:var(--mute)}
 .vsh>a{font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 0}
-.vcats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:28px 12px 26px}
+.vcats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .vpage .cgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
 .vports{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .vports button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;cursor:pointer}
@@ -431,10 +430,10 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .visitor.on-company .bnav{display:none}
   .visitor.on-company .co-head .cta .btn:not(#share){display:none}
   .toast{bottom:88px}
-  .vcats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 0;padding:28px 6px 28px}.vcats .vcat{flex:0 0 33.33%}.vcat .pho{width:88px!important;height:88px!important}.vcat b{font-size:13px}.vcats .vcat small{font-size:12px}
+  .vcats{grid-template-columns:repeat(2,minmax(0,1fr))}.vcats .vcat{aspect-ratio:1/1.12}.vcats .vcat:first-child{grid-column:1/-1;aspect-ratio:1.75}.vcats .lab b{font-size:15.5px}.vcats .vcat:first-child .lab b{font-size:19px}
   .vports{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(210px,36vw,360px)}.vph{inset:auto 0 0;height:clamp(310px,54vw,540px);background-size:130% auto;background-position:0 61%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vcats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(210px,36vw,360px)}.vph{inset:auto 0 0;height:clamp(310px,54vw,540px);background-size:130% auto;background-position:0 61%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vcats{grid-template-columns:repeat(4,minmax(0,1fr))}.vcats .vcat{aspect-ratio:auto;height:250px}.vcats .vcat:first-child{grid-column:span 2;aspect-ratio:auto}}
 @media (max-width:600px){
   .vhero{display:block;min-height:0;padding:28px 16px 214px;background:linear-gradient(180deg,#0A2A54,#0B4F8A 75%)}.vhero .scene{height:22px}
   .vph{inset:auto 0 0;height:330px;background-image:url("https://images.unsplash.com/photo-1592285081254-0440a6601fea?w=1800&q=72&auto=format");background-size:auto 480px;background-position:38% -58px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
@@ -494,7 +493,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
 <div class="shell">
 <aside class="side" id="side">
-<a class="brand" href="#/"><img src="../icon.png?v=3" alt="">Marsa</a>
+<a class="brand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a>
 <div class="grp">MENU</div>
 <nav class="nav" id="nav1"></nav>
 <div class="grp">GENERAL</div>
@@ -504,7 +503,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 <div class="scrim" id="scrim"></div>
 <div class="mainwrap">
 <header class="topbar">
-<a class="brand vbrand" href="#/"><img src="../icon.png?v=3" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
+<a class="brand vbrand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search sectors, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
@@ -751,7 +750,7 @@ function viewVisitor(v) {
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select><button class="btn pri" id="vgo">Search</button></div>
 <div class="vq"><button data-now>Open 24/7</button>${['Outboard', 'Steering system', 'Air conditioning', 'Service center'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${x}</a>`).join('')}</div></div></div>
 <div class="page vpage">
-${sec(`Marine sectors${at}`, '', '#/services', 'All sectors', `<div class="hull"><div class="vcats">${cats.map(([c, n]) => { return `<a class="vcat" href="#/s/${slug(c)}">${icon3d(c, 104)}<b>${esc(c)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></a>`; }).join('')}</div></div>`)}
+${sec(`Marine sectors${at}`, '', '#/services', 'All sectors', `<div class="hull"><div class="vcats">${cats.map(([c, n]) => { return `<a class="vcat" href="#/s/${slug(c)}">${icon3d(c)}<span class="lab"><b>${esc(c)}</b><small>${n ? plural(n, 'company', 'companies') : 'None yet'}</small></span></a>`; }).join('')}</div></div>`)}
 ${!S.loaded ? loader() : ''}
 ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or night.', '#/companies', 'See all', `<div class="cgrid">${now.map((c) => companyCard(c)).join('')}</div>`).replace('<a href="#/companies">', '<a href="#/companies" data-now>') : ''}
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : ''}
@@ -1412,7 +1411,7 @@ function noticeNewForms(docs) {
     for (const d of fresh) {
       const s = d.data(), title = s.updateOf ? `Update from ${s.name}` : `New business form: ${s.name}`;
       toast(title);
-      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=3', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
+      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=4', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
     }
   }
   knownSubs = ids;
@@ -1452,7 +1451,7 @@ const CAT_META = {
   'Marina': ['M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 22V8M5 12H2a10 10 0 0 0 20 0h-3', '#4338CA', '#EEF0FD', 'Marinas along the coast, and the equipment that runs them.'],
   'Marine toys': ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9', '#0E7490', '#E6F6F9', 'Jet skis, towables, paddle boards, sea scooters and more.'],
 };
-// each topic: the photo seen through its porthole (with where to look and how close), then the large photo
+// each topic: the photo on its card (with where to look and how close), then the large photo
 const TOPIC_ART = {
   'Boats & yachts': ['1569263979104-865ab7cd8d13', '&fp-x=.5&fp-y=.55&fp-z=1.15', '1592285081254-0440a6601fea', '50% 55%'],
   'Powering': ['1702935285687-575ac7299861', '&fp-x=.5&fp-y=.5&fp-z=1', '1685720543627-a49e4754dd0a', '50% 50%'],
@@ -1462,7 +1461,7 @@ const TOPIC_ART = {
   'Marina': ['1547205725-2a24bf99d0b8', '&fp-x=.38&fp-y=.35&fp-z=1.3', '1547205725-2a24bf99d0b8', '50% 50%'],
   'Marine toys': ['1787142948486-e8022174270e', '&fp-x=.4&fp-y=.57&fp-z=2.2', '1787142948486-e8022174270e', '40% 60%'],
 };
-const icon3d = (cat, size) => `<span class="pho" style="width:${size}px;height:${size}px" aria-hidden="true"><img src="https://images.unsplash.com/photo-${TOPIC_ART[cat][0]}?w=240&h=240&fit=crop&crop=focalpoint${TOPIC_ART[cat][1]}&q=75&auto=format" alt=""><img class="ring" src="porthole.webp" alt=""></span>`;
+const icon3d = (cat, size) => `<span class="pho"${size ? ` style="width:${size}px;height:${size}px"` : ''} aria-hidden="true"><img src="https://images.unsplash.com/photo-${TOPIC_ART[cat][0]}?w=520&h=560&fit=crop&crop=focalpoint${TOPIC_ART[cat][1]}&q=75&auto=format" alt=""></span>`;
 const topicPhoto = (cat, w) => `https://images.unsplash.com/photo-${TOPIC_ART[cat][2]}?w=${w}&q=72&auto=format`;
 const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catBySlug = (s) => CATS.find((c) => slug(c) === s);
@@ -1482,7 +1481,7 @@ function viewServices(v) {
   const count = (k) => (k ? plural(k, 'company', 'companies') : 'None yet');
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>Marine Sectors</h1><p>Choose a sector to explore its specialities and companies.</p></div><div class="row">${portSelect()}</div></div>
-<div class="hull"><div class="tps" role="tablist" aria-label="Marine sectors">${CATS.map((c, i) => `<button class="tp" role="tab" id="tp${i}" aria-controls="stage" aria-selected="${c === cat}" tabindex="${c === cat ? 0 : -1}" data-topic="${esc(c)}">${icon3d(c, 112)}<b>${esc(c)}</b><small>${count(inTopic(c).length)}</small></button>`).join('')}</div></div>
+<div class="hull"><div class="tps" role="tablist" aria-label="Marine sectors">${CATS.map((c, i) => `<button class="tp" role="tab" id="tp${i}" aria-controls="stage" aria-selected="${c === cat}" tabindex="${c === cat ? 0 : -1}" data-topic="${esc(c)}">${icon3d(c)}<span class="lab"><b>${esc(c)}</b><small>${count(inTopic(c).length)}</small></span></button>`).join('')}</div></div>
 <div class="stage" id="stage" role="tabpanel" aria-labelledby="tp${CATS.indexOf(cat)}">
 <div class="sph" style="background-image:url('${topicPhoto(cat, 1100)}');background-position:${TOPIC_ART[cat][3]}"><div><h2>${esc(cat)}</h2><p>${esc(CAT_META[cat][3])}</p>${n ? `<a class="btn light" href="#/s/${slug(cat)}/all">See ${n === 1 ? 'the company' : `all ${n} companies`}</a>` : `<a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">Be the first to list</a>`}</div></div>
 <div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(x)}</b><small>${esc(hint)}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} listed here.` : 'Companies will appear here once they are listed.'}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>Companies in ${esc(cat)}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([TYPES[c.type], c.city].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
@@ -1497,7 +1496,7 @@ function viewService(v, catSlug) {
   const [, col, bg, desc] = CAT_META[cat], list = scope().filter((c) => inCat(c, cat));
   const top = [...list].sort(rank).slice(0, 3), subs = SUBS[cat];
   v.innerHTML = `<div class="page">${crumb([['Sectors', '#/services'], [cat]])}
-<div class="hero2 pic" style="background-image:linear-gradient(90deg,rgba(6,28,58,.9),rgba(6,28,58,.62) 45%,rgba(6,28,58,.25)),url('${topicPhoto(cat, 1600)}');background-position:center,${TOPIC_ART[cat][3]}">${icon3d(cat, 124)}<div><h1>${esc(cat)}</h1><p>${esc(desc)}</p></div>
+<div class="hero2 pic" style="background-image:linear-gradient(90deg,rgba(6,28,58,.9),rgba(6,28,58,.62) 45%,rgba(6,28,58,.25)),url('${topicPhoto(cat, 1600)}');background-position:center,${TOPIC_ART[cat][3]}">${icon3d(cat, 104)}<div><h1>${esc(cat)}</h1><p>${esc(desc)}</p></div>
 <div class="stats"><div><b>${list.length}</b><span>${list.length === 1 ? 'company' : 'companies'}</span></div><div><b>${list.filter((c) => c.verified).length}</b><span>verified</span></div><div><b>${list.filter((c) => c.allDay).length}</b><span>open 24/7</span></div></div></div>
 <div class="ph2" style="margin-top:18px"><h2 style="font-size:17px;margin:0">${subs.length ? 'Choose a speciality' : 'Companies'}</h2><span class="row">${portSelect()}<a class="btn sm" href="#/s/${slug(cat)}/all">See all ${plural(list.length, 'company', 'companies')}</a></span></div>
 ${subs.length ? `<div class="subgrid">${subs.map(([s, hint]) => { const n = list.filter((c) => hasSub(c, s)).length;
@@ -1593,7 +1592,7 @@ function openSignIn() {
   const draw = (msg = '') => {
     const old = $('#af'), kept = old && { name: old.elements.name?.value, email: old.elements.email.value, pw: old.elements.pw.value, terms: old.elements.terms?.checked };
     const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
-<img src="../icon.png?v=3" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
+<img src="../icon.png?v=4" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
 <p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? 'Use the email and password of your account' : 'Write reviews and report wrong listings'}</p>
 <form id="af" novalidate>${mode === 'up' ? '<label class="f">Your name<input name="name" autocomplete="name"></label>' : ''}
 <label class="f">Email<input name="email" type="email" autocomplete="email"></label><label class="f">Password<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>

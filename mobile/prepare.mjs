@@ -2,7 +2,7 @@
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const os = process.argv[2]; const sh = (c) => execSync(c, { stdio: 'inherit' });
-mkdirSync('assets', { recursive: true }); copyFileSync('brand/logo-1024.png', 'assets/icon-only.png'); copyFileSync('brand/logo-1024.png', 'assets/icon-foreground.png');
+mkdirSync('assets', { recursive: true }); copyFileSync('brand/logo-1024.png', 'assets/icon-only.png'); copyFileSync('brand/foreground.png', 'assets/icon-foreground.png');
 copyFileSync('brand/background.png', 'assets/icon-background.png'); copyFileSync('brand/splash.png', 'assets/splash.png'); copyFileSync('brand/splash.png', 'assets/splash-dark.png');
 sh(`npx capacitor-assets generate --${os}`);
 if (os === 'ios') {

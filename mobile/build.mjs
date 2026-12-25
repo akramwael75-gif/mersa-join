@@ -28,7 +28,7 @@ async function photo(id, params, name) {
   for (let i = 0; i < 3; i++) try { const r = await fetch(`https://images.unsplash.com/photo-${id}?${params}&fm=webp`); if (!r.ok) throw new Error(r.status); writeFileSync(`${out}/${to}`, Buffer.from(await r.arrayBuffer())); photos++; return; } catch (e) { if (i === 2) console.warn('Photo not downloaded:', id, e.message); }
 }
 const art = [...app.matchAll(/^  '[^']+': \['(\d+-\w+)', '([^']*)', '(\d+-\w+)', '[^']*'\],$/gm)]; if (art.length < 7) throw new Error('Sector photos not found');
-await Promise.all([...art.flatMap(([, a, crop, b]) => [photo(a, `w=240&h=240&fit=crop&crop=focalpoint${crop}&q=75`, 'i-' + a), photo(b, 'w=1200&q=72', 'p-' + b)]), photo('1592285081254-0440a6601fea', 'w=1800&q=72', 'home')]);
+await Promise.all([...art.flatMap(([, a, crop, b]) => [photo(a, `w=520&h=560&fit=crop&crop=focalpoint${crop}&q=75`, 'i-' + a), photo(b, 'w=1200&q=72', 'p-' + b)]), photo('1592285081254-0440a6601fea', 'w=1800&q=72', 'home')]);
 if (photos === wanted) {
   app = app.replace(/https:\/\/images\.unsplash\.com\/photo-\$\{TOPIC_ART\[cat\]\[0\]\}\?[^"]*/, 'photos/i-${TOPIC_ART[cat][0]}.webp').replace(/https:\/\/images\.unsplash\.com\/photo-\$\{TOPIC_ART\[cat\]\[2\]\}\?[^`]*/, 'photos/p-${TOPIC_ART[cat][2]}.webp').replace(/https:\/\/images\.unsplash\.com\/photo-1592285081254-0440a6601fea\?[^'")]*/g, 'photos/home.webp');
   if (app.includes('images.unsplash.com')) throw new Error('A photo still comes from the internet');
@@ -38,7 +38,6 @@ writeFileSync(`${out}/index.html`, app);
 writeFileSync(`${out}/privacy.html`, must(readFileSync('../privacy/index.html', 'utf8'), '../app/', 'index.html').replaceAll('../', '').replace('</head>', '<link rel="stylesheet" href="font.css"></head>'));
 if (test) writeFileSync(`${out}/form.html`, local(readFileSync('../index.html', 'utf8')).replace(/const ALERT_URL = '[^']*'/, "const ALERT_URL = ''"));
 for (const f of ['icon.png', 'favicon.png']) cpSync(`../${f}`, `${out}/${f}`);
-cpSync('../app/porthole.webp', `${out}/porthole.webp`);
 mkdirSync(`${out}/leaflet`); cpSync(nm + 'leaflet/dist/leaflet.css', `${out}/leaflet/leaflet.css`); cpSync(nm + 'leaflet/dist/leaflet.js', `${out}/leaflet/leaflet.js`); cpSync(nm + 'leaflet/dist/images', `${out}/leaflet/images`, { recursive: true });
 cpSync(nm + '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', `${out}/font.woff2`);
 writeFileSync(`${out}/font.css`, `@font-face{font-family:"Plus Jakarta Sans";src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}`);

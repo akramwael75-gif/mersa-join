@@ -934,6 +934,7 @@ function dropMap() { if (map) { map.stop(); map.remove(); map = null; } }
 const PORT_AT = { Alexandria: [31.19, 29.88, 'r'], Dekheila: [31.13, 29.80, 'l'], 'Abu Qir': [31.32, 30.07, 'r'], Damietta: [31.47, 31.76, 'l'], 'Port Said': [31.26, 32.30, 'r'], 'East Port Said': [31.22, 32.37, 'r'], Suez: [29.95, 32.55, 'r'], 'Ain Sokhna': [29.60, 32.33, 'l'], Safaga: [26.73, 33.94, 'l'], Hurghada: [27.23, 33.84, 'l'] };
 const PORT_GROUPS = [['Alexandria', 'Dekheila', 'Abu Qir'], ['Port Said', 'East Port Said'], ['Damietta'], ['Suez'], ['Ain Sokhna'], ['Hurghada'], ['Safaga']];
 const STREETS = 10; // from this zoom on, real streets are shown
+let mapWas = null; // place and open card, so new data (or coming back) does not reset the map
 let seaMap = null;
 const seaShapes = () => (seaMap ||= fetch('sea-map.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { seaMap = null; return null; }));
 function drawMap(el, list, single = false) {
@@ -954,6 +955,7 @@ function drawMap(el, list, single = false) {
   });
   for (const [t, la, ln] of [['Mediterranean Sea', 32.15, 30.55], ['Red Sea', 26.9, 34.75]]) L.marker([la, ln], { interactive: false, keyboard: false, icon: icon('sealab', t) }).addTo(base);
   for (const [t, la, ln] of [['Cairo', 30.05, 31.24], ['Luxor', 25.69, 32.64], ['Aswan', 24.09, 32.9]]) L.marker([la, ln], { interactive: false, keyboard: false, zIndexOffset: -9999, icon: icon('town', t, [3, 8]) }).addTo(base);
+  const was = !single && mapWas?.hash === location.hash ? mapWas : null, now = { hash: location.hash }, marks = {}; if (!single) mapWas = now;
   const at = (ps) => list.filter((c) => ps.some((p) => inPort(c, p)));
   const bubble = (ps, layer) => {
     const [la, ln, side] = PORT_AT[ps[0]], got = at(ps), name = ps[0];
@@ -966,16 +968,16 @@ function drawMap(el, list, single = false) {
     el.querySelector('.mcard')?.remove(); const b = document.createElement('div'); b.className = 'mcard'; b.innerHTML = `<button class="x" aria-label="Close">✕</button>${html}`;
     L.DomEvent.disableClickPropagation(b); L.DomEvent.disableScrollPropagation(b); el.append(b); b.querySelector('.x').addEventListener('click', closeCard); return b;
   };
-  const closeCard = () => { el.querySelector('.mcard')?.remove(); el.querySelectorAll('.cpin.on').forEach((x) => x.classList.remove('on')); };
+  const closeCard = () => { now.port = now.co = null; el.querySelector('.mcard')?.remove(); el.querySelectorAll('.cpin.on').forEach((x) => x.classList.remove('on')); };
   m.on('click', closeCard);
   function portCard(ps, got) {
-    m.setView(PORT_AT[ps[0]].slice(0, 2), ps.length > 1 ? 10 : 11, { animate: false }); closeCard();
+    m.setView(PORT_AT[ps[0]].slice(0, 2), S.offline ? 9 : ps.length > 1 ? 10 : 11, { animate: false }); closeCard(); now.port = ps;
     const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(ps[0])}</b><small>${got.length ? plural(got.length, 'company', 'companies') : 'No companies here yet'}${others.length ? ` · with ${esc(others.join(' and '))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? '<button class="btn pri" data-see>See companies</button>' : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a>`}<button class="btn" data-back>Whole map</button></div>`);
     b.querySelector('[data-see]')?.addEventListener('click', () => { S.port = ps.length > 1 ? '' : ps[0]; S.filter = 'all'; if (ps.length > 1) S.port = ps.find((p) => at([p]).length === got.length) || (at([ps[0]]).length ? ps[0] : ps.find((p) => at([p]).length)); S.view = 'cards'; if (route().name === 'companies') render(); else location.hash = '#/companies'; });
     b.querySelector('[data-back]').addEventListener('click', () => { closeCard(); m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [10, 14], animate: false }); });
   }
   async function companyCardOnMap(c, mk) {
-    closeCard(); mk.getElement()?.classList.add('on'); const wa = digits(c.whatsapp);
+    closeCard(); now.co = c.id; mk.getElement()?.classList.add('on'); const wa = digits(c.whatsapp);
     const b = card(`<div class="mh">${logo(c, 'xl')}<div><b>${esc(c.name)}</b><small>${[esc(TYPES[c.type] || 'Service company'), esc(c.city || '')].filter(Boolean).join(' · ')}${c.allDay ? ' · Open 24/7' : ''}</small></div></div><div class="ma">${c.phone ? `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>` : ''}${wa ? `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>` : ''}<a class="btn" href="#/c/${esc(c.id)}">Open</a></div>`);
     if (c.photoCount > 0) { const src = await coverOf(c.id); if (src && b.isConnected) b.querySelector('.mh .lg').outerHTML = `<img class="ph0" src="${esc(src)}" alt="">`; }
   }
@@ -983,7 +985,7 @@ function drawMap(el, list, single = false) {
   for (const c of list) {
     if (c.lat == null || c.lng == null) continue; pts.push([c.lat, c.lng]);
     const mk = L.marker([c.lat, c.lng], { title: c.name, icon: icon(`cpin ${c.allDay ? 'd' : ''}`, logo(c), [20, 20]) });
-    if (!single) mk.on('click', () => companyCardOnMap(c, mk));
+    marks[c.id] = [c, mk]; if (!single) mk.on('click', () => companyCardOnMap(c, mk));
     const lone = !Object.values(PORT_AT).some(([la, ln]) => Math.abs(la - c.lat) < 0.35 && Math.abs(ln - c.lng) < 0.35);
     mk.addTo(lone && !single ? m : pins);
   }
@@ -992,6 +994,12 @@ function drawMap(el, list, single = false) {
   const show = (layer, on) => { if (on) layer.addTo(m); else layer.remove(); };
   const zoomed = () => { const z = m.getZoom(); show(base, z < STREETS || S.offline); show(far, !single && z < 9); show(near, !single && z >= 9 && z < STREETS); show(pins, single || z >= 9); };
   m.on('zoomend', zoomed); zoomed();
+  m.on('moveend', () => { now.view = [m.getCenter(), m.getZoom()]; });
+  if (was) {
+    if (was.port) portCard(was.port, at(was.port));
+    if (was.view) m.setView(...was.view, { animate: false });
+    if (marks[was.co]) companyCardOnMap(...marks[was.co]);
+  }
   if (single && pts.length) m.setView(pts[0], 13, { animate: false });
   setTimeout(() => { if (map === m) m.invalidateSize({ animate: false }); }, 60);
 }

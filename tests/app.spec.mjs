@@ -44,6 +44,15 @@ test('the company can tell that a customer came from Marsa', async ({ page }) =>
   await box.locator('#cpn').click(); await expect.poll(async () => (await list('companies/engines/contacts')).length).toBe(1);
   await box.locator('[data-close]').click(); await expect(page.locator('#modal .modal')).toHaveCount(0);
 });
+test('the map stays above the bottom bar', async ({ page }) => {
+  await open(page, 'map'); await expect(page.locator('#map .leaflet-control-attribution')).toBeVisible(); await page.waitForTimeout(500);
+  const r = await page.evaluate(() => { const b = document.querySelector('.bnav'), c = document.querySelector('#map .leaflet-control-attribution').getBoundingClientRect(); return b.offsetHeight ? { credit: c.bottom, bar: b.getBoundingClientRect().top } : null; });
+  if (r) expect(r.credit).toBeLessThanOrEqual(r.bar);
+});
+test('form labels are not cut', async ({ page }) => {
+  await page.goto('/form.html'); await expect(page.locator('.sh .tag').first()).toBeVisible();
+  expect(await page.locator('.sh .tag').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > e.closest('.sh').getBoundingClientRect().right + 1).map((e) => e.textContent))).toEqual([]);
+});
 test('privacy policy opens inside the app and leads back', async ({ page }) => {
   await open(page); await page.locator('a[href^="privacy.html"]:visible').first().click();
   await expect(page.locator('h1')).toContainText('Privacy'); await expect(page.locator('#delete')).toBeVisible(); await expect(page.locator('#rules')).toBeVisible();

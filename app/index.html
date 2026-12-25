@@ -184,6 +184,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 .tbl td{padding:12px;border-bottom:1px solid #F0F3F6;vertical-align:middle}
 .tbl tr:hover td{background:#FAFCFE;cursor:pointer}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.leaflet-container{isolation:isolate;z-index:0}.key{white-space:nowrap}
 .mapbox{height:calc(100vh - 230px);min-height:420px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:36px 20px;text-align:center}
 .empty h3{margin-bottom:6px}
@@ -925,9 +926,16 @@ function drawMap(el, list) {
   if (pts.length === 1) map.setView(pts[0], 13, { animate: false }); else if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 13, animate: false });
   setTimeout(() => map?.invalidateSize({ animate: false }), 60);
 }
+function fitMap() { // on phones the map ends just above the bottom bar
+  const box = $('.mapbox'), bar = $('.bnav'); if (!box || route().name !== 'map') return;
+  if (!bar?.offsetHeight) { box.style.height = box.style.minHeight = ''; return; }
+  box.style.minHeight = '260px'; box.style.height = `${Math.max(260, innerHeight - (box.getBoundingClientRect().top + scrollY) - bar.offsetHeight - 14)}px`;
+}
+addEventListener('resize', () => { fitMap(); map?.invalidateSize({ animate: false }); });
 function viewMap(v) {
   const n = S.companies.filter((c) => c.lat != null).length;
-  v.innerHTML = `<div class="page"><div class="ph"><div><h1>Map</h1><p>${n} of ${S.companies.length} companies have a location · <span style="color:#E07A1F;font-weight:700">●</span> open 24/7 · <span style="color:#0B4F8A;font-weight:700">●</span> other</p></div></div><div class="mapbox" id="map"></div></div>`;
+  v.innerHTML = `<div class="page"><div class="ph"><div><h1>Map</h1><p>${n} of ${S.companies.length} companies have a location · <span class="key"><span style="color:#E07A1F;font-weight:700">●</span> open 24/7</span> · <span class="key"><span style="color:#0B4F8A;font-weight:700">●</span> other</span></p></div></div><div class="mapbox" id="map"></div></div>`;
+  fitMap();
   drawMap($('#map'), S.companies);
 }
 

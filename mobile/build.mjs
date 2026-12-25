@@ -39,7 +39,7 @@ writeFileSync(`${out}/index.html`, app);
 writeFileSync(`${out}/privacy.html`, must(readFileSync('../privacy/index.html', 'utf8'), '../app/', 'index.html').replaceAll('../', '').replace('</head>', '<link rel="stylesheet" href="font.css"></head>'));
 if (test) writeFileSync(`${out}/form.html`, local(readFileSync('../index.html', 'utf8')).replace(/const ALERT_URL = '[^']*'/, "const ALERT_URL = ''"));
 for (const f of ['icon.png', 'favicon.png']) cpSync(`../${f}`, `${out}/${f}`);
-mkdirSync(`${out}/leaflet`); cpSync(nm + 'leaflet/dist/leaflet.css', `${out}/leaflet/leaflet.css`); cpSync(nm + 'leaflet/dist/leaflet.js', `${out}/leaflet/leaflet.js`); cpSync(nm + 'leaflet/dist/images', `${out}/leaflet/images`, { recursive: true });
+cpSync('../app/sea-map.json', `${out}/sea-map.json`); mkdirSync(`${out}/leaflet`); cpSync(nm + 'leaflet/dist/leaflet.css', `${out}/leaflet/leaflet.css`); cpSync(nm + 'leaflet/dist/leaflet.js', `${out}/leaflet/leaflet.js`); cpSync(nm + 'leaflet/dist/images', `${out}/leaflet/images`, { recursive: true });
 cpSync(nm + '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', `${out}/font.woff2`);
 writeFileSync(`${out}/font.css`, `@font-face{font-family:"Plus Jakarta Sans";src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}`);
 // content below the phone's status bar and above its home bar

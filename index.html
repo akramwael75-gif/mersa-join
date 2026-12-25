@@ -15,6 +15,7 @@
 <style>
 :root{--navy:#0A2A54;--p:#0B4F8A;--p2:#1769B0;--pd:#083B68;--pl:#E8F1FA;--bg:#F3F6F9;--ink:#0F1E2E;--mute:#5B6B7C;--line:#D5DEE7;--soft:#E3E9EF;--ok:#15803D;--ok-l:#E8F6EC;--err:#C2253B;--err-l:#FDEFF1;--amber:#B45309;--amber-l:#FFF6E6}
 *{box-sizing:border-box;min-width:0}
+button,a,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
 h1,h2,h3{margin:0;line-height:1.2}
@@ -70,7 +71,7 @@ section.s{padding:24px 26px 26px;margin-bottom:16px;scroll-margin-top:80px}
 input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .ctrl.ic input{padding-left:42px}
 textarea{resize:vertical;min-height:110px}
-input:hover,textarea:hover{border-color:#B6C4D2}
+@media (hover:hover){input:hover,textarea:hover{border-color:#B6C4D2}}
 input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 4px rgba(23,105,176,.14)}
 .bad input,.bad textarea,input.bad,textarea.bad{border-color:var(--err)!important;background:#FFFBFB}
 .bad .msg,.chipwrap.bad .msg{display:block}
@@ -96,14 +97,15 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:20px;cursor:pointer;user-select:none;background:#fff;font-weight:600;font-size:13.5px;color:#33475B;transition:all .12s}
-.chips span:hover{border-color:#9FB3C8}
+.chips span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:20px;cursor:pointer;user-select:none;background:#fff;font-weight:600;font-size:13.5px;color:#33475B;transition:background .1s,color .1s,border-color .1s,transform .1s}
+@media (hover:hover){.chips span:hover{border-color:#9FB3C8}}
+.chips label:active span,.btn:active,.types label:active .tc,.switch:active,.drop:active{transform:scale(.97);background:var(--pl)}.btn.pri:active{background:var(--pd)}.chips input:checked+span:active{background:var(--pd)}
 .chips input:checked+span{background:var(--p);border-color:var(--p);color:#fff}
 .chips input:checked+span::before{content:"✓";font-weight:800}
 .chips input:focus-visible+span{outline:3px solid #9CC7EC}
 
 /* switch row */
-.switch{display:flex;align-items:center;gap:14px;margin-top:18px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.switch{position:relative;display:flex;align-items:center;gap:14px;margin-top:18px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
 .switch input{position:absolute;opacity:0}
 .switch .tg{width:44px;height:26px;border-radius:13px;background:#CBD5DF;position:relative;flex:none;transition:background .15s}
 .switch .tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
@@ -123,7 +125,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .media{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;margin-top:10px}
 @media (max-width:600px){.media{grid-template-columns:minmax(0,1fr)}}
 .drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:1.5px dashed #9FB3C8;border-radius:16px;padding:18px 14px;cursor:pointer;background:#FAFCFD;min-height:170px;transition:border-color .15s,background .15s}
-.drop:hover,.drop.over{border-color:var(--p2);background:#F5F9FD}
+@media (hover:hover){.drop:hover{border-color:var(--p2);background:#F5F9FD}}.drop.over{border-color:var(--p2);background:#F5F9FD}
 .drop:focus-within{outline:3px solid #9CC7EC}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop .ico{width:46px;height:46px;border-radius:14px;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center}
@@ -135,6 +137,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .ph figure.cover::after{content:"Cover";position:absolute;left:6px;bottom:6px;background:rgba(15,30,46,.75);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(15,30,46,.8);color:#fff;font-size:14px;cursor:pointer}
+.ph .wait{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{background:#CFE2F3}}
 .ph .slot{border:1.5px dashed #CBD5DF;background:#FAFCFD}
 
 /* specialities */
@@ -219,6 +222,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .mprog .progress{margin-top:6px;height:6px}
 @media (max-width:1000px){.mprog{display:block}body{padding-bottom:64px}}
 @media (max-width:600px){.bar .sub,.bar .sep{display:none}.bar{padding:12px 16px}.bar .help{white-space:nowrap}.hero .in{padding:24px 16px 96px}.facts{gap:10px;flex-direction:column}.layout{margin-top:-70px}.done{margin:-70px 14px 40px;padding:32px 20px}}
+
+/* phones zoom in on boxes with small text, so on touch screens it is 16px */
+@media (pointer:coarse),(max-width:1000px){input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],textarea,.pf input,.pf textarea,select{font-size:16px}.chips span{min-height:44px}}
 
 /* done */
 .done{max-width:640px;margin:-82px auto 48px;padding:40px 30px;text-align:center;position:relative}
@@ -390,22 +396,10 @@ footer a{color:var(--mute)}
 
 <footer>Marsa · marine services directory · <a href="mailto:akramwael75@gmail.com">akramwael75@gmail.com</a> · <a href="privacy/" target="_blank" rel="noopener">Privacy</a></footer>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
-const app = initializeApp({
-  apiKey: 'AIzaSyC04Ug5gdyrL2a37v7BYoZZKvaJB3Rzcxk',
-  authDomain: 'mersa-cda22.firebaseapp.com',
-  projectId: 'mersa-cda22',
-  storageBucket: 'mersa-cda22.firebasestorage.app',
-  messagingSenderId: '936293791302',
-  appId: '1:936293791302:web:f3d4b3e1bbc4b314567c47',
-});
-const auth = getAuth(app);
-const db = getFirestore(app);
-
+<script>
+// The form works at once; the database arrives by itself in the script after this one.
+const database = new Promise((ok) => { window.marsaDb = ok; });
+const useDb = () => Promise.race([database, new Promise((_, no) => setTimeout(() => no(new Error('no connection')), 25000))]);
 const CATEGORIES = ["Boats & yachts", "Powering", "Equipment", "Service & maintenance", "Naval architecture", "Marina", "Marine toys"];
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
@@ -451,23 +445,26 @@ async function shrink(file, maxSide, maxChars, square) {
   const img = await loadImage(file);
   let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
   if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
+  const draw = (src, x, y, w, h, side) => {
+    const k = Math.min(1, side / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, x, y, w, h, 0, 0, c.width, c.height); return c;
+  };
+  const base = draw(img, sx, sy, sw, sh, maxSide);
   let side = maxSide, q = 0.82, out = '';
   for (let i = 0; i < 8; i++) {
-    const k = Math.min(1, side / Math.max(sw, sh));
-    const c = document.createElement('canvas');
-    c.width = Math.round(sw * k); c.height = Math.round(sh * k);
-    const g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-    g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
-    out = c.toDataURL('image/jpeg', q);
-    if (out.length <= maxChars) return out;
+    const c = i ? draw(base, 0, 0, base.width, base.height, side) : base;
+    const blob = await new Promise((ok, no) => c.toBlob((x) => (x ? ok(x) : no(new Error('Could not read that image. Try a JPG or PNG.'))), 'image/jpeg', q));
+    if (blob.size * 4 / 3 + 40 <= maxChars || i === 7) { out = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); }); break; }
     q = Math.max(0.5, q - 0.08); side = Math.round(side * 0.85);
   }
   return out;
 }
 async function setLogo(file) {
   if (!file) return;
-  try { logo = await shrink(file, 400, 120000, true); drawLogo(); update(); } catch (err) { alert(err.message); }
+  $('logoBox').innerHTML = '<b>Adding your logo…</b>';
+  try { logo = await shrink(file, 400, 120000, true); update(); } catch (err) { alert(err.message); }
+  drawLogo();
 }
 function drawLogo() {
   $('logoBox').innerHTML = logo
@@ -478,6 +475,7 @@ async function addPhotos(files) {
   for (const f of [...files]) {
     if (photos.length >= 4) break;
     if (!f.type.startsWith('image/')) continue;
+    $('photoGrid').children[photos.length]?.classList.add('wait');
     try { photos.push(await shrink(f, 1280, 420000, false)); } catch (err) { alert(err.message); }
     drawPhotos();
   }
@@ -541,7 +539,11 @@ function coordsFromLink(link) {
 const val = (k) => (form.elements[k]?.value || '').trim();
 const checked = (n) => [...form.querySelectorAll(`[name="${n}"]:checked`)].map((x) => x.value);
 const initials = (n) => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
-function update() {
+let queued = false;
+function update() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; refresh(); }); } }
+const wide = matchMedia('(min-width:1001px)'); wide.addEventListener('change', update);
+let pvL, pvC;
+function refresh() {
   const cats = checked('cat');
   const done = {
     1: !!(val('name') && cats.length && val('description')),
@@ -560,11 +562,14 @@ function update() {
   $('ringArc').setAttribute('stroke-dasharray', `${pct} 100`);
   const missing = !val('name') ? 'Start with your business name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your business' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
   $('pctMsg').textContent = missing;
+  $('dcount').textContent = `${val('description').length} / 3000`;
+  if (!wide.matches) return; // phones do not show the preview
   // preview
   $('pvName').textContent = val('name') || 'Your business name';
   $('pvMeta').textContent = [TYPES[form.elements.type.value], val('city')].filter(Boolean).join(' · ');
-  $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(initials(val('name')));
-  $('pvCover').style.backgroundImage = photos[0] ? `url("${photos[0]}")` : '';
+  const lg = logo || initials(val('name'));
+  if (lg !== pvL) { pvL = lg; $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(lg); }
+  if (photos[0] !== pvC) { pvC = photos[0]; $('pvCover').style.backgroundImage = pvC ? `url("${pvC}")` : ''; }
   const sps = checked('spec'), tg = sps.length ? sps : cats;
   $('pvCats').innerHTML = tg.slice(0, 3).map((c) => `<span class="chip">${esc(c)}</span>`).join('') + (tg.length > 3 ? `<span class="chip">+${tg.length - 3}</span>` : '');
   $('pvDesc').textContent = val('description') || 'Your description will appear here.';
@@ -573,7 +578,6 @@ function update() {
   $('pvWa').className = val('whatsapp') ? 'wa' : 'off';
   const np = products.filter((p) => p.name.trim()).length;
   $('pvProds').hidden = !np; $('pvProds').textContent = `${np} product${np === 1 ? '' : 's'} in catalogue`;
-  $('dcount').textContent = `${val('description').length} / 3000`;
 }
 form.addEventListener('input', (e) => { e.target.closest('.bad')?.classList.remove('bad'); update(); });
 form.addEventListener('change', (e) => { e.target.closest('.bad')?.classList.remove('bad'); update(); });
@@ -621,7 +625,7 @@ form.addEventListener('submit', async (e) => {
   const btn = $('send'), prog = $('prog'), bar = prog.firstElementChild, status = $('status');
   btn.disabled = true; btn.firstChild.textContent = 'Sending… '; prog.hidden = false; bar.style.width = '10%'; status.textContent = 'Sending your details…';
   try {
-    const user = await session();
+    const { db, collection, doc, addDoc, setDoc, serverTimestamp } = await useDb(), user = await session();
     const data = {
       uid: user.uid, status: 'new', createdAt: serverTimestamp(),
       name: v('name'), type: fd.get('type') || 'company', categories: cats,
@@ -681,6 +685,7 @@ async function loadUpdate(id) {
   document.body.classList.add('updating');
   $('updBox').textContent = 'Loading your current details…';
   try {
+    const { db, collection, doc, getDoc, getDocs } = await useDb();
     const snap = await getDoc(doc(db, 'companies', id));
     if (!snap.exists()) throw new Error('gone');
     const c = snap.data();
@@ -719,9 +724,28 @@ if (UPDATE_ID) loadUpdate(UPDATE_ID);
 
 // Reuse this browser's earlier session instead of making a new one per visit.
 async function session() {
+  const { auth, signInAnonymously } = await useDb();
   await auth.authStateReady();
   return auth.currentUser || (await signInAnonymously(auth)).user;
 }
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyC04Ug5gdyrL2a37v7BYoZZKvaJB3Rzcxk',
+  authDomain: 'mersa-cda22.firebaseapp.com',
+  projectId: 'mersa-cda22',
+  storageBucket: 'mersa-cda22.firebasestorage.app',
+  messagingSenderId: '936293791302',
+  appId: '1:936293791302:web:f3d4b3e1bbc4b314567c47',
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.marsaDb({ auth, db, signInAnonymously, collection, doc, addDoc, setDoc, getDoc, getDocs, serverTimestamp });
 </script>
 </body>
 </html>

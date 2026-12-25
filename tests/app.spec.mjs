@@ -44,6 +44,15 @@ test('the company can tell that a customer came from Marsa', async ({ page }) =>
   await box.locator('#cpn').click(); await expect.poll(async () => (await list('companies/engines/contacts')).length).toBe(1);
   await box.locator('[data-close]').click(); await expect(page.locator('#modal .modal')).toHaveCount(0);
 });
+test('a tap on the map shows a port, and nothing says None yet', async ({ page }) => {
+  await open(page, ''); await expect(page.locator('#view')).toContainText('Marine sectors'); await expect(page.locator('#view')).not.toContainText('None yet');
+  await open(page, 'map'); await page.locator('.pb', { hasText: 'Hurghada' }).first().click();
+  await expect(page.locator('.mcard')).toContainText('Hurghada'); await page.locator('.mcard [data-back]').click(); await expect(page.locator('.mcard')).toHaveCount(0);
+});
+test('the form answers a tap even before the database arrives', async ({ page }) => {
+  await page.route('**/fb.js', () => {}); await page.goto('/form.html', { waitUntil: 'commit' });
+  await page.locator('#cats label').first().click(); await expect(page.locator('#cats input').first()).toBeChecked();
+});
 test('the map stays above the bottom bar', async ({ page }) => {
   await open(page, 'map'); await expect(page.locator('#map .leaflet-control-attribution')).toBeVisible(); await page.waitForTimeout(500);
   const r = await page.evaluate(() => { const b = document.querySelector('.bnav'), c = document.querySelector('#map .leaflet-control-attribution').getBoundingClientRect(); return b.offsetHeight ? { credit: c.bottom, bar: b.getBoundingClientRect().top } : null; });

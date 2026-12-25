@@ -1310,7 +1310,7 @@ async function drawCompanyStats(c) {
 <div style="margin-top:10px">${Object.keys(KINDS).map((k) => bar(KINDS[k], st.kinds[k] || 0, st.month, KIND_COLOR[k])).join('')}</div>
 ${st.log.length ? `<h3 class="lgh">Latest customers</h3><ul class="lgs">${st.log.slice(0, 6).map((x) => `<li><i style="background:${KIND_COLOR[x.kind]}"></i><b>${LOGGED[x.kind]}</b><span>${esc(when(x.at))}</span></li>`).join('')}</ul>` : ''}
 <div class="acts" style="margin-top:6px">${c.whatsapp || c.phone ? `<a class="btn green sm" href="${waTo(c.whatsapp || c.phone, msg)}" target="_blank" rel="noopener">${I(IC.wa, 15)}Send to company</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Your Marsa page this month')}&body=${encodeURIComponent(msg)}">${I(IC.mail, 15)}Email stats</a>` : ''}<button class="btn sm" id="copyStats">${I(IC.link, 15)}Copy</button></div>`;
-  $('#copyStats').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copied'); } catch { toast('Could not copy'); } });
+  box.querySelector('#copyStats').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copied'); } catch { toast('Could not copy'); } });
 }
 async function drawDashContacts() {
   const box = $('#dcontacts'); if (!box) return;

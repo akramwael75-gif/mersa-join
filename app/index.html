@@ -316,6 +316,9 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:560px){.tb-right .btn{flex:none}.tb-right a.iconbtn[href^="mailto"]{display:none}.topbar{gap:8px}}
 @media (max-width:700px){.hero2 .stats{width:100%}.hero2 .stats div{flex:1}.sbox{flex:1 1 auto}}
 
+.callbox{max-width:420px}.callbox .hd h2{line-height:1.25}.say{background:#E9F8F8;border-radius:16px;padding:16px 18px;color:#062444}.say small{display:block;font-size:13px;color:#3F6378;margin-bottom:3px}.say b{font-size:18px;line-height:1.35}
+.callbox .fd{flex-direction:column;align-items:stretch;border-top:0;padding-top:8px}.callbox .fd .btn{justify-content:center;min-height:50px}
+.lgh{font-size:14px;margin:16px 0 4px;font-weight:700}.lgs{list-style:none;margin:0 0 12px;padding:0}.lgs li{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #F0F3F6;font-size:14px}.lgs i{width:9px;height:9px;border-radius:50%;flex:none}.lgs span{margin-left:auto;color:var(--mute)}
 /* products, stats */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
@@ -864,7 +867,7 @@ function companyCard(c, pref) {
 <div class="d">${esc(c.description || (c.services || []).join(' • '))}</div>
 <div class="tags">${(() => { const sp = [...(c.specialities || [])].sort((a, b) => (b === pref || SUB_PARENT[b] === pref) - (a === pref || SUB_PARENT[a] === pref)), t = sp.length ? sp : cats; return t.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(SUB_PARENT[x] || x)}">${esc(x)}</span>`).join('') + (t.length > 2 ? `<span class="chip gray">+${t.length - 2}</span>` : ''); })()}</div>
 <div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : '<span>No reviews yet</span>'}${c.productCount ? `<span>· ${c.productCount} product${c.productCount > 1 ? 's' : ''}</span>` : nPorts ? `<span>· ⚓ ${nPorts} port${nPorts > 1 ? 's' : ''}</span>` : ''}</span>
-<span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
+<span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
 </div></article>`;
 }
 function viewCompanies(v) {
@@ -940,8 +943,8 @@ async function viewCompany(v, id) {
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
   const acts = [
     c.phone && `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>`,
-    wa && `<a class="btn green" ${trk(c.id, 'whatsapp')} href="https://wa.me/${esc(wa.replace('+', ''))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>`,
-    c.email && `<a class="btn" ${trk(c.id, 'email')} href="mailto:${esc(c.email)}">${I(IC.mail, 16)}Email</a>`,
+    wa && `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>`,
+    c.email && `<a class="btn" ${trk(c.id, 'email')} href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Customer from Marsa')}&body=${encodeURIComponent(hello(c))}">${I(IC.mail, 16)}Email</a>`,
     c.website && `<a class="btn" ${trk(c.id, 'website')} href="${esc(webUrl(c.website))}" target="_blank" rel="noopener">${I(IC.globe, 16)}Website</a>`,
     c.lat != null && `<a class="btn" ${trk(c.id, 'directions')} href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}Directions</a>`,
   ].filter(Boolean);
@@ -1249,7 +1252,22 @@ async function track(id, kind) {
     await addDoc(collection(db, 'companies', id, 'contacts'), { kind, at: serverTimestamp(), uid: u.uid });
   } catch {}
 }
-document.addEventListener('click', (e) => { const a = e.target.closest('a[data-track]'); if (a) track(a.dataset.cid, a.dataset.track); }, true);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-track]'); if (!a) return;
+  if (a.dataset.track === 'call' && !a.dataset.now) { e.preventDefault(); callSheet(a.dataset.cid, a.getAttribute('href')); return; }
+  track(a.dataset.cid, a.dataset.track);
+}, true);
+// So that the company knows the customer came from Marsa: a written message says it by itself, a caller is asked to say it.
+const hello = (c) => `Hello ${c.name}, I found you on Marsa.\n\n`;
+function callSheet(id, href) {
+  const c = S.companies.find((x) => x.id === id) || { id, name: 'the company' }, num = href.replace('tel:', '');
+  modal(`<div class="hd"><h2>Call ${esc(c.name)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
+<div class="say"><small>Start with</small><b>“Hello, I found you on Marsa.”</b></div></div>
+<div class="fd"><a class="btn pri big" data-now="1" ${trk(id, 'call')} href="${esc(href)}">${I(IC.phone, 18)}Call ${esc(num)}</a><button class="btn" id="cpn">${I(IC.link, 15)}Copy number</button></div>`, 'callbox');
+  $('#modal [data-now]').addEventListener('click', () => setTimeout(closeModal, 600));
+  $('#modal [data-now]').focus();
+  $('#cpn').addEventListener('click', async () => { track(id, 'call'); try { await navigator.clipboard.writeText(num); toast('Number copied'); } catch { toast(num); } });
+}
 const trk = (id, kind) => `data-track="${kind}" data-cid="${esc(id)}"`;
 
 // Contact records of the last two months, per company (admin only), cached for 2 minutes.
@@ -1259,19 +1277,23 @@ async function contactsOf(id, force) {
   if (hit && !force && Date.now() - hit.t < 120000) return hit;
   const since = monthStart(new Date(), 1), m0 = monthStart();
   const docs = (await getDocs(query(collection(db, 'companies', id, 'contacts'), where('at', '>=', since)))).docs.map((d) => d.data());
-  const st = { t: Date.now(), month: 0, last: 0, kinds: {}, days: {} };
+  const st = { t: Date.now(), month: 0, last: 0, kinds: {}, days: {}, log: [] };
   for (const x of docs) {
     const at = ts(x.at); if (!at) continue;
+    if (LOGGED[x.kind]) st.log.push({ kind: x.kind, at });
     if (at >= m0) { st.month++; st.kinds[x.kind] = (st.kinds[x.kind] || 0) + 1; } else st.last++;
     const day = at.toISOString().slice(0, 10); st.days[day] = (st.days[day] || 0) + 1;
   }
-  S.cstats[id] = st; return st;
+  st.log.sort((a, b) => b.at - a.at); S.cstats[id] = st; return st;
 }
 async function allContacts() { const out = {}; await Promise.all(S.companies.map(async (c) => { try { out[c.id] = await contactsOf(c.id); } catch { out[c.id] = null; } })); return out; }
 const monthName = (back = 0) => monthStart(new Date(), back).toLocaleDateString('en-GB', { month: 'long' });
+const LOGGED = { call: 'Call', whatsapp: 'WhatsApp', email: 'Email' };
+const when = (d) => d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 function statsMessage(c, st) {
+  const latest = st.log.slice(0, 10).map((x) => `• ${LOGGED[x.kind]}: ${when(x.at)}`).join('\n');
   const parts = Object.entries(st.kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${kindText(k, n)}`);
-  return `Hello ${c.name},\n\nThis is the Marsa team. In ${monthName()} so far, ${st.month} customer${st.month === 1 ? '' : 's'} contacted you through your Marsa page${parts.length ? ` (${parts.join(', ')})` : ''}.${st.last ? ` Last month: ${st.last}.` : ''}\n\nYour page: ${location.origin}${location.pathname}#/c/${c.id}\nKeep it up to date here: ${FORM_URL}?update=${c.id}`;
+  return `Hello ${c.name},\n\nThis is the Marsa team. In ${monthName()} so far, ${st.month} customer${st.month === 1 ? '' : 's'} contacted you through your Marsa page${parts.length ? ` (${parts.join(', ')})` : ''}.${st.last ? ` Last month: ${st.last}.` : ''}${latest ? `\n\nThe latest customers from Marsa opened:\n${latest}\n\nCompare these times with your call list. WhatsApp messages and emails from Marsa start with "I found you on Marsa".` : ''}\n\nYour page: ${location.origin}${location.pathname}#/c/${c.id}\nKeep it up to date here: ${FORM_URL}?update=${c.id}`;
 }
 const waTo = (num, text) => `https://wa.me/${digits(num).replace('+', '')}?text=${encodeURIComponent(text)}`;
 async function drawCompanyStats(c) {
@@ -1286,7 +1308,8 @@ async function drawCompanyStats(c) {
 <div class="spark" aria-label="Contacts per day, last 30 days">${days.map((n) => `<i style="height:${n ? Math.max(12, (n / mx) * 100) : 4}%" class="${n ? '' : 'z'}" title="${n}"></i>`).join('')}</div>
 <div class="muted small" style="display:flex;justify-content:space-between"><span>30 days ago</span><span>Today</span></div>
 <div style="margin-top:10px">${Object.keys(KINDS).map((k) => bar(KINDS[k], st.kinds[k] || 0, st.month, KIND_COLOR[k])).join('')}</div>
-<div class="acts" style="margin-top:6px">${c.whatsapp || c.phone ? `<a class="btn green sm" href="${waTo(c.whatsapp || c.phone, msg)}" target="_blank" rel="noopener">${I(IC.wa, 15)}Send stats</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Your Marsa page this month')}&body=${encodeURIComponent(msg)}">${I(IC.mail, 15)}Email stats</a>` : ''}<button class="btn sm" id="copyStats">${I(IC.link, 15)}Copy</button></div>`;
+${st.log.length ? `<h3 class="lgh">Latest customers</h3><ul class="lgs">${st.log.slice(0, 6).map((x) => `<li><i style="background:${KIND_COLOR[x.kind]}"></i><b>${LOGGED[x.kind]}</b><span>${esc(when(x.at))}</span></li>`).join('')}</ul>` : ''}
+<div class="acts" style="margin-top:6px">${c.whatsapp || c.phone ? `<a class="btn green sm" href="${waTo(c.whatsapp || c.phone, msg)}" target="_blank" rel="noopener">${I(IC.wa, 15)}Send to company</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Your Marsa page this month')}&body=${encodeURIComponent(msg)}">${I(IC.mail, 15)}Email stats</a>` : ''}<button class="btn sm" id="copyStats">${I(IC.link, 15)}Copy</button></div>`;
   $('#copyStats').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copied'); } catch { toast('Could not copy'); } });
 }
 async function drawDashContacts() {

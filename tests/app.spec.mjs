@@ -35,6 +35,15 @@ test('visitor finds a company by searching and sees how to contact it', async ({
   await expect(page.locator('a[href^="tel:"]:visible').first()).toBeVisible();
   await expect(page.locator('a[href*="wa.me"]:visible').first()).toBeVisible();
 });
+test('the company can tell that a customer came from Marsa', async ({ page }) => {
+  await open(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
+  expect(decodeURIComponent(await page.locator('a[href*="wa.me"]:visible').first().getAttribute('href'))).toContain('I found you on Marsa');
+  await page.locator('a[href^="tel:"]:visible').first().click(); const box = page.locator('#modal');
+  await expect(box).toContainText('I found you on Marsa'); await expect(box.locator('a[href^="tel:"]')).toBeVisible();
+  expect(await list('companies/engines/contacts')).toHaveLength(0); // only counted once the call is really opened
+  await box.locator('#cpn').click(); await expect.poll(async () => (await list('companies/engines/contacts')).length).toBe(1);
+  await box.locator('[data-close]').click(); await expect(page.locator('#modal .modal')).toHaveCount(0);
+});
 test('privacy policy opens inside the app and leads back', async ({ page }) => {
   await open(page); await page.locator('a[href^="privacy.html"]:visible').first().click();
   await expect(page.locator('h1')).toContainText('Privacy'); await expect(page.locator('#delete')).toBeVisible(); await expect(page.locator('#rules')).toBeVisible();
@@ -92,6 +101,14 @@ test('delete my account: wrong password refused, right one removes everything', 
   await page.locator('#delpw').fill('test-only-123'); await page.locator('#askyes').click(); await expect(page.locator('.toast').last()).toContainText('deleted');
   expect(await userExists('sara@example.com')).toBe(false); expect(await get(`users/${id}`)).toBeNull(); expect(await get(`companies/engines/reviews/${id}`)).toBeNull();
   expect(await get('companies/engines')).toMatchObject({ ratingSum: 5, ratingCount: 1, name: 'Test Engines Co' });
+});
+test('admin sees when customers came from Marsa and can tell the company', async ({ page }) => {
+  await person('admin@example.com', 'Admin Test', { admin: true });
+  await put('companies/engines/contacts/one', { kind: 'call', at: new Date(Date.now() - 60000), uid: 'v1' }); await put('companies/engines/contacts/two', { kind: 'website', at: new Date(Date.now() - 50000), uid: 'v1' });
+  await signIn(page, 'admin@example.com'); await go(page, 'c/engines');
+  await expect(page.locator('#cstats .lgs li')).toHaveCount(1); await expect(page.locator('#cstats .lgs')).toContainText('Call');
+  const msg = decodeURIComponent(await page.locator('#cstats a[href*="wa.me"]').getAttribute('href'));
+  expect(msg).toContain('latest customers from Marsa'); expect(msg).toContain('• Call:');
 });
 test('the admin account cannot be deleted by mistake', async ({ page }) => {
   await person('admin@example.com', 'Admin Test', { admin: true }); await signIn(page, 'admin@example.com');

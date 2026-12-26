@@ -661,6 +661,28 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 .mapbox .pb{display:block!important;direction:ltr}
 .mapbox .pb i,.mapbox .pb i.n{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;border-width:2px}
 .mapbox .pb b,.mapbox .pb i.n+b{position:absolute;margin:0;line-height:16px;width:max-content}
+#menuToggle{display:none}
+@media(max-width:980px){
+.visitor #menuToggle{display:flex;width:44px;height:44px;flex:none}
+.visitor.on-company .bnav{display:flex}
+.visitor.on-company .cbar{bottom:calc(88px + env(safe-area-inset-bottom));padding:8px 14px;background:transparent;box-shadow:none;border:0}
+.visitor.on-company .cbar .btn{box-shadow:0 3px 12px #052b4c24}
+.visitor.on-company #view{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+}
+@media(max-width:450px){.visitor .tb-right>a{display:none}.visitor.on-home .topbar .vbrand{font-size:20px;gap:6px}}
+#visitorMenu{--offset:-100%;position:fixed;inset:0;margin:0;margin-inline-end:auto;height:100vh;height:100dvh;max-height:none;width:min(86vw,350px);max-width:none;border:0;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));color:var(--ink);border-radius:0 24px 24px 0;overscroll-behavior:contain}
+[dir=rtl] #visitorMenu{--offset:100%;border-radius:24px 0 0 24px}
+#visitorMenu[open]{display:flex;flex-direction:column;gap:16px;animation:menuIn .22s ease-out}
+#visitorMenu::backdrop{background:#051d36a8}
+body:has(#visitorMenu[open]){overflow:hidden}
+@keyframes menuIn{from{transform:translateX(var(--offset))}}
+@media(prefers-reduced-motion:reduce){#visitorMenu[open]{animation:none}}
+#visitorMenu header{display:flex;align-items:center;justify-content:space-between}
+#visitorMenu .brand{display:flex;padding:0}
+#visitorMenu nav{display:grid;gap:4px;padding:14px 0;border-block:1px solid var(--line)}
+#visitorMenu nav a,#visitorMenu .utility{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:48px;text-decoration:none;color:var(--pd);font:inherit;font-weight:600;background:transparent;border:0;border-radius:14px}
+#visitorMenu nav a.on,#visitorMenu nav a:hover,#visitorMenu .utility:hover{background:var(--pl);color:#00695e}
+#visitorMenu .btn{margin-top:auto;min-height:48px}
 </style>
 </head>
 <body class="visitor">
@@ -680,6 +702,7 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 <div class="scrim" id="scrim"></div>
 <div class="mainwrap">
 <header class="topbar">
+<button class="iconbtn" id="menuToggle" aria-controls="visitorMenu" aria-expanded="false" aria-haspopup="dialog" aria-label="Open menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg></button>
 <button class="iconbtn backb" id="back" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <a class="brand vbrand" aria-label="Marsa" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -689,6 +712,7 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 <div id="view"><div class="load"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div>Loading Marsa…</div></div>
 </div>
 </div>
+<dialog id="visitorMenu"></dialog>
 <div id="modal"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -1215,11 +1239,53 @@ function drawChrome() {
 }
 // visitors get a website-style top menu and a phone bottom menu; only the admin gets the sidebar
 const VNAV = [['home', '#/', 'Home', 'M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5'], ['services', '#/services', 'Sectors', IC.grid], ['companies', '#/companies', 'Companies', IC.list], ['map', '#/map', 'Map', IC.map]];
+const drawer = $('#visitorMenu'), toggleMenu = $('#menuToggle');
+const mobileNav = matchMedia('(max-width:980px)');
+function showMenu() {
+  if (S.admin || !mobileNav.matches || drawer.open || $('#modal').innerHTML || $('dialog[open]')) return;
+  $('#sug').hidden = true;
+  drawer.setAttribute('aria-label',tr('Main'));
+  drawer.innerHTML = `<header><a class="brand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a>
+    <button class="iconbtn" autofocus data-dismiss aria-label="${tr('Close')}">✕</button></header>
+    <nav>${$('#bnav').innerHTML}</nav>
+    <button class="utility" data-language>${I(IC.globe,21)} ${arabic()?'English':'العربية'}</button>
+    <a class="utility" href="../privacy/">${I(IC.help,21)} ${tr('Help and privacy')}</a>
+    <a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus,18)} ${tr('List your business')}</a>`;
+  drawer.querySelector('nav .on')?.setAttribute('aria-current','page');
+  toggleMenu.setAttribute('aria-expanded','true');
+  drawer.showModal();
+}
+toggleMenu.onclick = showMenu;
+drawer.onclose = () => toggleMenu.setAttribute('aria-expanded','false');
+drawer.onclick = e => {
+  const rect = drawer.getBoundingClientRect();
+  if (e.target.closest('a,button') || e.clientX<rect.left || e.clientX>rect.right) drawer.close();
+  if (e.target.closest('[data-language]')) $('.language')?.click();
+};
+addEventListener('hashchange',()=>drawer.close());
+mobileNav.addEventListener('change',()=>drawer.close());
+let swipeStart;
+document.addEventListener('touchstart', e => {
+  swipeStart = null;
+  if (!mobileNav.matches || S.admin || e.touches.length!==1 || e.target.closest('input,textarea,select,.mapbox,.scroll,.filters,.vq,.tps')) return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  const edge=arabic()?innerWidth-x:x;
+  if (drawer.open || (edge>=16 && edge<=44)) swipeStart={x,y,open:drawer.open};
+},{passive:true});
+document.addEventListener('touchend', e => {
+  const start=swipeStart; swipeStart=null;
+  if (!start || start.open!==drawer.open || !e.changedTouches.length) return;
+  const t=e.changedTouches[0], dx=(t.clientX-start.x)*(arabic()?-1:1);
+  if (Math.abs(dx)<64 || Math.abs(t.clientY-start.y)>Math.abs(dx)*.5) return;
+  if (start.open && dx<0) drawer.close();
+  else if (!start.open && dx>0) showMenu();
+},{passive:true});
 function drawVisitorNav() {
   const r = route().name, visitor = !S.admin;
   document.body.classList.toggle('visitor', visitor);
   document.body.classList.toggle('on-company', visitor && r === 'c');
-  if (!visitor) return;
+  if (!visitor) { drawer.close(); return; }
+  toggleMenu.setAttribute('aria-label',arabic()?'فتح القائمة':'Open menu');
   const on = (k) => r === k || (k === 'services' && r === 's') || (k === 'home' && r === 'login') || (k === 'account' && r === 'account');
   $('#vnav').innerHTML = VNAV.map(([k, h, t]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${tr(t)}</a>`).join('');
   $('#bnav').innerHTML = [...VNAV, ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
@@ -2557,7 +2623,7 @@ ${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Rem
 // pull down at the top of a page to refresh (touch screens)
 (() => {
   const ind = $('#ptr'); let y0 = null, d = 0;
-  addEventListener('touchstart', (e) => { y0 = (scrollY > 0 || $('#modal').innerHTML || e.target.closest?.('.leaflet-container, .side, .sug, .mapbox')) ? null : e.touches[0].clientY; d = 0; }, { passive: true });
+  addEventListener('touchstart', (e) => { y0 = (scrollY > 0 || $('#modal').innerHTML || e.target.closest?.('.leaflet-container, .side, .sug, .mapbox, #visitorMenu')) ? null : e.touches[0].clientY; d = 0; }, { passive: true });
   addEventListener('touchmove', (e) => {
     if (y0 == null) return; d = Math.max(0, e.touches[0].clientY - y0); if (d < 6) return;
     ind.classList.add('show'); ind.classList.toggle('ready', d > 110);

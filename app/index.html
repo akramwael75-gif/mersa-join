@@ -831,11 +831,11 @@ const seaEyes = new IntersectionObserver((es) => es.forEach((e) => { if (!sea ||
 function seaOff(e) { if (e?.name === 'AbortError') return; sea?.classList.remove('on'); } // e.g. iPhone low power mode: show the picture
 function livingSea(box) {
   const net = navigator.connection || {};
-  if (net.saveData || /2g|3g/.test(net.effectiveType || '') || S.offline || !navigator.onLine || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (net.saveData || /2g/.test(net.effectiveType || '') || S.offline || !navigator.onLine || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   if (!sea) {
     sea = document.createElement('video'); sea.muted = sea.loop = sea.playsInline = true; sea.setAttribute('muted', ''); sea.setAttribute('playsinline', ''); sea.setAttribute('aria-hidden', 'true'); sea.tabIndex = -1; sea.disablePictureInPicture = true;
     sea.addEventListener('playing', () => sea.classList.add('on')); sea.addEventListener('error', () => { sea.remove(); sea.dataset.bad = '1'; });
-    const start = () => setTimeout(() => { sea.src = innerWidth <= 600 ? 'sea-phone.mp4' : 'sea-wide.mp4'; if (sea.isConnected) sea.play().catch(seaOff); }, 300); // after everything else has loaded
+    const start = () => setTimeout(() => { sea.src = innerWidth <= 600 || net.effectiveType === '3g' ? 'sea-phone.mp4' : 'sea-wide.mp4'; if (sea.isConnected) sea.play().catch(seaOff); }, 300); // after everything else has loaded
     if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   }
   if (sea.dataset.bad) return;

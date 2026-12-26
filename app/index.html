@@ -535,6 +535,11 @@ button,a,label,input,select,textarea{touch-action:manipulation}
 .load{padding:60px;text-align:center;color:var(--mute)}
 .scrim{display:none}
 @media (max-width:980px){.scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:850}}
+.directory-summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;margin:0 0 16px;background:var(--pl);color:var(--pd);border-radius:14px;font-size:14px}
+.directory-summary label{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.directory-summary .sel,.directory-summary button{min-height:40px}
+#clrq{white-space:normal;overflow-wrap:anywhere;height:auto;max-width:min(380px,80vw)}
+@media(max-width:540px){.directory-summary label{width:100%}.directory-summary select{flex:1;min-width:0}.directory-summary button{margin-inline-start:auto}}
 </style>
 </head>
 <body class="visitor">
@@ -787,7 +792,15 @@ scrim.addEventListener('click', closeSide);
 const gq = $('#gq');
 gq.addEventListener('input', () => suggest(gq.value));
 gq.addEventListener('focus', () => suggest(gq.value));
+function submitDirectorySearch() {
+  S.q = gq.value.trim();
+  S.filter = 'all';
+  $('#sug').hidden = true;
+  if (route().name !== 'companies') location.hash = '#/companies';
+  else render();
+}
 gq.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
   const open = !$('#sug').hidden && sugItems.length;
   if (e.key === 'ArrowDown' && open) { e.preventDefault(); sugIdx = Math.min(sugItems.length - 1, sugIdx + 1); paintSug(); }
   else if (e.key === 'ArrowUp' && open) { e.preventDefault(); sugIdx = Math.max(-1, sugIdx - 1); paintSug(); }
@@ -795,7 +808,7 @@ gq.addEventListener('keydown', (e) => {
   else if (e.key === 'Enter') {
     e.preventDefault(); $('#sug').hidden = true;
     if (open && sugIdx >= 0) { location.hash = sugItems[sugIdx].href; gq.value = ''; return; }
-    S.q = gq.value; if (route().name !== 'companies') location.hash = '#/companies'; else render();
+    submitDirectorySearch();
   }
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.sbox')) $('#sug').hidden = true; else if (e.target.closest('#sug .o')) { $('#sug').hidden = true; gq.value = ''; } });
@@ -868,7 +881,7 @@ ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${port
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
-  $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });
+  $('#vgo').addEventListener('click', submitDirectorySearch);
   v.querySelectorAll('[data-now]').forEach((b) => b.addEventListener('click', () => { S.filter = '247'; location.hash = '#/companies'; }));
   v.querySelectorAll('[data-port]').forEach((b) => b.addEventListener('click', () => { S.port = b.dataset.port; S.filter = 'all'; location.hash = '#/companies'; }));
   mountCards(v);
@@ -932,16 +945,22 @@ ${p >= 100 ? '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#0B4F8A
 }
 
 // ---------- companies ----------
-function filteredCompanies() {
+let directorySort = 'recommended';
+function filteredCompanies(filter = S.filter) {
   const q = S.q.trim().toLowerCase();
   return S.companies.filter((c) => {
     if (S.port && !inPort(c, S.port)) return false;
-    if (S.filter === 'verified' && !c.verified) return false;
-    if (S.filter === '247' && !c.allDay) return false;
-    if (CATS.includes(S.filter) && !(c.categories || []).includes(S.filter)) return false;
+    if (filter === 'verified' && !c.verified) return false;
+    if (filter === '247' && !c.allDay) return false;
+    if (CATS.includes(filter) && !(c.categories || []).includes(filter)) return false;
     if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].join(' ').toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
     return true;
-  }).sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || String(a.name).localeCompare(String(b.name)));
+  }).sort((a, b) => {
+    const byName = String(a.name).localeCompare(String(b.name));
+    if (directorySort === 'name') return byName;
+    if (directorySort === 'reviews') return (b.ratingCount || 0) - (a.ratingCount || 0) || byName;
+    return (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || byName;
+  });
 }
 // first photo of a company, loaded once and only when its card is on screen
 const covers = new Map(), coverNow = new Map();
@@ -978,9 +997,11 @@ function companyCard(c, pref) {
 }
 function viewCompanies(v) {
   const list = filteredCompanies();
-  const count = (f) => S.companies.filter(f).length;
-  const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const filters = [['all', `All (${S.companies.length})`], ['verified', `Verified (${count((c) => c.verified)})`], ['247', `Open 24/7 (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${c} (${k})`])];
+  const candidates = S.filter === 'all' ? list : filteredCompanies('all');
+  const count = (f) => candidates.filter(f).length;
+  const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]).filter(([c], i) => i < 6 || c === S.filter);
+  if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
+  const filters = [['all', `All (${candidates.length})`], ['verified', `Verified (${count((c) => c.verified)})`], ['247', `Open 24/7 (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${c} (${k})`])];
   const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers' };
   const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
@@ -988,9 +1009,14 @@ function viewCompanies(v) {
 <div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus, 16)} List your business</a>`}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
 <div class="toolbar"><div class="seg" role="tablist">${[['cards', 'kanban', S.admin ? 'Board' : 'Cards'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].map(([k, ic, t]) => `<button role="tab" aria-selected="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${t}</button>`).join('')}</div>
 <div class="row"><select class="sel" id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>${S.q ? `<button class="btn sm" id="clrq">Search: “${esc(S.q)}” ✕</button>` : ''}</div></div>
-<div class="filters">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
+<div class="filters">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" aria-pressed="${S.filter === k}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
+<div class="directory-summary">
+  <strong role="status">${S.loaded ? plural(list.length, 'company', 'companies') : 'Loading companies…'}</strong>
+  ${S.q || S.port || S.filter !== 'all' ? '<button class="btn sm" id="resetDirectory">Clear all filters</button>' : ''}
+  ${S.view === 'map' ? '' : `<label>Sort by <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${label}</option>`).join('')}</select></label>`}
+</div>
 ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Company</th><th>Type</th><th>City</th><th>Sectors</th><th>Phone</th><th>Rating</th>${S.admin ? '<th>Contacts</th>' : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<b>${esc(c.name)}</b>${c.verified ? VER : ''}</span></td><td>${esc(TYPES[c.type] || '')}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyBox())
-    : S.view === 'map' ? '<div class="mapbox" id="map"></div>'
+    : S.view === 'map' ? list.length ? '<div class="mapbox" id="map"></div>' : emptyBox()
     : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || '<p class="muted small" style="padding:0 6px">None yet</p>'}</div>`).join('')}</div>` : emptyBox()}
 </div>`;
   v.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { S.view = b.dataset.v; viewCompanies(v); }));
@@ -998,6 +1024,18 @@ ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll
   v.querySelectorAll('tr[data-id]').forEach((tr) => tr.addEventListener('click', () => { location.hash = `#/c/${tr.dataset.id}`; }));
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewCompanies(v); });
   $('#clrq')?.addEventListener('click', () => { S.q = ''; $('#gq').value = ''; viewCompanies(v); });
+  $('#directorySort')?.addEventListener('change', (e) => {
+    directorySort = e.target.value;
+    viewCompanies(v);
+    $('#directorySort').focus({preventScroll:true});
+  });
+  $('#resetDirectory')?.addEventListener('click', () => {
+    S.q = S.port = gq.value = '';
+    S.filter = 'all';
+    $('#sug').hidden = true;
+    viewCompanies(v);
+    $('#port').focus({preventScroll:true});
+  });
   $('#addc')?.addEventListener('click', () => editCompany(null));
   $('#exp')?.addEventListener('click', () => exportCsv(list));
   mountCards(v);
@@ -1780,7 +1818,7 @@ function suggest(q) {
     return `<a class="o" href="${x.href}" data-i="${n}" role="option">${ic}<span><b>${x.title}</b><small>${x.sub}</small></span>${x.k ? `<span class="k">${esc(x.k)}</span>` : ''}</a>`; }).join('')}`).join('') : '<p class="muted small" style="padding:10px">No matches yet.</p>')
     + `<button class="hint" id="sugall">See all results for “${esc(q)}”</button>`;
   box.hidden = false;
-  $('#sugall').onclick = () => { S.q = gq.value; S.filter = 'all'; box.hidden = true; if (route().name !== 'companies') location.hash = '#/companies'; else render(); };
+  $('#sugall').onclick = submitDirectorySearch;
 }
 function paintSug() { $('#sug').querySelectorAll('.o').forEach((o) => o.classList.toggle('on', +o.dataset.i === sugIdx)); }
 

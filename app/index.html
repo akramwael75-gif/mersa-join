@@ -683,15 +683,57 @@ body:has(#visitorMenu[open]){overflow:hidden}
 #visitorMenu nav a,#visitorMenu .utility{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:48px;text-decoration:none;color:var(--pd);font:inherit;font-weight:600;background:transparent;border:0;border-radius:14px}
 #visitorMenu nav a.on,#visitorMenu nav a:hover,#visitorMenu .utility:hover{background:var(--pl);color:#00695e}
 #visitorMenu .btn{margin-top:auto;min-height:48px}
-.visitor.on-home .vsearch{margin-top:24px}
-.visitor.on-home .vpage{max-width:780px;padding-top:16px}
-.homeSectors{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #d5e3ec;background:white;border-radius:20px;text-decoration:none;color:var(--pd);font-size:20px;box-shadow:0 6px 18px #052b4c0b}
-.homeSectors span{display:grid;place-items:center;background:#ddf5ef;color:#00746e;border-radius:14px;width:48px;height:48px}
-.homeSectors strong{flex:1}
-.homeSectors:hover{border-color:#00746e}
-[dir=rtl] .homeSectors>svg{transform:scaleX(-1)}
-.visitor .vpage .vfoot{justify-content:center;gap:12px 20px;padding-bottom:24px}
-@media(max-width:600px){.visitor.on-home .vhero{padding-block:32px clamp(118px,21svh,210px)}.visitor.on-home .vsearch{margin-top:18px}}
+/* Visitor landing page */
+.visitor.on-home{background:#fff}
+.visitor.on-home .vhero{min-height:clamp(450px,59svh,720px);background:#042640;padding:60px max(5vw,28px)}
+.visitor.on-home .vhero:after{display:none}
+.visitor.on-home .vph{inset:0;height:auto;mask-image:none;-webkit-mask-image:none}
+.visitor.on-home .vph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#021f39f5 0%,#042944d9 26%,#062d4a33 72%,transparent)}
+.visitor.on-home .vin h1{font-size:clamp(48px,5.2vw,78px);font-weight:700;line-height:1.09;letter-spacing:-.045em;max-width:none}
+.vin h1 em{display:block;color:#95f2e0;font-style:normal}
+.visitor.on-home .vin p{font-size:17px;line-height:1.55;margin:18px 0 0;color:#effaff}
+.visitor.on-home .vsearch{border-radius:16px;padding:8px;max-width:680px;margin-top:28px;box-shadow:0 8px 26px #001b303b}
+.visitor.on-home #vgo{background:#006e67;border:0;border-radius:11px;min-height:48px}
+.visitor.on-home #slot{min-width:0}
+.visitor.on-home #slot .search input{min-width:0}
+.visitor.on-home .vpage{max-width:calc(1240px + 10vw);padding:0 5vw}
+.homeLinks{display:grid;grid-template-columns:1fr 1fr;padding:36px 0;border-bottom:1px solid #dae5ea}
+.homeLinks a{display:flex;align-items:center;gap:18px;color:#092e4c;text-decoration:none;padding:10px 0}
+.homeLinks a:first-child{padding-inline-end:4vw;border-inline-end:1px solid #dae5ea}
+.homeLinks a+a{padding-inline-start:4vw}
+.homeLinks a span{display:grid;place-items:center;background:#e0f6f1;color:#00746e;width:56px;height:56px;flex:none;border-radius:16px}
+.homeLinks a+a span{background:#e8f3fc;color:#15578d}
+.homeLinks strong{font-size:21px;flex:1}
+.homeLinks small{display:block;font-size:14px;font-weight:500;color:#536779;margin-top:5px;line-height:1.45}
+.homeLinks a:hover strong{color:#00746e}
+.visitor .vpage .vfoot{justify-content:flex-start;padding:22px 0 28px;gap:18px}
+.vpage .vfoot a{text-decoration:none;font-weight:600}
+.vpage .vfoot a:last-child{margin-inline-start:auto;font-weight:400}
+.vpage .vfoot a:hover{text-decoration:underline}
+[dir=rtl] .visitor.on-home .vin h1{letter-spacing:normal;line-height:1.28}
+[dir=rtl] .homeLinks a>svg{transform:scaleX(-1)}
+@media(max-width:1000px){
+.visitor.on-home .vhero{display:flex}
+.visitor.on-home .vph:after{transform:none;background:linear-gradient(180deg,#02253ff7 0%,#02253fb8 42%,#04264008 92%)}
+.visitor.on-home .vhero{align-items:flex-start;padding-block:46px 200px}
+.visitor.on-home .vph{inset:36% 0 0;background-position:center 35%;mask-image:linear-gradient(transparent,#000 40%);-webkit-mask-image:linear-gradient(transparent,#000 40%)}
+.visitor.on-home .vph video{object-position:center 35%}
+}
+@media(max-width:740px){
+.visitor.on-home .vhero{padding:30px 5vw clamp(125px,20svh,210px);min-height:0}
+.visitor.on-home .vin h1{font-size:clamp(33px,9.6vw,48px)}
+.visitor.on-home .vin p{font-size:15px;margin:12px 0 0}
+.visitor.on-home .vsearch{margin-top:20px;gap:6px;flex-wrap:wrap}
+.visitor.on-home #slot{flex:1 1 100%;border-bottom:1px solid #dce5ed;padding-bottom:4px}
+.visitor.on-home .vsearch select{flex:1;min-width:0;border:0}
+.visitor.on-home .vsearch .btn{flex:1}
+.homeLinks{grid-template-columns:1fr;padding:6px 0}
+.homeLinks a,.homeLinks a:first-child,.homeLinks a+a{padding:16px 0;border-inline-end:0;gap:13px}
+.homeLinks a+a{border-top:1px solid #e1ebef}
+.homeLinks a span{width:46px;height:46px;border-radius:13px}
+.homeLinks strong{font-size:18px}.homeLinks small{font-size:13px;margin-top:2px}
+.visitor .vpage .vfoot{font-size:12px;gap:12px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body class="visitor">
@@ -1377,15 +1419,18 @@ function livingSea(box) {
 // ---------- visitor home ----------
 function viewVisitor(v) {
   document.body.classList.add('on-home');
-  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
-<div class="vin"><div class="eyebrow">${tr("Egypt’s marine directory")}</div><h1>${tr("What does your vessel need?")}</h1>
+  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
+<p>${bi('Find a provider by port and contact them directly.','اختر الميناء وتواصل مع مقدّم الخدمة مباشرةً.')}</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
 </div></div>
 <div class="page vpage">
-<a class="homeSectors" href="#/services"><span>${I(IC.grid,24)}</span><strong>${tr("Sectors")}</strong>${I('M9 6l6 6-6 6',20)}</a>
+<nav class="homeLinks" aria-label="${tr('Main')}">
+<a class="homeSectors" href="#/services"><span>${I(IC.grid,24)}</span><strong>${tr("Sectors")}<small>${bi('Browse all seven marine sectors','تصفح القطاعات البحرية السبعة')}</small></strong>${I('M9 6l6 6-6 6',20)}</a>
+<a href="#/map"><span>${I(IC.map,24)}</span><strong>${bi('Port map','خريطة الموانئ')}<small>${bi('See companies by port','اعثر على شركات في مينائك')}</small></strong>${I('M9 6l6 6-6 6',20)}</a></nav>
 <footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a><a href="https://mixkit.co" target="_blank" rel="noopener">${tr('Film: Mixkit')}</a></footer></div>`;
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
+  gq.placeholder = bi('Search companies or services','ابحث عن شركة أو خدمة');
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', submitDirectorySearch);
 

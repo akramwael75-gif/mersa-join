@@ -1500,17 +1500,18 @@ function dropMap() { if (map) { map.stop(); map.remove(); map = null; } }
 // name, position, side of its label; close neighbours share one bubble until the map is zoomed in
 const PORT_AT = { Alexandria: [31.19, 29.88, 'r'], Dekheila: [31.13, 29.80, 'l'], 'Abu Qir': [31.32, 30.07, 'r'], Damietta: [31.47, 31.76, 'l'], 'Port Said': [31.26, 32.30, 'r'], 'East Port Said': [31.22, 32.37, 'r'], Suez: [29.95, 32.55, 'r'], 'Ain Sokhna': [29.60, 32.33, 'l'], Safaga: [26.73, 33.94, 'l'], Hurghada: [27.23, 33.84, 'l'] };
 const PORT_GROUPS = [['Alexandria', 'Dekheila', 'Abu Qir'], ['Port Said', 'East Port Said'], ['Damietta'], ['Suez'], ['Ain Sokhna'], ['Hurghada'], ['Safaga']];
+let streetsBlocked = false;
 const STREETS = 10; // from this zoom on, real streets are shown
 let mapWas = null; // place and open card, so new data (or coming back) does not reset the map
 let seaMap = null;
 const seaShapes = () => (seaMap ||= fetch('sea-map.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { seaMap = null; return null; }));
 function drawMap(el, list, single = false) {
   dropMap();
-  if (S.offline && single) { el.innerHTML = '<p class="load">The map needs internet.</p>'; return; }
   if (!window.L) { el.innerHTML = '<p class="load">The map could not load.</p>'; return; }
-  const m = map = L.map(el, { scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, zoomSnap: 0.5, minZoom: 5, maxBounds: [[19, 16], [39, 43]] });
+  let coastOnly = location.protocol !== 'https:' || S.offline || streetsBlocked;
+  const m = map = L.map(el, { maxZoom: coastOnly ? 10 : 19, scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, zoomSnap: 0.5, minZoom: 5, maxBounds: [[19, 16], [39, 43]] });
   if (single) m.setView([29.5, 31.5], 6); else m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [14, 24], animate: false });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { minZoom: STREETS, maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+  const streets = coastOnly ? null : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { minZoom: STREETS, maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
   const icon = (cls, html, anchor = [0, 0]) => L.divIcon({ className: cls, html, iconSize: null, iconAnchor: anchor });
   const base = L.layerGroup(), far = L.layerGroup(), near = L.layerGroup(), pins = L.layerGroup();
   seaShapes().then((d) => {
@@ -1537,7 +1538,7 @@ function drawMap(el, list, single = false) {
   const closeCard = () => { now.port = now.co = null; el.querySelector('.mcard')?.remove(); el.querySelectorAll('.cpin.on').forEach((x) => x.classList.remove('on')); };
   m.on('click', closeCard);
   function portCard(ps, got) {
-    m.setView(PORT_AT[ps[0]].slice(0, 2), S.offline ? 9 : ps.length > 1 ? 10 : 11, { animate: false }); closeCard(); now.port = ps;
+    m.setView(PORT_AT[ps[0]].slice(0, 2), 9, { animate: false }); closeCard(); now.port = ps;
     const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(tr(ps[0]))}</b><small>${got.length ? plural(got.length, 'company', 'companies') : tr('No companies here yet')}${others.length ? ` · ${arabic() ? "مع" : "with"} ${esc(others.map(tr).join(arabic() ? " و" : " and "))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? `<button class="btn pri" data-see>${arabic() ? "عرض الشركات" : "See companies"}</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>`}<button class="btn" data-back>${arabic() ? "الخريطة كاملة" : "Whole map"}</button></div>`);
     b.querySelector('[data-see]')?.addEventListener('click', () => { S.port = ps.length > 1 ? '' : ps[0]; S.filter = 'all'; if (ps.length > 1) S.port = ps.find((p) => at([p]).length === got.length) || (at([ps[0]]).length ? ps[0] : ps.find((p) => at([p]).length)); S.view = 'cards'; if (route().name === 'companies') render(); else location.hash = '#/companies'; });
     b.querySelector('[data-back]').addEventListener('click', () => { closeCard(); m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [14, 24], animate: false }); });
@@ -1558,7 +1559,7 @@ function drawMap(el, list, single = false) {
   for (const g of PORT_GROUPS) bubble(g, far);
   for (const p of PORTS) if (PORT_AT[p]) bubble([p], near);
   const show = (layer, on) => { if (on) layer.addTo(m); else layer.remove(); };
-  const zoomed = () => { const z = m.getZoom(); show(base, z < STREETS || S.offline); show(far, !single && z < 9); show(near, !single && z >= 9 && z < STREETS); show(pins, single || z >= 9); };
+  const zoomed = () => { const z = m.getZoom(); show(base, coastOnly || z < STREETS); show(far, !single && z < 9); show(near, !single && z >= 9 && (coastOnly || z < STREETS)); show(pins, single || z >= 9); };
   // Leaflet rewrites marker transforms on zoom. Keep anchors fixed and place labels separately.
   function layoutPorts() {
     if (map !== m) return;
@@ -1597,6 +1598,17 @@ function drawMap(el, list, single = false) {
     }
   }
   m.on('zoomend', zoomed); zoomed();
+  if (streets) {
+    streets.once('tileerror', () => {
+      if (map !== m) return;
+      coastOnly = streetsBlocked = true;
+      m.removeLayer(streets);
+      m.setMaxZoom(10);
+      zoomed();
+      layoutPorts();
+    });
+    streets.addTo(m);
+  }
   m.on('resize', () => {
     if (!single && !now.port && !now.co && m.getZoom()<9)
       m.fitBounds([[26.35,29.35],[31.75,34.2]],{padding:[14,24],animate:false});

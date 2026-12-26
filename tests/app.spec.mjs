@@ -64,7 +64,7 @@ test('the back button goes to the page before, or one level up from a shared lin
 });
 test('a phone photo is added the right way up and the form asks before leaving', async ({ page }) => {
   await page.goto('/form.html');
-  await page.locator('#photoIn').setInputFiles('turned.jpg'); // saved lying down, with a note that says "turn me"
+  await page.locator('#photoIn').setInputFiles(new URL('./turned.jpg', import.meta.url).pathname); // saved lying down, with a note that says "turn me"
   const img = page.locator('#photoGrid img').first(); await expect(img).toBeVisible();
   const r = await img.evaluate(async (e) => { await e.decode(); const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight; const g = c.getContext('2d'); g.drawImage(e, 0, 0); return { w: c.width, h: c.height, top: [...g.getImageData(c.width / 2, 20, 1, 1).data] }; });
   expect(r.h).toBeGreaterThan(r.w); expect(r.top[0]).toBeGreaterThan(200); expect(r.top[2]).toBeLessThan(60); // red side is on top

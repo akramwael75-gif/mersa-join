@@ -683,7 +683,7 @@ function refresh() { const n = route().name; drawChrome(); drawVisitorNav(); if 
 function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id, sub] = h.split('/'); return { name: name || 'home', id, sub }; }
 let animNext = true, lastAnim = 0;
 // Back button: each page gets a number, so we know if there is a page of ours to go back to, and where it was scrolled
-let step = history.state?.n || 0; const scrolls = {};
+let step = history.state?.n || 0; const scrolls = {}; history.replaceState({ n: step }, '');
 history.scrollRestoration = 'manual';
 window.addEventListener('scroll', () => { scrolls[step] = scrollY; }, { passive: true });
 document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the pressed look of buttons

@@ -60,6 +60,7 @@ test('the back button goes to the page before, or one level up from a shared lin
   await go(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
   await back.click(); await expect.poll(at).toBe('#/companies'); await back.click(); await expect(back).toBeHidden();
   await page.goto('about:blank'); await open(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
+  await go(page, 'map'); await expect(page.locator('.pb').first()).toBeVisible(); await back.click(); await expect.poll(at).toBe('#/c/engines');
   await back.click(); await expect.poll(at).toBe('#/companies');
 });
 test('a phone photo is added the right way up and the form asks before leaving', async ({ page }) => {

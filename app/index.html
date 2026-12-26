@@ -658,6 +658,9 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 .galleryViewer .row{justify-content:space-between}
 .galleryViewer strong{overflow-wrap:anywhere;flex:1}
 .galleryViewer img{display:block;object-fit:contain;width:100%;height:60vh;height:60dvh;margin:12px auto;background:#081e32;border-radius:12px}
+.mapbox .pb{display:block!important;direction:ltr}
+.mapbox .pb i,.mapbox .pb i.n{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;border-width:2px}
+.mapbox .pb b,.mapbox .pb i.n+b{position:absolute;margin:0;line-height:16px;width:max-content}
 </style>
 </head>
 <body class="visitor">
@@ -1506,7 +1509,7 @@ function drawMap(el, list, single = false) {
   if (S.offline && single) { el.innerHTML = '<p class="load">The map needs internet.</p>'; return; }
   if (!window.L) { el.innerHTML = '<p class="load">The map could not load.</p>'; return; }
   const m = map = L.map(el, { scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, zoomSnap: 0.5, minZoom: 5, maxBounds: [[19, 16], [39, 43]] });
-  if (single) m.setView([29.5, 31.5], 6); else m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [10, 14], animate: false });
+  if (single) m.setView([29.5, 31.5], 6); else m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [14, 24], animate: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { minZoom: STREETS, maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
   const icon = (cls, html, anchor = [0, 0]) => L.divIcon({ className: cls, html, iconSize: null, iconAnchor: anchor });
   const base = L.layerGroup(), far = L.layerGroup(), near = L.layerGroup(), pins = L.layerGroup();
@@ -1523,8 +1526,7 @@ function drawMap(el, list, single = false) {
   const at = (ps) => list.filter((c) => ps.some((p) => inPort(c, p)));
   const bubble = (ps, layer) => {
     const [la, ln, side] = PORT_AT[ps[0]], got = at(ps), name = ps[0];
-    const mk = L.marker([la, ln], { title: ps.join(', '), icon: L.divIcon({ className: `pb ${side}`, html: `<i class="${got.length ? 'n' : ''}">${got.length || ''}</i><b>${esc(name)}</b>`, iconSize: null }) }).addTo(layer);
-    mk.on('add', () => { const e = mk.getElement(); e.style.transform += ` translate(${side === 'l' ? 'calc(-100% + 8px)' : '-8px'},-50%)`; });
+    const mk = L.marker([la, ln], { title: ps.map(tr).join(', '), icon: L.divIcon({ className: `pb ${side}`, html: `<i class="${got.length ? 'n' : ''}">${got.length || ''}</i><b>${esc(tr(name))}</b>`, iconSize: [16,16], iconAnchor:[8,8] }) }).addTo(layer);
     mk.on('click', () => portCard(ps, got));
     return mk;
   };
@@ -1538,7 +1540,7 @@ function drawMap(el, list, single = false) {
     m.setView(PORT_AT[ps[0]].slice(0, 2), S.offline ? 9 : ps.length > 1 ? 10 : 11, { animate: false }); closeCard(); now.port = ps;
     const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(tr(ps[0]))}</b><small>${got.length ? plural(got.length, 'company', 'companies') : tr('No companies here yet')}${others.length ? ` · ${arabic() ? "مع" : "with"} ${esc(others.map(tr).join(arabic() ? " و" : " and "))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? `<button class="btn pri" data-see>${arabic() ? "عرض الشركات" : "See companies"}</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>`}<button class="btn" data-back>${arabic() ? "الخريطة كاملة" : "Whole map"}</button></div>`);
     b.querySelector('[data-see]')?.addEventListener('click', () => { S.port = ps.length > 1 ? '' : ps[0]; S.filter = 'all'; if (ps.length > 1) S.port = ps.find((p) => at([p]).length === got.length) || (at([ps[0]]).length ? ps[0] : ps.find((p) => at([p]).length)); S.view = 'cards'; if (route().name === 'companies') render(); else location.hash = '#/companies'; });
-    b.querySelector('[data-back]').addEventListener('click', () => { closeCard(); m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [10, 14], animate: false }); });
+    b.querySelector('[data-back]').addEventListener('click', () => { closeCard(); m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [14, 24], animate: false }); });
   }
   async function companyCardOnMap(c, mk) {
     closeCard(); now.co = c.id; mk.getElement()?.classList.add('on'); const wa = digits(c.whatsapp);
@@ -1557,7 +1559,51 @@ function drawMap(el, list, single = false) {
   for (const p of PORTS) if (PORT_AT[p]) bubble([p], near);
   const show = (layer, on) => { if (on) layer.addTo(m); else layer.remove(); };
   const zoomed = () => { const z = m.getZoom(); show(base, z < STREETS || S.offline); show(far, !single && z < 9); show(near, !single && z >= 9 && z < STREETS); show(pins, single || z >= 9); };
+  // Leaflet rewrites marker transforms on zoom. Keep anchors fixed and place labels separately.
+  function layoutPorts() {
+    if (map !== m) return;
+    const frame = el.getBoundingClientRect();
+    const ports = [...el.querySelectorAll('.pb')].map(node=>{
+      const r=node.getBoundingClientRect();
+      return {node,x:r.left+8,y:r.top+8};
+    });
+    const used=[];
+    const fits = r => !used.some(b=>r.left<b.right+3 && r.right>b.left-3 && r.top<b.bottom+2 && r.bottom>b.top-2);
+    for (const p of ports) {
+      const dot=p.node.querySelector('i');
+      const nearest=Math.min(...ports.filter(q=>q!==p).map(q=>Math.hypot(q.x-p.x,q.y-p.y)));
+      const size=Math.max(13,Math.min(dot.classList.contains('n')?31:12, Math.floor(nearest)-3));
+      dot.style.width=dot.style.height=size+'px';
+      dot.style.fontSize=Math.min(13,Math.max(9,size*.46))+'px';
+      p.gap=size/2+5;
+      used.push(dot.getBoundingClientRect());
+    }
+    for (const {node,x,y,gap} of ports) {
+      const label=node.querySelector('b'), w=label.offsetWidth,h=label.offsetHeight;
+      const left=[-gap-w,-h/2],right=[gap,-h/2];
+      const options=[...(node.classList.contains('l')?[left,right]:[right,left]),[-w/2,-gap-h],[-w/2,gap],
+        [gap,-gap-h],[-gap-w,-gap-h],[gap,gap],[-gap-w,gap]];
+      label.style.visibility='hidden';
+      for (const [dx,dy] of options) {
+        const r={left:x+dx,top:y+dy,right:x+dx+w,bottom:y+dy+h};
+        if (r.left<frame.left+3||r.right>frame.right-3||r.top<frame.top+3||r.bottom>frame.bottom-3||!fits(r)) continue;
+        label.style.left=(8+dx)+'px';label.style.top=(8+dy)+'px';
+        label.style.visibility='visible';used.push(r);break;
+      }
+    }
+    for(const lab of el.querySelectorAll('.town,.sealab')){
+      const r=lab.getBoundingClientRect();
+      lab.style.visibility=fits(r) && r.left>frame.left && r.right<frame.right && r.top>frame.top && r.bottom<frame.bottom-24?'visible':'hidden';
+    }
+  }
   m.on('zoomend', zoomed); zoomed();
+  m.on('resize', () => {
+    if (!single && !now.port && !now.co && m.getZoom()<9)
+      m.fitBounds([[26.35,29.35],[31.75,34.2]],{padding:[14,24],animate:false});
+  });
+  m.on('zoomend moveend resize', layoutPorts);
+  layoutPorts();
+  document.fonts.ready.then(layoutPorts);
   m.on('moveend', () => { now.view = [m.getCenter(), m.getZoom()]; });
   if (was) {
     if (was.port) portCard(was.port, at(was.port));

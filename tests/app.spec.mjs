@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { seed, person, get, put, list, userExists } from './db.mjs';
 
+const PIC = 'data:image/jpeg;base64,' + readFileSync(new URL('./turned.jpg', import.meta.url)).toString('base64');
 let errors, outside, offline;
 test.beforeEach(async ({ page }) => {
   await seed(); errors = []; outside = new Set(); offline = false;
@@ -71,6 +73,23 @@ test('a phone photo is added the right way up and the form asks before leaving',
   expect(r.h).toBeGreaterThan(r.w); expect(r.top[0]).toBeGreaterThan(200); expect(r.top[2]).toBeLessThan(60); // red side is on top
   let asked = ''; page.once('dialog', (d) => { asked = d.message(); d.dismiss(); });
   await page.locator('#back').click(); expect(asked).toContain('Leave the form'); await expect(page).toHaveURL(/form\.html/);
+});
+test('the company photo shrinks to a slim bar that keeps the name in view', async ({ page }) => {
+  await put('companies/engines/photos/0', { data: PIC }); await put('companies/engines', { ...(await get('companies/engines')), photoCount: 1, description: 'Long text. '.repeat(400) });
+  await open(page, 'companies'); await page.locator('.cc[data-id=engines] .nm').click();
+  await expect(page.locator('#view h1')).toContainText('Test Engines Co'); await expect(page.locator('#hp')).toHaveCSS('background-image', /data:image/);
+  const hero = page.locator('#hero'), h = await hero.evaluate((e) => e.offsetHeight); expect(h).toBeGreaterThan(300);
+  await page.evaluate(() => scrollTo(0, 1500)); await expect.poll(() => hero.getAttribute('data-t')).toBe('1.00');
+  const r = await page.evaluate(() => { const b = document.querySelector('#hero').getBoundingClientRect(), n = document.querySelector('#view h1').getBoundingClientRect(), t = document.querySelector('.topbar').getBoundingClientRect(); return { seen: b.bottom - t.bottom, top: n.top - t.bottom, name: b.bottom - n.bottom }; });
+  expect(r.seen).toBeGreaterThan(60); expect(r.seen).toBeLessThan(90); expect(r.top).toBeGreaterThanOrEqual(-1); expect(r.name).toBeGreaterThanOrEqual(-1);
+  await page.locator('#back').click(); await expect(page.locator('.cc[data-id=engines]')).toBeVisible();
+});
+test('moving quickly between pages always ends on the right one', async ({ page }) => {
+  await open(page, 'companies'); await expect(page.locator('#view')).toContainText('Test Marina');
+  for (const h of ['c/engines', 'map', 's/powering', 'c/marina', 'companies', 'c/engines']) { await go(page, h); await page.waitForTimeout(40); }
+  await expect(page.locator('#view h1')).toContainText('Test Engines Co'); await page.waitForTimeout(700);
+  expect(await page.evaluate(() => document.documentElement.className)).not.toContain('gliding');
+  await go(page, ''); await expect(page.locator('.vph')).toHaveCSS('background-image', /sea-(phone|wide)\.jpg/);
 });
 test('the map stays above the bottom bar', async ({ page }) => {
   await open(page, 'map'); await expect(page.locator('#map .leaflet-control-attribution')).toBeVisible(); await page.waitForTimeout(500);

@@ -190,15 +190,27 @@ h1,h2,h3{margin:0;line-height:1.2}
 div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:36px 20px;text-align:center}
 .empty h3{margin-bottom:6px}
 
-/* company page */
-.co-hero{background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0);background-size:cover;background-position:center;border-radius:22px 22px 0 0;height:220px;position:relative;overflow:hidden}
-.co-hero.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,42,84,.05) 30%,rgba(10,42,84,.55))}
-.co-hero svg{position:absolute;inset:0;width:100%;height:100%}
+/* company page: the photo fills the screen and shrinks to a slim bar with the name while scrolling */
+.co-hero{--hh:230px;--slim:78px;height:var(--hh);position:sticky;top:calc(var(--tb,74px) + var(--slim) - var(--hh));z-index:700;overflow:hidden;border-radius:22px 22px 0 0;background:#0A2A54;color:#fff}
+.co-hero.photo{--hh:clamp(360px,64vh,620px)}
+.hp{position:absolute;inset:0;background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0) center/cover;transform-origin:50% 100%;will-change:transform}
+.hp svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
+.co-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,58,.12),rgba(6,28,58,0) 35%,rgba(6,28,58,.82));opacity:1}
+.hn{position:absolute;left:24px;right:24px;bottom:0;height:var(--slim);z-index:2;display:flex;align-items:center;gap:14px}
+.hn .lg.xxl{width:52px;height:52px;border-radius:15px;font-size:17px;border:2px solid #fff;box-shadow:0 4px 14px rgba(3,15,34,.35);transform-origin:0 100%}
+.hn .ht{flex:1;min-width:0;transform-origin:0 100%}
+.hn h1{font-size:19px;font-weight:800;line-height:1.18;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-shadow:0 1px 8px rgba(3,15,34,.45)}
+.hn .hs{font-size:13px;color:#E3EEF8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(3,15,34,.5)}
+.hn .hc{display:flex;gap:8px;flex:none}
+@media (min-width:981px){.co-head .cta .btn[data-track]{display:none}}
+@media (max-width:980px){.hn .hc{display:none}.hn{left:16px;right:16px}
+  .co-hero{margin:0 -16px;border-radius:0;--slim:74px;--hh:190px}.co-hero.photo{--hh:calc(100vh - 210px);--hh:calc(100svh - 210px)}
+  .co-top{margin:0 -16px;border-radius:0!important;border-left:0!important;border-right:0!important;padding:0 16px 18px!important}
+  .on-company .page,.page:has(>.co-hero){padding-top:0!important}}
+
 .co-top{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;padding:0 24px 20px}
 .co-head{display:flex;gap:18px;align-items:center;padding-top:14px;position:relative;flex-wrap:wrap}
-.co-head .lg.xxl{margin-top:-62px;align-self:flex-start}
-.co-head .who{flex:1 1 280px;padding-bottom:2px}
-.co-head h1{font-size:27px;font-weight:800;letter-spacing:-.01em}
+.co-head .who{flex:1 1 170px;padding-bottom:2px}
 .co-head .cta{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px}
 .facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
 @media (max-width:700px){.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -207,7 +219,7 @@ div.empty{background:#fff;border:1px dashed #C9D6E2;border-radius:18px;padding:3
 .facts4 b{font-size:15.5px}
 .co-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin-top:14px;align-items:start}
 @media (max-width:1000px){.co-grid{grid-template-columns:minmax(0,1fr)}}
-.co-grid aside{position:sticky;top:84px}
+.co-grid aside{position:sticky;top:calc(var(--tb,74px) + 92px)}
 @media (max-width:1000px){.co-grid aside{position:static}}
 .svc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
 @media (max-width:600px){.svc2{grid-template-columns:minmax(0,1fr)}}
@@ -394,8 +406,9 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vlist{border-color:var(--line)!important;color:var(--p)!important}
 .vhero{position:relative;background:linear-gradient(180deg,#0C376C,#062B5E);color:#fff;padding:64px 28px 104px;min-height:clamp(440px,33vw,640px);display:flex;align-items:center}
 .vhero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:#F3F6F9}
-/* photo: Ivan Ragozin, Unsplash (free licence) */
-.vph{position:absolute;inset:0 0 0 21%;background:url("https://images.unsplash.com/photo-1592285081254-0440a6601fea?w=3200&q=75&auto=format") 0 52%/139% auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
+/* sea film and its first picture: Mixkit clip 5363 (free licence) */
+.vph{position:absolute;inset:0 0 0 21%;background:url("sea-wide.jpg") 50% 50%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
+.vph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.vph video.on{opacity:1}
 .vhero .scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px}
 .vin{position:relative;width:100%;max-width:1240px;margin:0 auto;z-index:5}.vin>*{max-width:640px}
 .vin h1{font-size:clamp(28px,4.4vw,46px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
@@ -439,10 +452,10 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .vcats{grid-template-columns:repeat(2,minmax(0,1fr))}.vcats .vcat{aspect-ratio:1/1.12}.vcats .vcat:first-child{grid-column:1/-1;aspect-ratio:1.75}.vcats .lab b{font-size:15.5px}.vcats .vcat:first-child .lab b{font-size:19px}
   .vports{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(210px,36vw,360px)}.vph{inset:auto 0 0;height:clamp(310px,54vw,540px);background-size:130% auto;background-position:0 61%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vcats{grid-template-columns:repeat(4,minmax(0,1fr))}.vcats .vcat{aspect-ratio:auto;height:250px}.vcats .vcat:first-child{grid-column:span 2;aspect-ratio:auto}}
+@media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(210px,36vw,360px)}.vph{inset:auto 0 0;height:clamp(310px,54vw,540px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vcats{grid-template-columns:repeat(4,minmax(0,1fr))}.vcats .vcat{aspect-ratio:auto;height:250px}.vcats .vcat:first-child{grid-column:span 2;aspect-ratio:auto}}
 @media (max-width:600px){
   .vhero{display:block;min-height:0;padding:22px 16px 118px;background:linear-gradient(180deg,#0A2A54,#0B4F8A 75%)}.vhero .scene{height:22px}
-  .vph{inset:auto 0 0;height:236px;background-image:url("https://images.unsplash.com/photo-1592285081254-0440a6601fea?w=1800&q=72&auto=format");background-size:auto 350px;background-position:38% -62px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+  .vph{inset:auto 0 0;height:236px;background-image:url("sea-phone.jpg");-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
   .vin p{font-size:15.5px;margin:10px 0 18px}
   .vin p{margin:8px 0 16px;font-size:15.5px}.vq{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}.vq::-webkit-scrollbar{display:none}.vq>*{flex:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;background:rgba(10,50,100,.62)}.vs:first-child .vsh{margin-bottom:10px}.vpage{padding-top:14px!important}
   .vsearch{flex-wrap:wrap}#slot{flex:1 1 100%}.vsearch select{flex:1;border-left:0;height:46px}.vsearch .btn{flex:1}
@@ -453,6 +466,19 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 
 @media (pointer:coarse),(max-width:1000px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 button,a,label,input,select,textarea{touch-action:manipulation}
+
+/* moving between pages */
+.topbar{view-transition-name:top}.bnav{view-transition-name:nav}.cbar{view-transition-name:calls}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-group(top),::view-transition-group(nav),::view-transition-group(calls){z-index:5}
+::view-transition-group(pic){z-index:3}
+::view-transition-image-pair(pic){overflow:hidden;border-radius:18px;isolation:auto}
+::view-transition-old(pic),::view-transition-new(pic){width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+::view-transition-old(root){animation:gout .16s ease both}::view-transition-new(root){animation:gin .32s cubic-bezier(.2,.75,.2,1) both}
+@keyframes gout{to{opacity:0}}@keyframes gin{from{opacity:0;transform:translateX(22px)}}
+.gback::view-transition-new(root){animation-name:ginb}@keyframes ginb{from{opacity:0;transform:translateX(-22px)}}
+.gliding .rise{animation:none}.gliding .cv .badges{opacity:0}
 
 /* the sea map */
 .mapbox,#map{background:#BFE0EE}.leaflet-container{font:inherit}
@@ -595,6 +621,7 @@ const fmtDate = (d) => (d ? d.toLocaleDateString('en-GB', { day: '2-digit', mont
 const loader = (t = 'Loading…') => `<div class="load"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div>${t}</div>`;
 const RISE = '.vcat, .vjoin, .kpi, .g2 > .panel, .g3 > .panel, .tp, .stage, .sub, .hero2, .cc, .tc, .col, .co-top, .co-grid .stackp > *, .scroll, .empty, .pc';
 function staggerIn(root) {
+  if (moving) return;
   const base = document.getElementById('intro') ? Math.max(0, Math.round((window.introEnds || 0) - performance.now())) : 0;
   [...root.querySelectorAll(RISE)].slice(0, 18).forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--b', base + 'ms'); el.classList.add('rise'); });
 }
@@ -685,13 +712,37 @@ let animNext = true, lastAnim = 0;
 // Back button: each page gets a number, so we know if there is a page of ours to go back to, and where it was scrolled
 let step = history.state?.n || 0; const scrolls = {}; history.replaceState({ n: step }, '');
 history.scrollRestoration = 'manual';
-window.addEventListener('scroll', () => { scrolls[step] = scrollY; }, { passive: true });
+window.addEventListener('scroll', () => { if (!moving) scrolls[step] = scrollY; }, { passive: true });
 document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the pressed look of buttons
 window.addEventListener('hashchange', () => {
   let y = 0;
+  const was = step;
   if (history.state?.n == null) history.replaceState({ n: ++step }, ''); else { step = history.state.n; y = scrolls[step] || 0; }
-  $('#modal').innerHTML = ''; S.cstats = {}; animNext = true; render(); window.scrollTo(0, y); closeSide();
+  const draw = () => { $('#modal').innerHTML = ''; S.cstats = {}; animNext = !moving; render(); window.scrollTo(0, y); closeSide(); };
+  glide(draw, step < was);
 });
+// The tapped picture grows into the next page (and shrinks back). Phones that cannot do it just change page.
+let moving = 0, tapped = null, swiped = false;
+addEventListener('popstate', (e) => { swiped = !!e.hasUAVisualTransition; }); // iPhone's own swipe back already moves
+addEventListener('click', (e) => { const a = e.target.closest?.('.cc, .vcat, .tp, .sl'); tapped = a && !e.target.closest('.qa') ? a : null; }, true);
+const picOf = (el) => el?.querySelector?.('.cv, .pho') || null;
+function glide(draw, back) {
+  const own = swiped; swiped = false;
+  if (!document.startViewTransition || own || document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches) { tapped = null; moving = 0; return draw(); }
+  document.querySelectorAll('[style*="view-transition-name"]').forEach((x) => { x.style.viewTransitionName = ''; });
+  const name = (el) => { if (el) el.style.viewTransitionName = 'pic'; return el; };
+  const wide = $('#hero') || document.querySelector('.hero2.pic'), key = $('#view').dataset.key, src = back ? wide : tapped?.isConnected ? picOf(tapped) : null; tapped = null;
+  name(src); document.documentElement.classList.add('gliding'); document.documentElement.classList.toggle('gback', back); moving++;
+  const t = document.startViewTransition(() => {
+    if (src) src.style.viewTransitionName = '';
+    draw(); const v = $('#view'), r = route();
+    if (src) name(back ? picOf([...v.querySelectorAll('.cc, .vcat')].find((x) => (x.dataset.id ? 'c/' + x.dataset.id : (x.getAttribute('href') || '').slice(2)) === key)) : $('#hero') || v.querySelector('.hero2.pic'));
+    v.dataset.key = [r.name, r.id].filter(Boolean).join('/');
+  });
+  t.ready.catch(() => {});
+  t.finished.catch(() => {}).then(() => { moving = Math.max(0, moving - 1); if (!moving) { document.documentElement.classList.remove('gliding', 'gback'); document.querySelectorAll('[style*="view-transition-name"]').forEach((x) => { x.style.viewTransitionName = ''; }); } });
+}
+$('#view').dataset.key = location.hash.slice(2);
 $('#back').addEventListener('click', () => {
   if (step > 0) return history.back();
   const r = route(); location.hash = r.name === 'c' ? '#/companies' : r.name === 's' ? (r.sub ? `#/s/${r.id}` : '#/services') : '#/'; // opened from a shared link
@@ -774,6 +825,24 @@ function render() {
   if (r.name === 'login' && (S.user || !$('#af'))) openSignIn(); // never redraw a form someone is typing in
 }
 
+// ---------- living sea: a short film over the still picture; the picture stays when internet is weak ----------
+let sea = null;
+const seaEyes = new IntersectionObserver((es) => es.forEach((e) => { if (!sea || !sea.isConnected) return; if (e.isIntersecting) sea.play().catch(seaOff); else sea.pause(); }));
+function seaOff(e) { if (e?.name === 'AbortError') return; sea?.classList.remove('on'); } // e.g. iPhone low power mode: show the picture
+function livingSea(box) {
+  const net = navigator.connection || {};
+  if (net.saveData || /2g|3g/.test(net.effectiveType || '') || S.offline || !navigator.onLine || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!sea) {
+    sea = document.createElement('video'); sea.muted = sea.loop = sea.playsInline = true; sea.setAttribute('muted', ''); sea.setAttribute('playsinline', ''); sea.setAttribute('aria-hidden', 'true'); sea.tabIndex = -1; sea.disablePictureInPicture = true;
+    sea.addEventListener('playing', () => sea.classList.add('on')); sea.addEventListener('error', () => { sea.remove(); sea.dataset.bad = '1'; });
+    const start = () => setTimeout(() => { sea.src = innerWidth <= 600 ? 'sea-phone.mp4' : 'sea-wide.mp4'; if (sea.isConnected) sea.play().catch(seaOff); }, 300); // after everything else has loaded
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  }
+  if (sea.dataset.bad) return;
+  box.append(sea); seaEyes.disconnect(); seaEyes.observe(box);
+  if (sea.currentSrc) sea.play().catch(seaOff);
+}
+
 // ---------- visitor home ----------
 function viewVisitor(v) {
   document.body.classList.add('on-home');
@@ -784,7 +853,7 @@ function viewVisitor(v) {
   const ports = PORTS.map((p) => [p, S.companies.filter((c) => inPort(c, p)).length]).sort((a, b) => b[1] - a[1]);
   const at = S.port ? ` in ${esc(S.port)}` : '';
   const sec = (t, sub, href, link, body) => `<section class="vs"><div class="vsh"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${link}</a>` : ''}</div>${body}</section>`;
-  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="Yacht at sea"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
+  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="Boat crossing a turquoise sea"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
 <div class="vin"><h1>What does your vessel need?</h1><p>Find marine companies by port and service, then call or WhatsApp them directly.</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select><button class="btn pri" id="vgo">Search</button></div>
 <div class="vq"><button data-now>Open 24/7</button>${['Outboard', 'Steering system', 'Air conditioning', 'Service center'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${x}</a>`).join('')}</div></div></div>
@@ -795,7 +864,8 @@ ${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or nig
 ${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? S.companies.length ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : '' : ''}
 ${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</button>`).join('')}</div>`)}
 <div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="../privacy/">Help and privacy</a><a href="https://unsplash.com/photos/O9OE301Uo40" target="_blank" rel="noopener">Photo: Ivan Ragozin</a><a href="https://unsplash.com" target="_blank" rel="noopener">More photos: Unsplash</a></footer></div>`;
+<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="../privacy/">Help and privacy</a><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash</a><a href="https://mixkit.co" target="_blank" rel="noopener">Film: Mixkit</a></footer></div>`;
+  livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', () => { S.q = gq.value; S.filter = 'all'; $('#sug').hidden = true; location.hash = '#/companies'; });
@@ -874,9 +944,9 @@ function filteredCompanies() {
   }).sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || String(a.name).localeCompare(String(b.name)));
 }
 // first photo of a company, loaded once and only when its card is on screen
-const covers = new Map();
+const covers = new Map(), coverNow = new Map();
 async function coverOf(id) {
-  if (!covers.has(id)) covers.set(id, getDoc(doc(db, 'companies', id, 'photos', '0')).then((d) => safeImg(d.data()?.data)).catch(() => ''));
+  if (!covers.has(id)) covers.set(id, getDoc(doc(db, 'companies', id, 'photos', '0')).then((d) => { const src = safeImg(d.data()?.data); if (src) coverNow.set(id, src); return src; }).catch(() => ''));
   return covers.get(id);
 }
 const coverObs = new IntersectionObserver((ents) => ents.forEach(async (e) => {
@@ -884,7 +954,7 @@ const coverObs = new IntersectionObserver((ents) => ents.forEach(async (e) => {
   const src = await coverOf(e.target.dataset.cover); if (src) { e.target.style.backgroundImage = `url("${src}")`; e.target.classList.remove('wave'); }
 }), { rootMargin: '200px' });
 function mountCards(root) {
-  root.querySelectorAll('[data-cover]').forEach((el) => coverObs.observe(el));
+  root.querySelectorAll('[data-cover]').forEach((el) => { const src = coverNow.get(el.dataset.cover); if (src) { el.style.backgroundImage = `url("${src}")`; el.classList.remove('wave'); } else coverObs.observe(el); });
   root.querySelectorAll('.cc').forEach((card) => {
     const go = () => { location.hash = `#/c/${card.dataset.id}`; };
     card.addEventListener('click', (e) => { if (!e.target.closest('a')) go(); });
@@ -1031,11 +1101,34 @@ function viewMap(v) {
 }
 
 // ---------- company page ----------
-async function viewCompany(v, id) {
-  dropMap(); v.innerHTML = loader();
+function setHero(src) {
+  const hp = $('#hp'); if (!hp) return; const old = hp.dataset.src; if (old === src) return; hp.dataset.src = src;
+  $('#hero').classList.add('photo'); hp.innerHTML = ''; hp.style.backgroundImage = `url("${src}")`;
+}
+// t = 0 full photo, 1 slim bar. Only transforms change, so scrolling stays smooth.
+function heroScroll(c) {
+  const hero = $('#hero'), hp = $('#hp'), lg = hero.querySelector('.hn .lg'), ht = hero.querySelector('.ht'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (c.photoCount > 0) { if (coverNow.has(c.id)) setHero(coverNow.get(c.id)); else coverOf(c.id).then((src) => { if (src && route().id === c.id) setHero(src); }); }
+  let asked = false, top0 = 0, range = 1, w = 0;
+  const size = () => { ht.style.transform = ''; document.documentElement.style.setProperty('--tb', $('.topbar').offsetHeight + 'px'); range = Math.max(1, hero.offsetHeight - parseFloat(getComputedStyle(hero).getPropertyValue('--slim'))); const r = document.createRange(); r.selectNodeContents(ht); const kids = [...ht.children].map((x) => { r.selectNodeContents(x); return r.getBoundingClientRect().width; }); w = Math.min(1.4, Math.max(1, (ht.clientWidth - 22) / Math.max(1, ...kids))); };
+  const paint = () => {
+    asked = false; if (!hero.isConnected) return;
+    const t = Math.min(1, Math.max(0, scrollY / range)); hero.dataset.t = t.toFixed(2);
+    if (still) return;
+    hp.style.transform = `translate3d(0,${(t * range * 0.5).toFixed(1)}px,0) scale(${(1 + t * 0.06).toFixed(3)})`;
+    const big = 1 - t; lg.style.transform = `translateY(${(-14 * big).toFixed(1)}px) scale(${(1 + 0.35 * big).toFixed(3)})`;
+    ht.style.transform = `translate(${(20 * big).toFixed(1)}px,${(-14 * big).toFixed(1)}px) scale(${(1 + (w - 1) * big).toFixed(3)})`;
+  };
+  const on = () => { if (!asked) { asked = true; requestAnimationFrame(paint); } }, re = () => { size(); paint(); };
+  size(); paint(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', re);
+  cleanups.push(() => { removeEventListener('scroll', on); removeEventListener('resize', re); });
+}
+async function viewCompany(v, id, fresh = false) {
+  dropMap();
   let c;
   const saved = () => S.companies.find((x) => x.id === id);
-  if (S.offline) c = saved();
+  if (S.offline || !fresh) c = saved(); // the list is kept up to date by itself, so the page can open at once
+  if (!c) v.innerHTML = loader();
   if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = '<div class="page"><div class="empty"><h3>No internet</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; } }
   if (!c) { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
   if (route().name !== 'c' || route().id !== id) return; // the person already moved on
@@ -1055,12 +1148,11 @@ async function viewCompany(v, id) {
     ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : 'No reviews yet'],
   ];
   v.innerHTML = `<div class="page">
-<div class="row" style="margin-bottom:12px"><a class="btn sm" href="#/companies">← Companies</a><span class="muted small">${short(c.id)}</span><span style="flex:1"></span>${S.admin ? `<button class="btn sm" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn sm pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div>
-<div class="co-hero" id="hero"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg></div>
+<div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : '<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>'}</div>
+<div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(TYPES[c.type] || 'Service company')}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
 <div class="co-top">
-<div class="co-head">${logo(c, 'xxl')}<div class="who"><div class="row"><h1>${esc(c.name)}</h1>${c.verified ? '<span class="chip blue">✓ Verified</span>' : ''}${c.allDay ? '<span class="chip amber">● Open 24/7</span>' : ''}</div>
-<div class="muted" style="margin-top:4px">${esc(TYPES[c.type] || 'Service company')}${place(c) ? ' · ' + esc(place(c)) : ''}${c.hours ? ' · ' + esc(c.hours) : ''}</div></div>
-<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}Share</button></div></div>
+<div class="co-head"><div class="who row">${c.verified ? '<span class="chip blue">✓ Verified</span>' : ''}${c.allDay ? '<span class="chip amber">● Open 24/7</span>' : ''}${c.hours ? `<span class="muted">${esc(c.hours)}</span>` : ''}<span class="muted small">${short(c.id)}</span></div>
+<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}Share</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
 <div class="facts4">${facts.map(([k, x]) => `<div><span>${k}</span><b>${x}</b></div>`).join('')}</div>
 </div>
 <div class="co-grid"><div class="stackp">
@@ -1083,7 +1175,8 @@ ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
 <p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
 </aside></div></div>`;
   if (!S.admin && acts.length) v.insertAdjacentHTML('beforeend', `<div class="cbar">${acts.slice(0, 2).join('')}</div>`);
-  staggerIn(v);
+  if (!moving) staggerIn(v);
+  heroScroll(c);
   $('#edit')?.addEventListener('click', () => editCompany(c));
   $('#ulink')?.addEventListener('click', async () => { const url = `${FORM_URL}?update=${c.id}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } });
   $('#share')?.addEventListener('click', () => shareCompany(c));
@@ -1092,7 +1185,8 @@ ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
     const ph = s.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => safeImg(d.data().data)).filter(Boolean);
     if (!ph.length || !$('#gal')) return;
-    const hero = $('#hero'); hero.style.backgroundImage = `url("${ph[0]}")`; hero.classList.add('photo'); hero.innerHTML = '';
+    if (route().id !== c.id) return;
+    coverNow.set(c.id, ph[0]); setHero(ph[0]);
     $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>Photos</h2><span class="muted small">${ph.length} photo${ph.length > 1 ? 's' : ''}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
     $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => showPhoto(ph[+b.dataset.i])));
   }).catch(() => {});
@@ -1141,13 +1235,13 @@ ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify
     const bad = notAllowed($('#rc').value); if (bad) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bad}</span>`; return; }
     if (!st) { $('#rmsg').innerHTML = '<span style="color:#C2253B">Pick 1–5 stars first.</span>'; return; }
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
-    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); const old = ex.exists() ? ex.data().rating : 0; tx.update(cRef, { ratingSum: increment(st - old), ratingCount: increment(ex.exists() ? 0 : 1) }); tx.set(rRef, { userId: uid, userName: S.user.displayName || 'User', rating: st, comment: $('#rc').value.trim(), createdAt: serverTimestamp() }); }); toast('Review saved'); viewCompany($('#view'), c.id); }
+    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); const old = ex.exists() ? ex.data().rating : 0; tx.update(cRef, { ratingSum: increment(st - old), ratingCount: increment(ex.exists() ? 0 : 1) }); tx.set(rRef, { userId: uid, userName: S.user.displayName || 'User', rating: st, comment: $('#rc').value.trim(), createdAt: serverTimestamp() }); }); toast('Review saved'); viewCompany($('#view'), c.id, true); }
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not save (${esc(e.code || e.message)})</span>`; }
   });
   $('#rdel')?.addEventListener('click', async () => {
     if (needNet()) return;
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
-    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); }); toast('Review deleted'); viewCompany($('#view'), c.id); }
+    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); }); toast('Review deleted'); viewCompany($('#view'), c.id, true); }
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not delete (${esc(e.code || e.message)})</span>`; }
   });
 }
@@ -1471,7 +1565,7 @@ function manageProducts(c, current) {
     const clean = list.map((p) => ({ ...p, name: p.name.trim(), partNo: p.partNo.trim(), description: p.description.trim() })).filter((p) => p.name || p.partNo || p.description || p.image);
     if (clean.some((p) => !p.name)) return err(b, 'Every product needs a name.');
     e.target.disabled = true;
-    try { const batch = writeBatch(db); await writeProducts(batch, c.id, clean, true); batch.update(doc(db, 'companies', c.id), { productCount: clean.length, productIndex: productIndex(clean) }); await batch.commit(); $('#modal').innerHTML = ''; toast('Products saved'); viewCompany($('#view'), c.id); }
+    try { const batch = writeBatch(db); await writeProducts(batch, c.id, clean, true); batch.update(doc(db, 'companies', c.id), { productCount: clean.length, productIndex: productIndex(clean) }); await batch.commit(); $('#modal').innerHTML = ''; toast('Products saved'); viewCompany($('#view'), c.id, true); }
     catch (x) { e.target.disabled = false; err(b, `Could not save (${x.code || x.message})`); }
   });
 }

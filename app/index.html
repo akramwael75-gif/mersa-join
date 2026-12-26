@@ -745,6 +745,73 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .guideSteps{justify-content:space-between;gap:2px}
 .guideSteps button{flex:1;justify-content:center;font-size:14px;padding:9px 4px;gap:5px}
 }
+.visitor .co-hero.photo{--hh:clamp(225px,36vh,375px)}
+.visitor .cc .cv[data-cover]{height:112px}
+.visitor .cc .cv{height:78px}
+.favorite{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;background:white;color:#154c71;font:27px/1 Arial;border:1px solid var(--line);border-radius:50%;cursor:pointer}
+.favorite[aria-pressed=true]{color:#be324b;background:#fff3f6}
+.cc .favorite{position:absolute;inset-inline-start:10px;top:9px;z-index:2;box-shadow:0 2px 9px #052e5214}
+.cc .badges{padding-inline-start:44px;flex-wrap:wrap}
+.profileLinks,.quickLinks,.recovery{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.profileLinks button,.quickLinks a{min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:700;background:#fff;color:var(--pd);text-decoration:none}
+.profileLinks button:hover,.quickLinks a:hover{background:var(--pl)}
+.recovery{justify-content:center}
+.trustNote{margin:18px 0 0;font-size:14px;color:#3e556b}
+.trustNote summary{cursor:pointer;color:#006b64;font-weight:700}
+.trustNote p{margin:6px 0;line-height:1.6}
+.guide{padding:22px 0}
+.guideArt{max-height:154px}
+.guide p{margin:6px 0 10px}
+.visitor .directory-summary{margin:10px 0;padding:8px 0;border:0;gap:6px}
+.visitor .directory-summary label{width:auto;margin-inline-start:auto;font-size:13px}
+.visitor .directory-summary select{font-size:13px;max-width:180px}
+.visitor .directory-summary #resetDirectory{font-size:13px}
+.visitor .directory-summary strong{font-size:14px}
+.visitor .cc .d{overflow-wrap:anywhere}
+.visitor .cc .mt{overflow-wrap:anywhere}
+.visitor .co-grid [id]{scroll-margin-top:calc(var(--tb,74px) + 94px)}
+[data-proof]:not(:empty){display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-block:10px}
+@media(max-width:980px){
+ .visitor .co-hero.photo{--hh:clamp(175px,24svh,238px)}
+ .visitor .co-hero:not(.photo){--hh:144px}
+ .visitor .co-head{gap:8px;padding-top:10px}
+ .visitor .co-head .who{flex-basis:100%;gap:6px}
+ .visitor .co-head .cta{width:100%;align-items:center}
+ .visitor .co-head .cta .favorite{margin-inline-start:auto}
+ .visitor .profileLinks{gap:6px}
+ .visitor .profileLinks button{padding:8px 10px;font-size:13px}
+ .visitor .cc .cv[data-cover]{height:94px}
+ .visitor .cc .hd .lg{width:52px;height:52px}
+ .visitor .cc .hd{margin-top:-22px}
+ .visitor .ph{margin-bottom:12px}
+ .visitor .toolbar{gap:8px}
+ .visitor .directory-summary label{flex-wrap:nowrap}
+ .visitor .directory-summary select{max-width:165px}
+ .visitor .guideArt{max-height:110px;object-fit:contain}
+}
+@media(max-width:420px){.visitor .directory-summary .sortText{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+.visitor .toast{bottom:calc(92px + env(safe-area-inset-bottom));pointer-events:none}
+.visitor .cc .badges{pointer-events:none}
+.visitor .cc .favorite{z-index:4}
+.visitor .cc .d strong{color:#00746e}
+.visitor .cc .cv{background-color:#073b63}
+.visitor .cc .badges span{line-height:1.25}
+@media(max-width:980px){
+.visitor .co-hero .ht{transform:none!important}
+.visitor .co-top .facts4{display:flex;overflow-x:auto;gap:12px;justify-content:space-between}
+.visitor .co-top .facts4>div{min-width:0;flex:1;padding:10px 7px}
+.visitor .co-top .facts4>div:nth-child(-n+2){display:none}
+.visitor .co-top .facts4>div:last-child{order:-1}
+.visitor .profileLinks{gap:4px}
+.visitor .profileLinks button{padding-inline:8px}
+.visitor .toolbar{align-items:center}
+.visitor .toolbar .row{flex-wrap:wrap}
+.visitor .cc .cv .badges{gap:4px}
+.visitor .cc .cv .badges span{padding:4px 6px}
+.visitor .cc .cv .badges span:first-child{margin-inline-start:auto}
+.visitor .guide p{min-height:0}
+.visitor .guideArt{max-height:none;width:min(100%,300px);margin-inline:auto}
+}
 </style>
 </head>
 <body class="visitor">
@@ -802,6 +869,7 @@ const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS
 const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards', blocked: new Set(), offline: !navigator.onLine };
 // Localize display strings only. Routes, filters and stored company data use canonical keys.
 const AR = {
+  "Engine repair":"إصلاح المحركات",
   "Home": "الرئيسية",
   "Companies": "الشركات",
   "Map": "الخريطة",
@@ -1020,7 +1088,7 @@ function setLocale() {
   root.lang = arabic() ? 'ar' : 'en';
   root.dir = arabic() ? 'rtl' : 'ltr';
   document.title = arabic() ? 'مرسى · دليل الخدمات البحرية' : 'Marsa · marine services directory';
-  gq.placeholder = tr('Search sectors, companies, products…');
+  gq.placeholder = mobileNav.matches ? tr('Search') : tr('Search sectors, companies, products…');
   gq.setAttribute('aria-label', tr('Search'));
   $('#back').setAttribute('aria-label', tr('Back'));
 
@@ -1059,12 +1127,12 @@ function bindFilterSheet(v) {
     function drawChoices() {
       const box = sheet.querySelector('.choices');
       box.replaceChildren();
-      for (const key of ['all','verified','247',...CATS]) {
+      for (const key of ['all','verified','open','247',...CATS]) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn' + (key === choice ? ' pri' : '');
         btn.setAttribute('aria-pressed',String(key === choice));
-        btn.textContent = tr(({all:'All', verified:'Verified',247:'Open 24/7'})[key] || key);
+        btn.textContent = tr(({all:'All', verified:'Verified',open:bi('Open now','مفتوح الآن'),247:'Open 24/7'})[key] || key);
         btn.onclick = () => {
           choice = key;
           for (const b of box.children) {
@@ -1113,7 +1181,7 @@ const initials = (n) => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2
 const safeImg = (src) => (typeof src === 'string' && /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(src) ? src : '');
 const logo = (c, cls = '') => { const src = safeImg(c.logoData) || safeImg(c.logoUrl); return `<span class="lg ${cls}" style="background:${colorFor(c.name)}">${src ? `<img src="${esc(src)}" alt="">` : esc(initials(c.name))}</span>`; };
 const stars = (c) => (c.ratingCount ? `★ ${(c.ratingSum / c.ratingCount).toFixed(1)} (${c.ratingCount})` : 'No reviews');
-const place = (c) => [tr(c.city), c.country].filter(Boolean).join(', ');
+const place = (c) => [tr(c.city), c.country==='Egypt'?bi('Egypt','مصر'):c.country].filter(Boolean).join(', ');
 const webUrl = (u) => (!u ? '' : /^https?:\/\//i.test(u) ? u : `https://${u}`);
 const digits = (p) => String(p || '').replace(/[^\d+]/g, '');
 const short = (id) => '#' + String(id).slice(0, 8).toUpperCase();
@@ -1206,7 +1274,7 @@ function setOffline(off) {
   if (route().name === 'c' ? !$('#rc')?.value && !$('#modal').innerHTML : true) { if (route().name === 'c') render(); else refresh(); }
 }
 // for anything that must reach the server now: says so instead of waiting without an answer
-function needNet() { if (S.offline || !navigator.onLine) { toast('You need internet for this'); return true; } return false; }
+function needNet() { if (S.offline || !navigator.onLine) { toast(bi('You need internet for this','تحتاج إلى اتصال بالإنترنت')); return true; } return false; }
 addEventListener('online', checkNet); addEventListener('offline', checkNet); setTimeout(checkNet, 0);
 function watchSubs() {
   if (subsUnsub) { subsUnsub(); subsUnsub = null; }
@@ -1233,7 +1301,7 @@ onAuthStateChanged(auth, async (u) => {
   $('#peek').hidden = !peek;
   watchSubs(); render();
 });
-function refresh() { const n = route().name; drawChrome(); drawVisitorNav(); if (['home', 'login', 'companies', 'map', 'forms', 'health', 'services', 's'].includes(n) && !$('#modal').innerHTML) render(); }
+function refresh() { const n = route().name; drawChrome(); drawVisitorNav(); if (['favorites','recent','home', 'login', 'companies', 'map', 'forms', 'health', 'services', 's'].includes(n) && !$('#modal').innerHTML) render(); }
 
 // ---------- routing + chrome ----------
 function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, id, sub] = h.split('/'); return { name: name || 'home', id, sub }; }
@@ -1290,7 +1358,7 @@ function drawChrome() {
     ? `<span class="tag">Business form</span><p>Send the form to marine companies. Their details arrive in Forms for you to publish.</p><a class="btn light sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a>`
     : `<span class="tag">For companies</span><p>Marine company, manufacturer or supplier? Get listed on Marsa for free.</p><a class="btn light sm" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a>`;
   $('#pv')?.addEventListener('click', () => setPreview(true));
-  $('#so')?.addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; toast('Signed out'); });
+  $('#so')?.addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; toast(bi('Signed out','تم تسجيل الخروج')); });
   const name = S.user ? (S.user.displayName || S.user.email) : '';
   $('#tbr').innerHTML = `<a class="iconbtn" href="mailto:${SUPPORT}" aria-label="Email support">${I(IC.mail, 18)}</a>`
     + (S.admin ? `<a class="iconbtn" href="#/forms" aria-label="New forms">${I(IC.bell, 18)}${newForms() ? '<span class="dot"></span>' : ''}</a>` : '')
@@ -1349,7 +1417,7 @@ function drawVisitorNav() {
   toggleMenu.setAttribute('aria-label',arabic()?'فتح القائمة':'Open menu');
   const on = (k) => r === k || (k === 'services' && r === 's') || (k === 'home' && r === 'login') || (k === 'account' && r === 'account');
   $('#vnav').innerHTML = VNAV.map(([k, h, t]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${tr(t)}</a>`).join('');
-  drawerLinks = [...VNAV, ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
+  drawerLinks = [...VNAV,['favorites','#/favorites',bi('Favorites','المفضلة'),'M12 21L3 12C-2 4 7 0 12 6C17 0 26 4 21 12Z'],['recent','#/recent',bi('Recently viewed','شوهدت مؤخرًا'),'M12 7v5l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'], ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
   $('#tbr').innerHTML = `<a class="btn sm vlist" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>` + (S.user ? `<a class="me" href="#/account" aria-label="${tr("Account")}"><span class="av">${esc(initials(S.user.displayName || S.user.email))}</span></a>` : `<a class="btn pri sm" href="#/login">${tr("Sign in")}</a>`);
   installLanguageSwitch();
 }
@@ -1393,6 +1461,8 @@ function render() {
   const r = route(), v = $('#view');
   const anim = S.loaded && (animNext || Date.now() - lastAnim < 1500); if (anim && animNext) lastAnim = Date.now(); if (S.loaded) animNext = false;
   if (anim) queueMicrotask(() => staggerIn(v));
+  if (['favorites','recent'].includes(r.name)) return viewCollection(v,r.name);
+
   if (r.name === 'c') return viewCompany(v, r.id);
   if (r.name === 'companies') return viewCompanies(v);
   if (r.name === 'services') return viewServices(v);
@@ -1429,21 +1499,21 @@ function livingSea(box) {
 let guideStep = 0;
 function viewVisitor(v) {
   const guideText = [
-    bi('Need an engine repair? Choose your port and search for a service, a spare part or a company.', 'تحتاج إلى إصلاح محرك؟ اختر ميناءك وابحث عن خدمة أو قطعة غيار أو شركة.'),
-    bi('Open a company profile to check its hours, read customer reviews and see which ports it serves.', 'افتح صفحة الشركة لمعرفة مواعيد العمل وقراءة تقييمات العملاء والتأكد من الموانئ التي تخدمها.'),
-    bi('Call the company or message it on WhatsApp to confirm the price and arrange a visit to your boat.', 'اتصل بالشركة أو راسلها عبر واتساب لتأكيد السعر وترتيب زيارة لقاربك.')
+    bi('Choose a port and search for a service, part or company.', 'اختر ميناءك وابحث عن خدمة أو قطعة غيار أو شركة.'),
+    bi('Check working hours, ports served and customer reviews.', 'افتح صفحة الشركة لمعرفة مواعيد العمل وقراءة تقييمات العملاء والتأكد من الموانئ التي تخدمها.'),
+    bi('Call or message the provider to confirm price and availability.', 'اتصل بالشركة أو راسلها عبر واتساب لتأكيد السعر وترتيب زيارة لقاربك.')
   ];
   document.body.classList.add('on-home');
   v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
 <p>${bi('Marsa connects boat owners with local marine businesses.','مرسى يجمع أصحاب القوارب ومقدّمي الخدمات البحرية في مكان واحد.')}</p>
-<div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
+<div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
 </div></div>
 <div class="page vpage">
 <section class="guide" data-step="${guideStep}" aria-labelledby="guideTitle">
 <div><h2 id="guideTitle">${bi('How Marsa works','كيف تستخدم مرسى؟')}</h2>
 <p id="guideCopy" aria-live="polite">${guideText[guideStep]}</p>
 <div class="guideSteps" role="group" aria-labelledby="guideTitle">${[[bi('Find','ابحث'), 'M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0'],[bi('Check','تحقّق'),'M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6'],[bi('Contact','تواصل'),IC.phone]].map(([title,icon],i)=>`<button data-guide="${i}" aria-controls="guideCopy" aria-pressed="${guideStep===i}">${I(icon,18)}${title}</button>`).join('')}</div></div>
-<svg class="guideArt" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class="guideArt" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <defs><pattern id="chartDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#85c9c9"/></pattern></defs>
 <rect width="360" height="160" fill="url(#chartDots)"/>
 <g fill="none" stroke="#95d4d0" stroke-width="1.2">
@@ -1458,6 +1528,9 @@ function viewVisitor(v) {
 <circle r="24" fill="#02aa95" opacity=".17"/><path d="M-16 -9 Q8 -12 22 0 Q8 12 -16 9Z" fill="#073859" stroke="#fff" stroke-width="2"/>
 <rect x="-10" y="-5" width="14" height="10" rx="3" fill="#fff"/><path d="M6 -5L10 -3V3L6 5Z" fill="#3de0c4"/></g></g>
 <g transform="translate(304 27)" fill="#256674"><path d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3Z"/><circle r="10" stroke="#256674" fill="none"/></g></svg></section>
+<details class="trustNote"><summary>✓ ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified company’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
+${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('ports served','موانئ مخدومة')}</p>`:''}
+<nav class="quickLinks"><a href="#/favorites">♡ ${bi('Favorites','المفضلة')}</a><a href="#/recent">${bi('Recently viewed','شوهدت مؤخرًا')}</a></nav>
 <footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></footer></div>`;
   const steps = v.querySelectorAll('[data-guide]');
   steps.forEach(btn => btn.onclick = () => {
@@ -1475,7 +1548,7 @@ function viewVisitor(v) {
 }
 
 // ---------- dashboard ----------
-function inPort(c, p) { const lp = p.toLowerCase(); return (c.ports || []).some((x) => x.toLowerCase() === lp) || (c.city || '').toLowerCase() === lp; }
+function inPort(c, p) { if(p.includes(' / '))return p.split(' / ').some(x=>inPort(c,x)); const lp = p.toLowerCase(); return (c.ports || []).some((x) => x.toLowerCase() === lp) || (c.city || '').toLowerCase() === lp; }
 function bar(label, n, total, color) { const p = total ? Math.round((n / total) * 100) : 0; return `<div class="bar"><div class="l">${esc(label)}<span>${n} (${p}%)</span></div><div class="tr"><b style="width:${p}%;background:${color}"></b></div></div>`; }
 function viewHome(v) {
   const all = S.port ? S.companies.filter((c) => inPort(c, S.port)) : S.companies;
@@ -1495,7 +1568,7 @@ function viewHome(v) {
   const portsCovered = PORTS.filter((p) => S.companies.some((c) => inPort(c, p))).length;
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>Dashboard</h1><p>Marine companies, forms and activity at a glance.</p></div>
-<div class="row"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+<div class="row"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
 <span class="pill-date">${I(IC.cal, 16)}${now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div></div>
 <div class="kpis">
 <a class="kpi main" href="#/companies" data-f="all"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Total companies</div><div class="v">${S.loaded ? n : '…'}</div><div class="s">↗ ${thisMonth} new this month</div></a>
@@ -1532,15 +1605,110 @@ ${p >= 100 ? '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#0B4F8A
 }
 
 // ---------- companies ----------
+// Keep explicit product matches separate from related service suggestions.
+const relatedTopics = [
+  [/repair|broke|stopped|maintenance|mechanic|workshop|اصلاح|عطل|صيانه|صيانة|تصليح|ميكانيكي/, 'Service & maintenance'],
+  [/engine|motor|outboard|محرك|مواتير|موتور/, 'Powering'],
+  [/\bac\b|air con|تكييف|مكيف/, 'Air conditioning'],
+  [/batter|electric|بطاري|كهرب/, 'Electrical'],
+  [/parking|berth|mooring|marina|مرسي|مرسى|رسو/, 'Marina'],
+  [/navigation|ملاح|gps|radar/, 'Navigation system'],
+  [/steering|دركسيون|توجيه/, 'Steering system'],
+  [/pump|طلمب|مضخ/, 'Equipment'],
+  [/boat|yacht|يخت|يخوت|قارب|قوارب/, 'Boats & yachts']
+];
+function normalized(s) {
+  return searchKey(s).replace(/a\s*\/\s*c\b/g,'ac').replace(/[-_،,.\/]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function searchTerms(q) {
+  const words=normalized(q).split(' ').filter(Boolean);
+  return words.map(w=>[w,...(w.startsWith('ال') && w.length>4?[w.slice(2)]:[]),
+    ...({motor:['engine','محرك'],engine:['motor','محرك'],موتور:['engine','محرك'],محرك:['engine','motor'],
+      ac:['air conditioning','تكييف'],تكييف:['air conditioning'],battery:['batteries','بطارية'],بطارية:['battery','batteries'],
+      pump:['مضخة','طلمبة'],مضخة:['pump'],repair:['maintenance','صيانة'],صيانة:['repair','maintenance'],
+      yacht:['يخوت','يخت'],يخوت:['yacht'],boat:['قوارب'],قارب:['boat']})[w]||[]]);
+}
+function matchesTerms(hay,terms) {
+  return terms.length>0 && terms.every(options=>options.some(word=>word==='ac'?/\bac\b/.test(hay):hay.includes(word)));
+}
+function matchesCompany(c,terms) {
+  const fields=[c.name,c.description,c.city,...strings(c.brands),...strings(c.categories),...strings(c.services),
+    ...strings(c.ports),...strings(c.specialities),...strings(c.productIndex)];
+  return matchesTerms(normalized(fields.flatMap(t=>[t,translation(t)]).join(' ')),terms);
+}
+function related(q) {
+  const input=normalized(q);
+  return relatedTopics.filter(([pattern])=>pattern.test(input)).slice(0,2).map(([,topic])=>topic);
+}
+function topicLink(topic) {
+  return SUB_PARENT[topic] ? '#/s/'+slug(SUB_PARENT[topic])+'/'+slug(topic) : '#/s/'+slug(topic)+'/all';
+}
+function matchesTopic(c,t) {return SUB_PARENT[t]?hasSub(c,t):inCat(c,t);}
+const memoryLists = new Map();
+function listKey(key) {return 'marsa:'+key+':'+(S.user?.uid||'guest');}
+function ids(key) {
+  const k=listKey(key);
+  if(!memoryLists.has(k)){
+    let values=[];
+    try { values=strings(JSON.parse(localStorage.getItem(k)||'[]')); } catch {}
+    memoryLists.set(k,values);
+  }
+  return memoryLists.get(k);
+}
+function saveIds(key,values) {
+  const k=listKey(key);
+  memoryLists.set(k,values);
+  try {localStorage.setItem(k,JSON.stringify(values));} catch {toast(bi('Saved for this session only','تم الحفظ لهذه الجلسة فقط'));}
+}
+function rememberCompany(id) {
+  if(!S.admin) saveIds('recent',[id,...ids('recent').filter(x=>x!==id)].slice(0,15));
+}
+function favoriteButton(c) {
+  if(S.admin)return '';
+  const saved=ids('favorites').includes(c.id);
+  return `<button type="button" class="favorite" data-save="${esc(c.id)}" aria-pressed="${saved}" aria-label="${bi('Favorite','المفضلة')} · ${esc(c.name)}">${saved?'♥':'♡'}</button>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-save]');
+  if(!b)return;
+  const id=b.dataset.save, current=ids('favorites'), add=!current.includes(id);
+  saveIds('favorites',add?[id,...current]:current.filter(x=>x!==id));
+  document.querySelectorAll('[data-save]').forEach(el=>{
+    if(el.dataset.save===id){el.textContent=add?'♥':'♡';el.setAttribute('aria-pressed',String(add));}
+  });
+  if(route().name==='favorites')viewCollection($('#view'),'favorites');
+  toast(add?bi('Saved to favorites','أضيف إلى المفضلة'):bi('Removed from favorites','حُذف من المفضلة'));
+});
+function viewCollection(v,key) {
+  const recent=key==='recent', companies=new Map(S.companies.map(c=>[c.id,c]));
+  const list=ids(key).map(id=>companies.get(id)).filter(Boolean);
+  v.innerHTML=`<div class="page"><div class="ph"><div><h1>${recent?bi('Recently viewed','شوهدت مؤخرًا'):bi('Favorites','المفضلة')}</h1>
+    <p>${bi('Saved on this device.','محفوظة على هذا الجهاز.')}</p></div>${recent&&list.length?`<button class="btn" id="clearRecent">${bi('Clear history','مسح السجل')}</button>`:''}</div>
+    ${!S.loaded?loader():list.length?`<div class="cgrid">${list.map(c=>companyCard(c)).join('')}</div>`:`<div class="empty"><h3>${recent?bi('Company profiles you open will appear here.','ستظهر هنا صفحات الشركات التي تزورها.'):bi('Tap a heart to save a company.','اضغط على القلب لحفظ شركة.')}</h3><a href="#/companies" class="btn pri">${tr('Companies')}</a></div>`}</div>`;
+  $('#clearRecent')?.addEventListener('click',()=>{saveIds('recent',[]);viewCollection(v,key);});
+  mountCards(v);
+}
+function noCompanies(){
+  if(!S.companies.length)return emptyBox();
+  const topics=related(S.q).filter(t=>scope().some(c=>matchesTopic(c,t)));
+  return `<div class="empty"><h3>${tr('No companies match')}</h3>
+    <p class="muted">${S.filter==='open'?bi('Only companies with published weekly hours are included.','تظهر فقط الشركات التي نشرت ساعات العمل الأسبوعية.'):tr('Try another filter, port or search.')}</p>
+    ${topics.length?`<p>${bi('Related services','خدمات ذات صلة')}</p>${topics.map(t=>`<a class="btn" href="${topicLink(t)}">${esc(tr(t))}</a>`).join(' ')}`:''}
+    <div class="recovery">${S.port?`<button id="allPorts" class="btn">${bi('Search all ports','ابحث في كل الموانئ')}</button>`:''}
+    <button class="btn pri" id="browseAll">${tr('All companies')}</button></div></div>`;
+}
+
+let cleanupOpenClock=null;
 let directorySort = 'recommended';
 function filteredCompanies(filter = S.filter) {
-  const q = searchKey(S.q);
+  const q = searchTerms(S.q);
   return S.companies.filter((c) => {
     if (S.port && !inPort(c, S.port)) return false;
     if (filter === 'verified' && !c.verified) return false;
     if (filter === '247' && !c.allDay) return false;
     if (CATS.includes(filter) && !(c.categories || []).includes(filter)) return false;
-    if (q) { const hay = [c.name, ...strings(c.brands), c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].flatMap(term => [term, translation(term)]).map(searchKey).join(' '); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
+    if (filter==='open' && !officeStatus(c.week)?.open) return false;
+    if (q.length && !matchesCompany(c,q)) return false;
     return true;
   }).sort((a, b) => {
     const byName = String(a.name).localeCompare(String(b.name));
@@ -1563,7 +1731,7 @@ function mountCards(root) {
   root.querySelectorAll('[data-cover]').forEach((el) => { const src = coverNow.get(el.dataset.cover); if (src) { el.style.backgroundImage = `url("${src}")`; el.classList.remove('wave'); } else coverObs.observe(el); });
   root.querySelectorAll('.cc').forEach((card) => {
     const go = () => { location.hash = `#/c/${card.dataset.id}`; };
-    card.addEventListener('click', (e) => { if (!e.target.closest('a')) go(); });
+    card.addEventListener('click', (e) => { if (!e.target.closest('a,button')) go(); });
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === card) go(); });
   });
 }
@@ -1571,42 +1739,55 @@ function companyCard(c, pref) {
   if (typeof pref !== 'string') pref = '';
   const cats = c.categories || [], wa = digits(c.whatsapp), avg = c.ratingCount ? (c.ratingSum / c.ratingCount).toFixed(1) : '';
   const nPorts = (c.ports || []).length;
+  const productHit=route().name==='companies' && S.q && strings(c.productIndex).find(p=>matchesTerms(normalized(p),searchTerms(S.q)));
   return `<article class="cc" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">
-<div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}><div class="badges">${c.verified ? `<span>${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="a">● 24/7</span>` : ''}</div></div>
+<div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}>${favoriteButton(c)}<div class="badges">${officeStatus(c.week)?.open ? `<span>${bi("Open now","مفتوح الآن")}</span>` : ""}${c.verified ? `<span>${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="a">${bi("Emergency 24/7","طوارئ ٢٤ ساعة")}</span>` : ''}</div></div>
 <div class="bd"><div class="hd">${logo(c)}</div>
 <div class="nm">${esc(c.name)}${c.verified ? VER : ''}</div>
 <div class="mt">${esc(tr(TYPES[c.type] || 'Service company'))}${c.city ? ' · ' + esc(tr(c.city)) : ''}${c.founded ? (arabic() ? ' · منذ ' : ' · Since ') + esc(c.founded) : ''}</div>
-<div class="d">${esc(c.description || (c.services || []).join(' • '))}</div>
+<div class="d">${productHit? `<strong>${tr('Product')} · ${esc(productHit)}</strong>`:esc(tr(c.description) || (c.services || []).join(' • '))}</div>
 <div class="tags">${(() => { const sp = [...(c.specialities || [])].sort((a, b) => (b === pref || SUB_PARENT[b] === pref) - (a === pref || SUB_PARENT[a] === pref)), t = sp.length ? sp : cats; return t.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(SUB_PARENT[x] || x)}">${esc(tr(x))}</span>`).join('') + (t.length > 2 ? `<span class="chip gray">+${t.length - 2}</span>` : ''); })()}</div>
 <div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : `<span>${tr("No reviews yet")}</span>`}${c.productCount ? `<span>· ${c.productCount} ${arabic() ? 'منتج' : c.productCount > 1 ? 'products' : 'product'}</span>` : nPorts ? `<span>· ⚓ ${nPorts} ${arabic() ? 'ميناء' : nPorts > 1 ? 'ports' : 'port'}</span>` : ''}</span>
 <span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="${tr('Call')} ${esc(c.name)}" title="${tr("Call")}">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener" aria-label="${tr('WhatsApp')} ${esc(c.name)}" title="${tr("WhatsApp")}">${I(IC.wa, 16)}</a>` : ''}</span></div>
 </div></article>`;
 }
 function viewCompanies(v) {
+  if (S.filter==='open' && !cleanupOpenClock) {
+    const timer=setInterval(()=>{
+      if(route().name==='companies' && S.filter==='open' && !document.hidden && !$('dialog[open]') && !$('#modal').innerHTML && !v.contains(document.activeElement)) viewCompanies(v);
+    },60000);
+    cleanupOpenClock=()=>{clearInterval(timer);cleanupOpenClock=null;};
+    cleanups.push(cleanupOpenClock);
+  }
+  if(!S.admin && mobileNav.matches && S.view==='table') S.view='cards';
+  if (map) dropMap();
   const list = filteredCompanies();
   const candidates = S.filter === 'all' ? list : filteredCompanies('all');
   const count = (f) => candidates.filter(f).length;
   const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]);
   if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
-  const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['247', `${tr("Open 24/7")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
+  const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['open', `${bi('Open now','مفتوح الآن')} (${count(c=>officeStatus(c.week)?.open)})`], ['247', `${tr("Open 24/7")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
   const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers' };
   const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
-<div class="ph"><div><h1>${tr("Companies")}</h1><p>${tr("Find, compare and contact marine service companies.")}</p></div>
-<div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus, 16)} ${tr("List your business")}</a>`}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
-<div class="toolbar"><div class="seg" role="group">${[['cards', 'kanban', S.admin ? 'Board' : 'Cards'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].map(([k, ic, t]) => `<button aria-pressed="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${tr(t)}</button>`).join('')}</div>
-<div class="row"><button class="btn filterLaunch" id="openFilters" aria-haspopup="dialog">${I(IC.list,16)} ${tr("Filters")}${S.port || S.filter !== "all" ? " •" : ""}</button><span id="directoryPort"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select></span>${S.q ? `<button class="btn sm" id="clrq">${tr("Search")}: “${esc(S.q)}” ✕</button>` : ''}</div></div>
+<div class="ph"><div><h1>${tr("Companies")}</h1></div>
+<div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : ``}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
+<div class="toolbar"><div class="seg" role="group">${[['cards', 'kanban', S.admin ? 'Board' : 'Cards'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].filter(([key])=>key!=='table'||S.admin||!mobileNav.matches).map(([k, ic, t]) => `<button aria-pressed="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${tr(t)}</button>`).join('')}</div>
+<div class="row"><button class="btn filterLaunch" id="openFilters" aria-haspopup="dialog">${I(IC.list,16)} ${tr("Filters")}${S.port || S.filter !== "all" ? " •" : ""}</button><span id="directoryPort"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select></span>${S.port? `<button class="btn sm filterLaunch" id="clearPort">${esc(tr(S.port))} ✕</button>`:''}${S.filter!=='all'?`<button class="btn sm filterLaunch" id="clearType">${esc(tr(({open:bi('Open now','مفتوح الآن'),verified:'Verified',247:'Open 24/7'})[S.filter]||S.filter))} ✕</button>`:''}${S.q ? `<button class="btn sm" id="clrq">${tr("Search")}: “${esc(S.q)}” ✕</button>` : ''}</div></div>
 <div class="filters" id="directoryChips">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" aria-pressed="${S.filter === k}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
 <div class="directory-summary">
   <strong role="status">${S.loaded ? plural(list.length, 'company', 'companies') : tr('Loading companies…')}</strong>
   ${S.q || S.port || S.filter !== 'all' ? `<button class="btn sm" id="resetDirectory">${tr("Clear all filters")}</button>` : ''}
-  ${S.view === 'map' ? '' : `<label>${tr("Sort by")} <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${tr(label)}</option>`).join('')}</select></label>`}
+  ${S.view === 'map' || list.length < 2 ? '' : `<label><span class="sortText">${tr("Sort by")}</span> <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${tr(label)}</option>`).join('')}</select></label>`}
 </div>
-${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(tr(TYPES[c.type] || ''))}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyBox())
-    : S.view === 'map' ? list.length ? `<div class="mapbox" id="map"></div>` : emptyBox()
-    : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || `<p class="muted small" style="padding:0 6px">None yet</p>`}</div>`).join('')}</div>` : emptyBox()}
+${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(tr(TYPES[c.type] || ''))}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : noCompanies())
+    : S.view === 'map' ? list.length ? `<div class="mapbox" id="map"></div>` : noCompanies()
+    : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || `<p class="muted small" style="padding:0 6px">None yet</p>`}</div>`).join('')}</div>` : noCompanies()}
 </div>`;
   bindFilterSheet(v);
+  $('#browseAll')?.addEventListener('click',()=>{S.q=S.port=gq.value='';S.filter='all';S.view='cards';viewCompanies(v);});
+  for(const key of ['clearPort','allPorts']) $('#'+key)?.addEventListener('click',()=>{S.port='';viewCompanies(v);});
+  $('#clearType')?.addEventListener('click',()=>{S.filter='all';viewCompanies(v);});
   v.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { S.view = b.dataset.v; viewCompanies(v); }));
   v.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { S.filter = b.dataset.f; viewCompanies(v); }));
   v.querySelectorAll('tr[data-id]').forEach((tr) => tr.addEventListener('click', () => { location.hash = `#/c/${tr.dataset.id}`; }));
@@ -1651,7 +1832,7 @@ let seaMap = null;
 const seaShapes = () => (seaMap ||= fetch('sea-map.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { seaMap = null; return null; }));
 function drawMap(el, list, single = false) {
   dropMap();
-  if (!window.L) { el.innerHTML = '<p class="load">The map could not load.</p>'; return; }
+  if (!window.L) { el.innerHTML = '<p class="load">${bi("The map could not load.","تعذر تحميل الخريطة.")}</p>'; return; }
   let coastOnly = location.protocol !== 'https:' || S.offline || streetsBlocked;
   const m = map = L.map(el, { maxZoom: coastOnly ? 10 : 19, scrollWheelZoom: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, zoomSnap: 0.5, minZoom: 5, maxBounds: [[19, 16], [39, 43]] });
   if (single) m.setView([29.5, 31.5], 6); else m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [14, 24], animate: false });
@@ -1684,7 +1865,12 @@ function drawMap(el, list, single = false) {
   function portCard(ps, got) {
     m.setView(PORT_AT[ps[0]].slice(0, 2), 9, { animate: false }); closeCard(); now.port = ps;
     const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(tr(ps[0]))}</b><small>${got.length ? plural(got.length, 'company', 'companies') : tr('No companies here yet')}${others.length ? ` · ${arabic() ? "مع" : "with"} ${esc(others.map(tr).join(arabic() ? " و" : " and "))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? `<button class="btn pri" data-see>${arabic() ? "عرض الشركات" : "See companies"}</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>`}<button class="btn" data-back>${arabic() ? "الخريطة كاملة" : "Whole map"}</button></div>`);
-    b.querySelector('[data-see]')?.addEventListener('click', () => { S.port = ps.length > 1 ? '' : ps[0]; S.filter = 'all'; if (ps.length > 1) S.port = ps.find((p) => at([p]).length === got.length) || (at([ps[0]]).length ? ps[0] : ps.find((p) => at([p]).length)); S.view = 'cards'; if (route().name === 'companies') render(); else location.hash = '#/companies'; });
+    b.querySelector('[data-see]')?.addEventListener('click', () => {
+      if(route().name==='map'){S.q=gq.value='';S.filter='all';}
+      if(!S.port || route().name==='map' || !ps.includes(S.port)) S.port=ps.find(p=>at([p]).length===got.length)||ps.join(' / ');
+      S.view='cards';
+      if(route().name==='companies') render(); else location.hash='#/companies';
+    });
     b.querySelector('[data-back]').addEventListener('click', () => { closeCard(); m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [14, 24], animate: false }); });
   }
   async function companyCardOnMap(c, mk) {
@@ -1795,7 +1981,7 @@ function heroScroll(c) {
   const paint = () => {
     asked = false; if (!hero.isConnected) return;
     const t = Math.min(1, Math.max(0, scrollY / range)); hero.dataset.t = t.toFixed(2);
-    if (still) return;
+    if (still || mobileNav.matches) return;
     hp.style.transform = `translate3d(0,${(t * range * 0.5).toFixed(1)}px,0) scale(${(1 + t * 0.06).toFixed(3)})`;
     const big = 1 - t; lg.style.transform = `translateY(${(-14 * big).toFixed(1)}px) scale(${(1 + 0.35 * big).toFixed(3)})`;
     ht.style.transform = `translate(${(20 * big).toFixed(1)}px,${(-14 * big).toFixed(1)}px) scale(${(1 + (w - 1) * big).toFixed(3)})`;
@@ -1957,9 +2143,10 @@ async function viewCompany(v, id, fresh = false) {
   const saved = () => S.companies.find((x) => x.id === id);
   if (S.offline || !fresh) c = saved(); // the list is kept up to date by itself, so the page can open at once
   if (!c) v.innerHTML = loader();
-  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = `<div class="page"><div class="empty"><h3>${tr("No internet")}</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">Back to companies</a></div></div>`; return; } }
-  if (!c) { v.innerHTML = `<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>`; return; }
+  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = `<div class="page"><div class="empty"><h3>${tr("No internet")}</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; } }
+  if (!c) { v.innerHTML = `<div class="page"><div class="empty"><h3>${bi("This company is not on Marsa","هذه الشركة غير موجودة على مرسى")}</h3><p class="muted">${bi("It may have been removed or not published yet.","ربما حُذفت أو لم تُنشر بعد.")}</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; }
   if (route().name !== 'c' || route().id !== id) return; // the person already moved on
+  rememberCompany(c.id);
   const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
   const acts = [
@@ -1979,17 +2166,18 @@ async function viewCompany(v, id, fresh = false) {
 <div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : `<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>`}</div>
 <div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(tr(TYPES[c.type] || 'Service company'))}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
 <div class="co-top">
-<div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${validWeek(c.week) ? '<span id="officeBadge" role="status"></span>' : ''}${c.allDay ? `<span class="chip amber">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</span>` : ''}${c.hours && !validWeek(c.week) ? `<span class="muted">${esc(c.hours)}</span>` : ''}<span class="muted small">${short(c.id)}</span></div>
-<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}${tr("Share")} · QR</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
+<div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${validWeek(c.week) ? '<span id="officeBadge" role="status"></span>' : ''}${c.allDay ? `<span class="chip amber">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</span>` : ''}${c.hours && !validWeek(c.week) ? `<span class="muted">${esc(c.hours)}</span>` : ''}${S.admin?`<span class="muted small">${short(c.id)}</span>`:''}</div>
+<div class="cta">${favoriteButton(c)}${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}${tr("Share")} · QR</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
 <div class="facts4">${facts.map(([k, x]) => `<div><span>${tr(k)}</span><b>${x}</b></div>`).join('')}</div>
+<nav class="profileLinks" aria-label="${bi('Profile sections','أقسام الشركة')}">${[['about',bi('About','نبذة'),c.description],['servicesHere',bi('Services','الخدمات'),true],['prods',tr('Products'),c.productCount],['gal',tr('Photos'),c.photoCount],['reviews',tr('Reviews'),true]].filter(x=>x[2]).map(([key,label])=>`<button data-jump="${key}">${label}</button>`).join('')}</nav>
 </div>
 <div class="co-grid"><div class="stackp">
-${c.description ? `<div class="panel"><h2>${arabic() ? "عن" : "About"} ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(c.description)}</p></div>` : ''}
+${c.description ? `<div class="panel" id="about"><h2>${arabic() ? "عن" : "About"} ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(tr(c.description))}</p></div>` : ''}
 <div id="gal"></div>
 ${profileExtras(c)}
 <div id="prods"></div>
-${(c.services || []).length ? `<div class="panel"><h2>${tr("Main services")}</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
-<div class="panel"><h2>${tr("Services offered")}</h2>${(c.categories || []).length ? `<div class="svcl">${c.categories.map((x) => { const sp = (c.specialities || []).filter((s) => SUB_PARENT[s] === x); return `<div class="svci"><a class="ic" href="#/s/${slug(x)}" style="background:${CAT_META[x]?.[2] || '#EEF2F6'};color:${CAT_META[x]?.[1] || '#5B6B7C'}" aria-label="${esc(tr(x))}">${CAT_META[x] ? catIcon(x, 18) : ''}</a><div><a href="#/s/${slug(x)}" class="svcn">${esc(tr(x))}</a>${sp.length ? `<div class="row" style="gap:6px;margin-top:4px">${sp.map((s) => `<a class="chip ${CAT_CHIP(x)}" href="#/s/${slug(x)}/${slug(s)}">${esc(tr(s))}</a>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>` : `<span class="muted small">Not given</span>`}
+${(c.services || []).length ? `<div class="panel" id="servicesHere"><h2>${tr("Main services")}</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(tr(s))}</div>`).join('')}</div></div>` : ''}
+<div class="panel" ${c.services?.length?'':'id="servicesHere"'}><h2>${tr("Services offered")}</h2>${(c.categories || []).length ? `<div class="svcl">${c.categories.map((x) => { const sp = (c.specialities || []).filter((s) => SUB_PARENT[s] === x); return `<div class="svci"><a class="ic" href="#/s/${slug(x)}" style="background:${CAT_META[x]?.[2] || '#EEF2F6'};color:${CAT_META[x]?.[1] || '#5B6B7C'}" aria-label="${esc(tr(x))}">${CAT_META[x] ? catIcon(x, 18) : ''}</a><div><a href="#/s/${slug(x)}" class="svcn">${esc(tr(x))}</a>${sp.length ? `<div class="row" style="gap:6px;margin-top:4px">${sp.map((s) => `<a class="chip ${CAT_CHIP(x)}" href="#/s/${slug(x)}/${slug(s)}">${esc(tr(s))}</a>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>` : `<span class="muted small">${bi("Not given","غير محدد")}</span>`}
 ${(c.ports || []).length ? `<h2 style="margin-top:18px">${tr("Ports served")}</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(tr(x))}</span>`).join('')}</div>` : ''}
 ${(c.classes || []).length ? `<h2 style="margin-top:18px">${tr("Class approvals and certificates")}</h2><div class="row">${c.classes.map((x) => `<span class="chip ok">✓ ${esc(x)}</span>`).join('')}</div>` : ''}</div>
 <div class="panel" id="reviews"><h2>${tr("Reviews")}</h2><p class="muted">${tr("Loading…")}</p></div>
@@ -2012,6 +2200,11 @@ ${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   $('#share')?.addEventListener('click', () => sharePanel(c));
   mountOffice(v,c.week);
   $('#report')?.addEventListener('click', () => reportDialog(c.id));
+  v.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{
+    const target=document.getElementById(btn.dataset.jump);
+    if(!target?.offsetHeight) return toast(bi('Content unavailable or still loading','المحتوى غير متاح أو لا يزال قيد التحميل'));
+    target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
   if (c.lat != null) { drawMap($('#map'), [c], true); map?.setView([c.lat, c.lng], 14, { animate: false }); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
     const ph = s.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => safeImg(d.data().data)).filter(Boolean);
@@ -2027,7 +2220,7 @@ ${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
 }
 // people confirm their email before they can review (the database rules check this too)
 const mustConfirm = () => !!S.user && !S.admin && !S.user.emailVerified;
-const confirmBox = () => `<div class="alert" style="background:#FFF6E6;color:#7A4A06;margin:0 0 10px"><b>Confirm your email to write reviews</b><br>Open the link we sent to ${esc(S.user.email)}. Check your spam folder too.<div class="row" style="margin-top:10px"><button class="btn pri sm" id="vdone">I've confirmed it</button><button class="btn sm" id="vsend">Send the email again</button></div><div id="vmsg" class="small" role="status"></div></div>`;
+const confirmBox = () => `<div class="alert" style="background:#FFF6E6;color:#7A4A06;margin:0 0 10px"><b>${bi("Confirm your email to write reviews","أكد بريدك الإلكتروني لكتابة تقييمات")}</b><br>${bi("Open the link sent to","افتح الرابط المرسل إلى")} ${esc(S.user.email)}. ${bi("Check your spam folder too.","تحقق أيضًا من البريد غير المرغوب فيه.")}<div class="row" style="margin-top:10px"><button class="btn pri sm" id="vdone">${bi("I've confirmed it","أكدت البريد")}</button><button class="btn sm" id="vsend">${bi("Send the email again","إعادة إرسال الرسالة")}</button></div><div id="vmsg" class="small" role="status"></div></div>`;
 function mountConfirm(after) {
   const say = (t) => { const m = $('#vmsg'); if (m) { m.textContent = t; m.style.marginTop = '8px'; } };
   $('#vsend')?.addEventListener('click', async (e) => {
@@ -2037,38 +2230,76 @@ function mountConfirm(after) {
     setTimeout(() => { e.target.disabled = false; }, 20000);
   });
   $('#vdone')?.addEventListener('click', async () => {
-    try { await S.user.reload(); if (S.user.emailVerified) { await S.user.getIdToken(true); toast('Email confirmed'); after(); } else say('Not confirmed yet. Open the link in the email, then try again.'); }
+    try { await S.user.reload(); if (S.user.emailVerified) { await S.user.getIdToken(true); toast(bi('Email confirmed','تم تأكيد البريد')); after(); } else say('Not confirmed yet. Open the link in the email, then try again.'); }
     catch (x) { say(`Could not check (${x.code || x.message}).`); }
   });
 }
+// Verification binds the exact review to a manual check, never just a confirmed email.
+async function reviewFingerprint(company,r) {
+  if (!globalThis.crypto?.subtle) return '';
+  const data=JSON.stringify([company,r.id,r.createdAt?.seconds,r.createdAt?.nanoseconds,r.userName,r.rating,r.comment,r.photo]);
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data));
+  return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function reviewChecks(box,c,rs) {
+  if (!S.admin && !c.checkedReviews?.length) return;
+  for (const slot of box.querySelectorAll('[data-proof]')) {
+    const review=rs[Number(slot.dataset.proof)];
+    const key=await reviewFingerprint(c.id,review);
+    if(!key || !box.isConnected) return;
+    const checked=strings(c.checkedReviews).includes(key);
+    if(checked) slot.innerHTML=`<span class="chip ok">✓ ${bi('Service verified','تم التحقق من الخدمة')}</span> <small>${bi('Marsa checked proof of service.','راجع فريق مرسى دليل تقديم الخدمة.')}</small>`;
+    if(!S.admin) continue;
+    const btn=document.createElement('button');
+    btn.className='btn sm';
+    btn.textContent=checked?'Remove verification':'Verify service';
+    slot.append(btn);
+    btn.onclick=()=>askDialog(btn.textContent,checked?'Remove this review’s verification badge?':'Confirm only after checking an invoice or job record linking this reviewer and company. Do not publish private documents.',checked?'Remove':'I checked the evidence',async()=>{
+      if(!S.admin)throw Error('Admin access required');
+      const ref=doc(db,'companies',c.id);
+      const updated=await runTransaction(db,async tx=>{
+        const snap=await tx.get(ref);
+        const current=await tx.get(doc(db,'companies',c.id,'reviews',review.id));
+        if(!current.exists()||await reviewFingerprint(c.id,{...current.data(),id:review.id})!==key)throw Error('This review changed. Reload the profile.');
+        const checks=strings(snap.data().checkedReviews).filter(x=>x!==key);
+        if(!checked) checks.push(key);
+        tx.update(ref,{checkedReviews:checks});
+        return checks;
+      });
+      if(box.isConnected)loadReviews({...c,checkedReviews:updated});
+    });
+  }
+}
+
 async function loadReviews(c) {
   const box = $('#reviews'); if (!box) return;
-  let rs = []; try { rs = (await getDocs(collection(db, 'companies', c.id, 'reviews'))).docs.map((d) => ({ id: d.id, ...d.data() })); } catch {}
+  let rs = []; try { rs = (await getDocs(collection(db, 'companies', c.id, 'reviews'))).docs.map((d) => ({ ...d.data(), id: d.id })); } catch {}
   rs = rs.filter((r) => !S.blocked.has(r.id));
   rs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
   const mine = S.user && rs.find((r) => r.id === S.user.uid); let st = mine?.rating || 0;
   const dist = [5, 4, 3, 2, 1].map((n) => [n, rs.filter((r) => r.rating === n).length]);
   const avg = rs.length ? rs.reduce((a, r) => a + (r.rating || 0), 0) / rs.length : 0;
-  const summary = rs.length ? `<div class="rsum"><div class="big"><b>${avg.toFixed(1)}</b><div>${'★'.repeat(Math.round(avg))}<span style="color:#CBD5DF">${'★'.repeat(5 - Math.round(avg))}</span></div><small>${rs.length} review${rs.length > 1 ? 's' : ''}</small></div><div class="dist">${dist.map(([n, k]) => `<div>${n} ★<i><b style="width:${(k / rs.length) * 100}%"></b></i>${k}</div>`).join('')}</div></div>` : '';
+  const summary = rs.length ? `<div class="rsum"><div class="big"><b>${avg.toFixed(1)}</b><div>${'★'.repeat(Math.round(avg))}<span style="color:#CBD5DF">${'★'.repeat(5 - Math.round(avg))}</span></div><small>${rs.length} ${arabic()?"تقييم":rs.length>1?"reviews":"review"}</small></div><div class="dist">${dist.map(([n, k]) => `<div>${n} ★<i><b style="width:${(k / rs.length) * 100}%"></b></i>${k}</div>`).join('')}</div></div>` : '';
   if (S.offline && !rs.length) { box.innerHTML = `<h2>${tr("Reviews")}</h2><p class="muted">${tr("Reviews need internet.")}</p>`; return; }
-  box.innerHTML = `<h2>${tr("Reviews")}</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
+  box.innerHTML = `<h2>${tr("Reviews")}</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? bi('Your review','تقييمك') : bi('Write a review','اكتب تقييمًا')}</b>
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
 <label class="f">${tr("Comment")}<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
 <label class="f">${bi('Public review photo (optional)','صورة عامة للتقييم (اختياري)')}<input id="reviewFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="row" id="reviewPreview"></div>
-<div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? `<button class="btn sm danger" id="rdel">Delete</button>` : ''}<span id="rmsg" class="small"></span></div></div>` : `<p><a href="#/login">${tr("Sign in")}</a> ${arabic() ? "لكتابة تقييم." : "to write a review."}</p>`}
-${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${reviewImage(r.photo) ? `<button class="reviewThumb" aria-label="${tr('Photos')}"><img loading="lazy" src="${reviewImage(r.photo)}" alt="${tr('Photos')}"></button>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">${tr("Report")}</button><button data-rblk="${esc(r.id)}">Block ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : `<p class="muted">${tr("No reviews yet. Be the first to review this company.")}</p>`}`;
+<div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? bi('Update review','تحديث التقييم') : bi('Post review','نشر التقييم')}</button>${mine ? `<button class="btn sm danger" id="rdel">${bi('Delete','حذف')}</button>` : ''}<span id="rmsg" class="small"></span></div></div>` : `<p><a href="#/login">${tr("Sign in")}</a> ${arabic() ? "لكتابة تقييم." : "to write a review."}</p>`}
+${rs.length ? rs.map((r,index) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || bi('User','مستخدم')))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString(arabic()?'ar-EG':'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div><div data-proof="${index}"></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${reviewImage(r.photo) ? `<button class="reviewThumb" aria-label="${tr('Photos')}"><img loading="lazy" src="${reviewImage(r.photo)}" alt="${tr('Photos')}"></button>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">${tr("Report")}</button><button data-rblk="${esc(r.id)}">${bi("Block","حظر")} ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : `<p class="muted">${tr("No reviews yet. Be the first to review this company.")}</p>`}`;
   if (!box.isConnected) return;
+  reviewChecks(box,c,rs);
   box.querySelectorAll('.reviewThumb').forEach(b=>b.onclick=()=>showPhoto(b.querySelector('img').src));
   const selectedPhoto = attachReviewPhoto(box,mine);
   mountConfirm(() => loadReviews(c));
   box.querySelectorAll('[data-rrep]').forEach((b) => b.addEventListener('click', () => reportDialog(c.id, rs.find((r) => r.id === b.dataset.rrep))));
-  box.querySelectorAll('[data-rblk]').forEach((b) => b.addEventListener('click', () => { const r = rs.find((x) => x.id === b.dataset.rblk); askDialog(`Block ${r.userName || 'this person'}?`, 'You will no longer see their reviews. You can undo this in your account.', 'Block', async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: arrayUnion(r.id) }, { merge: true }); S.blocked.add(r.id); toast('Blocked'); loadReviews(c); }); }));
+  box.querySelectorAll('[data-rblk]').forEach((b) => b.addEventListener('click', () => { const r = rs.find((x) => x.id === b.dataset.rblk); askDialog(`${bi('Block','حظر')} ${r.userName || bi('this person','هذا المستخدم')}?`, bi('You will no longer see their reviews. You can undo this in your account.','لن ترى تقييمات هذا الشخص. يمكنك إلغاء الحظر من حسابك.'), bi('Block','حظر'), async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: arrayUnion(r.id) }, { merge: true }); S.blocked.add(r.id); toast('Blocked'); loadReviews(c); }); }));
   const paint = () => box.querySelectorAll('[data-s]').forEach((b) => { b.classList.toggle('on', +b.dataset.s <= st); b.setAttribute('aria-checked', String(+b.dataset.s === st)); });
   paint(); box.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { st = +b.dataset.s; paint(); }));
   $('#rsave',box)?.addEventListener('click', async (event) => {
     if (needNet()) return;
     const bad = notAllowed($('#rc').value); if (bad) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bad}</span>`; return; }
-    if (!st) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Pick 1–5 stars first.</span>`; return; }
+    if (!st) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bi("Pick 1–5 stars first.","اختر من نجمة إلى خمس نجوم أولًا.")}</span>`; return; }
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
     const button = event.currentTarget, photo = selectedPhoto(), comment = $('#rc',box).value.trim(), rating = st, userName = S.user.displayName || 'User';
     button.disabled = true;
@@ -2078,20 +2309,20 @@ ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify
   $('#rdel')?.addEventListener('click', async () => {
     if (needNet()) return;
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
-    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); }); toast('Review deleted'); viewCompany($('#view'), c.id, true); }
+    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); if (!ex.exists()) return; tx.update(cRef, { ratingSum: increment(-ex.data().rating), ratingCount: increment(-1) }); tx.delete(rRef); }); toast(bi('Review deleted','تم حذف التقييم')); viewCompany($('#view'), c.id, true); }
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not delete (${esc(e.code || e.message)})</span>`; }
   });
 }
 // a first filter for reviews; everything else can be reported to the admin
 const BAD_WORDS = /\b(f+u+c+k\w*|sh[i1]t\w*|b[i1]tch\w*|assh\w+|bastard\w*|cunt\w*|wh[o0]re\w*|slut\w*|n[i1]gg\w+|fag(?:got)?s?|dickheads?|kos ?om\w*|sharm[ou]+t\w*)\b|(?:^|\s)كس ?[اأ]م|شرموط|متناك|منيوك|(?:^|\s)قحب/i;
 function notAllowed(t) {
-  if (BAD_WORDS.test(t)) return 'Please remove the offensive words, then post again.';
-  if (/https?:\/\/|www\./i.test(t)) return 'Links are not allowed in reviews.';
+  if (BAD_WORDS.test(t)) return bi('Please remove the offensive words, then post again.','يرجى حذف العبارات المسيئة قبل النشر.').toString();
+  if (/https?:\/\/|www\./i.test(t)) return bi('Links are not allowed in reviews.','الروابط غير مسموح بها في التقييمات.');;
   return '';
 }
 function askDialog(title, text, yes, run, extra = '') {
   const b = modal(`<div class="hd"><h2>${esc(title)}</h2><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd"><p style="margin:0">${esc(text)}</p>${extra}<div id="askm" class="small" role="alert" style="color:#C2253B;margin-top:8px"></div></div><div class="fd"><span class="sp"></span><button class="btn" data-close>${tr("Cancel")}</button><button class="btn danger" id="askyes">${esc(yes)}</button></div>`);
-  $('#askyes', b).addEventListener('click', async (e) => { if (needNet()) return; e.target.disabled = true; $('#askm').textContent = ''; try { await run(b); if ($('#askyes') === e.target) $('#modal').innerHTML = ''; } catch (x) { e.target.disabled = false; const m = $('#askm'); if (m) m.textContent = AUTH_MSG[x.code] || `That did not work (${x.code || x.message}). Try again.`; } });
+  $('#askyes', b).addEventListener('click', async (e) => { if (needNet()) return; e.target.disabled = true; $('#askm').textContent = ''; try { await run(b); if ($('#askyes') === e.target) $('#modal').innerHTML = ''; } catch (x) { e.target.disabled = false; const m = $('#askm'); if (m) m.textContent = authCopy()[x.code] || `That did not work (${x.code || x.message}). Try again.`; } });
 }
 // removes the person's reviews (and their share of each rating), block list and account
 async function deleteAccount(password) {
@@ -2107,11 +2338,11 @@ async function deleteAccount(password) {
 }
 async function shareCompany(c) {
   const url = profileUrl(c), data = { title: c.name, text: `${c.name} on Marsa`, url };
-  try { if (window.marsaShare) await window.marsaShare(data); else if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
+  try { if (window.marsaShare) await window.marsaShare(data); else if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast(bi('Link copied','تم نسخ الرابط')); } } catch {}
 }
 function reportDialog(companyId, review) {
-  const b = modal(`<div class="hd"><h2>${review ? 'Report this review' : 'Report this listing'}</h2><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">Tell the Marsa team what is wrong. Only admins see this.</p><label class="f">${tr("Reason")}<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>${tr("Cancel")}</button><button class="btn pri" id="rs">${tr("Send report")}</button></div>`);
-  $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason || needNet()) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: review?.id || null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast('Report sent. Thank you.'); } catch (e) { toast('Could not send: ' + (e.code || e.message)); } });
+  const b = modal(`<div class="hd"><h2>${review ? bi('Report this review','الإبلاغ عن هذا التقييم') : bi('Report this listing','الإبلاغ عن هذه الشركة')}</h2><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">${bi("Tell the Marsa team what is wrong. Only admins see this.","أخبر فريق مرسى بالمشكلة. يطّلع المشرفون فقط على البلاغ.")}</p><label class="f">${tr("Reason")}<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>${tr("Cancel")}</button><button class="btn pri" id="rs">${tr("Send report")}</button></div>`);
+  $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason || needNet()) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: review?.id || null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast(bi('Report sent. Thank you.','تم إرسال البلاغ. شكرًا لك.')); } catch (e) { toast(bi('Could not send: ','تعذر الإرسال، ') + (e.code || e.message)); } });
 }
 
 // ---------- shared business editor (Add company, Details & edit, Review form) ----------
@@ -2304,12 +2535,12 @@ document.addEventListener('click', (e) => {
 const hello = (c) => arabic() ? `مرحبًا ${c.name}، وجدتكم على مرسى.\n\n` : `Hello ${c.name}, I found you on Marsa.\n\n`;
 function callSheet(id, href) {
   const c = S.companies.find((x) => x.id === id) || { id, name: 'the company' }, num = href.replace('tel:', '');
-  modal(`<div class="hd"><h2>Call ${esc(c.name)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
-<div class="say"><small>Start with</small><b>“Hello, I found you on Marsa.”</b></div></div>
-<div class="fd"><a class="btn pri big" data-now="1" ${trk(id, 'call')} href="${esc(href)}">${I(IC.phone, 18)}Call ${esc(num)}</a><button class="btn" id="cpn">${I(IC.link, 15)}Copy number</button></div>`, 'callbox');
+  modal(`<div class="hd"><h2>${tr("Call")} ${esc(c.name)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
+<div class="say"><small>${bi("Start with","ابدأ بقول")}</small><b>${bi("“Hello, I found you on Marsa.”","«مرحبًا، وجدتكم على مرسى.»")}</b></div></div>
+<div class="fd"><a class="btn pri big" data-now="1" ${trk(id, 'call')} href="${esc(href)}">${I(IC.phone, 18)}${tr("Call")} <bdi dir="ltr">${esc(num)}</bdi></a><button class="btn" id="cpn">${I(IC.link, 15)}${bi("Copy number","نسخ الرقم")}</button></div>`, 'callbox');
   $('#modal [data-now]').addEventListener('click', () => setTimeout(closeModal, 600));
   $('#modal [data-now]').focus();
-  $('#cpn').addEventListener('click', async () => { track(id, 'call'); try { await navigator.clipboard.writeText(num); toast('Number copied'); } catch { toast(num); } });
+  $('#cpn').addEventListener('click', async () => { track(id, 'call'); try { await navigator.clipboard.writeText(num); toast(bi('Number copied','تم نسخ الرقم')); } catch { toast(num); } });
 }
 const trk = (id, kind) => `data-track="${kind}" data-cid="${esc(id)}"`;
 
@@ -2374,11 +2605,11 @@ const productIndex = (list) => [...new Set(list.flatMap((p) => [p.name, p.partNo
 async function loadProducts(id) { return (await getDocs(collection(db, 'companies', id, 'products'))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); }
 function productCard(c, p) {
   const img = safeImg(p.image), num = c.whatsapp || c.phone;
-  const ask = `Hello ${c.name}, I found "${p.name}"${p.partNo ? ` (${p.partNo})` : ''} on Marsa. Is it available, and what is the price?`;
+  const ask = arabic() ? `مرحبًا ${c.name}، وجدت ${p.name} على مرسى. هل المنتج متاح وما سعره؟` : `Hello ${c.name}, I found "${p.name}"${p.partNo ? ` (${p.partNo})` : ''} on Marsa. Is it available, and what is the price?`;
   return `<div class="pc">${img ? `<button class="pci" data-img="${esc(p.id)}" aria-label="Open photo of ${esc(p.name)}"><img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy"></button>` : `<div class="pci none">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 26, 1.6)}</div>`}
 <div class="pcb"><b>${esc(p.name)}</b>${p.partNo ? `<span class="chip gray">${esc(p.partNo)}</span>` : ''}${p.description ? `<p>${esc(p.description)}</p>` : ''}
 ${offerView(p)}
-${num ? `<a class="btn ${c.whatsapp ? 'green' : 'pri'} sm" ${trk(c.id, c.whatsapp ? 'whatsapp' : 'call')} href="${c.whatsapp ? waTo(c.whatsapp, ask) : 'tel:' + esc(digits(c.phone))}" ${c.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${I(c.whatsapp ? IC.wa : IC.phone, 14)}${c.whatsapp ? 'Ask on WhatsApp' : 'Call to ask'}</a>` : ''}</div></div>`;
+${num ? `<a class="btn ${c.whatsapp ? 'green' : 'pri'} sm" ${trk(c.id, c.whatsapp ? 'whatsapp' : 'call')} href="${c.whatsapp ? waTo(c.whatsapp, ask) : 'tel:' + esc(digits(c.phone))}" ${c.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${I(c.whatsapp ? IC.wa : IC.phone, 14)}${c.whatsapp ? bi('Ask on WhatsApp','استفسر عبر واتساب') : bi('Call to ask','اتصل للاستفسار')}</a>` : ''}</div></div>`;
 }
 async function drawProducts(c) {
   const box = $('#prods'); if (!box) return;
@@ -2387,7 +2618,7 @@ async function drawProducts(c) {
   }
   if (!box.isConnected) return;
   if (!list.length && !S.admin) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Products")}${list.length ? ` <span class="muted small">(${list.length})</span>` : ''}</h2><span class="row">${list.length > 6 ? '<input id="pq" type="search" placeholder="Search products" class="sel" style="height:36px;width:180px">' : ''}${S.admin ? `<button class="btn sm" id="mprods">${I(IC.edit, 14)} Manage products</button>` : ''}</span></div>
+  box.innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Products")}${list.length ? ` <span class="muted small">(${list.length})</span>` : ''}</h2><span class="row">${list.length > 6 ? `<input id="pq" type="search" placeholder="${bi("Search products","ابحث في المنتجات")}" class="sel" style="height:36px;width:180px">` : ''}${S.admin ? `<button class="btn sm" id="mprods">${I(IC.edit, 14)} Manage products</button>` : ''}</span></div>
 <div class="pgrid" id="pgrid">${list.length ? list.map((p) => productCard(c, p)).join('') : '<p class="muted small">No products yet. Suppliers and manufacturers can list parts, equipment or boats here.</p>'}</div></div>`;
   box.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => showPhoto(list.find((p) => p.id === b.dataset.img).image)));
   $('#pq')?.addEventListener('input', (e) => { const q = e.target.value.toLowerCase(); $('#pgrid').querySelectorAll('.pc').forEach((el, i) => { const p = list[i]; el.hidden = !!q && ![p.name, p.partNo, p.description].join(' ').toLowerCase().includes(q); }); });
@@ -2542,7 +2773,7 @@ const hasSub = (c, sub) => (c.specialities || []).includes(sub);
 const scope = () => (S.port ? S.companies.filter((c) => inPort(c, S.port)) : S.companies);
 const catIcon = (cat, size = 22, color) => I(CAT_META[cat][0], size, 1.9).replace('currentColor', color || 'currentColor');
 const crumb = (parts) => `<nav class="crumb" aria-label="Breadcrumb">${parts.map(([t, h], i) => (i < parts.length - 1 ? `<a href="${h}">${esc(tr(t))}</a><span class="sep" aria-hidden="true">›</span>` : `<span class="cur" aria-current="page">${esc(tr(t))}</span>`)).join('')}</nav>`;
-const portSelect = () => `<select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select>`;
+const portSelect = () => `<select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select>`;
 const rank = (a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount ? b.ratingSum / b.ratingCount : 0) - (a.ratingCount ? a.ratingSum / a.ratingCount : 0) || String(a.name).localeCompare(String(b.name));
 
 function viewServices(v) {
@@ -2554,7 +2785,7 @@ function viewServices(v) {
 <div class="hull"><div class="tps" role="tablist" aria-label="${tr("Marine sectors")}">${CATS.map((c, i) => `<button class="tp" role="tab" id="tp${i}" aria-controls="stage" aria-selected="${c === cat}" tabindex="${c === cat ? 0 : -1}" data-topic="${esc(c)}">${icon3d(c)}<span class="lab"><b>${esc(tr(c))}</b>${count(inTopic(c).length) ? `<small>${count(inTopic(c).length)}</small>` : ''}</span></button>`).join('')}</div></div>
 <div class="stage" id="stage" role="tabpanel" aria-labelledby="tp${CATS.indexOf(cat)}">
 <div class="sph" style="background-image:url('${topicPhoto(cat, 1100)}');background-position:${TOPIC_ART[cat][3]}"><div><h2>${esc(tr(cat))}</h2><p>${esc(tr(CAT_META[cat][3]))}</p>${n ? `<a class="btn light" href="#/s/${slug(cat)}/all">${tr(tr('All companies'))} (${n})</a>` : `<a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Be the first to list")}</a>`}</div></div>
-<div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(tr(x))}</b><small>${esc(tr(hint))}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} listed here.` : 'Companies will appear here once they are listed.'}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>${arabic() ? "شركات في" : "Companies in"} ${esc(tr(cat))}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([TYPES[c.type], c.city].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
+<div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(tr(x))}</b><small>${esc(tr(hint))}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} ${bi("listed here.","مسجلة هنا.")}` : bi('Companies will appear here once they are listed.','ستظهر الشركات هنا بعد إضافتها.')}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>${arabic() ? "شركات في" : "Companies in"} ${esc(tr(cat))}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([tr(TYPES[c.type]), tr(c.city)].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewServices(v); });
   const tabs = [...v.querySelectorAll('.tp')], bar = v.querySelector('.tps');
   const pick = (i) => { const x = bar.scrollLeft; S.topic = CATS[i]; viewServices(v); const nb = v.querySelector('.tps'), t = v.querySelectorAll('.tp')[i]; nb.scrollLeft = x; t.focus({ preventScroll: true }); nb.scrollTo({ left: t.offsetLeft - (nb.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); v.querySelector('.stage').classList.add('swap'); };
@@ -2619,14 +2850,16 @@ let sugIdx = -1, sugItems = [];
 function suggest(q) {
   const box = $('#sug'); q = searchKey(q);
   if (q.length < 2) { box.hidden = true; sugItems = []; return; }
+  const terms=searchTerms(q),available=scope();
   const mark = (t) => esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), (m) => `<mark>${m}</mark>`);
   const subs = Object.entries(SUBS).flatMap(([c, l]) => l.map(([s, h]) => ({ c, s, h }))).filter((x) => searchKey([x.s,x.h,translation(x.s),translation(x.h)].join(' ')).includes(q)).slice(0, 4)
-    .map((x) => ({ href: `#/s/${slug(x.c)}/${slug(x.s)}`, ic: x.c, title: mark(tr(x.s)), sub: `${arabic() ? "في" : "in"} ${esc(tr(x.c))}`, k: plural(S.companies.filter((c) => hasSub(c, x.s)).length, 'company', 'companies') }));
-  const cats = CATS.filter((c) => searchKey(c + ' ' + translation(c)).includes(q)).slice(0, 2).map((c) => ({ href: `#/s/${slug(c)}`, ic: c, title: mark(tr(c)), sub: tr('Sector'), k: plural(S.companies.filter((x) => inCat(x, c)).length, 'company', 'companies') }));
-  const prods = S.companies.flatMap((c) => (c.productIndex || []).filter((p) => searchKey(p).includes(q)).slice(0, 1).map((p) => ({ href: `#/c/${c.id}`, prod: true, title: mark(p), sub: `${esc(c.name)}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: tr('Product') }))).slice(0, 3);
-  const comps = S.companies.filter((c) => [c.name, c.description, c.city,translation(c.city)].map(searchKey).join(' ').includes(q)).sort(rank).slice(0, 4)
+    .map((x) => ({ href: `#/s/${slug(x.c)}/${slug(x.s)}`, ic: x.c, title: mark(tr(x.s)), sub: `${arabic() ? "في" : "in"} ${esc(tr(x.c))}`, k: plural(available.filter((c) => hasSub(c, x.s)).length, 'company', 'companies') }));
+  const cats = CATS.filter((c) => searchKey(c + ' ' + translation(c)).includes(q)).slice(0, 2).map((c) => ({ href: `#/s/${slug(c)}`, ic: c, title: mark(tr(c)), sub: tr('Sector'), k: plural(available.filter((x) => inCat(x, c)).length, 'company', 'companies') }));
+  const prods = available.flatMap((c) => (c.productIndex || []).filter((p) => matchesTerms(normalized(p),terms)).slice(0, 1).map((p) => ({ href: `#/c/${c.id}`, prod: true, title: mark(p), sub: `${esc(c.name)}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: tr('Product') }))).slice(0, 3);
+  const comps = available.filter(c=>matchesCompany(c,terms)).sort(rank).slice(0,4)
     .map((c) => ({ href: `#/c/${c.id}`, co: c, title: mark(c.name), sub: `${esc(tr(TYPES[c.type] || ''))}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: c.verified ? tr('✓ Verified') : '' }));
-  const groups = [['SPECIALITIES', subs], ['SERVICES', cats], ['PRODUCTS', prods], ['COMPANIES', comps]].filter(([, l]) => l.length);
+  const alternatives=related(q).filter(t=>available.some(c=>matchesTopic(c,t))).map(t=>({href:topicLink(t),ic:SUB_PARENT[t]||t,title:esc(tr(t)),sub:bi('Related service','خدمة ذات صلة')}));
+  const groups = [['SPECIALITIES', subs], ['SERVICES', cats], ['PRODUCTS', prods], ['COMPANIES', comps],[bi('RELATED','خدمات ذات صلة'),alternatives]].filter(([, l]) => l.length);
   sugItems = groups.flatMap(([, l]) => l); sugIdx = -1;
   let i = 0;
   box.innerHTML = (groups.length ? groups.map(([h, l]) => `<h6>${tr(h)}</h6>${l.map((x) => { const n = i++; const ic = x.co ? logo(x.co) : x.prod ? `<span class="ic" style="background:#EEF3F8;color:#5B6B7C">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 18)}</span>` : `<span class="ic" style="background:${CAT_META[x.ic][2]};color:${CAT_META[x.ic][1]}">${catIcon(x.ic, 18)}</span>`;
@@ -2655,7 +2888,7 @@ function viewReports(v) {
 }
 
 // ---------- sign in / account ----------
-const AUTH_MSG = { 'auth/invalid-email': 'That email address is not valid.', 'auth/invalid-credential': 'Email or password is incorrect.', 'auth/wrong-password': 'Email or password is incorrect.', 'auth/user-not-found': 'Email or password is incorrect.', 'auth/email-already-in-use': 'An account already exists for that email. Use Sign in instead.', 'auth/weak-password': 'Use a password of at least 6 characters.', 'auth/network-request-failed': 'No internet connection.', 'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.' };
+const authCopy = () => ( { 'auth/invalid-email': bi('That email address is not valid.','البريد الإلكتروني غير صالح.'), 'auth/invalid-credential': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/wrong-password': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/user-not-found': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/email-already-in-use': bi('An account already exists for that email. Use Sign in instead.','هذا البريد مسجل بالفعل. سجّل الدخول.'), 'auth/weak-password': bi('Use a password of at least 6 characters.','استخدم كلمة مرور من ستة أحرف على الأقل.'), 'auth/network-request-failed': bi('No internet connection.','لا يوجد اتصال بالإنترنت.'), 'auth/too-many-requests': bi('Too many tries. Wait a few minutes and try again.','محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.') });
 function openSignIn() {
   if (S.user) { location.hash = '#/account'; return; }
   let mode = 'in';
@@ -2671,16 +2904,16 @@ ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px"
 <p class="small" style="margin:14px 0 0">${mode === 'in' ? `${tr("New here?")} <button class="btn link sm" id="sw">${tr("Create an account")}</button> · <button class="btn link sm" id="fg" style="color:var(--mute)">${tr("Forgot password")}</button>` : `${tr("Have an account?")} <button class="btn link sm" id="sw">${tr("Sign in")}</button>`}</p></div>`, 'signin');
     if (kept) { const f = $('#af', b).elements; if (f.name && kept.name) f.name.value = kept.name; f.email.value = kept.email; f.pw.value = kept.pw; if (f.terms) f.terms.checked = !!kept.terms; }
     $('#sw', b).addEventListener('click', () => { mode = mode === 'in' ? 'up' : 'in'; draw(); });
-    $('#fg', b)?.addEventListener('click', async () => { const em = $('#af', b).email.value.trim(); if (!em) return draw(`<div class="alert err">Type your email first.</div>`); try { await sendPasswordResetEmail(auth, em); draw(`<div class="alert ok">Password reset email sent.</div>`); } catch (e) { draw(`<div class="alert err">${esc(AUTH_MSG[e.code] || e.message)}</div>`); } });
+    $('#fg', b)?.addEventListener('click', async () => { const em = $('#af', b).email.value.trim(); if (!em) return draw(`<div class="alert err">${bi("Type your email first.","أدخل بريدك الإلكتروني أولًا.")}</div>`); try { await sendPasswordResetEmail(auth, em); draw(`<div class="alert ok">${bi("Password reset email sent.","أُرسلت رسالة إعادة تعيين كلمة المرور.")}</div>`); } catch (e) { draw(`<div class="alert err">${esc(authCopy()[e.code] || e.message)}</div>`); } });
     $('#af', b).addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, email = f.email.value.trim(), pw = f.pw.value;
-      if (mode === 'up' && !f.name.value.trim()) return draw(`<div class="alert err">Type your name.</div>`);
-      if (!email || !pw) return draw(`<div class="alert err">Type your email and password.</div>`);
-      if (mode === 'up' && !f.terms.checked) return draw(`<div class="alert err">Tick the box to agree to the terms.</div>`);
-      const btn = f.querySelector('.btn.pri'); btn.disabled = true; btn.textContent = 'Please wait…';
+      if (mode === 'up' && !f.name.value.trim()) return draw(`<div class="alert err">${bi("Type your name.","أدخل اسمك.")}</div>`);
+      if (!email || !pw) return draw(`<div class="alert err">${bi("Type your email and password.","أدخل البريد الإلكتروني وكلمة المرور.")}</div>`);
+      if (mode === 'up' && !f.terms.checked) return draw(`<div class="alert err">${bi("Tick the box to agree to the terms.","وافق على الشروط للمتابعة.")}</div>`);
+      const btn = f.querySelector('.btn.pri'); btn.disabled = true; btn.textContent = bi('Please wait…','يرجى الانتظار…');
       try { if (mode === 'up') { const cr = await createUserWithEmailAndPassword(auth, email, pw); await updateProfile(cr.user, { displayName: f.name.value.trim() }); S.user = cr.user; sendEmailVerification(cr.user).catch(() => {}); } else await signInWithEmailAndPassword(auth, email, pw);
-        $('#modal').innerHTML = ''; location.hash = '#/account'; toast(mode === 'up' ? 'Account created. Check your email to confirm it.' : 'Signed in'); }
-      catch (x) { draw(`<div class="alert err">${esc(AUTH_MSG[x.code] || x.message)}<br><small>Error code: ${esc(x.code || 'unknown')}</small></div>`); }
+        $('#modal').innerHTML = ''; location.hash = '#/account'; toast(mode === 'up' ? bi('Account created. Check your email to confirm it.','تم إنشاء الحساب. تحقق من بريدك لتأكيده.') : bi('Signed in','تم تسجيل الدخول')); }
+      catch (x) { draw(`<div class="alert err">${esc(authCopy()[x.code] || x.message)}<br><small>${bi("Error code","رمز الخطأ")} ${esc(x.code || 'unknown')}</small></div>`); }
     });
   };
   draw();
@@ -2689,11 +2922,11 @@ function viewAccount(v) {
   if (!S.user) { location.hash = '#/login'; return; }
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>${tr("Account")}</h1><p>${tr("Your Marsa account.")}</p></div></div><div class="panel" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(S.user.displayName || S.user.email))}</span><div><b style="font-size:18px">${esc(S.user.displayName || 'Your account')}</b><div class="muted" style="overflow-wrap:anywhere">${esc(S.user.email)}</div></div></div>
 <p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : `<span class="chip blue">${tr("Member")}</span> ${arabic() ? "يمكنك كتابة التقييمات والإبلاغ عن البيانات الخاطئة." : "You can write reviews and report listings."}`}</p>${mustConfirm() ? confirmBox() : ''}
-<p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">${tr("Sign out")}</button><a class="btn" href="../privacy/">${tr("Privacy and help")}</a></div>
-${S.blocked.size ? `<div class="acs"><b>Blocked people</b><p>${plural(S.blocked.size, 'person', 'people')} blocked. You do not see their reviews.</p><button class="btn sm" id="unblock">Unblock everyone</button></div>` : ''}
+<p class="small muted" style="overflow-wrap:anywhere">${bi("Account ID","معرّف الحساب")} <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">${tr("Sign out")}</button><a class="btn" href="../privacy/">${tr("Privacy and help")}</a></div>
+${S.blocked.size ? `<div class="acs"><b>${bi("Blocked people","المستخدمون المحظورون")}</b><p>${arabic()?`لن تظهر تقييمات المستخدمين المحظورين (${S.blocked.size}).`:`${plural(S.blocked.size,'person','people')} blocked. You do not see their reviews.`}</p><button class="btn sm" id="unblock">${bi("Unblock everyone","إلغاء حظر الجميع")}</button></div>` : ''}
 ${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Removes your account and your reviews for good.")}</p><button class="btn sm danger" id="delacc">${tr("Delete my account")}</button></div>`}</div></div>`;
-  $('#unblock')?.addEventListener('click', async () => { if (needNet()) return; await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast('Everyone is unblocked'); viewAccount(v); });
-  $('#delacc')?.addEventListener('click', () => askDialog('Delete your account?', 'Your account and all your reviews are removed now. This cannot be undone. Enter your password to confirm.', 'Delete for good', async (b) => { await deleteAccount($('#delpw', b).value); $('#modal').innerHTML = ''; location.hash = '#/'; toast('Your account is deleted'); }, '<label class="f" style="margin-top:14px">Password<input type="password" id="delpw" autocomplete="current-password"></label>'));
+  $('#unblock')?.addEventListener('click', async () => { if (needNet()) return; await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast(bi('Everyone is unblocked','تم إلغاء حظر الجميع')); viewAccount(v); });
+  $('#delacc')?.addEventListener('click', () => askDialog(bi('Delete your account?','حذف حسابك؟'), bi('Your account and all your reviews are removed now. This cannot be undone. Enter your password to confirm.','سيُحذف حسابك وجميع تقييماتك نهائيًا. أدخل كلمة المرور للتأكيد.'), bi('Delete for good','حذف نهائي'), async (b) => { await deleteAccount($('#delpw', b).value); $('#modal').innerHTML = ''; location.hash = '#/'; toast(bi('Your account is deleted','تم حذف حسابك')); }, `<label class="f" style="margin-top:14px">${tr("Password")}<input type="password" id="delpw" autocomplete="current-password"></label>`));
   $('#out').addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; });
   mountConfirm(() => viewAccount(v));
 }

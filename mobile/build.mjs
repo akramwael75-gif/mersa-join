@@ -36,6 +36,8 @@ if (photos === wanted) {
 } else if (process.env.CI) throw new Error('Photos missing');
 if (test) app = app.replace(/const FORM_URL = '[^']*'/, "const FORM_URL = 'form.html'");
 writeFileSync(`${out}/index.html`, app);
+mkdirSync(`${out}/vendor`, { recursive: true });
+cpSync('../app/vendor/qrcode.mjs', `${out}/vendor/qrcode.mjs`);
 writeFileSync(`${out}/privacy.html`, must(readFileSync('../privacy/index.html', 'utf8'), '../app/', 'index.html').replaceAll('../', '').replace('</head>', '<link rel="stylesheet" href="font.css"></head>'));
 if (test) writeFileSync(`${out}/form.html`, local(readFileSync('../index.html', 'utf8')).replace(/const ALERT_URL = '[^']*'/, "const ALERT_URL = ''"));
 for (const f of ['icon.png', 'favicon.png']) cpSync(`../${f}`, `${out}/${f}`);

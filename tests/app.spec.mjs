@@ -47,7 +47,7 @@ test('the company can tell that a customer came from Marsa', async ({ page }) =>
   await box.locator('[data-close]').click(); await expect(page.locator('#modal .modal')).toHaveCount(0);
 });
 test('a tap on the map shows a port, and nothing says None yet', async ({ page }) => {
-  await open(page, ''); await expect(page.locator('#view')).toContainText('Marine sectors'); await expect(page.locator('#view')).not.toContainText('None yet');
+  await open(page, ''); await expect(page.locator('#guideTitle')).toContainText('How Marsa works'); await expect(page.locator('#view')).not.toContainText('None yet');
   await open(page, 'map'); await page.locator('.pb', { hasText: 'Hurghada' }).first().click();
   await expect(page.locator('.mcard')).toContainText('Hurghada'); await page.locator('.mcard [data-back]').click(); await expect(page.locator('.mcard')).toHaveCount(0);
 });
@@ -57,7 +57,7 @@ test('the form answers a tap even before the database arrives', async ({ page })
 });
 test('the back button goes to the page before, or one level up from a shared link', async ({ page }) => {
   const at = () => page.evaluate(() => location.hash), back = page.locator('#back');
-  await open(page, ''); await expect(page.locator('#view')).toContainText('Marine sectors'); await expect(back).toBeHidden();
+  await open(page, ''); await expect(page.locator('#guideTitle')).toContainText('How Marsa works'); await expect(back).toBeHidden();
   await go(page, 'companies'); await expect(page.locator('#view')).toContainText('Test Engines Co');
   await go(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
   await back.click(); await expect.poll(at).toBe('#/companies'); await back.click(); await expect(back).toBeHidden();
@@ -78,7 +78,9 @@ test('the company photo shrinks to a slim bar that keeps the name in view', asyn
   await put('companies/engines/photos/0', { data: PIC }); await put('companies/engines', { ...(await get('companies/engines')), photoCount: 1, description: 'Long text. '.repeat(400) });
   await open(page, 'companies'); await page.locator('.cc[data-id=engines] .nm').click();
   await expect(page.locator('#view h1')).toContainText('Test Engines Co'); await expect(page.locator('#hp')).toHaveCSS('background-image', /data:image/);
-  const hero = page.locator('#hero'), h = await hero.evaluate((e) => e.offsetHeight); expect(h).toBeGreaterThan(300);
+  const hero = page.locator('#hero'), h = await hero.evaluate((e) => e.offsetHeight);
+  expect(h).toBeGreaterThanOrEqual(170); expect(h).toBeLessThanOrEqual(375);
+  await expect(page.locator('.profileLinks [data-jump="reviews"]')).toBeVisible();
   await page.evaluate(() => scrollTo(0, 1500)); await expect.poll(() => hero.getAttribute('data-t')).toBe('1.00');
   const r = await page.evaluate(() => { const b = document.querySelector('#hero').getBoundingClientRect(), n = document.querySelector('#view h1').getBoundingClientRect(), t = document.querySelector('.topbar').getBoundingClientRect(); return { seen: b.bottom - t.bottom, top: n.top - t.bottom, name: b.bottom - n.bottom }; });
   expect(r.seen).toBeGreaterThan(60); expect(r.seen).toBeLessThan(90); expect(r.top).toBeGreaterThanOrEqual(-1); expect(r.name).toBeGreaterThanOrEqual(-1);
@@ -91,10 +93,11 @@ test('moving quickly between pages always ends on the right one', async ({ page 
   expect(await page.evaluate(() => document.documentElement.className)).not.toContain('gliding');
   await go(page, ''); await expect(page.locator('.vph')).toHaveCSS('background-image', /sea-(phone|wide)\.jpg/);
 });
-test('the map stays above the bottom bar', async ({ page }) => {
+test('map fits the visitor viewport without a bottom navigation bar', async ({ page }) => {
   await open(page, 'map'); await expect(page.locator('#map .leaflet-control-attribution')).toBeVisible(); await page.waitForTimeout(500);
-  const r = await page.evaluate(() => { const b = document.querySelector('.bnav'), c = document.querySelector('#map .leaflet-control-attribution').getBoundingClientRect(); return b.offsetHeight ? { credit: c.bottom, bar: b.getBoundingClientRect().top } : null; });
-  if (r) expect(r.credit).toBeLessThanOrEqual(r.bar);
+  await expect(page.locator('.bnav')).toHaveCount(0);
+  const r = await page.locator('#map .leaflet-control-attribution').evaluate(c=>({credit:c.getBoundingClientRect().bottom,height:innerHeight}));
+  expect(r.credit).toBeLessThanOrEqual(r.height + 1);
 });
 test('form labels are not cut', async ({ page }) => {
   await page.goto('/form.html'); await expect(page.locator('.sh .tag').first()).toBeVisible();
@@ -191,7 +194,8 @@ test('reopened without internet: saved companies, details and photos still show'
   await cut(page); await page.goto('/index.html?2#/companies');
   await expect(page.locator('#net')).toContainText('Showing saved companies'); await expect(page.locator('#view')).toContainText('Test Marina');
   await go(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co'); await expect(page.locator('a[href^="tel:"]:visible').first()).toBeVisible();
-  await expect(page.locator('#map')).toContainText('needs internet'); await expect(page.locator('#view')).not.toContainText('not on Marsa');
+  await expect(page.locator('#map .cpin')).toBeVisible(); await expect(page.locator('#map img.leaflet-tile')).toHaveCount(0);
+  await expect(page.locator('#view')).not.toContainText('not on Marsa');
   await page.locator('#report').click(); await page.locator('#rr').fill('x'); await page.locator('#rs').click(); await expect(page.locator('.toast').last()).toContainText('need internet');
   await go(page, 'services'); await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.pho img')].length && [...document.querySelectorAll('.pho img')].every((i) => i.naturalWidth > 0))).toBe(true);
 });
@@ -199,4 +203,38 @@ test('first opening without internet says so, then loads by itself when it retur
   await cut(page); await open(page, 'companies'); await expect(page.locator('#net')).toContainText('No internet'); await expect(page.locator('#view')).toContainText('Connect once', { timeout: 25000 });
   await page.unroute(/127\.0\.0\.1:(8080|9099)/); await page.evaluate(() => { window.__cut = false; dispatchEvent(new Event('online')); });
   await expect(page.locator('#view')).toContainText('Test Engines Co', { timeout: 30000 }); await expect(page.locator('#net')).toBeHidden();
+});
+
+test('whole map resets an unrelated query and opens the displayed port results', async ({page})=>{
+  await open(page,'companies');
+  await expect(page.locator('.cc[data-id=engines]')).toBeVisible();
+  await page.fill('#gq','not-a-provider');
+  await page.press('#gq','Enter');
+  await expect(page.locator('#browseAll')).toBeVisible();
+  await go(page,'map');
+  await page.locator('.pb[title=Hurghada] i').click();
+  await expect(page.locator('.mcard')).toContainText('1 company');
+  await page.locator('[data-see]').click();
+  await expect(page.locator('.cc')).toHaveCount(1);
+  await expect(page.locator('.cc .nm')).toContainText('Test Marina');
+  await expect(page.locator('#gq')).toHaveValue('');
+});
+test('search indexed products, save, revisit and remove a company', async ({page})=>{
+  const ref='companies/engines';
+  await put(ref,{...(await get(ref)),productIndex:['bilge pump','bp-1200']});
+  await open(page,'companies');
+  await expect(page.locator('.cc[data-id=engines]')).toBeVisible();
+  await page.fill('#gq','bilge pump'); await page.press('#gq','Enter');
+  await expect(page.locator('.cc')).toHaveCount(1);
+  await page.locator('.cc .favorite').click();
+  await page.locator('.cc .nm').click();
+  await expect(page.locator('#hero')).toBeVisible();
+  await open(page,'favorites');
+  await expect(page.locator('.cc .nm')).toContainText('Test Engines Co');
+  await page.locator('.cc .favorite').click();
+  await expect(page.locator('.cc')).toHaveCount(0);
+  await go(page,'recent');
+  await expect(page.locator('.cc .nm')).toContainText('Test Engines Co');
+  await page.locator('#clearRecent').click();
+  await expect(page.locator('.cc')).toHaveCount(0);
 });

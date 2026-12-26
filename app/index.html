@@ -708,7 +708,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .homeLinks a:hover strong{color:#00746e}
 .visitor .vpage .vfoot{justify-content:flex-start;padding:22px 0 28px;gap:18px}
 .vpage .vfoot a{text-decoration:none;font-weight:600}
-.vpage .vfoot a:last-child{margin-inline-start:auto;font-weight:400}
+.vpage .vfoot a:last-child{margin-inline-start:auto}
 .vpage .vfoot a:hover{text-decoration:underline}
 [dir=rtl] .visitor.on-home .vin h1{letter-spacing:normal;line-height:1.28}
 [dir=rtl] .homeLinks a>svg{transform:scaleX(-1)}
@@ -996,8 +996,6 @@ const AR = {
   "Search sectors, companies, products…": "ابحث عن قطاع أو شركة أو منتج…",
   "Boat crossing a turquoise sea": "قارب يبحر في مياه فيروزية",
   "Breadcrumb": "مسار التنقل",
-  "Photos: Unsplash": "الصور من Unsplash",
-  "Film: Mixkit": "الفيديو من Mixkit"
 };
 let language = 'en';
 try { if (localStorage.getItem('marsa:lang') === 'ar') language = 'ar'; } catch {}
@@ -1427,7 +1425,7 @@ function viewVisitor(v) {
 <nav class="homeLinks" aria-label="${tr('Main')}">
 <a class="homeSectors" href="#/services"><span>${I(IC.grid,24)}</span><strong>${tr("Sectors")}<small>${bi('Browse all seven marine sectors','تصفح القطاعات البحرية السبعة')}</small></strong>${I('M9 6l6 6-6 6',20)}</a>
 <a href="#/map"><span>${I(IC.map,24)}</span><strong>${bi('Port map','خريطة الموانئ')}<small>${bi('See companies by port','اعثر على شركات في مينائك')}</small></strong>${I('M9 6l6 6-6 6',20)}</a></nav>
-<footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a><a href="https://mixkit.co" target="_blank" rel="noopener">${tr('Film: Mixkit')}</a></footer></div>`;
+<footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></footer></div>`;
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
   gq.placeholder = bi('Search companies or services','ابحث عن شركة أو خدمة');

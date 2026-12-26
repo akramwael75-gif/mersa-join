@@ -440,13 +440,13 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .visitor.on-home .tb-right{margin-left:auto}
   .visitor #tbr>.btn.pri{display:none}
   .visitor:not(.on-home) #tbr{display:flex}.visitor:not(.on-home) #tbr>a{display:none}
-  .visitor #view{padding-bottom:104px}
-  .visitor .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:max(18px,calc(env(safe-area-inset-bottom) - 6px));z-index:950;background:#fff;border:1px solid var(--line);border-radius:24px;padding:5px 6px;box-shadow:0 10px 28px rgba(7,30,64,.18)}
-  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:#5B6B7C;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
-  .bnav a.on{color:var(--p)}.bnav a.on svg{stroke-width:2.6}
+
+
+
+
   .visitor .cbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:960;background:#fff;border-top:1px solid var(--line);padding:10px 16px max(22px,calc(4px + env(safe-area-inset-bottom)))}
   .cbar .btn{flex:1;min-height:48px}
-  .visitor.on-company .bnav{display:none}
+
   .visitor.on-company .co-head .cta .btn:not(#share){display:none}
   .toast{bottom:108px}
   .vcats{grid-template-columns:repeat(2,minmax(0,1fr))}.vcats .vcat{aspect-ratio:1/1.12}.vcats .vcat:first-child{grid-column:1/-1;aspect-ratio:1.75}.vcats .lab b{font-size:15.5px}.vcats .vcat:first-child .lab b{font-size:19px}
@@ -664,10 +664,10 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 #menuToggle{display:none}
 @media(max-width:980px){
 .visitor #menuToggle{display:flex;width:44px;height:44px;flex:none}
-.visitor.on-company .bnav{display:flex}
-.visitor.on-company .cbar{bottom:calc(88px + env(safe-area-inset-bottom));padding:8px 14px;background:transparent;box-shadow:none;border:0}
-.visitor.on-company .cbar .btn{box-shadow:0 3px 12px #052b4c24}
-.visitor.on-company #view{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+
+
+
+.visitor.on-company #view{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media(max-width:450px){.visitor .tb-right>a{display:none}.visitor.on-home .topbar .vbrand{font-size:20px;gap:6px}}
 #visitorMenu{--offset:-100%;position:fixed;inset:0;margin:0;margin-inline-end:auto;height:100vh;height:100dvh;max-height:none;width:min(86vw,350px);max-width:none;border:0;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));color:var(--ink);border-radius:0 24px 24px 0;overscroll-behavior:contain}
@@ -683,12 +683,21 @@ body:has(#visitorMenu[open]){overflow:hidden}
 #visitorMenu nav a,#visitorMenu .utility{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:48px;text-decoration:none;color:var(--pd);font:inherit;font-weight:600;background:transparent;border:0;border-radius:14px}
 #visitorMenu nav a.on,#visitorMenu nav a:hover,#visitorMenu .utility:hover{background:var(--pl);color:#00695e}
 #visitorMenu .btn{margin-top:auto;min-height:48px}
+.visitor.on-home .vsearch{margin-top:24px}
+.visitor.on-home .vpage{max-width:780px;padding-top:16px}
+.homeSectors{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #d5e3ec;background:white;border-radius:20px;text-decoration:none;color:var(--pd);font-size:20px;box-shadow:0 6px 18px #052b4c0b}
+.homeSectors span{display:grid;place-items:center;background:#ddf5ef;color:#00746e;border-radius:14px;width:48px;height:48px}
+.homeSectors strong{flex:1}
+.homeSectors:hover{border-color:#00746e}
+[dir=rtl] .homeSectors>svg{transform:scaleX(-1)}
+.visitor .vpage .vfoot{justify-content:center;gap:12px 20px;padding-bottom:24px}
+@media(max-width:600px){.visitor.on-home .vhero{padding-block:32px clamp(118px,21svh,210px)}.visitor.on-home .vsearch{margin-top:18px}}
 </style>
 </head>
 <body class="visitor">
 <div id="net" role="status" hidden><span></span></div>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
-<nav class="bnav" id="bnav" aria-label="Main"></nav>
+
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
 <div class="shell">
 <aside class="side" id="side">
@@ -963,7 +972,7 @@ function setLocale() {
   gq.placeholder = tr('Search sectors, companies, products…');
   gq.setAttribute('aria-label', tr('Search'));
   $('#back').setAttribute('aria-label', tr('Back'));
-  $('#bnav').setAttribute('aria-label', tr('Main'));
+
   $('#vnav').setAttribute('aria-label', tr('Main'));
 }
 function installLanguageSwitch() {
@@ -1239,6 +1248,7 @@ function drawChrome() {
 }
 // visitors get a website-style top menu and a phone bottom menu; only the admin gets the sidebar
 const VNAV = [['home', '#/', 'Home', 'M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5'], ['services', '#/services', 'Sectors', IC.grid], ['companies', '#/companies', 'Companies', IC.list], ['map', '#/map', 'Map', IC.map]];
+let drawerLinks = '';
 const drawer = $('#visitorMenu'), toggleMenu = $('#menuToggle');
 const mobileNav = matchMedia('(max-width:980px)');
 function showMenu() {
@@ -1247,7 +1257,7 @@ function showMenu() {
   drawer.setAttribute('aria-label',tr('Main'));
   drawer.innerHTML = `<header><a class="brand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a>
     <button class="iconbtn" autofocus data-dismiss aria-label="${tr('Close')}">✕</button></header>
-    <nav>${$('#bnav').innerHTML}</nav>
+    <nav>${drawerLinks}</nav>
     <button class="utility" data-language>${I(IC.globe,21)} ${arabic()?'English':'العربية'}</button>
     <a class="utility" href="../privacy/">${I(IC.help,21)} ${tr('Help and privacy')}</a>
     <a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus,18)} ${tr('List your business')}</a>`;
@@ -1288,7 +1298,7 @@ function drawVisitorNav() {
   toggleMenu.setAttribute('aria-label',arabic()?'فتح القائمة':'Open menu');
   const on = (k) => r === k || (k === 'services' && r === 's') || (k === 'home' && r === 'login') || (k === 'account' && r === 'account');
   $('#vnav').innerHTML = VNAV.map(([k, h, t]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${tr(t)}</a>`).join('');
-  $('#bnav').innerHTML = [...VNAV, ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
+  drawerLinks = [...VNAV, ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
   $('#tbr').innerHTML = `<a class="btn sm vlist" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>` + (S.user ? `<a class="me" href="#/account" aria-label="${tr("Account")}"><span class="av">${esc(initials(S.user.displayName || S.user.email))}</span></a>` : `<a class="btn pri sm" href="#/login">${tr("Sign in")}</a>`);
   installLanguageSwitch();
 }
@@ -1367,33 +1377,18 @@ function livingSea(box) {
 // ---------- visitor home ----------
 function viewVisitor(v) {
   document.body.classList.add('on-home');
-  const list = scope(), when = (c) => ts(c.createdAt) || 0;
-  const cats = CATS.filter((c) => c !== 'Other').map((c) => [c, list.filter((x) => inCat(x, c)).length]);
-  const now = list.filter((c) => c.allDay).sort(rank).slice(0, 3);
-  const fresh = list.filter((c) => !now.includes(c)).sort((a, b) => when(b) - when(a)).slice(0, 3);
-  const ports = PORTS.map((p) => [p, S.companies.filter((c) => inPort(c, p)).length]).sort((a, b) => b[1] - a[1]);
-  const at = S.port ? ` ${arabic() ? "في" : "in"} ${esc(tr(S.port))}` : '';
-  const sec = (t, sub, href, link, body) => `<section class="vs"><div class="vsh"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${link}</a>` : ''}</div>${body}</section>`;
   v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
-<div class="vin"><div class="eyebrow">${tr("Egypt’s marine directory")}</div><h1>${tr("What does your vessel need?")}</h1><p>${tr("Find marine companies by port and service, then call or WhatsApp them directly.")}</p>
+<div class="vin"><div class="eyebrow">${tr("Egypt’s marine directory")}</div><h1>${tr("What does your vessel need?")}</h1>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
-<div class="vq"><button data-now>${tr("Open 24/7")}</button>${['Outboard', 'Steering system', 'Air conditioning', 'Service center'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${tr(x)}</a>`).join('')}</div></div></div>
+</div></div>
 <div class="page vpage">
-${sec(`${tr("Marine sectors")}${at}`, '', '#/services', tr('All sectors'), `<div class="hull"><div class="vcats">${cats.map(([c, n]) => { return `<a class="vcat" href="#/s/${slug(c)}">${icon3d(c)}<span class="lab"><b>${esc(tr(c))}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</span></a>`; }).join('')}</div></div>`)}
-${!S.loaded ? loader() : ''}
-${now.length ? sec(`${tr("Open 24/7")}${at}`, tr('For breakdowns and urgent jobs, day or night.'), '#/companies', tr('See all'), `<div class="cgrid">${now.map((c) => companyCard(c)).join('')}</div>`).replace(`<a href="#/companies">`, `<a href="#/companies" data-now>`) : ''}
-${fresh.length ? sec(`${tr("New on Marsa")}${at}`, '', '#/companies', tr('All companies'), `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded && !list.length ? S.companies.length ? `<div class="empty"><h3>${tr("No companies match")}${at}</h3><p class="muted">${tr("Try another port.")}</p></div>` : '' : ''}
-${sec(tr('Browse by port'), '', '#/map', tr('Open the map'), `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(tr(p))}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</button>`).join('')}</div>`)}
-<div class="vjoin"><div><h2>${tr("Own a marine business?")}</h2><p>${tr("Get your own page on Marsa for free, and let ships contact you directly.")}</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a></div>
-<footer class="vfoot"><span>${tr("Marsa, the Egyptian hub for the marine industry")}</span><a href="mailto:${SUPPORT}">${tr("Contact us")}</a><a href="../privacy/">${tr("Help and privacy")}</a><a href="https://unsplash.com" target="_blank" rel="noopener">${tr("Photos: Unsplash")}</a><a href="https://mixkit.co" target="_blank" rel="noopener">${tr("Film: Mixkit")}</a></footer></div>`;
+<a class="homeSectors" href="#/services"><span>${I(IC.grid,24)}</span><strong>${tr("Sectors")}</strong>${I('M9 6l6 6-6 6',20)}</a>
+<footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a><a href="https://mixkit.co" target="_blank" rel="noopener">${tr('Film: Mixkit')}</a></footer></div>`;
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', submitDirectorySearch);
-  v.querySelectorAll('[data-now]').forEach((b) => b.addEventListener('click', () => { S.q = gq.value = ''; S.filter = '247'; location.hash = '#/companies'; }));
-  v.querySelectorAll('[data-port]').forEach((b) => b.addEventListener('click', () => { S.q = gq.value = ''; S.port = b.dataset.port; S.filter = 'all'; location.hash = '#/companies'; }));
-  v.querySelector('.vs a[href="#/companies"]:not([data-now])')?.addEventListener('click', () => { S.q = gq.value = ''; S.filter = 'all'; });
-  mountCards(v);
+
 }
 
 // ---------- dashboard ----------
@@ -1691,10 +1686,10 @@ function drawMap(el, list, single = false) {
   if (single && pts.length) m.setView(pts[0], 13, { animate: false });
   setTimeout(() => { if (map === m) m.invalidateSize({ animate: false }); }, 60);
 }
-function fitMap() { // on phones the map ends just above the bottom bar
-  const box = $('.mapbox'), bar = $('.bnav'); if (!box || route().name !== 'map') return;
-  if (!bar?.offsetHeight) { box.style.height = box.style.minHeight = ''; return; }
-  box.style.minHeight = '260px'; box.style.height = `${Math.max(260, innerHeight - (box.getBoundingClientRect().top + scrollY) - (innerHeight - bar.getBoundingClientRect().top) - 12)}px`;
+function fitMap() {
+  const box = $('.mapbox'); if (!box || route().name !== 'map') return;
+  if (!mobileNav.matches) { box.style.height = box.style.minHeight = ''; return; }
+  box.style.minHeight = '260px'; box.style.height = `${Math.max(260, innerHeight - (box.getBoundingClientRect().top + scrollY) - 20)}px`;
 }
 addEventListener('resize', () => { fitMap(); map?.invalidateSize({ animate: false }); });
 function viewMap(v) {

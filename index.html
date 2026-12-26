@@ -28,6 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{background:var(--navy);color:#fff}
 .bar{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.back{width:42px;height:42px;border-radius:21px;border:1px solid #2B4C78;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.back:active{background:#12386A;transform:scale(.95)}
 .brand img{width:36px;height:36px;border-radius:10px}
 .bar .sep{width:1px;height:22px;background:#2B4C78}
 .bar .sub{color:#B9D2EA;font-weight:600;font-size:14px}
@@ -137,7 +138,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .ph figure.cover::after{content:"Cover";position:absolute;left:6px;bottom:6px;background:rgba(15,30,46,.75);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(15,30,46,.8);color:#fff;font-size:14px;cursor:pointer}
-.ph .wait{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{background:#CFE2F3}}
+.ph .wait,.pimg.wait{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{background:#CFE2F3}}
 .ph .slot{border:1.5px dashed #CBD5DF;background:#FAFCFD}
 
 /* specialities */
@@ -241,7 +242,7 @@ footer a{color:var(--mute)}
 </head>
 <body>
 <div class="top"><div class="bar">
-<a class="brand" href="app/"><img src="icon.png?v=4" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Business listing</span>
+<a class="back" id="back" href="app/" aria-label="Back to Marsa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="app/"><img src="icon.png?v=4" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Business listing</span>
 <a class="help" href="mailto:akramwael75@gmail.com?subject=Marsa%20listing%20question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Need help?</a>
 </div></div>
 <div class="hero"><div class="in">
@@ -424,14 +425,56 @@ function drawSpecs(extra = []) {
   const keep = new Set([...form.querySelectorAll('[name="spec"]:checked')].map((x) => x.value).concat(extra));
   const cats = [...form.querySelectorAll('[name="cat"]:checked')].map((x) => x.value).filter((c) => (SUBS[c] || []).length);
   $('specWrap').hidden = !cats.length;
-  $('specs').innerHTML = cats.map((c) => `<div class="specg"><span class="sgh">${esc(c)}</span><div class="chips">${SUBS[c].map((sp) => `<label><input type="checkbox" name="spec" value="${esc(sp)}" ${keep.has(sp) ? 'checked' : ''}><span>${esc(sp)}</span></label>`).join('')}</div></div>`).join('');
+  const box = $('specs'), have = {}; for (const g of [...box.children]) if (cats.includes(g.dataset.c)) have[g.dataset.c] = g; else g.remove();
+  cats.forEach((c, i) => {
+    if (!have[c]) {
+      const g = document.createElement('div'); g.className = 'specg'; g.dataset.c = c;
+      g.innerHTML = `<span class="sgh">${esc(c)}</span><div class="chips">${SUBS[c].map((sp) => `<label><input type="checkbox" name="spec" value="${esc(sp)}"><span>${esc(sp)}</span></label>`).join('')}</div>`;
+      box.insertBefore(g, box.children[i] || null);
+    }
+  });
+  for (const x of box.querySelectorAll('input')) x.checked = keep.has(x.value);
 }
 $('cats').addEventListener('change', () => drawSpecs());
 
 const form = $('f');
 let lat = null, lng = null, logo = null, photos = [], products = [];
 
+document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the pressed look of buttons
+$('back').addEventListener('click', (e) => {
+  const typed = !$('layout').hidden && (photos.length || logo || products.length || [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')].some((x) => x.value !== x.defaultValue) || form.querySelector('[name="cat"]:checked'));
+  if (typed && !confirm('Leave the form? What you filled in will be lost.')) e.preventDefault();
+});
+
 // ---- images: shrink in the browser so they fit the database ----
+// The heavy part runs beside the page (in a worker), so the page never freezes. Older phones use the way below it.
+let photoWorker, jobs = 0; const waiting = {};
+function besidePage(file, o) {
+  if (photoWorker === undefined) try {
+    const code = `onmessage = async ({ data: { id, file, tall, maxSide, maxChars, square } }) => { try {
+      const img = await createImageBitmap(file, { imageOrientation: 'from-image' }); let sw = img.width, sh = img.height, sx = 0, sy = 0;
+      if (sw !== sh && (sh > sw) !== tall) throw 0; // photo came out sideways
+      if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
+      let base, side = maxSide, q = 0.82, blob;
+      for (let i = 0; i < 8; i++) {
+        const src = base || img, [x, y, w, h] = base ? [0, 0, base.width, base.height] : [sx, sy, sw, sh], k = Math.min(1, side / Math.max(w, h));
+        const c = new OffscreenCanvas(Math.round(w * k), Math.round(h * k)), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, x, y, w, h, 0, 0, c.width, c.height);
+        if (!base) { base = c; img.close(); }
+        blob = await c.convertToBlob({ type: 'image/jpeg', quality: q }); if (blob.size * 4 / 3 + 40 <= maxChars) break;
+        q = Math.max(0.5, q - 0.08); side = Math.round(side * 0.85);
+      }
+      if (blob.type !== 'image/jpeg') throw 0;
+      postMessage({ id, url: new FileReaderSync().readAsDataURL(blob) });
+    } catch { postMessage({ id }); } };`;
+    photoWorker = window.OffscreenCanvas && window.createImageBitmap ? new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))) : null;
+    if (photoWorker) {
+      photoWorker.onmessage = ({ data }) => { waiting[data.id]?.(data.url); delete waiting[data.id]; };
+      photoWorker.onerror = () => { photoWorker = null; for (const k in waiting) { waiting[k](); delete waiting[k]; } };
+    }
+  } catch { photoWorker = null; }
+  if (!photoWorker) return null;
+  return new Promise((ok) => { const id = ++jobs; waiting[id] = ok; photoWorker.postMessage({ id, file, ...o }); });
+}
 function loadImage(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file);
@@ -443,6 +486,7 @@ function loadImage(file) {
 }
 async function shrink(file, maxSide, maxChars, square) {
   const img = await loadImage(file);
+  const quick = await besidePage(file, { tall: img.naturalHeight > img.naturalWidth, maxSide, maxChars, square: !!square }); if (quick) return quick;
   let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
   if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
   const draw = (src, x, y, w, h, side) => {
@@ -482,7 +526,7 @@ async function addPhotos(files) {
   update();
 }
 function drawPhotos() {
-  const slots = photos.map((p, i) => `<figure class="${i === 0 ? 'cover' : ''}"><img src="${p}" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`);
+  const slots = photos.map((p, i) => `<figure class="${i === 0 ? 'cover' : ''}"><img src="${p}" decoding="async" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`);
   for (let i = photos.length; i < 4; i++) slots.push('<figure class="slot" aria-hidden="true"></figure>');
   $('photoGrid').innerHTML = slots.join('');
 }
@@ -516,6 +560,7 @@ $('prods').addEventListener('input', (e) => { const k = e.target.dataset.pk; if 
 $('prods').addEventListener('click', (e) => { const i = e.target.closest('[data-prm]')?.dataset.prm; if (i === undefined) return; products.splice(+i, 1); drawProducts(); update(); });
 $('prods').addEventListener('change', async (e) => {
   const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return;
+  e.target.closest('.pimg').classList.add('wait');
   try { products[+i].image = await shrink(e.target.files[0], 600, 160000, false); } catch (err) { alert(err.message); }
   drawProducts(); update();
 });

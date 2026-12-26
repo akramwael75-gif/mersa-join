@@ -53,6 +53,24 @@ test('the form answers a tap even before the database arrives', async ({ page })
   await page.route('**/fb.js', () => {}); await page.goto('/form.html', { waitUntil: 'commit' });
   await page.locator('#cats label').first().click(); await expect(page.locator('#cats input').first()).toBeChecked();
 });
+test('the back button goes to the page before, or one level up from a shared link', async ({ page }) => {
+  const at = () => page.evaluate(() => location.hash), back = page.locator('#back');
+  await open(page, ''); await expect(page.locator('#view')).toContainText('Marine sectors'); await expect(back).toBeHidden();
+  await go(page, 'companies'); await expect(page.locator('#view')).toContainText('Test Engines Co');
+  await go(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
+  await back.click(); await expect.poll(at).toBe('#/companies'); await back.click(); await expect(back).toBeHidden();
+  await page.goto('about:blank'); await open(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
+  await back.click(); await expect.poll(at).toBe('#/companies');
+});
+test('a phone photo is added the right way up and the form asks before leaving', async ({ page }) => {
+  await page.goto('/form.html');
+  await page.locator('#photoIn').setInputFiles('turned.jpg'); // saved lying down, with a note that says "turn me"
+  const img = page.locator('#photoGrid img').first(); await expect(img).toBeVisible();
+  const r = await img.evaluate(async (e) => { await e.decode(); const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight; const g = c.getContext('2d'); g.drawImage(e, 0, 0); return { w: c.width, h: c.height, top: [...g.getImageData(c.width / 2, 20, 1, 1).data] }; });
+  expect(r.h).toBeGreaterThan(r.w); expect(r.top[0]).toBeGreaterThan(200); expect(r.top[2]).toBeLessThan(60); // red side is on top
+  let asked = ''; page.once('dialog', (d) => { asked = d.message(); d.dismiss(); });
+  await page.locator('#back').click(); expect(asked).toContain('Leave the form'); await expect(page).toHaveURL(/form\.html/);
+});
 test('the map stays above the bottom bar', async ({ page }) => {
   await open(page, 'map'); await expect(page.locator('#map .leaflet-control-attribution')).toBeVisible(); await page.waitForTimeout(500);
   const r = await page.evaluate(() => { const b = document.querySelector('.bnav'), c = document.querySelector('#map .leaflet-control-attribution').getBoundingClientRect(); return b.offsetHeight ? { credit: c.bottom, bar: b.getBoundingClientRect().top } : null; });

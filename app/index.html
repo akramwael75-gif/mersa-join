@@ -439,7 +439,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
   .visitor:not(.on-home) .vbrand{font-size:0;gap:0}.visitor .backb:not([hidden])~.vbrand{display:none}
   .visitor.on-home .tb-right{margin-left:auto}
   .visitor #tbr>.btn.pri{display:none}
-  .visitor:not(.on-home) #tbr{display:none}
+  .visitor:not(.on-home) #tbr{display:flex}.visitor:not(.on-home) #tbr>a{display:none}
   .visitor #view{padding-bottom:104px}
   .visitor .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:max(18px,calc(env(safe-area-inset-bottom) - 6px));z-index:950;background:#fff;border:1px solid var(--line);border-radius:24px;padding:5px 6px;box-shadow:0 10px 28px rgba(7,30,64,.18)}
   .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:#5B6B7C;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
@@ -540,6 +540,102 @@ button,a,label,input,select,textarea{touch-action:manipulation}
 .directory-summary .sel,.directory-summary button{min-height:40px}
 #clrq{white-space:normal;overflow-wrap:anywhere;height:auto;max-width:min(380px,80vw)}
 @media(max-width:540px){.directory-summary label{width:100%}.directory-summary select{flex:1;min-width:0}.directory-summary button{margin-inline-start:auto}}
+
+/* Visitor layout */
+.visitor{--p:#07538a;--pd:#083758;--pl:#e5f4f6;--sea:#00766f}
+.visitor .topbar{box-shadow:0 2px 14px #092e5310}
+.visitor .tb-right,.visitor .cc .qa{margin-left:0;margin-inline-start:auto}
+.visitor .language{background:white;color:var(--pd);border:1px solid #bed3df;border-radius:12px;font:inherit;font-size:14px;font-weight:700;padding:0 12px;min-height:42px;flex:none}
+.visitor :focus-visible{outline:3px solid #009c9c;outline-offset:3px}
+.visitor .vhero{background:linear-gradient(125deg,#052b4c,#065177)}
+.vhero .eyebrow{display:flex;align-items:center;gap:10px;color:#95f1df;font-weight:700;font-size:13px;margin-bottom:14px}
+.eyebrow:before{content:"";width:28px;height:3px;background:currentColor;border-radius:3px}
+.visitor #vgo{background:#00746e;color:white}
+.visitor #vgo:hover{background:#005d59}
+.visitor .cc{border-radius:20px;box-shadow:0 5px 20px #103b5a0c}
+.visitor .cc .cv[data-cover]{height:148px}
+.visitor .cc .hd .lg{width:62px;height:62px;border-radius:18px}
+.visitor .cc .hd{margin-top:-31px}
+.visitor .cc .qa a{width:42px;height:42px;border-radius:14px}
+.visitor .cc .ft{flex-wrap:wrap}
+.visitor .cc .nm,.visitor .ht h1{overflow-wrap:anywhere}
+.visitor .cbar{box-shadow:0 -6px 24px #06355516}
+.visitor .directory-summary{background:white;border:1px solid var(--line)}
+.visitor .directory-summary strong{color:#006a64}
+.visitor .filterLaunch{display:none}
+.filterSheet{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:min(100%,540px);max-width:100%;max-height:85dvh;padding:22px 20px max(24px,env(safe-area-inset-bottom));color:var(--ink)}
+.filterSheet::backdrop{background:#041e38a8}
+.filterSheet .row{justify-content:space-between}
+.filterSheet select{width:100%;margin:16px 0}
+.filterSheet .choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filterSheet .choices button{white-space:normal;min-height:44px;height:auto}
+body:has(.filterSheet[open]){overflow:hidden}
+html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
+[dir=rtl] :is(h1,h2,h3,.vin h1,.eyebrow,.cc .nm){letter-spacing:normal;line-height:1.45}
+[dir=rtl] :is(.vsearch,.cc,.sug,.sug .o,.sl,.tp,.vport,.tbl th,.tbl td,.vports button,.sub,.field){text-align:start}
+[dir=rtl] :is(#back svg,.sl>svg,.crumb .sep){transform:scaleX(-1)}
+[dir=rtl] :is(.mapbox,input[type=email],input[type=tel]){direction:ltr}
+[dir=rtl] .mcard{direction:rtl}
+[dir=rtl] .vsearch select{border-left:0}
+[dir=rtl] .visitor .tb-right{margin-left:0}
+@media(min-width:1001px){
+  .visitor .vhero{padding-block:76px 110px}
+  .visitor .vin h1{font-size:clamp(38px,4vw,54px);max-width:610px}
+  .visitor .vph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#052e52a8,transparent 74%)}
+  [dir=rtl] .vph{inset:0 21% 0 0;mask-image:linear-gradient(270deg,transparent,#000 46%)}
+  [dir=rtl] .vph:after{transform:scaleX(-1)}
+}
+@media(max-width:1180px){.visitor .tb-right .vlist{display:none}.visitor .topbar .sbox{min-width:0}}
+@media(max-width:760px){
+  .visitor .filterLaunch{display:inline-flex;min-height:44px}
+  .visitor #directoryChips,.visitor #directoryPort{display:none}
+  .visitor .toolbar{justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .visitor .toolbar .seg button{padding-inline:9px;min-height:42px}
+  .visitor .toolbar .seg svg{display:none}
+  .visitor .topbar{padding-inline:12px;gap:7px}
+  .visitor .tb-right{gap:6px;flex:none}
+  .visitor .language{padding-inline:9px}
+  .visitor .topbar .search input{min-width:0;width:100%}
+  .visitor .topbar .sbox{flex:1}
+  .visitor:not(.on-home) .tb-right>a{display:none}
+  .visitor .vsearch{text-align:start}
+  .visitor .vsearch select{min-width:0}
+  .visitor .vhero .eyebrow{margin-bottom:8px}
+  .visitor .vq{max-width:100%}
+  .visitor .directory-summary{padding:12px}
+  .visitor .directory-summary select{min-height:44px}
+  .visitor .cgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:390px){.visitor .topbar .vbrand{font-size:0;gap:0}.visitor .vsearch .btn{padding-inline:10px}}
+
+.visitor .vsh{flex-wrap:wrap}
+.visitor .vsh>div{min-width:0;overflow-wrap:anywhere}
+.visitor .vsh>a{margin-inline-start:auto}
+.visitor .vbrand{direction:ltr}
+.visitor .filterSheet .choices .btn{font-size:14px}
+.visitor .toolbar .row{min-width:0}
+@media(max-width:760px){.visitor .toolbar #clrq{max-width:74vw}}
+@media(min-width:981px) and (max-width:1250px){
+  .visitor .topbar{gap:8px;padding-inline:16px}
+  .visitor .vnav{margin:0;gap:0}
+  .visitor .vnav a{padding-inline:8px}
+  .visitor .topbar .sbox,.visitor .topbar .search input{min-width:0}
+  .visitor .tb-right>.vlist{display:none}
+}
+.visitor .topbar .search input{width:100%;min-width:0}
+.visitor .topbar .sbox{min-width:0}
+.visitor .topbar .sug{min-width:0;inset-inline-start:auto;inset-inline-end:0;width:max(100%,min(470px,52vw))}
+@media(max-width:980px){
+  .visitor .topbar .sbox{position:static}
+  .visitor .topbar .sug{inset-inline:12px;width:auto;top:100%;min-width:0}
+  .visitor #slot .sug{min-width:0}
+}
+@media(min-width:981px) and (max-width:1100px){
+  .visitor .topbar .vbrand{font-size:0;gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .visitor .rise,.visitor .cc,.visitor .vcat,.visitor .search,.visitor .sbox{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body class="visitor">
@@ -560,7 +656,7 @@ button,a,label,input,select,textarea{touch-action:manipulation}
 <div class="mainwrap">
 <header class="topbar">
 <button class="iconbtn backb" id="back" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<a class="brand vbrand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
+<a class="brand vbrand" aria-label="Marsa" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search sectors, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
@@ -593,6 +689,298 @@ const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
 const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards', blocked: new Set(), offline: !navigator.onLine };
+// Localize display strings only. Routes, filters and stored company data use canonical keys.
+const AR = {
+  "Home": "الرئيسية",
+  "Companies": "الشركات",
+  "Map": "الخريطة",
+  "Sectors": "القطاعات",
+  "Account": "الحساب",
+  "Sign in": "تسجيل الدخول",
+  "List your business": "أضف شركتك",
+  "All ports": "كل الموانئ",
+  "Port": "الميناء",
+  "Search": "بحث",
+  "Back": "رجوع",
+  "Main": "القائمة الرئيسية",
+  "What does your vessel need?": "ماذا يحتاج قاربك؟",
+  "Find marine companies by port and service, then call or WhatsApp them directly.": "اختر الميناء والخدمة، وتواصل مع الشركات البحرية مباشرةً بالهاتف أو واتساب.",
+  "Marine sectors": "القطاعات البحرية",
+  "Marine Sectors": "القطاعات البحرية",
+  "All sectors": "كل القطاعات",
+  "Open 24/7": "متاح على مدار الساعة",
+  "● Open 24/7": "● متاح على مدار الساعة",
+  "For breakdowns and urgent jobs, day or night.": "للأعطال والخدمات العاجلة في أي وقت.",
+  "See all": "عرض الكل",
+  "New on Marsa": "جديد على مرسى",
+  "All companies": "كل الشركات",
+  "Try another port.": "جرّب ميناءً آخر.",
+  "Browse by port": "تصفح حسب الميناء",
+  "Open the map": "افتح الخريطة",
+  "Own a marine business?": "هل تملك شركة خدمات بحرية؟",
+  "Get your own page on Marsa for free, and let ships contact you directly.": "أنشئ صفحة مجانية على مرسى ليتواصل معك العملاء مباشرةً.",
+  "Marsa, the Egyptian hub for the marine industry": "مرسى، منصة مصر للخدمات البحرية",
+  "Contact us": "تواصل معنا",
+  "Help and privacy": "المساعدة والخصوصية",
+  "Find, compare and contact marine service companies.": "ابحث عن شركات الخدمات البحرية وتواصل معها مباشرةً.",
+  "Cards": "بطاقات",
+  "Table": "جدول",
+  "All": "الكل",
+  "Verified": "موثّقة",
+  "✓ Verified": "✓ موثّقة",
+  "verified": "موثّقة",
+  "open 24/7": "متاحة طوال اليوم",
+  "Loading companies…": "جارٍ تحميل الشركات…",
+  "Clear all filters": "مسح كل الفلاتر",
+  "Sort by": "ترتيب حسب",
+  "Recommended": "موصى به",
+  "Name A–Z": "الاسم أبجديًا",
+  "Most reviewed": "الأكثر تقييمًا",
+  "Company": "الشركة",
+  "Type": "النوع",
+  "City": "المدينة",
+  "Phone": "الهاتف",
+  "Rating": "التقييم",
+  "No companies match": "لا توجد شركات مطابقة",
+  "No companies listed yet": "لم تُضف شركات بعد",
+  "Try another filter, port or search.": "جرّب فلترًا أو ميناءً أو بحثًا آخر.",
+  "Open the business form": "افتح نموذج الشركة",
+  "No internet": "لا يوجد اتصال بالإنترنت",
+  "No reviews yet": "لا توجد تقييمات بعد",
+  "Tap a port to see its companies": "اضغط على الميناء لعرض الشركات",
+  "Marine companies, port by port": "الشركات البحرية حسب الميناء",
+  "Service company": "شركة خدمات",
+  "Manufacturer": "مصنّع",
+  "Supplier": "مورّد",
+  "Call": "اتصال",
+  "WhatsApp": "واتساب",
+  "Email": "البريد الإلكتروني",
+  "Directions": "الاتجاهات",
+  "Website": "الموقع الإلكتروني",
+  "Share": "مشاركة",
+  "Experience": "الخبرة",
+  "Ports served": "الموانئ المخدومة",
+  "Main services": "الخدمات الرئيسية",
+  "Services offered": "الخدمات المتاحة",
+  "Class approvals and certificates": "اعتمادات التصنيف والشهادات",
+  "Reviews": "التقييمات",
+  "Loading…": "جارٍ التحميل…",
+  "No contact details.": "لا توجد بيانات اتصال.",
+  "Working hours": "ساعات العمل",
+  "Address": "العنوان",
+  "Mention Marsa when you call.": "اذكر مرسى عند الاتصال.",
+  "Verified by Marsa": "موثّقة من مرسى",
+  "Not verified yet": "غير موثّقة بعد",
+  "The details come from the business itself.": "قدمت الشركة هذه البيانات بنفسها.",
+  "Is this your business? Update details": "هل هذه شركتك؟ حدّث البيانات",
+  "Report": "إبلاغ",
+  "Photos": "الصور",
+  "Products": "المنتجات",
+  "Reviews need internet.": "تحتاج التقييمات إلى اتصال بالإنترنت.",
+  "No reviews yet. Be the first to review this company.": "لا توجد تقييمات بعد. كن أول من يقيّم الشركة.",
+  "Comment": "تعليق",
+  "Cancel": "إلغاء",
+  "Send report": "إرسال البلاغ",
+  "Reason": "السبب",
+  "Choose a sector to explore its specialities and companies.": "اختر قطاعًا لاستعراض التخصصات والشركات.",
+  "Choose a speciality": "اختر تخصصًا",
+  "Be the first to list": "كن أول من يضيف شركته",
+  "Try removing a filter or choosing All ports.": "جرّب إزالة فلتر أو اختيار كل الموانئ.",
+  "Be the first to list in this speciality.": "كن أول من يضيف شركته في هذا التخصص.",
+  "SPECIALITIES": "التخصصات",
+  "SERVICES": "الخدمات",
+  "PRODUCTS": "المنتجات",
+  "COMPANIES": "الشركات",
+  "No matches yet.": "لا توجد نتائج مطابقة.",
+  "Sign in to Marsa": "تسجيل الدخول إلى مرسى",
+  "Create your Marsa account": "أنشئ حسابك على مرسى",
+  "Use the email and password of your account": "استخدم بريدك الإلكتروني وكلمة المرور",
+  "Write reviews and report wrong listings": "اكتب تقييمات وأبلغ عن البيانات الخاطئة",
+  "Your name": "اسمك",
+  "Password": "كلمة المرور",
+  "Create account": "إنشاء حساب",
+  "New here?": "مستخدم جديد؟",
+  "Create an account": "أنشئ حسابًا",
+  "Forgot password": "نسيت كلمة المرور",
+  "Have an account?": "لديك حساب؟",
+  "Sign out": "تسجيل الخروج",
+  "Your Marsa account.": "حسابك على مرسى.",
+  "Member": "عضو",
+  "Privacy and help": "الخصوصية والمساعدة",
+  "Delete my account": "حذف حسابي",
+  "Removes your account and your reviews for good.": "سيُحذف حسابك وتقييماتك نهائيًا.",
+  "Filters": "الفلاتر",
+  "Close": "إغلاق",
+  "Show results": "عرض النتائج",
+  "Egypt’s marine directory": "دليل مصر البحري",
+  "Boats & yachts": "القوارب واليخوت",
+  "Powering": "المحركات",
+  "Equipment": "المعدات",
+  "Service & maintenance": "الخدمة والصيانة",
+  "Naval architecture": "الهندسة البحرية",
+  "Marina": "المراسي",
+  "Marine toys": "الألعاب البحرية",
+  "Alexandria": "الإسكندرية",
+  "Dekheila": "الدخيلة",
+  "Abu Qir": "أبو قير",
+  "Damietta": "دمياط",
+  "Port Said": "بورسعيد",
+  "East Port Said": "شرق بورسعيد",
+  "Suez": "السويس",
+  "Ain Sokhna": "العين السخنة",
+  "Safaga": "سفاجا",
+  "Hurghada": "الغردقة",
+  "Egyptian-made boats, yachts and RIBs, and international brands.": "قوارب ويخوت وقوارب مطاطية مصرية وعلامات عالمية.",
+  "Inboard, outboard, in/out and electric engines.": "محركات داخلية وخارجية وهجينة التركيب وكهربائية.",
+  "Every system on board, from steering to sound.": "أنظمة القوارب من التوجيه إلى الصوت.",
+  "Service centers and individual technicians for repairs and upkeep.": "مراكز صيانة وفنيون مستقلون للإصلاح والصيانة.",
+  "Boat and ship design, plans and classification.": "تصميم السفن والقوارب ومخططاتها وتصنيفها.",
+  "Marinas along the coast, and the equipment that runs them.": "المراسي الساحلية ومعدات تشغيلها.",
+  "Jet skis, towables, paddle boards, sea scooters and more.": "دراجات مائية وألعاب سحب وألواح تجديف وغيرها.",
+  "Egyptian-made boats": "قوارب مصرية",
+  "Boats built in Egypt": "قوارب مصنوعة في مصر",
+  "Egyptian-made yachts": "يخوت مصرية",
+  "Yachts built in Egypt": "يخوت مصنوعة في مصر",
+  "Egyptian-made RIBs": "قوارب مطاطية مصرية",
+  "Rigid inflatable boats built in Egypt": "قوارب مطاطية صلبة الهيكل مصنوعة في مصر",
+  "International brands": "علامات عالمية",
+  "Imported boats and yachts": "قوارب ويخوت مستوردة",
+  "Inboard": "محركات داخلية",
+  "Engines fitted inside the hull": "محركات مثبتة داخل الهيكل",
+  "Outboard": "محركات خارجية",
+  "Engines mounted on the transom": "محركات مثبتة على مؤخرة القارب",
+  "In/out engines": "محركات داخلية بخارجية",
+  "Sterndrive engines": "محركات بدفع خلفي",
+  "Electric": "محركات كهربائية",
+  "Electric motors and drives": "محركات وأنظمة دفع كهربائية",
+  "Propulsion system": "نظام الدفع",
+  "Propellers, shafts and gearboxes": "مراوح وأعمدة وعلب تروس",
+  "Steering system": "نظام التوجيه",
+  "Hydraulic, cable and electric steering": "توجيه هيدروليكي وكهربائي وبالكابلات",
+  "Electrical": "الكهرباء",
+  "Wiring, panels, batteries and lighting": "أسلاك ولوحات وبطاريات وإضاءة",
+  "Air conditioning": "التكييف",
+  "Marine air conditioning and cooling": "تكييف وتبريد بحري",
+  "Deck equipment": "معدات السطح",
+  "Winches, anchors, cleats and ropes": "روافع ومراسي ومرابط وحبال",
+  "Fresh water": "المياه العذبة",
+  "Tanks, pumps and water makers": "خزانات ومضخات وأجهزة تحلية",
+  "Grey & black systems": "أنظمة الصرف",
+  "Waste tanks, pumps and toilets": "خزانات صرف ومضخات ومراحيض",
+  "Sound system": "النظام الصوتي",
+  "Marine audio and speakers": "أجهزة صوت وسماعات بحرية",
+  "Upholstery material": "خامات التنجيد",
+  "Fabrics, foam and marine leather": "أقمشة وإسفنج وجلود بحرية",
+  "Navigation system": "نظام الملاحة",
+  "GPS, radar, sonar and autopilot": "تحديد المواقع والرادار والسونار والطيار الآلي",
+  "Life-saving equipment": "معدات الإنقاذ",
+  "Lifejackets, liferafts, flares and lifebuoys": "سترات وأطواف وإشارات وعوامات نجاة",
+  "Service center": "مركز صيانة",
+  "Workshops and yards": "ورش وأحواض صيانة",
+  "Individual technician": "فني مستقل",
+  "Independent specialists who come to you": "متخصصون يأتون إليك",
+  "Design office": "مكتب تصميم",
+  "Hull design, drawings and calculations": "تصميم الهيكل والرسومات والحسابات",
+  "Classification society": "هيئة تصنيف",
+  "Class rules, approval and certificates": "قواعد التصنيف والاعتماد والشهادات",
+  "Marina location": "مواقع المراسي",
+  "Marinas, berths and moorings": "مراسي وأرصفة وأماكن رسو",
+  "Marina equipment": "معدات المراسي",
+  "Pontoons, fenders, boat lifts and shore power": "أرصفة عائمة ومصدات ورافعات وتغذية كهربائية من الشاطئ",
+  "No companies yet · Be the first to list": "لا توجد شركات بعد · أضف شركتك",
+  "No companies here yet": "لا توجد شركات هنا بعد",
+  "Sector": "قطاع",
+  "Product": "منتج",
+  "company": "شركة",
+  "companies": "شركات",
+  "Search sectors, companies, products…": "ابحث عن قطاع أو شركة أو منتج…",
+  "Boat crossing a turquoise sea": "قارب يبحر في مياه فيروزية",
+  "Breadcrumb": "مسار التنقل",
+  "Photos: Unsplash": "الصور من Unsplash",
+  "Film: Mixkit": "الفيديو من Mixkit"
+};
+let language = 'en';
+try { if (localStorage.getItem('marsa:lang') === 'ar') language = 'ar'; } catch {}
+const arabic = () => language === 'ar' && !S.admin;
+const translation = key => Object.hasOwn(AR, key) ? AR[key] : key;
+const tr = key => arabic() ? translation(key) : key;
+const searchKey = value => String(value ?? '').trim().toLowerCase().normalize('NFKC')
+  .replace(/[أإآ]/g, 'ا').replace(/[ـً-ْ]/g, '');
+function setLocale() {
+  const root = document.documentElement;
+  root.lang = arabic() ? 'ar' : 'en';
+  root.dir = arabic() ? 'rtl' : 'ltr';
+  document.title = arabic() ? 'مرسى · دليل الخدمات البحرية' : 'Marsa · marine services directory';
+  gq.placeholder = tr('Search sectors, companies, products…');
+  gq.setAttribute('aria-label', tr('Search'));
+  $('#back').setAttribute('aria-label', tr('Back'));
+  $('#bnav').setAttribute('aria-label', tr('Main'));
+  $('#vnav').setAttribute('aria-label', tr('Main'));
+}
+function installLanguageSwitch() {
+  const button = document.createElement('button');
+  button.className = 'language';
+  button.lang = arabic() ? 'en' : 'ar';
+  button.textContent = arabic() ? 'English' : 'العربية';
+  button.onclick = () => {
+    language = button.lang;
+    try { localStorage.setItem('marsa:lang', language); } catch {}
+    $('#sug').hidden = true;
+    render();
+    $('.language')?.focus({preventScroll:true});
+  };
+  $('#tbr').prepend(button);
+}
+function bindFilterSheet(v) {
+  const open = $('#openFilters');
+  open.onclick = () => {
+    const sheet = document.createElement('dialog');
+    sheet.className = 'filterSheet';
+    sheet.setAttribute('aria-label',tr('Filters'));
+    sheet.innerHTML = `<form method="dialog">
+      <div class="row"><h2>${tr('Filters')}</h2><button class="btn" value="cancel" aria-label="${tr('Close')}">✕</button></div>
+      <div class="portField"></div><div class="choices"></div>
+      <div class="row"><button class="btn" value="clear">${tr('Clear all filters')}</button>
+      <button class="btn pri" value="apply">${tr('Show results')}</button></div></form>`;
+    let choice = S.filter;
+    const ports = $('#port').cloneNode(true);
+    ports.removeAttribute('id');
+    ports.value = S.port;
+    sheet.querySelector('.portField').append(ports);
+    function drawChoices() {
+      const box = sheet.querySelector('.choices');
+      box.replaceChildren();
+      for (const key of ['all','verified','247',...CATS]) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn' + (key === choice ? ' pri' : '');
+        btn.setAttribute('aria-pressed',String(key === choice));
+        btn.textContent = tr(({all:'All', verified:'Verified',247:'Open 24/7'})[key] || key);
+        btn.onclick = () => {
+          choice = key;
+          for (const b of box.children) {
+            b.classList.toggle('pri', b === btn);
+            b.setAttribute('aria-pressed',String(b === btn));
+          }
+        };
+        box.append(btn);
+      }
+    }
+    drawChoices();
+    v.append(sheet);
+    sheet.onclose = () => {
+      sheet.remove();
+      if (!open.isConnected || !['apply','clear'].includes(sheet.returnValue)) return;
+      const clear = sheet.returnValue === 'clear';
+      if (clear) S.q = gq.value = '';
+      S.filter = clear ? 'all' : choice;
+      S.port = clear ? '' : ports.value;
+      viewCompanies(v);
+      $('#openFilters').focus({preventScroll:true});
+    };
+    sheet.showModal();
+  };
+}
 let cleanups = [];
 let map = null;
 let subsUnsub = null;
@@ -616,7 +1004,7 @@ const initials = (n) => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2
 const safeImg = (src) => (typeof src === 'string' && /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(src) ? src : '');
 const logo = (c, cls = '') => { const src = safeImg(c.logoData) || safeImg(c.logoUrl); return `<span class="lg ${cls}" style="background:${colorFor(c.name)}">${src ? `<img src="${esc(src)}" alt="">` : esc(initials(c.name))}</span>`; };
 const stars = (c) => (c.ratingCount ? `★ ${(c.ratingSum / c.ratingCount).toFixed(1)} (${c.ratingCount})` : 'No reviews');
-const place = (c) => [c.city, c.country].filter(Boolean).join(', ');
+const place = (c) => [tr(c.city), c.country].filter(Boolean).join(', ');
 const webUrl = (u) => (!u ? '' : /^https?:\/\//i.test(u) ? u : `https://${u}`);
 const digits = (p) => String(p || '').replace(/[^\d+]/g, '');
 const short = (id) => '#' + String(id).slice(0, 8).toUpperCase();
@@ -781,9 +1169,10 @@ function drawVisitorNav() {
   document.body.classList.toggle('on-company', visitor && r === 'c');
   if (!visitor) return;
   const on = (k) => r === k || (k === 'services' && r === 's') || (k === 'home' && r === 'login') || (k === 'account' && r === 'account');
-  $('#vnav').innerHTML = VNAV.map(([k, h, t]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${t}</a>`).join('');
-  $('#bnav').innerHTML = [...VNAV, ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : 'Sign in', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${t}</span></a>`).join('');
-  $('#tbr').innerHTML = `<a class="btn sm vlist" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a>` + (S.user ? `<a class="me" href="#/account" aria-label="Account"><span class="av">${esc(initials(S.user.displayName || S.user.email))}</span></a>` : '<a class="btn pri sm" href="#/login">Sign in</a>');
+  $('#vnav').innerHTML = VNAV.map(([k, h, t]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${tr(t)}</a>`).join('');
+  $('#bnav').innerHTML = [...VNAV, ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
+  $('#tbr').innerHTML = `<a class="btn sm vlist" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>` + (S.user ? `<a class="me" href="#/account" aria-label="${tr("Account")}"><span class="av">${esc(initials(S.user.displayName || S.user.email))}</span></a>` : `<a class="btn pri sm" href="#/login">${tr("Sign in")}</a>`);
+  installLanguageSwitch();
 }
 const side = $('#side'), scrim = $('#scrim');
 function closeSide() { side.classList.remove('open'); scrim.classList.remove('on'); }
@@ -817,6 +1206,7 @@ const sbox = $('.sbox');
 function render() {
   const typing = document.activeElement === gq;
   $('.topbar').insertBefore(sbox, $('#tbr')); // the search box moves into the visitor home; put it back before redrawing
+  setLocale();
   drawChrome(); drawVisitorNav(); $('#back').hidden = route().name === 'home';
   document.body.classList.remove('on-home');
   dropMap();
@@ -864,26 +1254,27 @@ function viewVisitor(v) {
   const now = list.filter((c) => c.allDay).sort(rank).slice(0, 3);
   const fresh = list.filter((c) => !now.includes(c)).sort((a, b) => when(b) - when(a)).slice(0, 3);
   const ports = PORTS.map((p) => [p, S.companies.filter((c) => inPort(c, p)).length]).sort((a, b) => b[1] - a[1]);
-  const at = S.port ? ` in ${esc(S.port)}` : '';
+  const at = S.port ? ` ${arabic() ? "في" : "in"} ${esc(tr(S.port))}` : '';
   const sec = (t, sub, href, link, body) => `<section class="vs"><div class="vsh"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a href="${href}">${link}</a>` : ''}</div>${body}</section>`;
-  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="Boat crossing a turquoise sea"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
-<div class="vin"><h1>What does your vessel need?</h1><p>Find marine companies by port and service, then call or WhatsApp them directly.</p>
-<div class="vsearch"><div id="slot"></div><select id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select><button class="btn pri" id="vgo">Search</button></div>
-<div class="vq"><button data-now>Open 24/7</button>${['Outboard', 'Steering system', 'Air conditioning', 'Service center'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${x}</a>`).join('')}</div></div></div>
+  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><svg class="scene" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18q90-18 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V40H0z" fill="#F3F6F9"/></svg>
+<div class="vin"><div class="eyebrow">${tr("Egypt’s marine directory")}</div><h1>${tr("What does your vessel need?")}</h1><p>${tr("Find marine companies by port and service, then call or WhatsApp them directly.")}</p>
+<div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
+<div class="vq"><button data-now>${tr("Open 24/7")}</button>${['Outboard', 'Steering system', 'Air conditioning', 'Service center'].map((x) => `<a href="#/s/${slug(SUB_PARENT[x])}/${slug(x)}">${tr(x)}</a>`).join('')}</div></div></div>
 <div class="page vpage">
-${sec(`Marine sectors${at}`, '', '#/services', 'All sectors', `<div class="hull"><div class="vcats">${cats.map(([c, n]) => { return `<a class="vcat" href="#/s/${slug(c)}">${icon3d(c)}<span class="lab"><b>${esc(c)}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</span></a>`; }).join('')}</div></div>`)}
+${sec(`${tr("Marine sectors")}${at}`, '', '#/services', tr('All sectors'), `<div class="hull"><div class="vcats">${cats.map(([c, n]) => { return `<a class="vcat" href="#/s/${slug(c)}">${icon3d(c)}<span class="lab"><b>${esc(tr(c))}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</span></a>`; }).join('')}</div></div>`)}
 ${!S.loaded ? loader() : ''}
-${now.length ? sec(`Open 24/7${at}`, 'For breakdowns and urgent jobs, day or night.', '#/companies', 'See all', `<div class="cgrid">${now.map((c) => companyCard(c)).join('')}</div>`).replace('<a href="#/companies">', '<a href="#/companies" data-now>') : ''}
-${fresh.length ? sec(`New on Marsa${at}`, '', '#/companies', 'All companies', `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded ? S.companies.length ? `<div class="empty"><h3>No companies${at} yet</h3><p class="muted">Try another port.</p></div>` : '' : ''}
-${sec('Browse by port', '', '#/map', 'Open the map', `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(p)}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</button>`).join('')}</div>`)}
-<div class="vjoin"><div><h2>Own a marine business?</h2><p>Get your own page on Marsa for free, and let ships contact you directly.</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>
-<footer class="vfoot"><span>Marsa, the Egyptian hub for the marine industry</span><a href="mailto:${SUPPORT}">Contact us</a><a href="../privacy/">Help and privacy</a><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash</a><a href="https://mixkit.co" target="_blank" rel="noopener">Film: Mixkit</a></footer></div>`;
+${now.length ? sec(`${tr("Open 24/7")}${at}`, tr('For breakdowns and urgent jobs, day or night.'), '#/companies', tr('See all'), `<div class="cgrid">${now.map((c) => companyCard(c)).join('')}</div>`).replace(`<a href="#/companies">`, `<a href="#/companies" data-now>`) : ''}
+${fresh.length ? sec(`${tr("New on Marsa")}${at}`, '', '#/companies', tr('All companies'), `<div class="cgrid">${fresh.map((c) => companyCard(c)).join('')}</div>`) : S.loaded && !list.length ? S.companies.length ? `<div class="empty"><h3>${tr("No companies match")}${at}</h3><p class="muted">${tr("Try another port.")}</p></div>` : '' : ''}
+${sec(tr('Browse by port'), '', '#/map', tr('Open the map'), `<div class="vports">${ports.map(([p, n]) => `<button data-port="${esc(p)}"><b>${esc(tr(p))}</b>${n ? `<small>${plural(n, 'company', 'companies')}</small>` : ''}</button>`).join('')}</div>`)}
+<div class="vjoin"><div><h2>${tr("Own a marine business?")}</h2><p>${tr("Get your own page on Marsa for free, and let ships contact you directly.")}</p></div><a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a></div>
+<footer class="vfoot"><span>${tr("Marsa, the Egyptian hub for the marine industry")}</span><a href="mailto:${SUPPORT}">${tr("Contact us")}</a><a href="../privacy/">${tr("Help and privacy")}</a><a href="https://unsplash.com" target="_blank" rel="noopener">${tr("Photos: Unsplash")}</a><a href="https://mixkit.co" target="_blank" rel="noopener">${tr("Film: Mixkit")}</a></footer></div>`;
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', submitDirectorySearch);
-  v.querySelectorAll('[data-now]').forEach((b) => b.addEventListener('click', () => { S.filter = '247'; location.hash = '#/companies'; }));
-  v.querySelectorAll('[data-port]').forEach((b) => b.addEventListener('click', () => { S.port = b.dataset.port; S.filter = 'all'; location.hash = '#/companies'; }));
+  v.querySelectorAll('[data-now]').forEach((b) => b.addEventListener('click', () => { S.q = gq.value = ''; S.filter = '247'; location.hash = '#/companies'; }));
+  v.querySelectorAll('[data-port]').forEach((b) => b.addEventListener('click', () => { S.q = gq.value = ''; S.port = b.dataset.port; S.filter = 'all'; location.hash = '#/companies'; }));
+  v.querySelector('.vs a[href="#/companies"]:not([data-now])')?.addEventListener('click', () => { S.q = gq.value = ''; S.filter = 'all'; });
   mountCards(v);
 }
 
@@ -908,7 +1299,7 @@ function viewHome(v) {
   const portsCovered = PORTS.filter((p) => S.companies.some((c) => inPort(c, p))).length;
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>Dashboard</h1><p>Marine companies, forms and activity at a glance.</p></div>
-<div class="row"><select class="sel" id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+<div class="row"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
 <span class="pill-date">${I(IC.cal, 16)}${now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div></div>
 <div class="kpis">
 <a class="kpi main" href="#/companies" data-f="all"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Total companies</div><div class="v">${S.loaded ? n : '…'}</div><div class="s">↗ ${thisMonth} new this month</div></a>
@@ -925,7 +1316,7 @@ ${S.admin ? `<a class="kpi t3" href="#/forms"><span class="go">${I(IC.arrow, 15)
 ${S.admin ? '<div class="g2" id="dcontacts"><div class="panel"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div></div>' : ''}
 <div class="g3">
 <div class="panel"><div class="ph2"><h2>Latest companies</h2>${S.admin ? `<button class="btn sm" id="addc">${I(IC.plus, 15)} Add company</button>` : ''}</div>
-<div class="people">${latest.length ? latest.map((c) => `<a class="it" href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span class="n"><b>${esc(c.name)}</b><small>${esc(TYPES[c.type] || 'Company')}${c.city ? ' • ' + esc(c.city) : ''}</small></span>${c.verified ? '<span class="chip blue">✓ Verified</span>' : c.allDay ? '<span class="chip amber">24/7</span>' : `<span class="chip gray">${esc(stars(c))}</span>`}</a>`).join('') : `<p class="muted">No companies yet.${S.admin ? ' Send the business form or add one.' : ''}</p>`}</div></div>
+<div class="people">${latest.length ? latest.map((c) => `<a class="it" href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span class="n"><b>${esc(c.name)}</b><small>${esc(TYPES[c.type] || 'Company')}${c.city ? ' • ' + esc(tr(c.city)) : ''}</small></span>${c.verified ? '<span class="chip blue">✓ Verified</span>' : c.allDay ? '<span class="chip amber">24/7</span>' : `<span class="chip gray">${esc(stars(c))}</span>`}</a>`).join('') : `<p class="muted">No companies yet.${S.admin ? ' Send the business form or add one.' : ''}</p>`}</div></div>
 <div class="panel freq"><h2>Top sectors</h2>${svc.length ? svc.map((s) => `<div class="r"><div class="l">${esc(s.c)}<span>${s.n} ${s.n === 1 ? 'company' : 'companies'}</span></div><div class="stack"><b style="width:${(s.v / s.n) * 100}%;background:#0B4F8A"></b><b style="width:${(s.a / s.n) * 100}%;background:#4FA3E0"></b><b style="width:${((s.n - s.v - s.a) / s.n) * 100}%;background:#F0B429"></b></div></div>`).join('') + '<div class="legend"><span><i style="background:#0B4F8A"></i>Verified</span><span><i style="background:#4FA3E0"></i>24/7</span><span><i style="background:#F0B429"></i>Other</span></div>' : '<p class="muted small">Sectors appear when companies are listed.</p>'}</div>
 <div class="panel"><h2>Profile quality</h2><div class="gauge">${gauge(pct)}<div class="legend" style="justify-content:center"><span><i style="background:#0B4F8A"></i>Complete ${pct}%</span><span><i style="background:#4FA3E0"></i>On the map ${withLoc}%</span></div><p class="small muted" style="text-align:center;margin:8px 0 0">Complete = logo, photos, description and map location.</p></div></div>
 </div></div>`;
@@ -947,13 +1338,13 @@ ${p >= 100 ? '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#0B4F8A
 // ---------- companies ----------
 let directorySort = 'recommended';
 function filteredCompanies(filter = S.filter) {
-  const q = S.q.trim().toLowerCase();
+  const q = searchKey(S.q);
   return S.companies.filter((c) => {
     if (S.port && !inPort(c, S.port)) return false;
     if (filter === 'verified' && !c.verified) return false;
     if (filter === '247' && !c.allDay) return false;
     if (CATS.includes(filter) && !(c.categories || []).includes(filter)) return false;
-    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].join(' ').toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
+    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].flatMap(term => [term, translation(term)]).map(searchKey).join(' '); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
     return true;
   }).sort((a, b) => {
     const byName = String(a.name).localeCompare(String(b.name));
@@ -985,40 +1376,41 @@ function companyCard(c, pref) {
   const cats = c.categories || [], wa = digits(c.whatsapp), avg = c.ratingCount ? (c.ratingSum / c.ratingCount).toFixed(1) : '';
   const nPorts = (c.ports || []).length;
   return `<article class="cc" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">
-<div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}><div class="badges">${c.verified ? '<span>✓ Verified</span>' : ''}${c.allDay ? '<span class="a">● 24/7</span>' : ''}</div></div>
+<div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}><div class="badges">${c.verified ? `<span>${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="a">● 24/7</span>` : ''}</div></div>
 <div class="bd"><div class="hd">${logo(c)}</div>
 <div class="nm">${esc(c.name)}${c.verified ? VER : ''}</div>
-<div class="mt">${esc(TYPES[c.type] || 'Service company')}${c.city ? ' · ' + esc(c.city) : ''}${c.founded ? ' · Since ' + esc(c.founded) : ''}</div>
+<div class="mt">${esc(tr(TYPES[c.type] || 'Service company'))}${c.city ? ' · ' + esc(tr(c.city)) : ''}${c.founded ? (arabic() ? ' · منذ ' : ' · Since ') + esc(c.founded) : ''}</div>
 <div class="d">${esc(c.description || (c.services || []).join(' • '))}</div>
-<div class="tags">${(() => { const sp = [...(c.specialities || [])].sort((a, b) => (b === pref || SUB_PARENT[b] === pref) - (a === pref || SUB_PARENT[a] === pref)), t = sp.length ? sp : cats; return t.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(SUB_PARENT[x] || x)}">${esc(x)}</span>`).join('') + (t.length > 2 ? `<span class="chip gray">+${t.length - 2}</span>` : ''); })()}</div>
-<div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : '<span>No reviews yet</span>'}${c.productCount ? `<span>· ${c.productCount} product${c.productCount > 1 ? 's' : ''}</span>` : nPorts ? `<span>· ⚓ ${nPorts} port${nPorts > 1 ? 's' : ''}</span>` : ''}</span>
-<span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="Call ${esc(c.name)}" title="Call">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}" title="WhatsApp">${I(IC.wa, 16)}</a>` : ''}</span></div>
+<div class="tags">${(() => { const sp = [...(c.specialities || [])].sort((a, b) => (b === pref || SUB_PARENT[b] === pref) - (a === pref || SUB_PARENT[a] === pref)), t = sp.length ? sp : cats; return t.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(SUB_PARENT[x] || x)}">${esc(tr(x))}</span>`).join('') + (t.length > 2 ? `<span class="chip gray">+${t.length - 2}</span>` : ''); })()}</div>
+<div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : `<span>${tr("No reviews yet")}</span>`}${c.productCount ? `<span>· ${c.productCount} ${arabic() ? 'منتج' : c.productCount > 1 ? 'products' : 'product'}</span>` : nPorts ? `<span>· ⚓ ${nPorts} ${arabic() ? 'ميناء' : nPorts > 1 ? 'ports' : 'port'}</span>` : ''}</span>
+<span class="qa">${c.phone ? `<a ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}" aria-label="${tr('Call')} ${esc(c.name)}" title="${tr("Call")}">${I(IC.phone, 16)}</a>` : ''}${wa ? `<a class="w" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener" aria-label="${tr('WhatsApp')} ${esc(c.name)}" title="${tr("WhatsApp")}">${I(IC.wa, 16)}</a>` : ''}</span></div>
 </div></article>`;
 }
 function viewCompanies(v) {
   const list = filteredCompanies();
   const candidates = S.filter === 'all' ? list : filteredCompanies('all');
   const count = (f) => candidates.filter(f).length;
-  const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]).filter(([c], i) => i < 6 || c === S.filter);
+  const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]);
   if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
-  const filters = [['all', `All (${candidates.length})`], ['verified', `Verified (${count((c) => c.verified)})`], ['247', `Open 24/7 (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${c} (${k})`])];
+  const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['247', `${tr("Open 24/7")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
   const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers' };
   const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
-<div class="ph"><div><h1>Companies</h1><p>Find, compare and contact marine service companies.</p></div>
-<div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus, 16)} List your business</a>`}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
-<div class="toolbar"><div class="seg" role="tablist">${[['cards', 'kanban', S.admin ? 'Board' : 'Cards'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].map(([k, ic, t]) => `<button role="tab" aria-selected="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${t}</button>`).join('')}</div>
-<div class="row"><select class="sel" id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>${S.q ? `<button class="btn sm" id="clrq">Search: “${esc(S.q)}” ✕</button>` : ''}</div></div>
-<div class="filters">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" aria-pressed="${S.filter === k}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
+<div class="ph"><div><h1>${tr("Companies")}</h1><p>${tr("Find, compare and contact marine service companies.")}</p></div>
+<div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus, 16)} ${tr("List your business")}</a>`}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
+<div class="toolbar"><div class="seg" role="group">${[['cards', 'kanban', S.admin ? 'Board' : 'Cards'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].map(([k, ic, t]) => `<button aria-pressed="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${tr(t)}</button>`).join('')}</div>
+<div class="row"><button class="btn filterLaunch" id="openFilters" aria-haspopup="dialog">${I(IC.list,16)} ${tr("Filters")}${S.port || S.filter !== "all" ? " •" : ""}</button><span id="directoryPort"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select></span>${S.q ? `<button class="btn sm" id="clrq">${tr("Search")}: “${esc(S.q)}” ✕</button>` : ''}</div></div>
+<div class="filters" id="directoryChips">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" aria-pressed="${S.filter === k}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
 <div class="directory-summary">
-  <strong role="status">${S.loaded ? plural(list.length, 'company', 'companies') : 'Loading companies…'}</strong>
-  ${S.q || S.port || S.filter !== 'all' ? '<button class="btn sm" id="resetDirectory">Clear all filters</button>' : ''}
-  ${S.view === 'map' ? '' : `<label>Sort by <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${label}</option>`).join('')}</select></label>`}
+  <strong role="status">${S.loaded ? plural(list.length, 'company', 'companies') : tr('Loading companies…')}</strong>
+  ${S.q || S.port || S.filter !== 'all' ? `<button class="btn sm" id="resetDirectory">${tr("Clear all filters")}</button>` : ''}
+  ${S.view === 'map' ? '' : `<label>${tr("Sort by")} <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${tr(label)}</option>`).join('')}</select></label>`}
 </div>
-${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Company</th><th>Type</th><th>City</th><th>Sectors</th><th>Phone</th><th>Rating</th>${S.admin ? '<th>Contacts</th>' : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<b>${esc(c.name)}</b>${c.verified ? VER : ''}</span></td><td>${esc(TYPES[c.type] || '')}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyBox())
-    : S.view === 'map' ? list.length ? '<div class="mapbox" id="map"></div>' : emptyBox()
-    : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || '<p class="muted small" style="padding:0 6px">None yet</p>'}</div>`).join('')}</div>` : emptyBox()}
+${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(tr(TYPES[c.type] || ''))}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : emptyBox())
+    : S.view === 'map' ? list.length ? `<div class="mapbox" id="map"></div>` : emptyBox()
+    : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || `<p class="muted small" style="padding:0 6px">None yet</p>`}</div>`).join('')}</div>` : emptyBox()}
 </div>`;
+  bindFilterSheet(v);
   v.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { S.view = b.dataset.v; viewCompanies(v); }));
   v.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { S.filter = b.dataset.f; viewCompanies(v); }));
   v.querySelectorAll('tr[data-id]').forEach((tr) => tr.addEventListener('click', () => { location.hash = `#/c/${tr.dataset.id}`; }));
@@ -1034,7 +1426,7 @@ ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll
     S.filter = 'all';
     $('#sug').hidden = true;
     viewCompanies(v);
-    $('#port').focus({preventScroll:true});
+    ($('#port').offsetWidth ? $('#port') : $('#openFilters')).focus({preventScroll:true});
   });
   $('#addc')?.addEventListener('click', () => editCompany(null));
   $('#exp')?.addEventListener('click', () => exportCsv(list));
@@ -1042,7 +1434,7 @@ ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll
   if (S.admin && S.view === 'table') allContacts().then((all) => v.querySelectorAll('[data-cc]').forEach((td) => { const st = all[td.dataset.cc]; td.textContent = st ? `${st.month} this month` : '—'; }));
   if ($('#map')) drawMap($('#map'), list);
 }
-const emptyBox = () => S.offline && !S.companies.length ? '<div class="empty"><h3>No internet</h3><p class="muted">Connect once and the companies stay saved on your phone.</p></div>' : `<div class="empty"><h3>${S.companies.length ? 'No companies match' : 'No companies listed yet'}</h3><p class="muted">${S.companies.length ? 'Try another filter, port or search.' : 'Send the business form to marine companies, then publish them from Forms.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`;
+const emptyBox = () => S.offline && !S.companies.length ? `<div class="empty"><h3>${tr("No internet")}</h3><p class="muted">${arabic() ? "اتصل بالإنترنت مرة واحدة لحفظ الشركات على هاتفك." : "Connect once and the companies stay saved on your phone."}</p></div>` : `<div class="empty"><h3>${S.companies.length ? tr('No companies match') : tr('No companies listed yet')}</h3><p class="muted">${S.companies.length ? tr('Try another filter, port or search.') : S.admin ? 'Send the business form to marine companies, then publish them from Forms.' : tr('List your business')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Open the business form")}</a></div>`;
 function exportCsv(list) {
   const cols = ['name', 'type', 'categories', 'description', 'services', 'ports', 'classes', 'hours', 'allDay', 'founded', 'phone', 'whatsapp', 'email', 'website', 'address', 'city', 'country', 'lat', 'lng', 'verified'];
   const cell = (v) => { let s = Array.isArray(v) ? v.join('; ') : v == null ? '' : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -1088,20 +1480,20 @@ function drawMap(el, list, single = false) {
     return mk;
   };
   const card = (html) => {
-    el.querySelector('.mcard')?.remove(); const b = document.createElement('div'); b.className = 'mcard'; b.innerHTML = `<button class="x" aria-label="Close">✕</button>${html}`;
+    el.querySelector('.mcard')?.remove(); const b = document.createElement('div'); b.className = 'mcard'; b.innerHTML = `<button class="x" aria-label="${tr("Close")}">✕</button>${html}`;
     L.DomEvent.disableClickPropagation(b); L.DomEvent.disableScrollPropagation(b); el.append(b); b.querySelector('.x').addEventListener('click', closeCard); return b;
   };
   const closeCard = () => { now.port = now.co = null; el.querySelector('.mcard')?.remove(); el.querySelectorAll('.cpin.on').forEach((x) => x.classList.remove('on')); };
   m.on('click', closeCard);
   function portCard(ps, got) {
     m.setView(PORT_AT[ps[0]].slice(0, 2), S.offline ? 9 : ps.length > 1 ? 10 : 11, { animate: false }); closeCard(); now.port = ps;
-    const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(ps[0])}</b><small>${got.length ? plural(got.length, 'company', 'companies') : 'No companies here yet'}${others.length ? ` · with ${esc(others.join(' and '))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? '<button class="btn pri" data-see>See companies</button>' : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a>`}<button class="btn" data-back>Whole map</button></div>`);
+    const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(tr(ps[0]))}</b><small>${got.length ? plural(got.length, 'company', 'companies') : tr('No companies here yet')}${others.length ? ` · ${arabic() ? "مع" : "with"} ${esc(others.map(tr).join(arabic() ? " و" : " and "))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? `<button class="btn pri" data-see>${arabic() ? "عرض الشركات" : "See companies"}</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>`}<button class="btn" data-back>${arabic() ? "الخريطة كاملة" : "Whole map"}</button></div>`);
     b.querySelector('[data-see]')?.addEventListener('click', () => { S.port = ps.length > 1 ? '' : ps[0]; S.filter = 'all'; if (ps.length > 1) S.port = ps.find((p) => at([p]).length === got.length) || (at([ps[0]]).length ? ps[0] : ps.find((p) => at([p]).length)); S.view = 'cards'; if (route().name === 'companies') render(); else location.hash = '#/companies'; });
     b.querySelector('[data-back]').addEventListener('click', () => { closeCard(); m.fitBounds([[26.35, 29.35], [31.75, 34.2]], { padding: [10, 14], animate: false }); });
   }
   async function companyCardOnMap(c, mk) {
     closeCard(); now.co = c.id; mk.getElement()?.classList.add('on'); const wa = digits(c.whatsapp);
-    const b = card(`<div class="mh">${logo(c, 'xl')}<div><b>${esc(c.name)}</b><small>${[esc(TYPES[c.type] || 'Service company'), esc(c.city || '')].filter(Boolean).join(' · ')}${c.allDay ? ' · Open 24/7' : ''}</small></div></div><div class="ma">${c.phone ? `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>` : ''}${wa ? `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>` : ''}<a class="btn" href="#/c/${esc(c.id)}">Open</a></div>`);
+    const b = card(`<div class="mh">${logo(c, 'xl')}<div><b>${esc(c.name)}</b><small>${[esc(tr(TYPES[c.type] || 'Service company')), esc(tr(c.city || ''))].filter(Boolean).join(' · ')}${c.allDay ? ' · ' + tr('Open 24/7') : ''}</small></div></div><div class="ma">${c.phone ? `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}${tr("Call")}</a>` : ''}${wa ? `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}${tr("WhatsApp")}</a>` : ''}<a class="btn" href="#/c/${esc(c.id)}">${arabic() ? "فتح" : "Open"}</a></div>`);
     if (c.photoCount > 0) { const src = await coverOf(c.id); if (src && b.isConnected) b.querySelector('.mh .lg').outerHTML = `<img class="ph0" src="${esc(src)}" alt="">`; }
   }
   const pts = [];
@@ -1133,7 +1525,7 @@ function fitMap() { // on phones the map ends just above the bottom bar
 }
 addEventListener('resize', () => { fitMap(); map?.invalidateSize({ animate: false }); });
 function viewMap(v) {
-  v.innerHTML = `<div class="page"><div class="ph"><div><h1>Map</h1><p>${S.companies.length ? 'Tap a port to see its companies' : 'Marine companies, port by port'}</p></div></div><div class="mapbox" id="map"></div></div>`;
+  v.innerHTML = `<div class="page"><div class="ph"><div><h1>${tr("Map")}</h1><p>${S.companies.length ? tr('Tap a port to see its companies') : tr('Marine companies, port by port')}</p></div></div><div class="mapbox" id="map"></div></div>`;
   fitMap();
   drawMap($('#map'), S.companies);
 }
@@ -1167,50 +1559,50 @@ async function viewCompany(v, id, fresh = false) {
   const saved = () => S.companies.find((x) => x.id === id);
   if (S.offline || !fresh) c = saved(); // the list is kept up to date by itself, so the page can open at once
   if (!c) v.innerHTML = loader();
-  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = '<div class="page"><div class="empty"><h3>No internet</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; } }
-  if (!c) { v.innerHTML = '<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>'; return; }
+  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = `<div class="page"><div class="empty"><h3>${tr("No internet")}</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">Back to companies</a></div></div>`; return; } }
+  if (!c) { v.innerHTML = `<div class="page"><div class="empty"><h3>This company is not on Marsa</h3><p class="muted">It may have been removed or not published yet.</p><a class="btn" href="#/companies">Back to companies</a></div></div>`; return; }
   if (route().name !== 'c' || route().id !== id) return; // the person already moved on
   const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;
   const acts = [
-    c.phone && `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}Call</a>`,
-    wa && `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}WhatsApp</a>`,
-    c.email && `<a class="btn" ${trk(c.id, 'email')} href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Customer from Marsa')}&body=${encodeURIComponent(hello(c))}">${I(IC.mail, 16)}Email</a>`,
-    c.website && `<a class="btn" ${trk(c.id, 'website')} href="${esc(webUrl(c.website))}" target="_blank" rel="noopener">${I(IC.globe, 16)}Website</a>`,
-    c.lat != null && `<a class="btn" ${trk(c.id, 'directions')} href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}Directions</a>`,
+    c.phone && `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}${tr("Call")}</a>`,
+    wa && `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, hello(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}${tr("WhatsApp")}</a>`,
+    c.email && `<a class="btn" ${trk(c.id, 'email')} href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Customer from Marsa')}&body=${encodeURIComponent(hello(c))}">${I(IC.mail, 16)}${tr("Email")}</a>`,
+    c.website && `<a class="btn" ${trk(c.id, 'website')} href="${esc(webUrl(c.website))}" target="_blank" rel="noopener">${I(IC.globe, 16)}${tr("Website")}</a>`,
+    c.lat != null && `<a class="btn" ${trk(c.id, 'directions')} href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}${tr("Directions")}</a>`,
   ].filter(Boolean);
   const facts = [
-    ['Type', esc(TYPES[c.type] || 'Service company')],
-    ['Experience', years != null && years >= 0 ? `${years} year${years === 1 ? '' : 's'}` : c.founded ? 'Since ' + esc(c.founded) : '—'],
+    ['Type', esc(tr(TYPES[c.type] || 'Service company'))],
+    ['Experience', years != null && years >= 0 ? `${years} ${arabic() ? 'سنة' : years === 1 ? 'year' : 'years'}` : c.founded ? 'Since ' + esc(c.founded) : '—'],
     ['Ports served', (c.ports || []).length ? String(c.ports.length) : '—'],
-    ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : 'No reviews yet'],
+    ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : tr('No reviews yet')],
   ];
   v.innerHTML = `<div class="page">
-<div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : '<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>'}</div>
-<div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(TYPES[c.type] || 'Service company')}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
+<div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : `<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>`}</div>
+<div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(tr(TYPES[c.type] || 'Service company'))}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
 <div class="co-top">
-<div class="co-head"><div class="who row">${c.verified ? '<span class="chip blue">✓ Verified</span>' : ''}${c.allDay ? '<span class="chip amber">● Open 24/7</span>' : ''}${c.hours ? `<span class="muted">${esc(c.hours)}</span>` : ''}<span class="muted small">${short(c.id)}</span></div>
-<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}Share</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
-<div class="facts4">${facts.map(([k, x]) => `<div><span>${k}</span><b>${x}</b></div>`).join('')}</div>
+<div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="chip amber">${tr("● Open 24/7")}</span>` : ''}${c.hours ? `<span class="muted">${esc(c.hours)}</span>` : ''}<span class="muted small">${short(c.id)}</span></div>
+<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}${tr("Share")}</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
+<div class="facts4">${facts.map(([k, x]) => `<div><span>${tr(k)}</span><b>${x}</b></div>`).join('')}</div>
 </div>
 <div class="co-grid"><div class="stackp">
-${c.description ? `<div class="panel"><h2>About ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(c.description)}</p></div>` : ''}
+${c.description ? `<div class="panel"><h2>${arabic() ? "عن" : "About"} ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(c.description)}</p></div>` : ''}
 <div id="gal"></div>
 <div id="prods"></div>
-${(c.services || []).length ? `<div class="panel"><h2>Main services</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
-<div class="panel"><h2>Services offered</h2>${(c.categories || []).length ? `<div class="svcl">${c.categories.map((x) => { const sp = (c.specialities || []).filter((s) => SUB_PARENT[s] === x); return `<div class="svci"><a class="ic" href="#/s/${slug(x)}" style="background:${CAT_META[x]?.[2] || '#EEF2F6'};color:${CAT_META[x]?.[1] || '#5B6B7C'}" aria-label="${esc(x)}">${CAT_META[x] ? catIcon(x, 18) : ''}</a><div><a href="#/s/${slug(x)}" class="svcn">${esc(x)}</a>${sp.length ? `<div class="row" style="gap:6px;margin-top:4px">${sp.map((s) => `<a class="chip ${CAT_CHIP(x)}" href="#/s/${slug(x)}/${slug(s)}">${esc(s)}</a>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>` : '<span class="muted small">Not given</span>'}
-${(c.ports || []).length ? `<h2 style="margin-top:18px">Ports served</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(x)}</span>`).join('')}</div>` : ''}
-${(c.classes || []).length ? `<h2 style="margin-top:18px">Class approvals and certificates</h2><div class="row">${c.classes.map((x) => `<span class="chip ok">✓ ${esc(x)}</span>`).join('')}</div>` : ''}</div>
-<div class="panel" id="reviews"><h2>Reviews</h2><p class="muted">Loading…</p></div>
+${(c.services || []).length ? `<div class="panel"><h2>${tr("Main services")}</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
+<div class="panel"><h2>${tr("Services offered")}</h2>${(c.categories || []).length ? `<div class="svcl">${c.categories.map((x) => { const sp = (c.specialities || []).filter((s) => SUB_PARENT[s] === x); return `<div class="svci"><a class="ic" href="#/s/${slug(x)}" style="background:${CAT_META[x]?.[2] || '#EEF2F6'};color:${CAT_META[x]?.[1] || '#5B6B7C'}" aria-label="${esc(tr(x))}">${CAT_META[x] ? catIcon(x, 18) : ''}</a><div><a href="#/s/${slug(x)}" class="svcn">${esc(tr(x))}</a>${sp.length ? `<div class="row" style="gap:6px;margin-top:4px">${sp.map((s) => `<a class="chip ${CAT_CHIP(x)}" href="#/s/${slug(x)}/${slug(s)}">${esc(tr(s))}</a>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>` : `<span class="muted small">Not given</span>`}
+${(c.ports || []).length ? `<h2 style="margin-top:18px">${tr("Ports served")}</h2><div class="row">${c.ports.map((x) => `<span class="chip gray">⚓ ${esc(tr(x))}</span>`).join('')}</div>` : ''}
+${(c.classes || []).length ? `<h2 style="margin-top:18px">${tr("Class approvals and certificates")}</h2><div class="row">${c.classes.map((x) => `<span class="chip ok">✓ ${esc(x)}</span>`).join('')}</div>` : ''}</div>
+<div class="panel" id="reviews"><h2>${tr("Reviews")}</h2><p class="muted">${tr("Loading…")}</p></div>
 </div><aside class="stackp">
-<div class="panel"><h2>Contact ${esc(c.name)}</h2>${acts.length ? `<div class="acts">${acts.join('')}</div>` : '<p class="muted">No contact details.</p>'}
-<div class="kv" style="margin-top:14px">${c.phone ? `<div><span>Phone</span>${esc(c.phone)}</div>` : ''}${c.whatsapp ? `<div><span>WhatsApp</span>${esc(c.whatsapp)}</div>` : ''}${c.hours ? `<div><span>Working hours</span>${esc(c.hours)}</div>` : ''}${c.allDay ? '<div><span>Emergencies</span>24/7</div>' : ''}</div>
-${c.address ? `<p style="margin:12px 0 0"><span class="muted small">Address</span><br>${esc(c.address)}${c.city ? ', ' + esc(c.city) : ''}</p>` : ''}${c.email ? `<p style="margin:10px 0 0;overflow-wrap:anywhere"><span class="muted small">Email</span><br>${esc(c.email)}</p>` : ''}
-<p class="small muted" style="margin:14px 0 0">Mention Marsa when you call.</p></div>
-${c.lat != null ? '<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>' : ''}
-${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div>' : ''}
-<div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + '<div><b>Verified by Marsa</b><br><span class="muted">The Marsa team checked this business and its contact details.</span></div>' : '<div><b>Not verified yet</b><br><span class="muted">The details come from the business itself.</span></div>'}</div>
-<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">Is this your business? Update details</a>${S.user && !S.admin ? ' · <button class="btn link sm" id="report" style="color:var(--rose)">Report</button>' : ''}</p>
+<div class="panel"><h2>${arabic() ? "تواصل مع" : "Contact"} ${esc(c.name)}</h2>${acts.length ? `<div class="acts">${acts.join('')}</div>` : `<p class="muted">${tr("No contact details.")}</p>`}
+<div class="kv" style="margin-top:14px">${c.phone ? `<div><span>${tr("Phone")}</span><bdi dir="ltr">${esc(c.phone)}</bdi></div>` : ''}${c.whatsapp ? `<div><span>${tr("WhatsApp")}</span><bdi dir="ltr">${esc(c.whatsapp)}</bdi></div>` : ''}${c.hours ? `<div><span>${tr("Working hours")}</span>${esc(c.hours)}</div>` : ''}${c.allDay ? `<div><span>${arabic() ? "الطوارئ" : "Emergencies"}</span>24/7</div>` : ''}</div>
+${c.address ? `<p style="margin:12px 0 0"><span class="muted small">${tr("Address")}</span><br>${esc(c.address)}${c.city ? ', ' + esc(tr(c.city)) : ''}</p>` : ''}${c.email ? `<p style="margin:10px 0 0;overflow-wrap:anywhere"><span class="muted small">${tr("Email")}</span><br>${esc(c.email)}</p>` : ''}
+<p class="small muted" style="margin:14px 0 0">${tr("Mention Marsa when you call.")}</p></div>
+${c.lat != null ? `<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>` : ''}
+${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="muted small">${tr("Loading…")}</p></div>` : ''}
+<div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + `<div><b>${tr("Verified by Marsa")}</b><br><span class="muted">${arabic() ? "تحقق فريق مرسى من الشركة وبيانات الاتصال بها." : "The Marsa team checked this business and its contact details."}</span></div>` : `<div><b>${tr("Not verified yet")}</b><br><span class="muted">${tr("The details come from the business itself.")}</span></div>`}</div>
+<p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">${tr("Is this your business? Update details")}</a>${S.user && !S.admin ? ` · <button class="btn link sm" id="report" style="color:var(--rose)">${tr("Report")}</button>` : ''}</p>
 </aside></div></div>`;
   if (!S.admin && acts.length) v.insertAdjacentHTML('beforeend', `<div class="cbar">${acts.slice(0, 2).join('')}</div>`);
   if (!moving) staggerIn(v);
@@ -1225,7 +1617,7 @@ ${S.admin ? '<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
     if (!ph.length || !$('#gal')) return;
     if (route().id !== c.id) return;
     coverNow.set(c.id, ph[0]); setHero(ph[0]);
-    $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>Photos</h2><span class="muted small">${ph.length} photo${ph.length > 1 ? 's' : ''}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
+    $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Photos")}</h2><span class="muted small">${ph.length} photo${ph.length > 1 ? 's' : ''}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
     $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => showPhoto(ph[+b.dataset.i])));
   }).catch(() => {});
   loadReviews(c);
@@ -1257,12 +1649,12 @@ async function loadReviews(c) {
   const dist = [5, 4, 3, 2, 1].map((n) => [n, rs.filter((r) => r.rating === n).length]);
   const avg = rs.length ? rs.reduce((a, r) => a + (r.rating || 0), 0) / rs.length : 0;
   const summary = rs.length ? `<div class="rsum"><div class="big"><b>${avg.toFixed(1)}</b><div>${'★'.repeat(Math.round(avg))}<span style="color:#CBD5DF">${'★'.repeat(5 - Math.round(avg))}</span></div><small>${rs.length} review${rs.length > 1 ? 's' : ''}</small></div><div class="dist">${dist.map(([n, k]) => `<div>${n} ★<i><b style="width:${(k / rs.length) * 100}%"></b></i>${k}</div>`).join('')}</div></div>` : '';
-  if (S.offline && !rs.length) { box.innerHTML = '<h2>Reviews</h2><p class="muted">Reviews need internet.</p>'; return; }
-  box.innerHTML = `<h2>Reviews</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
+  if (S.offline && !rs.length) { box.innerHTML = `<h2>${tr("Reviews")}</h2><p class="muted">${tr("Reviews need internet.")}</p>`; return; }
+  box.innerHTML = `<h2>${tr("Reviews")}</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
-<label class="f">Comment<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
-<div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? '<button class="btn sm danger" id="rdel">Delete</button>' : ''}<span id="rmsg" class="small"></span></div></div>` : '<p><a href="#/login">Sign in</a> to write a review.</p>'}
-${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">Report</button><button data-rblk="${esc(r.id)}">Block ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : '<p class="muted">No reviews yet. Be the first to review this company.</p>'}`;
+<label class="f">${tr("Comment")}<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
+<div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? `<button class="btn sm danger" id="rdel">Delete</button>` : ''}<span id="rmsg" class="small"></span></div></div>` : `<p><a href="#/login">${tr("Sign in")}</a> ${arabic() ? "لكتابة تقييم." : "to write a review."}</p>`}
+${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">${tr("Report")}</button><button data-rblk="${esc(r.id)}">Block ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : `<p class="muted">${tr("No reviews yet. Be the first to review this company.")}</p>`}`;
   mountConfirm(() => loadReviews(c));
   box.querySelectorAll('[data-rrep]').forEach((b) => b.addEventListener('click', () => reportDialog(c.id, rs.find((r) => r.id === b.dataset.rrep))));
   box.querySelectorAll('[data-rblk]').forEach((b) => b.addEventListener('click', () => { const r = rs.find((x) => x.id === b.dataset.rblk); askDialog(`Block ${r.userName || 'this person'}?`, 'You will no longer see their reviews. You can undo this in your account.', 'Block', async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: arrayUnion(r.id) }, { merge: true }); S.blocked.add(r.id); toast('Blocked'); loadReviews(c); }); }));
@@ -1271,7 +1663,7 @@ ${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify
   $('#rsave')?.addEventListener('click', async () => {
     if (needNet()) return;
     const bad = notAllowed($('#rc').value); if (bad) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bad}</span>`; return; }
-    if (!st) { $('#rmsg').innerHTML = '<span style="color:#C2253B">Pick 1–5 stars first.</span>'; return; }
+    if (!st) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Pick 1–5 stars first.</span>`; return; }
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
     try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); const old = ex.exists() ? ex.data().rating : 0; tx.update(cRef, { ratingSum: increment(st - old), ratingCount: increment(ex.exists() ? 0 : 1) }); tx.set(rRef, { userId: uid, userName: S.user.displayName || 'User', rating: st, comment: $('#rc').value.trim(), createdAt: serverTimestamp() }); }); toast('Review saved'); viewCompany($('#view'), c.id, true); }
     catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not save (${esc(e.code || e.message)})</span>`; }
@@ -1291,7 +1683,7 @@ function notAllowed(t) {
   return '';
 }
 function askDialog(title, text, yes, run, extra = '') {
-  const b = modal(`<div class="hd"><h2>${esc(title)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p style="margin:0">${esc(text)}</p>${extra}<div id="askm" class="small" role="alert" style="color:#C2253B;margin-top:8px"></div></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn danger" id="askyes">${esc(yes)}</button></div>`);
+  const b = modal(`<div class="hd"><h2>${esc(title)}</h2><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd"><p style="margin:0">${esc(text)}</p>${extra}<div id="askm" class="small" role="alert" style="color:#C2253B;margin-top:8px"></div></div><div class="fd"><span class="sp"></span><button class="btn" data-close>${tr("Cancel")}</button><button class="btn danger" id="askyes">${esc(yes)}</button></div>`);
   $('#askyes', b).addEventListener('click', async (e) => { if (needNet()) return; e.target.disabled = true; $('#askm').textContent = ''; try { await run(b); if ($('#askyes') === e.target) $('#modal').innerHTML = ''; } catch (x) { e.target.disabled = false; const m = $('#askm'); if (m) m.textContent = AUTH_MSG[x.code] || `That did not work (${x.code || x.message}). Try again.`; } });
 }
 // removes the person's reviews (and their share of each rating), block list and account
@@ -1311,7 +1703,7 @@ async function shareCompany(c) {
   try { if (window.marsaShare) await window.marsaShare(data); else if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
 }
 function reportDialog(companyId, review) {
-  const b = modal(`<div class="hd"><h2>${review ? 'Report this review' : 'Report this listing'}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">Tell the Marsa team what is wrong. Only admins see this.</p><label class="f">Reason<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="rs">Send report</button></div>`);
+  const b = modal(`<div class="hd"><h2>${review ? 'Report this review' : 'Report this listing'}</h2><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd"><p class="muted" style="margin-top:0">Tell the Marsa team what is wrong. Only admins see this.</p><label class="f">${tr("Reason")}<textarea id="rr" maxlength="1000"></textarea></label></div><div class="fd"><span class="sp"></span><button class="btn" data-close>${tr("Cancel")}</button><button class="btn pri" id="rs">${tr("Send report")}</button></div>`);
   $('#rs', b).addEventListener('click', async () => { const reason = $('#rr', b).value.trim(); if (!reason || needNet()) return; try { await addDoc(collection(db, 'reports'), { reporterId: S.user.uid, companyId, reviewUserId: review?.id || null, reason, createdAt: serverTimestamp() }); $('#modal').innerHTML = ''; toast('Report sent. Thank you.'); } catch (e) { toast('Could not send: ' + (e.code || e.message)); } });
 }
 
@@ -1490,7 +1882,7 @@ document.addEventListener('click', (e) => {
   track(a.dataset.cid, a.dataset.track);
 }, true);
 // So that the company knows the customer came from Marsa: a written message says it by itself, a caller is asked to say it.
-const hello = (c) => `Hello ${c.name}, I found you on Marsa.\n\n`;
+const hello = (c) => arabic() ? `مرحبًا ${c.name}، وجدتكم على مرسى.\n\n` : `Hello ${c.name}, I found you on Marsa.\n\n`;
 function callSheet(id, href) {
   const c = S.companies.find((x) => x.id === id) || { id, name: 'the company' }, num = href.replace('tel:', '');
   modal(`<div class="hd"><h2>Call ${esc(c.name)}</h2><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
@@ -1573,7 +1965,7 @@ async function drawProducts(c) {
   let list = []; try { list = await loadProducts(c.id); } catch {}
   if (!$('#prods')) return;
   if (!list.length && !S.admin) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="panel"><div class="ph2"><h2>Products${list.length ? ` <span class="muted small">(${list.length})</span>` : ''}</h2><span class="row">${list.length > 6 ? '<input id="pq" type="search" placeholder="Search products" class="sel" style="height:36px;width:180px">' : ''}${S.admin ? `<button class="btn sm" id="mprods">${I(IC.edit, 14)} Manage products</button>` : ''}</span></div>
+  box.innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Products")}${list.length ? ` <span class="muted small">(${list.length})</span>` : ''}</h2><span class="row">${list.length > 6 ? '<input id="pq" type="search" placeholder="Search products" class="sel" style="height:36px;width:180px">' : ''}${S.admin ? `<button class="btn sm" id="mprods">${I(IC.edit, 14)} Manage products</button>` : ''}</span></div>
 <div class="pgrid" id="pgrid">${list.length ? list.map((p) => productCard(c, p)).join('') : '<p class="muted small">No products yet. Suppliers and manufacturers can list parts, equipment or boats here.</p>'}</div></div>`;
   box.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => showPhoto(list.find((p) => p.id === b.dataset.img).image)));
   $('#pq')?.addEventListener('input', (e) => { const q = e.target.value.toLowerCase(); $('#pgrid').querySelectorAll('.pc').forEach((el, i) => { const p = list[i]; el.hidden = !!q && ![p.name, p.partNo, p.description].join(' ').toLowerCase().includes(q); }); });
@@ -1647,7 +2039,7 @@ function viewHealth(v) {
 <div class="kpi t2"><div class="t">Need work</div><div class="v">${rows.filter((r) => r.g.length).length}</div><div class="s">at least one gap</div></div>
 <div class="kpi t3"><div class="t">Most common gap</div><div class="v" style="font-size:22px;margin-top:12px">${common ? esc(common[0]) : '—'}</div><div class="s">${common ? `missing on ${common[1]} page${common[1] === 1 ? '' : 's'}` : 'all complete'}</div></div></div>
 <div class="toolbar" style="margin-top:16px"><div class="seg">${[['gaps', `Needs work (${rows.filter((r) => r.g.length).length})`], ['all', `All (${rows.length})`]].map(([k, t]) => `<button class="${(S.hfilter || 'gaps') === k ? 'on' : ''}" data-h="${k}">${t}</button>`).join('')}</div></div>
-${shown.length ? `<div class="scroll"><table class="tbl htbl"><thead><tr><th>Company</th><th>Complete</th><th>Missing</th><th>Ask the company</th></tr></thead><tbody>${shown.map(({ c, g, s }) => { const num = c.whatsapp || c.phone, msg = updateMessage(c); return `<tr><td><a class="row" style="flex-wrap:nowrap;text-decoration:none;color:inherit" href="#/c/${esc(c.id)}">${logo(c)}<span><b>${esc(c.name)}</b><br><small class="muted">${esc(TYPES[c.type] || '')}${c.city ? ' · ' + esc(c.city) : ''}</small></span></a></td>
+${shown.length ? `<div class="scroll"><table class="tbl htbl"><thead><tr><th>Company</th><th>Complete</th><th>Missing</th><th>Ask the company</th></tr></thead><tbody>${shown.map(({ c, g, s }) => { const num = c.whatsapp || c.phone, msg = updateMessage(c); return `<tr><td><a class="row" style="flex-wrap:nowrap;text-decoration:none;color:inherit" href="#/c/${esc(c.id)}">${logo(c)}<span><b>${esc(c.name)}</b><br><small class="muted">${esc(TYPES[c.type] || '')}${c.city ? ' · ' + esc(tr(c.city)) : ''}</small></span></a></td>
 <td style="min-width:120px"><div class="bar" style="margin:0"><div class="l">${s}%</div><div class="tr"><b style="width:${s}%;background:${s >= 80 ? '#1E8E50' : s >= 50 ? '#E07A1F' : '#C2253B'}"></b></div></div></td>
 <td>${g.length ? g.map((x) => `<span class="chip rose" style="margin:2px">${esc(x.label)}</span>`).join('') : '<span class="chip ok">✓ Complete</span>'}</td>
 <td><span class="row" style="flex-wrap:nowrap">${num ? `<a class="btn green sm" href="${waTo(num, msg)}" target="_blank" rel="noopener" title="Send on WhatsApp">${I(IC.wa, 14)}</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Update your Marsa page')}&body=${encodeURIComponent(msg)}" title="Send by email">${I(IC.mail, 14)}</a>` : ''}<button class="btn sm" data-link="${esc(c.id)}" title="Copy update link">${I(IC.link, 14)}</button></span></td></tr>`; }).join('')}</tbody></table></div>`
@@ -1721,13 +2113,13 @@ const topicPhoto = (cat, w) => `https://images.unsplash.com/photo-${TOPIC_ART[ca
 const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catBySlug = (s) => CATS.find((c) => slug(c) === s);
 const subBySlug = (c, s) => (SUBS[c] || []).find(([n]) => slug(n) === s);
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const plural = (n, one, many) => arabic() && one === 'company' ? n + (n >= 3 && n <= 10 ? ' شركات' : ' شركة') : `${n} ${n === 1 ? one : many}`;
 const inCat = (c, cat) => (c.categories || []).includes(cat);
 const hasSub = (c, sub) => (c.specialities || []).includes(sub);
 const scope = () => (S.port ? S.companies.filter((c) => inPort(c, S.port)) : S.companies);
 const catIcon = (cat, size = 22, color) => I(CAT_META[cat][0], size, 1.9).replace('currentColor', color || 'currentColor');
-const crumb = (parts) => `<nav class="crumb" aria-label="Breadcrumb">${parts.map(([t, h], i) => (i < parts.length - 1 ? `<a href="${h}">${esc(t)}</a><span class="sep" aria-hidden="true">›</span>` : `<span class="cur" aria-current="page">${esc(t)}</span>`)).join('')}</nav>`;
-const portSelect = () => `<select class="sel" id="port" aria-label="Port"><option value="">All ports</option>${PORTS.map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>`;
+const crumb = (parts) => `<nav class="crumb" aria-label="Breadcrumb">${parts.map(([t, h], i) => (i < parts.length - 1 ? `<a href="${h}">${esc(tr(t))}</a><span class="sep" aria-hidden="true">›</span>` : `<span class="cur" aria-current="page">${esc(tr(t))}</span>`)).join('')}</nav>`;
+const portSelect = () => `<select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select>`;
 const rank = (a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount ? b.ratingSum / b.ratingCount : 0) - (a.ratingCount ? a.ratingSum / a.ratingCount : 0) || String(a.name).localeCompare(String(b.name));
 
 function viewServices(v) {
@@ -1735,49 +2127,49 @@ function viewServices(v) {
   const inTopic = (c) => list.filter((x) => inCat(x, c)), n = inTopic(cat).length, subs = SUBS[cat];
   const count = (k) => (k ? plural(k, 'company', 'companies') : '');
   v.innerHTML = `<div class="page">
-<div class="ph"><div><h1>Marine Sectors</h1><p>Choose a sector to explore its specialities and companies.</p></div><div class="row">${portSelect()}</div></div>
-<div class="hull"><div class="tps" role="tablist" aria-label="Marine sectors">${CATS.map((c, i) => `<button class="tp" role="tab" id="tp${i}" aria-controls="stage" aria-selected="${c === cat}" tabindex="${c === cat ? 0 : -1}" data-topic="${esc(c)}">${icon3d(c)}<span class="lab"><b>${esc(c)}</b>${count(inTopic(c).length) ? `<small>${count(inTopic(c).length)}</small>` : ''}</span></button>`).join('')}</div></div>
+<div class="ph"><div><h1>${tr("Marine Sectors")}</h1><p>${tr("Choose a sector to explore its specialities and companies.")}</p></div><div class="row">${portSelect()}</div></div>
+<div class="hull"><div class="tps" role="tablist" aria-label="${tr("Marine sectors")}">${CATS.map((c, i) => `<button class="tp" role="tab" id="tp${i}" aria-controls="stage" aria-selected="${c === cat}" tabindex="${c === cat ? 0 : -1}" data-topic="${esc(c)}">${icon3d(c)}<span class="lab"><b>${esc(tr(c))}</b>${count(inTopic(c).length) ? `<small>${count(inTopic(c).length)}</small>` : ''}</span></button>`).join('')}</div></div>
 <div class="stage" id="stage" role="tabpanel" aria-labelledby="tp${CATS.indexOf(cat)}">
-<div class="sph" style="background-image:url('${topicPhoto(cat, 1100)}');background-position:${TOPIC_ART[cat][3]}"><div><h2>${esc(cat)}</h2><p>${esc(CAT_META[cat][3])}</p>${n ? `<a class="btn light" href="#/s/${slug(cat)}/all">See ${n === 1 ? 'the company' : `all ${n} companies`}</a>` : `<a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">Be the first to list</a>`}</div></div>
-<div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(x)}</b><small>${esc(hint)}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} listed here.` : 'Companies will appear here once they are listed.'}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>Companies in ${esc(cat)}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([TYPES[c.type], c.city].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
+<div class="sph" style="background-image:url('${topicPhoto(cat, 1100)}');background-position:${TOPIC_ART[cat][3]}"><div><h2>${esc(tr(cat))}</h2><p>${esc(tr(CAT_META[cat][3]))}</p>${n ? `<a class="btn light" href="#/s/${slug(cat)}/all">${tr(tr('All companies'))} (${n})</a>` : `<a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Be the first to list")}</a>`}</div></div>
+<div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(tr(x))}</b><small>${esc(tr(hint))}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} listed here.` : 'Companies will appear here once they are listed.'}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>${arabic() ? "شركات في" : "Companies in"} ${esc(tr(cat))}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([TYPES[c.type], c.city].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewServices(v); });
   const tabs = [...v.querySelectorAll('.tp')], bar = v.querySelector('.tps');
   const pick = (i) => { const x = bar.scrollLeft; S.topic = CATS[i]; viewServices(v); const nb = v.querySelector('.tps'), t = v.querySelectorAll('.tp')[i]; nb.scrollLeft = x; t.focus({ preventScroll: true }); nb.scrollTo({ left: t.offsetLeft - (nb.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); v.querySelector('.stage').classList.add('swap'); };
-  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(i)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + CATS.length) % CATS.length); } }); });
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(i)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: arabic() ? -1 : 1, ArrowLeft: arabic() ? 1 : -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + CATS.length) % CATS.length); } }); });
 }
 function viewService(v, catSlug) {
   const cat = catBySlug(catSlug);
-  if (!cat) { v.innerHTML = `<div class="page"><div class="empty"><h3>Sector not found</h3><a class="btn" href="#/services">All sectors</a></div></div>`; return; }
+  if (!cat) { v.innerHTML = `<div class="page"><div class="empty"><h3>Sector not found</h3><a class="btn" href="#/services">${tr("All sectors")}</a></div></div>`; return; }
   const [, col, bg, desc] = CAT_META[cat], list = scope().filter((c) => inCat(c, cat));
   const top = [...list].sort(rank).slice(0, 3), subs = SUBS[cat];
   v.innerHTML = `<div class="page">${crumb([['Sectors', '#/services'], [cat]])}
-<div class="hero2 pic" style="background-image:linear-gradient(90deg,rgba(6,28,58,.9),rgba(6,28,58,.62) 45%,rgba(6,28,58,.25)),url('${topicPhoto(cat, 1600)}');background-position:center,${TOPIC_ART[cat][3]}">${icon3d(cat, 104)}<div><h1>${esc(cat)}</h1><p>${esc(desc)}</p></div>
-<div class="stats"><div><b>${list.length}</b><span>${list.length === 1 ? 'company' : 'companies'}</span></div><div><b>${list.filter((c) => c.verified).length}</b><span>verified</span></div><div><b>${list.filter((c) => c.allDay).length}</b><span>open 24/7</span></div></div></div>
-<div class="ph2" style="margin-top:18px"><h2 style="font-size:17px;margin:0">${subs.length ? 'Choose a speciality' : 'Companies'}</h2><span class="row">${portSelect()}<a class="btn sm" href="#/s/${slug(cat)}/all">See all ${plural(list.length, 'company', 'companies')}</a></span></div>
+<div class="hero2 pic" style="background-image:linear-gradient(90deg,rgba(6,28,58,.9),rgba(6,28,58,.62) 45%,rgba(6,28,58,.25)),url('${topicPhoto(cat, 1600)}');background-position:center,${TOPIC_ART[cat][3]}">${icon3d(cat, 104)}<div><h1>${esc(tr(cat))}</h1><p>${esc(tr(desc))}</p></div>
+<div class="stats"><div><b>${list.length}</b><span>${tr(list.length === 1 ? 'company' : 'companies')}</span></div><div><b>${list.filter((c) => c.verified).length}</b><span>${tr("verified")}</span></div><div><b>${list.filter((c) => c.allDay).length}</b><span>${tr("open 24/7")}</span></div></div></div>
+<div class="ph2" style="margin-top:18px"><h2 style="font-size:17px;margin:0">${subs.length ? tr('Choose a speciality') : tr('Companies')}</h2><span class="row">${portSelect()}<a class="btn sm" href="#/s/${slug(cat)}/all">${tr("See all")} ${plural(list.length, 'company', 'companies')}</a></span></div>
 ${subs.length ? `<div class="subgrid">${subs.map(([s, hint]) => { const n = list.filter((c) => hasSub(c, s)).length;
-    return n ? `<a class="sub" href="#/s/${slug(cat)}/${slug(s)}"><span class="n" style="background:${bg};color:${col}">${n}</span><span><b>${esc(s)}</b><small>${esc(hint)}</small></span><span class="chev">${I('M9 6l6 6-6 6', 18)}</span></a>`
-      : `<a class="sub off" href="${FORM_URL}" target="_blank" rel="noopener"><span class="n">0</span><span><b>${esc(s)}</b><small>No companies yet · Be the first to list</small></span><span class="chev">${I('M9 6l6 6-6 6', 18)}</span></a>`; }).join('')}</div>` : ''}
-${top.length ? `<div class="ph2" style="margin-top:22px"><h2 style="font-size:17px;margin:0">Top rated in ${esc(cat)}</h2></div><div class="cgrid">${top.map((c) => companyCard(c, cat)).join('')}</div>` : `<div class="empty" style="margin-top:16px"><h3>No companies in ${esc(cat)} yet</h3><p class="muted">Know one? Send them the business form.</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the business form</a></div>`}</div>`;
+    return n ? `<a class="sub" href="#/s/${slug(cat)}/${slug(s)}"><span class="n" style="background:${bg};color:${col}">${n}</span><span><b>${esc(tr(s))}</b><small>${esc(tr(hint))}</small></span><span class="chev">${I('M9 6l6 6-6 6', 18)}</span></a>`
+      : `<a class="sub off" href="${FORM_URL}" target="_blank" rel="noopener"><span class="n">0</span><span><b>${esc(tr(s))}</b><small>${tr("No companies yet · Be the first to list")}</small></span><span class="chev">${I('M9 6l6 6-6 6', 18)}</span></a>`; }).join('')}</div>` : ''}
+${top.length ? `<div class="ph2" style="margin-top:22px"><h2 style="font-size:17px;margin:0">${arabic() ? "الأعلى تقييمًا في" : "Top rated in"} ${esc(tr(cat))}</h2></div><div class="cgrid">${top.map((c) => companyCard(c, cat)).join('')}</div>` : `<div class="empty" style="margin-top:16px"><h3>No companies in ${esc(tr(cat))} yet</h3><p class="muted">Know one? Send them the business form.</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Open the business form")}</a></div>`}</div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewService(v, catSlug); });
   mountCards(v);
 }
 function viewSpeciality(v, catSlug, subSlug) {
   const cat = catBySlug(catSlug); const sub = cat && subSlug !== 'all' ? subBySlug(cat, subSlug) : null;
-  if (!cat || (subSlug !== 'all' && !sub)) { v.innerHTML = `<div class="page"><div class="empty"><h3>Not found</h3><a class="btn" href="#/services">All sectors</a></div></div>`; return; }
+  if (!cat || (subSlug !== 'all' && !sub)) { v.innerHTML = `<div class="page"><div class="empty"><h3>Not found</h3><a class="btn" href="#/services">${tr("All sectors")}</a></div></div>`; return; }
   const [, col] = CAT_META[cat];
   let list = scope().filter((c) => inCat(c, cat) && (!sub || hasSub(c, sub[0])));
   if (S.sf247) list = list.filter((c) => c.allDay);
   if (S.sfver) list = list.filter((c) => c.verified);
   list.sort(rank);
-  const title = sub ? sub[0] : `All ${cat}`;
+  const title = sub ? sub[0] : `${tr("All")} ${tr(cat)}`;
   const siblings = SUBS[cat].map(([s]) => [s, scope().filter((c) => inCat(c, cat) && hasSub(c, s)).length]).filter(([, n]) => n);
   v.innerHTML = `<div class="page">${crumb([['Sectors', '#/services'], [cat, `#/s/${slug(cat)}`], [title]])}
-<div class="ph"><div><h1>${esc(title)}</h1><p>${plural(list.length, 'company', 'companies')}${sub ? ` · ${esc(sub[1])}` : ''}${S.port ? ` · ${esc(S.port)}` : ''}</p></div>
-<div class="row">${portSelect()}<button class="tog ${S.sf247 ? 'on' : ''}" id="f247" aria-pressed="${!!S.sf247}">● Open 24/7</button><button class="tog ${S.sfver ? 'on' : ''}" id="fver" aria-pressed="${!!S.sfver}">✓ Verified</button>
-<div class="seg">${[['cards', 'Cards'], ['map', 'Map']].map(([k, t]) => `<button class="${(S.sview || 'cards') === k ? 'on' : ''}" data-sv="${k}">${t}</button>`).join('')}</div></div></div>
-${siblings.length ? `<div class="filters" style="justify-content:flex-start"><a class="fchip ${sub ? '' : 'on'}" href="#/s/${slug(cat)}/all">All</a>${siblings.map(([s, n]) => `<a class="fchip ${sub && sub[0] === s ? 'on' : ''}" href="#/s/${slug(cat)}/${slug(s)}">${esc(s)} (${n})</a>`).join('')}</div>` : ''}
-${!list.length ? `<div class="empty"><h3>No companies match</h3><p class="muted">${S.sf247 || S.sfver || S.port ? 'Try removing a filter or choosing All ports.' : 'Be the first to list in this speciality.'}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a></div>`
-    : (S.sview || 'cards') === 'map' ? '<div class="mapbox" id="map"></div>' : `<div class="cgrid">${list.map((c) => companyCard(c, sub ? sub[0] : cat)).join('')}</div>`}</div>`;
+<div class="ph"><div><h1>${esc(tr(title))}</h1><p>${plural(list.length, 'company', 'companies')}${sub ? ` · ${esc(tr(sub[1]))}` : ''}${S.port ? ` · ${esc(tr(S.port))}` : ''}</p></div>
+<div class="row">${portSelect()}<button class="tog ${S.sf247 ? 'on' : ''}" id="f247" aria-pressed="${!!S.sf247}">${tr("● Open 24/7")}</button><button class="tog ${S.sfver ? 'on' : ''}" id="fver" aria-pressed="${!!S.sfver}">${tr("✓ Verified")}</button>
+<div class="seg">${[['cards', 'Cards'], ['map', 'Map']].map(([k, t]) => `<button class="${(S.sview || 'cards') === k ? 'on' : ''}" data-sv="${k}">${tr(t)}</button>`).join('')}</div></div></div>
+${siblings.length ? `<div class="filters" style="justify-content:flex-start"><a class="fchip ${sub ? '' : 'on'}" href="#/s/${slug(cat)}/all">${tr("All")}</a>${siblings.map(([s, n]) => `<a class="fchip ${sub && sub[0] === s ? 'on' : ''}" href="#/s/${slug(cat)}/${slug(s)}">${esc(tr(s))} (${n})</a>`).join('')}</div>` : ''}
+${!list.length ? `<div class="empty"><h3>${tr("No companies match")}</h3><p class="muted">${S.sf247 || S.sfver || S.port ? tr('Try removing a filter or choosing All ports.') : tr('Be the first to list in this speciality.')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a></div>`
+    : (S.sview || 'cards') === 'map' ? `<div class="mapbox" id="map"></div>` : `<div class="cgrid">${list.map((c) => companyCard(c, sub ? sub[0] : cat)).join('')}</div>`}</div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewSpeciality(v, catSlug, subSlug); });
   $('#f247').addEventListener('click', () => { S.sf247 = !S.sf247; viewSpeciality(v, catSlug, subSlug); });
   $('#fver').addEventListener('click', () => { S.sfver = !S.sfver; viewSpeciality(v, catSlug, subSlug); });
@@ -1802,21 +2194,21 @@ function mountSpecs(b) {
 // ---------- search suggestions ----------
 let sugIdx = -1, sugItems = [];
 function suggest(q) {
-  const box = $('#sug'); q = q.trim().toLowerCase();
+  const box = $('#sug'); q = searchKey(q);
   if (q.length < 2) { box.hidden = true; sugItems = []; return; }
   const mark = (t) => esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), (m) => `<mark>${m}</mark>`);
-  const subs = Object.entries(SUBS).flatMap(([c, l]) => l.map(([s, h]) => ({ c, s, h }))).filter((x) => (x.s + ' ' + x.h).toLowerCase().includes(q)).slice(0, 4)
-    .map((x) => ({ href: `#/s/${slug(x.c)}/${slug(x.s)}`, ic: x.c, title: mark(x.s), sub: `in ${esc(x.c)}`, k: plural(S.companies.filter((c) => hasSub(c, x.s)).length, 'company', 'companies') }));
-  const cats = CATS.filter((c) => c.toLowerCase().includes(q)).slice(0, 2).map((c) => ({ href: `#/s/${slug(c)}`, ic: c, title: mark(c), sub: 'Sector', k: plural(S.companies.filter((x) => inCat(x, c)).length, 'company', 'companies') }));
-  const prods = S.companies.flatMap((c) => (c.productIndex || []).filter((p) => p.includes(q)).slice(0, 1).map((p) => ({ href: `#/c/${c.id}`, prod: true, title: mark(p), sub: `${esc(c.name)}${c.city ? ' · ' + esc(c.city) : ''}`, k: 'Product' }))).slice(0, 3);
-  const comps = S.companies.filter((c) => [c.name, c.description, c.city].join(' ').toLowerCase().includes(q)).sort(rank).slice(0, 4)
-    .map((c) => ({ href: `#/c/${c.id}`, co: c, title: mark(c.name), sub: `${esc(TYPES[c.type] || '')}${c.city ? ' · ' + esc(c.city) : ''}`, k: c.verified ? '✓ Verified' : '' }));
+  const subs = Object.entries(SUBS).flatMap(([c, l]) => l.map(([s, h]) => ({ c, s, h }))).filter((x) => searchKey([x.s,x.h,translation(x.s),translation(x.h)].join(' ')).includes(q)).slice(0, 4)
+    .map((x) => ({ href: `#/s/${slug(x.c)}/${slug(x.s)}`, ic: x.c, title: mark(tr(x.s)), sub: `${arabic() ? "في" : "in"} ${esc(tr(x.c))}`, k: plural(S.companies.filter((c) => hasSub(c, x.s)).length, 'company', 'companies') }));
+  const cats = CATS.filter((c) => searchKey(c + ' ' + translation(c)).includes(q)).slice(0, 2).map((c) => ({ href: `#/s/${slug(c)}`, ic: c, title: mark(tr(c)), sub: tr('Sector'), k: plural(S.companies.filter((x) => inCat(x, c)).length, 'company', 'companies') }));
+  const prods = S.companies.flatMap((c) => (c.productIndex || []).filter((p) => searchKey(p).includes(q)).slice(0, 1).map((p) => ({ href: `#/c/${c.id}`, prod: true, title: mark(p), sub: `${esc(c.name)}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: tr('Product') }))).slice(0, 3);
+  const comps = S.companies.filter((c) => [c.name, c.description, c.city,translation(c.city)].map(searchKey).join(' ').includes(q)).sort(rank).slice(0, 4)
+    .map((c) => ({ href: `#/c/${c.id}`, co: c, title: mark(c.name), sub: `${esc(tr(TYPES[c.type] || ''))}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: c.verified ? tr('✓ Verified') : '' }));
   const groups = [['SPECIALITIES', subs], ['SERVICES', cats], ['PRODUCTS', prods], ['COMPANIES', comps]].filter(([, l]) => l.length);
   sugItems = groups.flatMap(([, l]) => l); sugIdx = -1;
   let i = 0;
-  box.innerHTML = (groups.length ? groups.map(([h, l]) => `<h6>${h}</h6>${l.map((x) => { const n = i++; const ic = x.co ? logo(x.co) : x.prod ? `<span class="ic" style="background:#EEF3F8;color:#5B6B7C">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 18)}</span>` : `<span class="ic" style="background:${CAT_META[x.ic][2]};color:${CAT_META[x.ic][1]}">${catIcon(x.ic, 18)}</span>`;
-    return `<a class="o" href="${x.href}" data-i="${n}" role="option">${ic}<span><b>${x.title}</b><small>${x.sub}</small></span>${x.k ? `<span class="k">${esc(x.k)}</span>` : ''}</a>`; }).join('')}`).join('') : '<p class="muted small" style="padding:10px">No matches yet.</p>')
-    + `<button class="hint" id="sugall">See all results for “${esc(q)}”</button>`;
+  box.innerHTML = (groups.length ? groups.map(([h, l]) => `<h6>${tr(h)}</h6>${l.map((x) => { const n = i++; const ic = x.co ? logo(x.co) : x.prod ? `<span class="ic" style="background:#EEF3F8;color:#5B6B7C">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 18)}</span>` : `<span class="ic" style="background:${CAT_META[x.ic][2]};color:${CAT_META[x.ic][1]}">${catIcon(x.ic, 18)}</span>`;
+    return `<a class="o" href="${x.href}" data-i="${n}" role="option">${ic}<span><b>${x.title}</b><small>${x.sub}</small></span>${x.k ? `<span class="k">${esc(x.k)}</span>` : ''}</a>`; }).join('')}`).join('') : `<p class="muted small" style="padding:10px">${tr("No matches yet.")}</p>`)
+    + `<button class="hint" id="sugall">${arabic() ? "كل نتائج البحث عن" : "See all results for"} “${esc(q)}”</button>`;
   box.hidden = false;
   $('#sugall').onclick = submitDirectorySearch;
 }
@@ -1846,22 +2238,22 @@ function openSignIn() {
   let mode = 'in';
   const draw = (msg = '') => {
     const old = $('#af'), kept = old && { name: old.elements.name?.value, email: old.elements.email.value, pw: old.elements.pw.value, terms: old.elements.terms?.checked };
-    const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="Close">✕</button></div><div class="bd">
-<img src="../icon.png?v=4" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? 'Sign in to Marsa' : 'Create your Marsa account'}</h2>
-<p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? 'Use the email and password of your account' : 'Write reviews and report wrong listings'}</p>
-<form id="af" novalidate>${mode === 'up' ? '<label class="f">Your name<input name="name" autocomplete="name"></label>' : ''}
-<label class="f">Email<input name="email" type="email" autocomplete="email"></label><label class="f">Password<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>
-${mode === 'up' ? '<label class="check" style="margin-top:12px;text-align:left;font-weight:500;font-size:13px"><input type="checkbox" name="terms"> <span>I agree to the <a href="../privacy/#rules">rules for reviews</a> and the <a href="../privacy/">privacy policy</a>: no spam, false or offensive content.</span></label>' : ''}
-${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px">${mode === 'in' ? 'Sign in' : 'Create account'}</button></form>
-<p class="small" style="margin:14px 0 0">${mode === 'in' ? 'New here? <button class="btn link sm" id="sw">Create an account</button> · <button class="btn link sm" id="fg" style="color:var(--mute)">Forgot password</button>' : 'Have an account? <button class="btn link sm" id="sw">Sign in</button>'}</p></div>`, 'signin');
+    const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd">
+<img src="../icon.png?v=4" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? tr('Sign in to Marsa') : tr('Create your Marsa account')}</h2>
+<p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? tr('Use the email and password of your account') : tr('Write reviews and report wrong listings')}</p>
+<form id="af" novalidate>${mode === 'up' ? `<label class="f">${tr("Your name")}<input name="name" autocomplete="name"></label>` : ''}
+<label class="f">${tr("Email")}<input name="email" type="email" autocomplete="email"></label><label class="f">${tr("Password")}<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>
+${mode === 'up' ? `<label class="check" style="margin-top:12px;text-align:start;font-weight:500;font-size:13px"><input type="checkbox" name="terms"> <span>${arabic() ? "أوافق على" : "I agree to the"} <a href="../privacy/#rules">${arabic() ? "قواعد التقييمات" : "rules for reviews"}</a> ${arabic() ? "و" : "and the"} <a href="../privacy/">${arabic() ? "سياسة الخصوصية" : "privacy policy"}</a>${arabic() ? "، وأتعهد بعدم نشر رسائل مزعجة أو محتوى كاذب أو مسيء." : ". No spam, false or offensive content."}</span></label>` : ''}
+${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px">${mode === 'in' ? tr('Sign in') : tr('Create account')}</button></form>
+<p class="small" style="margin:14px 0 0">${mode === 'in' ? `${tr("New here?")} <button class="btn link sm" id="sw">${tr("Create an account")}</button> · <button class="btn link sm" id="fg" style="color:var(--mute)">${tr("Forgot password")}</button>` : `${tr("Have an account?")} <button class="btn link sm" id="sw">${tr("Sign in")}</button>`}</p></div>`, 'signin');
     if (kept) { const f = $('#af', b).elements; if (f.name && kept.name) f.name.value = kept.name; f.email.value = kept.email; f.pw.value = kept.pw; if (f.terms) f.terms.checked = !!kept.terms; }
     $('#sw', b).addEventListener('click', () => { mode = mode === 'in' ? 'up' : 'in'; draw(); });
-    $('#fg', b)?.addEventListener('click', async () => { const em = $('#af', b).email.value.trim(); if (!em) return draw('<div class="alert err">Type your email first.</div>'); try { await sendPasswordResetEmail(auth, em); draw('<div class="alert ok">Password reset email sent.</div>'); } catch (e) { draw(`<div class="alert err">${esc(AUTH_MSG[e.code] || e.message)}</div>`); } });
+    $('#fg', b)?.addEventListener('click', async () => { const em = $('#af', b).email.value.trim(); if (!em) return draw(`<div class="alert err">Type your email first.</div>`); try { await sendPasswordResetEmail(auth, em); draw(`<div class="alert ok">Password reset email sent.</div>`); } catch (e) { draw(`<div class="alert err">${esc(AUTH_MSG[e.code] || e.message)}</div>`); } });
     $('#af', b).addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, email = f.email.value.trim(), pw = f.pw.value;
-      if (mode === 'up' && !f.name.value.trim()) return draw('<div class="alert err">Type your name.</div>');
-      if (!email || !pw) return draw('<div class="alert err">Type your email and password.</div>');
-      if (mode === 'up' && !f.terms.checked) return draw('<div class="alert err">Tick the box to agree to the terms.</div>');
+      if (mode === 'up' && !f.name.value.trim()) return draw(`<div class="alert err">Type your name.</div>`);
+      if (!email || !pw) return draw(`<div class="alert err">Type your email and password.</div>`);
+      if (mode === 'up' && !f.terms.checked) return draw(`<div class="alert err">Tick the box to agree to the terms.</div>`);
       const btn = f.querySelector('.btn.pri'); btn.disabled = true; btn.textContent = 'Please wait…';
       try { if (mode === 'up') { const cr = await createUserWithEmailAndPassword(auth, email, pw); await updateProfile(cr.user, { displayName: f.name.value.trim() }); S.user = cr.user; sendEmailVerification(cr.user).catch(() => {}); } else await signInWithEmailAndPassword(auth, email, pw);
         $('#modal').innerHTML = ''; location.hash = '#/account'; toast(mode === 'up' ? 'Account created. Check your email to confirm it.' : 'Signed in'); }
@@ -1872,11 +2264,11 @@ ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px"
 }
 function viewAccount(v) {
   if (!S.user) { location.hash = '#/login'; return; }
-  v.innerHTML = `<div class="page"><div class="ph"><div><h1>Account</h1><p>Your Marsa account.</p></div></div><div class="panel" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(S.user.displayName || S.user.email))}</span><div><b style="font-size:18px">${esc(S.user.displayName || 'Your account')}</b><div class="muted" style="overflow-wrap:anywhere">${esc(S.user.email)}</div></div></div>
-<p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : '<span class="chip blue">Member</span> You can write reviews and report listings.'}</p>${mustConfirm() ? confirmBox() : ''}
-<p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">Sign out</button><a class="btn" href="../privacy/">Privacy and help</a></div>
+  v.innerHTML = `<div class="page"><div class="ph"><div><h1>${tr("Account")}</h1><p>${tr("Your Marsa account.")}</p></div></div><div class="panel" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(S.user.displayName || S.user.email))}</span><div><b style="font-size:18px">${esc(S.user.displayName || 'Your account')}</b><div class="muted" style="overflow-wrap:anywhere">${esc(S.user.email)}</div></div></div>
+<p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : `<span class="chip blue">${tr("Member")}</span> ${arabic() ? "يمكنك كتابة التقييمات والإبلاغ عن البيانات الخاطئة." : "You can write reviews and report listings."}`}</p>${mustConfirm() ? confirmBox() : ''}
+<p class="small muted" style="overflow-wrap:anywhere">Account ID: <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">${tr("Sign out")}</button><a class="btn" href="../privacy/">${tr("Privacy and help")}</a></div>
 ${S.blocked.size ? `<div class="acs"><b>Blocked people</b><p>${plural(S.blocked.size, 'person', 'people')} blocked. You do not see their reviews.</p><button class="btn sm" id="unblock">Unblock everyone</button></div>` : ''}
-${S.admin ? '' : '<div class="acs"><b>Delete my account</b><p>Removes your account and your reviews for good.</p><button class="btn sm danger" id="delacc">Delete my account</button></div>'}</div></div>`;
+${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Removes your account and your reviews for good.")}</p><button class="btn sm danger" id="delacc">${tr("Delete my account")}</button></div>`}</div></div>`;
   $('#unblock')?.addEventListener('click', async () => { if (needNet()) return; await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast('Everyone is unblocked'); viewAccount(v); });
   $('#delacc')?.addEventListener('click', () => askDialog('Delete your account?', 'Your account and all your reviews are removed now. This cannot be undone. Enter your password to confirm.', 'Delete for good', async (b) => { await deleteAccount($('#delpw', b).value); $('#modal').innerHTML = ''; location.hash = '#/'; toast('Your account is deleted'); }, '<label class="f" style="margin-top:14px">Password<input type="password" id="delpw" autocomplete="current-password"></label>'));
   $('#out').addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; });

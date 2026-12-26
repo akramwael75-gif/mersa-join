@@ -697,21 +697,11 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .visitor.on-home #slot{min-width:0}
 .visitor.on-home #slot .search input{min-width:0}
 .visitor.on-home .vpage{max-width:calc(1240px + 10vw);padding:0 5vw}
-.homeLinks{display:grid;grid-template-columns:1fr 1fr;padding:36px 0;border-bottom:1px solid #dae5ea}
-.homeLinks a{display:flex;align-items:center;gap:18px;color:#092e4c;text-decoration:none;padding:10px 0}
-.homeLinks a:first-child{padding-inline-end:4vw;border-inline-end:1px solid #dae5ea}
-.homeLinks a+a{padding-inline-start:4vw}
-.homeLinks a span{display:grid;place-items:center;background:#e0f6f1;color:#00746e;width:56px;height:56px;flex:none;border-radius:16px}
-.homeLinks a+a span{background:#e8f3fc;color:#15578d}
-.homeLinks strong{font-size:21px;flex:1}
-.homeLinks small{display:block;font-size:14px;font-weight:500;color:#536779;margin-top:5px;line-height:1.45}
-.homeLinks a:hover strong{color:#00746e}
 .visitor .vpage .vfoot{justify-content:flex-start;padding:22px 0 28px;gap:18px}
 .vpage .vfoot a{text-decoration:none;font-weight:600}
 .vpage .vfoot a:last-child{margin-inline-start:auto}
 .vpage .vfoot a:hover{text-decoration:underline}
 [dir=rtl] .visitor.on-home .vin h1{letter-spacing:normal;line-height:1.28}
-[dir=rtl] .homeLinks a>svg{transform:scaleX(-1)}
 @media(max-width:1000px){
 .visitor.on-home .vhero{display:flex}
 .visitor.on-home .vph:after{transform:none;background:linear-gradient(180deg,#02253ff7 0%,#02253fb8 42%,#04264008 92%)}
@@ -727,12 +717,33 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .visitor.on-home #slot{flex:1 1 100%;border-bottom:1px solid #dce5ed;padding-bottom:4px}
 .visitor.on-home .vsearch select{flex:1;min-width:0;border:0}
 .visitor.on-home .vsearch .btn{flex:1}
-.homeLinks{grid-template-columns:1fr;padding:6px 0}
-.homeLinks a,.homeLinks a:first-child,.homeLinks a+a{padding:16px 0;border-inline-end:0;gap:13px}
-.homeLinks a+a{border-top:1px solid #e1ebef}
-.homeLinks a span{width:46px;height:46px;border-radius:13px}
-.homeLinks strong{font-size:18px}.homeLinks small{font-size:13px;margin-top:2px}
 .visitor .vpage .vfoot{font-size:12px;gap:12px;flex-wrap:wrap}
+}
+.guide{display:grid;grid-template-columns:1fr 38%;gap:6%;align-items:center;padding:36px 0;border-bottom:1px solid #dfe9ed}
+.guide h2{font-size:clamp(25px,2.4vw,35px);letter-spacing:-.035em;font-weight:800;line-height:1.2;color:#062d4a;margin:0}
+.guide p{font-size:16px;line-height:1.55;max-width:52ch;color:#415970;margin:10px 0 16px;text-wrap:pretty}
+.guideSteps{display:flex;gap:6px;align-items:center}
+.guideSteps button{background:none;display:flex;align-items:center;gap:7px;color:#47647b;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:10px 14px;min-height:44px}
+.guideSteps button[aria-pressed=true]{background:#d9f6ef;color:#006357}
+.guideSteps button:hover{background:#e9f6f8}
+.guideArt{width:100%;height:auto;aspect-ratio:360/160;display:block;border-radius:24px;background:#e1f5f6}
+.guideArt .stop{fill:white;stroke:#078780;stroke-width:3}
+.guideArt .boat{transition:transform .45s ease}
+.guide[data-step="1"] .boat{transform:translate(124px,-65px) rotate(15deg)}
+.guide[data-step="2"] .boat{transform:translate(256px,-33px) rotate(-14deg)}
+.guide[data-step="0"] .boat{transform:rotate(-24deg)}
+.guide[data-step="1"] .routeLine{stroke-dashoffset:50}
+.guide[data-step="2"] .routeLine{stroke-dashoffset:0}
+.routeLine{transition:stroke-dashoffset .45s ease}
+[dir=rtl] .guide h2{letter-spacing:normal}
+[dir=rtl] .guideArt{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.guideArt .boat,.routeLine{transition:none}}
+@media(max-width:740px){
+.guide{display:block;padding:24px 0 20px}
+.guideArt{height:auto;aspect-ratio:360/160;margin-top:14px;border-radius:18px}
+.guide p{font-size:15px;margin:10px 0 12px;min-height:4.65em}
+.guideSteps{justify-content:space-between;gap:2px}
+.guideSteps button{flex:1;justify-content:center;font-size:14px;padding:9px 4px;gap:5px}
 }
 </style>
 </head>
@@ -1415,17 +1426,46 @@ function livingSea(box) {
 }
 
 // ---------- visitor home ----------
+let guideStep = 0;
 function viewVisitor(v) {
+  const guideText = [
+    bi('Need an engine repair in Hurghada? Choose your port and search for a service, a spare part or a company.', 'تحتاج إلى إصلاح محرك في الغردقة؟ اختر ميناءك وابحث عن خدمة أو قطعة غيار أو شركة.'),
+    bi('Open a company profile to check its hours, read customer reviews and see which ports it serves.', 'افتح صفحة الشركة لمعرفة مواعيد العمل وقراءة تقييمات العملاء والتأكد من الموانئ التي تخدمها.'),
+    bi('Call the company or message it on WhatsApp to confirm the price and arrange a visit to your boat.', 'اتصل بالشركة أو راسلها عبر واتساب لتأكيد السعر وترتيب زيارة لقاربك.')
+  ];
   document.body.classList.add('on-home');
   v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
-<p>${bi('Find a provider by port and contact them directly.','اختر الميناء وتواصل مع مقدّم الخدمة مباشرةً.')}</p>
+<p>${bi('Marsa connects boat owners with local marine businesses.','مرسى يجمع أصحاب القوارب ومقدّمي الخدمات البحرية في مكان واحد.')}</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${PORTS.map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
 </div></div>
 <div class="page vpage">
-<nav class="homeLinks" aria-label="${tr('Main')}">
-<a class="homeSectors" href="#/services"><span>${I(IC.grid,24)}</span><strong>${tr("Sectors")}<small>${bi('Browse all seven marine sectors','تصفح القطاعات البحرية السبعة')}</small></strong>${I('M9 6l6 6-6 6',20)}</a>
-<a href="#/map"><span>${I(IC.map,24)}</span><strong>${bi('Port map','خريطة الموانئ')}<small>${bi('See companies by port','اعثر على شركات في مينائك')}</small></strong>${I('M9 6l6 6-6 6',20)}</a></nav>
+<section class="guide" data-step="${guideStep}" aria-labelledby="guideTitle">
+<div><h2 id="guideTitle">${bi('How Marsa works','كيف تستخدم مرسى؟')}</h2>
+<p id="guideCopy" aria-live="polite">${guideText[guideStep]}</p>
+<div class="guideSteps" role="group" aria-labelledby="guideTitle">${[[bi('Find','ابحث'), 'M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0'],[bi('Check','تحقّق'),'M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6'],[bi('Contact','تواصل'),IC.phone]].map(([title,icon],i)=>`<button data-guide="${i}" aria-controls="guideCopy" aria-pressed="${guideStep===i}">${I(icon,18)}${title}</button>`).join('')}</div></div>
+<svg class="guideArt" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="chartDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#85c9c9"/></pattern></defs>
+<rect width="360" height="160" fill="url(#chartDots)"/>
+<g fill="none" stroke="#95d4d0" stroke-width="1.2">
+<path d="M-5 92 Q82 89 97 50 T172 -8 M-5 82 Q75 79 88 45 T151 -8 M-5 72 Q68 69 79 40 T135 -8"/>
+<path d="M174 171 Q190 100 258 112 T370 62 M192 173 Q198 112 264 123 T370 80 M205 173 Q212 125 275 134 T370 95"/>
+</g>
+<path fill="#b2e4d9" d="M0 0H108 C65 15 86 55 0 61Z M360 160H222 Q234 133 278 144 T360 116Z"/>
+<path d="M53 112 C99 111 119 38 177 47 S251 110 309 79" stroke="#4e979d" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+<path class="routeLine" d="M53 112 C99 111 119 38 177 47 S251 110 309 79" pathLength="100" stroke="#007e77" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="100" fill="none"/>
+<g class="stop"><circle cx="53" cy="112" r="6"/><circle cx="177" cy="47" r="6"/><circle cx="309" cy="79" r="6"/></g>
+<g transform="translate(53 112)"><g class="boat">
+<circle r="24" fill="#02aa95" opacity=".17"/><path d="M-16 -9 Q8 -12 22 0 Q8 12 -16 9Z" fill="#073859" stroke="#fff" stroke-width="2"/>
+<rect x="-10" y="-5" width="14" height="10" rx="3" fill="#fff"/><path d="M6 -5L10 -3V3L6 5Z" fill="#3de0c4"/></g></g>
+<g transform="translate(304 27)" fill="#256674"><path d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3Z"/><circle r="10" stroke="#256674" fill="none"/></g></svg></section>
 <footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></footer></div>`;
+  const steps = v.querySelectorAll('[data-guide]');
+  steps.forEach(btn => btn.onclick = () => {
+    guideStep = Number(btn.dataset.guide);
+    v.querySelector('.guide').dataset.step = String(guideStep);
+    v.querySelector('#guideCopy').textContent = guideText[guideStep];
+    steps.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));
+  });
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
   gq.placeholder = bi('Search companies or services','ابحث عن شركة أو خدمة');

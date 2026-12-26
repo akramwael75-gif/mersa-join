@@ -636,6 +636,28 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 @media(prefers-reduced-motion:reduce){
   .visitor .rise,.visitor .cc,.visitor .vcat,.visitor .search,.visitor .sbox{animation:none!important;transition:none!important}
 }
+.office{padding-block:14px;grid-column:1/-1}
+.office summary{font-weight:700;cursor:pointer;color:var(--pd);padding-block:8px}
+.officeDay,.shift{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
+.officeDay.today{font-weight:800;color:#006960}
+.shift span{flex:1}.shift input{min-width:0;width:32%;border:1px solid var(--line);padding:7px 2px;border-radius:8px}
+.companyVideo{display:block;width:100%;max-height:420px;background:#062442;border-radius:16px;margin-top:12px}
+.videoLink,.credential{display:block;padding:12px 14px;margin:8px 0;border-radius:12px;background:#f1f7fc;overflow-wrap:anywhere}
+.shareProfile,#qrStage{display:grid;justify-items:center;gap:14px;text-align:center;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+#qrStage canvas{width:min(252px,100%);height:auto}
+.shareProfile .row{justify-content:center}
+.offer{margin-block:8px;color:var(--pd)}
+.offerEdit{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.offerEdit>*{min-width:0;flex:1 1 95px;width:100%}
+.reviewThumb{border:0;background:none;cursor:zoom-in;margin-block:10px;padding:0}
+.reviewThumb img,#reviewPreview img{width:100px;height:90px;object-fit:cover;border-radius:12px}
+#reviewPreview{margin-top:8px}
+#reviewFile{max-width:100%}
+.galleryViewer{border:none;border-radius:20px;width:min(94vw,900px);padding:16px;color:var(--ink);margin:auto}
+.galleryViewer::backdrop{background:#021428da}
+.galleryViewer .row{justify-content:space-between}
+.galleryViewer strong{overflow-wrap:anywhere;flex:1}
+.galleryViewer img{display:block;object-fit:contain;width:100%;height:60vh;height:60dvh;margin:12px auto;background:#081e32;border-radius:12px}
 </style>
 </head>
 <body class="visitor">
@@ -1028,6 +1050,33 @@ function modal(html, cls = '') {
 }
 function closeModal() { $('#modal').innerHTML = ''; if (route().name === 'login') location.hash = '#/'; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#modal').innerHTML) closeModal(); });
+function gallery(photos,index,name) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'galleryViewer';
+  dialog.setAttribute('aria-label',name);
+  dialog.innerHTML = `<div class="row"><strong></strong><button class="btn" aria-label="${tr('Close')}" data-exit>✕</button></div>
+    <img><div class="row"><button class="btn" data-prev>${bi('Previous','السابق')}</button><span aria-live="polite" dir="ltr"></span><button class="btn" data-next>${bi('Next','التالي')}</button></div>`;
+  dialog.querySelector('strong').textContent=name;
+  const move = step => {
+    index = (index+step+photos.length)%photos.length;
+    const img=dialog.querySelector('img');
+    img.src=photos[index];img.alt=name+' '+(index+1);
+    dialog.querySelector('span').textContent=(index+1)+' / '+photos.length;
+  };
+  dialog.querySelector('[data-prev]').onclick=()=>move(-1);
+  dialog.querySelector('[data-next]').onclick=()=>move(1);
+  dialog.querySelector('[data-exit]').onclick=()=>dialog.close();
+  dialog.onkeydown=e=>{
+    if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
+      e.preventDefault();move((e.key==='ArrowRight' ? 1 : -1)*(arabic()?-1:1));
+    }
+  };
+  if (photos.length===1) dialog.querySelectorAll('[data-prev],[data-next]').forEach(b=>b.hidden=true);
+  move(0);
+  dialog.onclose=()=>dialog.remove();
+  $('#view').append(dialog);
+  dialog.showModal();
+}
 function showPhoto(src) {
   const o = document.createElement('div'); o.className = 'modal'; o.style.zIndex = 2500;
   o.innerHTML = `<div class="box" style="max-width:1000px;padding:12px;position:relative"><button class="x" style="position:absolute;right:16px;top:16px" aria-label="Close">✕</button><img src="${esc(src)}" alt="Photo" style="width:100%;border-radius:14px;display:block"></div>`;
@@ -1344,7 +1393,7 @@ function filteredCompanies(filter = S.filter) {
     if (filter === 'verified' && !c.verified) return false;
     if (filter === '247' && !c.allDay) return false;
     if (CATS.includes(filter) && !(c.categories || []).includes(filter)) return false;
-    if (q) { const hay = [c.name, c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].flatMap(term => [term, translation(term)]).map(searchKey).join(' '); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
+    if (q) { const hay = [c.name, ...strings(c.brands), c.description, c.city, ...(c.categories || []), ...(c.services || []), ...(c.ports || []), ...(c.specialities || []), ...(c.productIndex || [])].flatMap(term => [term, translation(term)]).map(searchKey).join(' '); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
     return true;
   }).sort((a, b) => {
     const byName = String(a.name).localeCompare(String(b.name));
@@ -1553,6 +1602,153 @@ function heroScroll(c) {
   size(); paint(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', re);
   cleanups.push(() => { removeEventListener('scroll', on); removeEventListener('resize', re); });
 }
+// Public profile fields are edited by admins. Keep the original free-text hours as notes.
+const bi = (en, ar) => arabic() ? ar : en;
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const arDays = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const cairo = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'long',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+const validTime = t => typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+const validWeek = w => Array.isArray(w) && w.length === 7 && w.every(s => s === null || (validTime(s?.start) && validTime(s?.end) && s.start !== s.end));
+function officeStatus(week, now = new Date()) {
+  if (!validWeek(week)) return null;
+  const parts = Object.fromEntries(cairo.formatToParts(now).map(p => [p.type,p.value]));
+  const day = days.indexOf(parts.weekday), time = parts.hour + ':' + parts.minute;
+  const today = week[day], previous = week[(day+6)%7];
+  const open = !!((previous && previous.start > previous.end && time < previous.end) ||
+    (today && today.start <= time && (today.end < today.start || time < today.end)));
+  return {day,open};
+}
+function officeView(week) {
+  const state = officeStatus(week);
+  if (!state) return '';
+  return `<details class="office"><summary>${tr('Working hours')} · ${bi('Cairo time','توقيت القاهرة')}</summary>
+    ${week.map((s,i)=>`<div class="officeDay" data-day="${i}"><span>${(arabic()?arDays:days)[i]}</span>${s ? `<bdi dir="ltr">${s.start} – ${s.end}${s.end<s.start?' (+1)':''}</bdi>` : bi('Closed','مغلق')}</div>`).join('')}</details>`;
+}
+function mountOffice(v,week) {
+  const badge = v.querySelector('#officeBadge');
+  if (!badge) return;
+  const refreshHours = () => {
+    const {open,day} = officeStatus(week);
+    badge.className = 'chip ' + (open?'ok':'gray');
+    badge.textContent = open ? bi('Open now','مفتوح الآن') : bi('Closed now','مغلق الآن');
+    v.querySelectorAll('[data-day]').forEach(el=>el.classList.toggle('today', +el.dataset.day===day));
+  };
+  refreshHours();
+  const timer = setInterval(refreshHours,15000);
+  document.addEventListener('visibilitychange',refreshHours);
+  cleanups.push(()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refreshHours);});
+}
+function mediaUrl(raw) {
+  try {
+    const u = new URL(raw);
+    if (u.protocol === 'https:' && !u.username && !u.password) return u.href;
+  } catch {}
+  return '';
+}
+const strings = list => Array.isArray(list) ? list.filter(x=>typeof x==='string' && x.trim()) : [];
+function profileExtras(c) {
+  const brands = strings(c.brands), licenses = strings(c.licenses), videos = strings(c.videos).map(mediaUrl).filter(Boolean);
+  return (brands.length ? `<section class="panel"><h2>${bi('Brands represented','العلامات التجارية التي تمثلها الشركة')}</h2><div class="row">${brands.map(x=>`<span class="chip blue">${esc(x)}</span>`).join('')}</div></section>` : '') +
+    (licenses.length ? `<section class="panel"><h2>${bi('Certificates and licenses','الشهادات والتراخيص')}</h2>${licenses.map(x=>`<p class="credential">${esc(x)}</p>`).join('')}<small class="muted">${bi('Provided by the company','معلومات مقدمة من الشركة')}</small></section>` : '') +
+    (videos.length ? `<section class="panel"><h2>${bi('Videos','الفيديوهات')}</h2>${videos.map((url,i)=>/\.(mp4|webm)$/i.test(new URL(url).pathname) ?
+      `<video controls playsinline preload="none" class="companyVideo" aria-label="${bi('Video','فيديو')} ${i+1}" src="${esc(url)}"></video>` :
+      `<a class="videoLink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">▶ ${bi('Watch video','شاهد الفيديو')} ${i+1} · ${esc(new URL(url).hostname)} ↗</a>`).join('')}</section>` : '');
+}
+function profileEditor(d) {
+  return `<label class="f full">Brands represented (comma separated)<input name="brands" maxlength="800" value="${esc(strings(d.brands).join(', '))}"></label>
+    <label class="f full">Public certificates and licenses (one per line)<textarea name="licenses" maxlength="1600">${esc(strings(d.licenses).join('\n'))}</textarea></label>
+    <label class="f full">Video links (one HTTPS URL per line, MP4 and WebM play here)<textarea name="videos" maxlength="3000">${esc(strings(d.videos).join('\n'))}</textarea></label>
+    <details class="full office"><summary>Weekly working hours · Cairo time</summary>
+    <label class="check"><input type="checkbox" name="useWeek" ${validWeek(d.week)?'checked':''}> Display open or closed status</label>
+    <p class="small muted">Leave both times blank for closed days. An earlier end time means the next morning. Emergency service is separate.</p>
+    ${days.map((day,i)=>`<div class="shift"><span>${day}</span>${['start','end'].map(k=>`<input aria-label="${day} ${k}" type="time" name="${k}${i}" value="${esc(d.week?.[i]?.[k]||'')}">`).join('')}</div>`).join('')}</details>`;
+}
+function profileFields(b) {
+  const field = name => b.querySelector('[name="'+name+'"]');
+  const lines = (name, delimiter='\n') => field(name).value.split(delimiter).map(x=>x.trim()).filter(Boolean);
+  const videos = lines('videos');
+  if (videos.some(x=>!mediaUrl(x))) throw Error('Enter a valid HTTPS link for each video.');
+  const week = field('useWeek').checked ? days.map((day,i)=>{
+    const start = field('start'+i).value, end = field('end'+i).value;
+    if (!start && !end) return null;
+    if (!validTime(start)||!validTime(end)||start===end) throw Error(day+' needs different opening and closing times.');
+    return {start,end};
+  }) : null;
+  if (week && !week.some(Boolean)) throw Error('Add working hours or turn off the weekly status.');
+  const verified = field('verified').checked;
+  const stamp = !verified ? {verifiedAt:null} : field('confirmCheck').checked ? {verifiedAt:serverTimestamp()} : {};
+  if (verified && !field('verified').defaultChecked && !field('confirmCheck').checked) throw Error('Confirm that you verified this company today.');
+  return {brands:lines('brands',/[,،]/), licenses:lines('licenses'), videos, week, ...stamp};
+}
+function profileUrl(c) { return FORM_URL + 'app/#/c/' + encodeURIComponent(c.id); }
+async function sharePanel(c) {
+  const url = profileUrl(c);
+  const box = modal(`<div class="hd"><h2>${esc(c.name)}</h2><button class="x" data-close aria-label="${tr('Close')}">✕</button></div>
+    <div class="bd shareProfile"><div id="qrStage"></div><a dir="ltr" href="${esc(url)}">${esc(url)}</a>
+    <div class="row"><button class="btn pri" id="copyProfile">${bi('Copy link','نسخ الرابط')}</button>
+    ${navigator.share || window.marsaShare ? `<button class="btn" id="nativeProfile">${tr('Share')}</button>` : ''}</div></div>`);
+  $('#nativeProfile',box)?.addEventListener('click',()=>shareCompany(c));
+  $('#copyProfile',box).onclick = async () => {
+    try { await navigator.clipboard.writeText(url); toast(bi('Link copied','تم نسخ الرابط')); }
+    catch { window.prompt(bi('Copy profile link','انسخ رابط الشركة'),url); }
+  };
+  const stage = $('#qrStage',box);
+  try {
+    const {default:makeQR} = await import('./vendor/qrcode.mjs');
+    const qr = makeQR(0,'M'); qr.addData(url); qr.make();
+    const n = qr.getModuleCount(), canvas = document.createElement('canvas');
+    canvas.width = canvas.height = (n+8)*10;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#052b4c';
+    for (let y=0;y<n;y++) for(let x=0;x<n;x++) if(qr.isDark(y,x)) ctx.fillRect((x+4)*10,(y+4)*10,10,10);
+    stage.innerHTML = `<a class="btn" download="Marsa-QR.png" href="${canvas.toDataURL()}">${bi('Download QR code','تنزيل رمز QR')}</a>`;
+    stage.prepend(canvas);
+  } catch { stage.textContent = bi('QR code unavailable. Use the link below.','رمز QR غير متاح. استخدم الرابط أدناه.'); }
+}
+const stockLabels = {available:['In stock','متوفر'],order:['On order','حسب الطلب'],out:['Out of stock','غير متوفر']};
+function productOffer(p) {
+  const price = String(p.price ?? '').trim();
+  const stock = Object.hasOwn(stockLabels,p.stock) ? p.stock : '';
+  return {price:/^\d{1,10}(\.\d{1,2})?$/.test(price) ? price : '',currency:['EGP','USD','EUR'].includes(p.currency)?p.currency:'EGP',stock};
+}
+function offerView(p) {
+  const {price,currency,stock}=productOffer(p);
+  return `<div class="row offer"><strong>${price ? new Intl.NumberFormat(arabic()?'ar-EG':'en-EG',{style:'currency',currency}).format(+price) : bi('Price on request','السعر عند الطلب')}</strong>
+    ${stock ? `<span class="chip ${stock==='available'?'ok':stock==='order'?'amber':'gray'}">${bi(...stockLabels[stock])}</span>` : ''}</div>`;
+}
+function offerEditor(p) {
+  const {price,currency,stock}=productOffer(p);
+  return `<div class="offerEdit"><input data-pk="price" inputmode="decimal" maxlength="13" aria-label="Price" placeholder="Price" value="${price}">
+    <select class="sel" data-pk="currency" aria-label="Currency">${['EGP','USD','EUR'].map(k=>`<option ${k===currency?'selected':''}>${k}</option>`).join('')}</select>
+    <select class="sel" data-pk="stock" aria-label="Availability"><option value="">Availability unknown</option>${Object.entries(stockLabels).map(([k,v])=>`<option value="${k}" ${k===stock?'selected':''}>${v[0]}</option>`).join('')}</select></div>`;
+}
+const reviewImage = src => typeof src==='string' && src.length<=90000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(src) ? src : '';
+function attachReviewPhoto(box,mine) {
+  let photo = reviewImage(mine?.photo);
+  const file = $('#reviewFile',box), preview = $('#reviewPreview',box);
+  if (!file) return ()=>photo;
+  const draw = () => {
+    preview.innerHTML = photo ? `<img alt="${tr('Photos')}" src="${photo}"><button class="btn sm" type="button">${bi('Remove photo','إزالة الصورة')}</button>` : '';
+    if (photo) preview.querySelector('button').onclick=()=>{photo='';file.value='';draw();};
+  };
+  draw();
+  file.onchange = async () => {
+    const image = file.files[0];
+    if (!image) return;
+    const save = $('#rsave',box);
+    save.disabled = file.disabled = true;
+    try {
+      if (!/^image\/(png|jpeg|webp)$/.test(image.type) || image.size>10000000) throw Error();
+      const src = reviewImage(await shrink(image,900,90000,false));
+      if (!src) throw Error();
+      photo=src; draw();
+    } catch {file.value='';toast(bi('Choose a JPG, PNG or WebP up to 10 MB.','اختر صورة JPG أو PNG أو WebP حتى ١٠ ميجابايت.'));}
+    finally {save.disabled=file.disabled=false;}
+  };
+  return ()=>photo;
+}
+
 async function viewCompany(v, id, fresh = false) {
   dropMap();
   let c;
@@ -1581,13 +1777,14 @@ async function viewCompany(v, id, fresh = false) {
 <div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : `<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>`}</div>
 <div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(tr(TYPES[c.type] || 'Service company'))}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
 <div class="co-top">
-<div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="chip amber">${tr("● Open 24/7")}</span>` : ''}${c.hours ? `<span class="muted">${esc(c.hours)}</span>` : ''}<span class="muted small">${short(c.id)}</span></div>
-<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}${tr("Share")}</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
+<div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${validWeek(c.week) ? '<span id="officeBadge" role="status"></span>' : ''}${c.allDay ? `<span class="chip amber">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</span>` : ''}${c.hours && !validWeek(c.week) ? `<span class="muted">${esc(c.hours)}</span>` : ''}<span class="muted small">${short(c.id)}</span></div>
+<div class="cta">${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}${tr("Share")} · QR</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
 <div class="facts4">${facts.map(([k, x]) => `<div><span>${tr(k)}</span><b>${x}</b></div>`).join('')}</div>
 </div>
 <div class="co-grid"><div class="stackp">
 ${c.description ? `<div class="panel"><h2>${arabic() ? "عن" : "About"} ${esc(c.name)}</h2><p style="margin:0;white-space:pre-line;color:#33475B">${esc(c.description)}</p></div>` : ''}
 <div id="gal"></div>
+${profileExtras(c)}
 <div id="prods"></div>
 ${(c.services || []).length ? `<div class="panel"><h2>${tr("Main services")}</h2><div class="svc2">${c.services.map((s) => `<div class="svc">${esc(s)}</div>`).join('')}</div></div>` : ''}
 <div class="panel"><h2>${tr("Services offered")}</h2>${(c.categories || []).length ? `<div class="svcl">${c.categories.map((x) => { const sp = (c.specialities || []).filter((s) => SUB_PARENT[s] === x); return `<div class="svci"><a class="ic" href="#/s/${slug(x)}" style="background:${CAT_META[x]?.[2] || '#EEF2F6'};color:${CAT_META[x]?.[1] || '#5B6B7C'}" aria-label="${esc(tr(x))}">${CAT_META[x] ? catIcon(x, 18) : ''}</a><div><a href="#/s/${slug(x)}" class="svcn">${esc(tr(x))}</a>${sp.length ? `<div class="row" style="gap:6px;margin-top:4px">${sp.map((s) => `<a class="chip ${CAT_CHIP(x)}" href="#/s/${slug(x)}/${slug(s)}">${esc(tr(s))}</a>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>` : `<span class="muted small">Not given</span>`}
@@ -1596,12 +1793,13 @@ ${(c.classes || []).length ? `<h2 style="margin-top:18px">${tr("Class approvals 
 <div class="panel" id="reviews"><h2>${tr("Reviews")}</h2><p class="muted">${tr("Loading…")}</p></div>
 </div><aside class="stackp">
 <div class="panel"><h2>${arabic() ? "تواصل مع" : "Contact"} ${esc(c.name)}</h2>${acts.length ? `<div class="acts">${acts.join('')}</div>` : `<p class="muted">${tr("No contact details.")}</p>`}
+${officeView(c.week)}
 <div class="kv" style="margin-top:14px">${c.phone ? `<div><span>${tr("Phone")}</span><bdi dir="ltr">${esc(c.phone)}</bdi></div>` : ''}${c.whatsapp ? `<div><span>${tr("WhatsApp")}</span><bdi dir="ltr">${esc(c.whatsapp)}</bdi></div>` : ''}${c.hours ? `<div><span>${tr("Working hours")}</span>${esc(c.hours)}</div>` : ''}${c.allDay ? `<div><span>${arabic() ? "الطوارئ" : "Emergencies"}</span>24/7</div>` : ''}</div>
 ${c.address ? `<p style="margin:12px 0 0"><span class="muted small">${tr("Address")}</span><br>${esc(c.address)}${c.city ? ', ' + esc(tr(c.city)) : ''}</p>` : ''}${c.email ? `<p style="margin:10px 0 0;overflow-wrap:anywhere"><span class="muted small">${tr("Email")}</span><br>${esc(c.email)}</p>` : ''}
 <p class="small muted" style="margin:14px 0 0">${tr("Mention Marsa when you call.")}</p></div>
 ${c.lat != null ? `<div class="panel" style="padding:0;overflow:hidden"><div id="map" style="height:230px"></div></div>` : ''}
 ${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="muted small">${tr("Loading…")}</p></div>` : ''}
-<div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + `<div><b>${tr("Verified by Marsa")}</b><br><span class="muted">${arabic() ? "تحقق فريق مرسى من الشركة وبيانات الاتصال بها." : "The Marsa team checked this business and its contact details."}</span></div>` : `<div><b>${tr("Not verified yet")}</b><br><span class="muted">${tr("The details come from the business itself.")}</span></div>`}</div>
+<div class="panel ${c.verified ? 'trust' : 'trust no'}">${c.verified ? VER.replace('width="16" height="16"', 'width="24" height="24"') + `<div><b>${tr("Verified by Marsa")}</b>${ts(c.verifiedAt) ? `<div class="small">${bi("Last verified","آخر تحقق")} · ${ts(c.verifiedAt).toLocaleDateString(arabic()?"ar-EG":"en-GB",{dateStyle:"medium",timeZone:"Africa/Cairo"})}</div>` : ""}<br><span class="muted">${arabic() ? "تحقق فريق مرسى من الشركة وبيانات الاتصال بها." : "The Marsa team checked this business and its contact details."}</span></div>` : `<div><b>${tr("Not verified yet")}</b><br><span class="muted">${tr("The details come from the business itself.")}</span></div>`}</div>
 <p style="text-align:center" class="small"><a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Update listing ' + short(c.id) + ' ' + c.name)}">${tr("Is this your business? Update details")}</a>${S.user && !S.admin ? ` · <button class="btn link sm" id="report" style="color:var(--rose)">${tr("Report")}</button>` : ''}</p>
 </aside></div></div>`;
   if (!S.admin && acts.length) v.insertAdjacentHTML('beforeend', `<div class="cbar">${acts.slice(0, 2).join('')}</div>`);
@@ -1609,7 +1807,8 @@ ${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   heroScroll(c);
   $('#edit')?.addEventListener('click', () => editCompany(c));
   $('#ulink')?.addEventListener('click', async () => { const url = `${FORM_URL}?update=${c.id}`; try { await navigator.clipboard.writeText(url); toast('Update link copied'); } catch { toast(url); } });
-  $('#share')?.addEventListener('click', () => shareCompany(c));
+  $('#share')?.addEventListener('click', () => sharePanel(c));
+  mountOffice(v,c.week);
   $('#report')?.addEventListener('click', () => reportDialog(c.id));
   if (c.lat != null) { drawMap($('#map'), [c], true); map?.setView([c.lat, c.lng], 14, { animate: false }); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
@@ -1617,8 +1816,8 @@ ${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
     if (!ph.length || !$('#gal')) return;
     if (route().id !== c.id) return;
     coverNow.set(c.id, ph[0]); setHero(ph[0]);
-    $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Photos")}</h2><span class="muted small">${ph.length} photo${ph.length > 1 ? 's' : ''}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
-    $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => showPhoto(ph[+b.dataset.i])));
+    $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Photos")}</h2><span class="muted small">${ph.length}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
+    $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => gallery(ph,+b.dataset.i,c.name)));
   }).catch(() => {});
   loadReviews(c);
   drawProducts(c);
@@ -1653,20 +1852,26 @@ async function loadReviews(c) {
   box.innerHTML = `<h2>${tr("Reviews")}</h2>${summary}${mustConfirm() ? confirmBox() : S.user ? `<div style="background:#F3F6F9;border-radius:14px;padding:14px;margin-bottom:6px"><b>${mine ? 'Your review' : 'Write a review'}</b>
 <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button data-s="${n}" role="radio" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
 <label class="f">${tr("Comment")}<textarea id="rc" maxlength="1000">${esc(mine?.comment || '')}</textarea></label>
+<label class="f">${bi('Public review photo (optional)','صورة عامة للتقييم (اختياري)')}<input id="reviewFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="row" id="reviewPreview"></div>
 <div class="row" style="margin-top:10px"><button class="btn pri sm" id="rsave">${mine ? 'Update review' : 'Post review'}</button>${mine ? `<button class="btn sm danger" id="rdel">Delete</button>` : ''}<span id="rmsg" class="small"></span></div></div>` : `<p><a href="#/login">${tr("Sign in")}</a> ${arabic() ? "لكتابة تقييم." : "to write a review."}</p>`}
-${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">${tr("Report")}</button><button data-rblk="${esc(r.id)}">Block ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : `<p class="muted">${tr("No reviews yet. Be the first to review this company.")}</p>`}`;
+${rs.length ? rs.map((r) => `<div class="review"><div class="row" style="justify-content:space-between"><span class="row" style="flex-wrap:nowrap"><span class="rv-av">${esc(initials(r.userName || 'User'))}</span><span><b>${esc(r.userName || 'User')}</b>${ts(r.createdAt) ? `<br><small class="muted">${ts(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}</span></span><span style="color:#F0A500">${'★'.repeat(r.rating || 0)}<span style="color:#CBD5DF">${'★'.repeat(5 - (r.rating || 0))}</span></span></div>${r.comment ? `<p style="margin:8px 0 0 46px;color:#33475B">${esc(r.comment)}</p>` : ''}${reviewImage(r.photo) ? `<button class="reviewThumb" aria-label="${tr('Photos')}"><img loading="lazy" src="${reviewImage(r.photo)}" alt="${tr('Photos')}"></button>` : ''}${S.user && r.id !== S.user.uid ? `<div class="ract"><button data-rrep="${esc(r.id)}">${tr("Report")}</button><button data-rblk="${esc(r.id)}">Block ${esc((r.userName || 'User').split(' ')[0])}</button></div>` : ''}</div>`).join('') : `<p class="muted">${tr("No reviews yet. Be the first to review this company.")}</p>`}`;
+  if (!box.isConnected) return;
+  box.querySelectorAll('.reviewThumb').forEach(b=>b.onclick=()=>showPhoto(b.querySelector('img').src));
+  const selectedPhoto = attachReviewPhoto(box,mine);
   mountConfirm(() => loadReviews(c));
   box.querySelectorAll('[data-rrep]').forEach((b) => b.addEventListener('click', () => reportDialog(c.id, rs.find((r) => r.id === b.dataset.rrep))));
   box.querySelectorAll('[data-rblk]').forEach((b) => b.addEventListener('click', () => { const r = rs.find((x) => x.id === b.dataset.rblk); askDialog(`Block ${r.userName || 'this person'}?`, 'You will no longer see their reviews. You can undo this in your account.', 'Block', async () => { await setDoc(doc(db, 'users', S.user.uid), { blocked: arrayUnion(r.id) }, { merge: true }); S.blocked.add(r.id); toast('Blocked'); loadReviews(c); }); }));
   const paint = () => box.querySelectorAll('[data-s]').forEach((b) => { b.classList.toggle('on', +b.dataset.s <= st); b.setAttribute('aria-checked', String(+b.dataset.s === st)); });
   paint(); box.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { st = +b.dataset.s; paint(); }));
-  $('#rsave')?.addEventListener('click', async () => {
+  $('#rsave',box)?.addEventListener('click', async (event) => {
     if (needNet()) return;
     const bad = notAllowed($('#rc').value); if (bad) { $('#rmsg').innerHTML = `<span style="color:#C2253B">${bad}</span>`; return; }
     if (!st) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Pick 1–5 stars first.</span>`; return; }
     const uid = S.user.uid, cRef = doc(db, 'companies', c.id), rRef = doc(db, 'companies', c.id, 'reviews', uid);
-    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); const old = ex.exists() ? ex.data().rating : 0; tx.update(cRef, { ratingSum: increment(st - old), ratingCount: increment(ex.exists() ? 0 : 1) }); tx.set(rRef, { userId: uid, userName: S.user.displayName || 'User', rating: st, comment: $('#rc').value.trim(), createdAt: serverTimestamp() }); }); toast('Review saved'); viewCompany($('#view'), c.id, true); }
-    catch (e) { $('#rmsg').innerHTML = `<span style="color:#C2253B">Could not save (${esc(e.code || e.message)})</span>`; }
+    const button = event.currentTarget, photo = selectedPhoto(), comment = $('#rc',box).value.trim(), rating = st, userName = S.user.displayName || 'User';
+    button.disabled = true;
+    try { await runTransaction(db, async (tx) => { const ex = await tx.get(rRef); const old = ex.exists() ? ex.data().rating : 0; tx.update(cRef, { ratingSum: increment(rating - old), ratingCount: increment(ex.exists() ? 0 : 1) }); tx.set(rRef, { userId: uid, userName, rating, comment, ...(photo ? {photo} : {}), createdAt: serverTimestamp() }); }); toast(bi('Review saved','تم حفظ التقييم')); if (box.isConnected) viewCompany($('#view'), c.id, true); }
+    catch (e) { button.disabled=false; $('#rmsg',box).textContent = photo && e.code==='permission-denied' ? bi('Photo upload was denied. Remove the image to retry without it.','رُفض رفع الصورة. احذفها وأعد المحاولة.') : bi('Could not save review','تعذر حفظ التقييم') + ' (' + (e.code || e.message) + ')'; }
   });
   $('#rdel')?.addEventListener('click', async () => {
     if (needNet()) return;
@@ -1699,7 +1904,7 @@ async function deleteAccount(password) {
   await deleteUser(u);
 }
 async function shareCompany(c) {
-  const url = `https://akramwael75-gif.github.io/mersa-join/app/#/c/${c.id}`, data = { title: c.name, text: `${c.name} on Marsa`, url };
+  const url = profileUrl(c), data = { title: c.name, text: `${c.name} on Marsa`, url };
   try { if (window.marsaShare) await window.marsaShare(data); else if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch {}
 }
 function reportDialog(companyId, review) {
@@ -1721,6 +1926,7 @@ function editorHTML(d) {
 <label class="f full">Main services <span class="muted small">(one per line)</span><textarea name="services" maxlength="2000">${esc((d.services || []).join('\n'))}</textarea></label>
 <div class="f full">Ports served${chips('port', PORTS, d.ports || [])}<input name="otherPorts" placeholder="Other ports, separated by commas" value="${esc(others(d.ports, PORTS))}" style="margin-top:8px"></div>
 <div class="f full">Class approvals${chips('cls', CLASSES, d.classes || [])}<input name="otherClasses" placeholder="Other approvals, e.g. ISO 9001" value="${esc(others(d.classes, CLASSES))}" style="margin-top:8px"></div>
+${profileEditor(d)}
 </div><div class="fg three" style="margin-top:12px">
 <label class="f">Phone<input name="phone" value="${esc(d.phone)}"></label><label class="f">WhatsApp<input name="whatsapp" value="${esc(d.whatsapp)}"></label><label class="f">Email<input name="email" type="email" value="${esc(d.email)}"></label>
 <label class="f">Website<input name="website" value="${esc(d.website)}"></label><label class="f">Working hours<input name="hours" value="${esc(d.hours)}"></label><label class="f">Founded<input name="founded" value="${esc(d.founded)}"></label>
@@ -1729,6 +1935,7 @@ function editorHTML(d) {
 </div>
 <div class="f" style="margin-top:12px">Logo and photos<div class="upl" id="upl"></div></div>
 <div class="row" style="margin-top:14px;gap:22px"><label class="check"><input type="checkbox" name="allDay" ${d.allDay ? 'checked' : ''}> Open 24/7 for emergencies</label><label class="check"><input type="checkbox" name="verified" ${d.verified ? 'checked' : ''}> ${VER} Verified</label></div>
+<label class="check"><input type="checkbox" name="confirmCheck"> I verified this business and its contact details today</label>
 <div id="emsg"></div>`;
 }
 function readEditor(b) {
@@ -1737,7 +1944,7 @@ function readEditor(b) {
   const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
   const num = (s) => (s === '' || isNaN(+s) ? null : +s);
   const name = v('name');
-  return { name, nameLower: name.toLowerCase(), type: v('type') || 'company', city: v('city'), categories: all('cat'), specialities: all('spec').filter((x) => all('cat').includes(SUB_PARENT[x])), description: v('description'),
+  return { ...profileFields(b), name, nameLower: name.toLowerCase(), type: v('type') || 'company', city: v('city'), categories: all('cat'), specialities: all('spec').filter((x) => all('cat').includes(SUB_PARENT[x])), description: v('description'),
     services: v('services').split('\n').map((x) => x.trim()).filter(Boolean), ports: [...all('port'), ...list(v('otherPorts'))], classes: [...all('cls'), ...list(v('otherClasses'))],
     phone: v('phone'), whatsapp: v('whatsapp'), email: v('email'), website: v('website'), hours: v('hours'), founded: v('founded'), address: v('address'), country: v('country'),
     lat: num(v('lat')), lng: num(v('lng')), allDay: f('allDay').checked, verified: f('verified').checked };
@@ -1764,13 +1971,13 @@ ${state.photos.length < 4 ? '<label class="add">+ Photo<input type="file" accept
 const err = (b, m) => { $('#emsg', b).innerHTML = `<div class="alert err">${esc(m)}</div>`; };
 async function editCompany(c) {
   const state = { logo: c ? safeImg(c.logoData) || null : null, photos: [], changed: false };
-  if (c?.photoCount) { try { state.photos = (await getDocs(collection(db, 'companies', c.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => d.data().data); } catch {} }
+  if (c?.photoCount) { try { state.photos = (await getDocs(collection(db, 'companies', c.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => d.data().data); } catch { toast('Could not load company photos. Please retry.'); return; } }
   const b = modal(`<div class="hd"><h2>${c ? `Details &amp; edit: ${short(c.id)}` : 'Add company'}</h2><button class="x" data-close aria-label="Close">✕</button></div>
-<div class="bd">${editorHTML(c || { verified: true })}</div>
+<div class="bd">${editorHTML(c || { verified: false })}</div>
 <div class="fd">${c ? `<button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button>` : ''}<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="save">${c ? 'Save changes' : 'Add company'}</button></div>`);
   mountUploads(b, state); mountSpecs(b);
   $('#save', b).addEventListener('click', async (e) => {
-    const d = readEditor(b); if (!d.name) return err(b, 'Type the business name.');
+    let d; try { d = readEditor(b); } catch (x) { return err(b,x.message); } if (!d.name) return err(b, 'Type the business name.');
     e.target.disabled = true;
     try {
       const batch = writeBatch(db);
@@ -1822,17 +2029,27 @@ async function reviewForm(d) {
   const isUpdate = !!s.updateOf;
   const state = { logo: safeImg(s.logo) || null, photos: [], changed: true };
   let prods = [];
-  try { state.photos = (await getDocs(collection(db, 'submissions', d.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data().data); } catch {}
-  try { prods = (await getDocs(collection(db, 'submissions', d.id, 'products'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data()); } catch {}
+  try { state.photos = (await getDocs(collection(db, 'submissions', d.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data().data); } catch { toast('Could not load submitted photos. Please retry.'); return; }
+  try { prods = (await getDocs(collection(db, 'submissions', d.id, 'products'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data()); } catch { toast('Could not load submitted products. Please retry.'); return; }
+  // The public update form does not supply stock or prices. Keep them for unchanged products.
+  if (target && prods.length) {
+    let existing;
+    try { existing = await loadProducts(target.id); }
+    catch { toast('Could not load existing product prices. Please retry.'); return; }
+    for (const p of prods) {
+      const matches = existing.filter(x=>x.name===p.name && (x.partNo||'')===(p.partNo||''));
+      if (matches.length===1) Object.assign(p,productOffer(matches[0]));
+    }
+  }
   const contact = [s.contactName, s.contactRole, s.contactPhone].filter(Boolean).join(' · ');
   const label = isUpdate ? 'Apply update' : 'Publish on Marsa';
   const b = modal(`<div class="hd"><h2>${isUpdate ? `Update for ${esc(target?.name || s.name)}` : 'Details &amp; edit'}: ${formRef(d.id)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
-<div class="bd">${isUpdate ? `<div class="alert" style="margin:0 0 12px;background:#FFF6E6;color:#7A4A06">${target ? `This changes the live page of <b>${esc(target.name)}</b>. Its reviews and rating stay.` : 'The page this update is for was not found. Publishing creates a new page.'}</div>` : ''}${contact ? `<div class="alert ok" style="margin:0 0 12px">Sent by <b>${esc(contact)}</b>${published ? ' · already published' : ''}</div>` : ''}${s.mapsLink && s.lat == null ? `<p class="small muted">Map link given: <a href="${esc(webUrl(s.mapsLink))}" target="_blank" rel="noopener">open it</a> and copy the numbers into Latitude and Longitude.</p>` : ''}${editorHTML({ ...s, verified: target ? !!target.verified : false })}
+<div class="bd">${isUpdate ? `<div class="alert" style="margin:0 0 12px;background:#FFF6E6;color:#7A4A06">${target ? `This changes the live page of <b>${esc(target.name)}</b>. Its reviews and rating stay.` : 'The page this update is for was not found. Publishing creates a new page.'}</div>` : ''}${contact ? `<div class="alert ok" style="margin:0 0 12px">Sent by <b>${esc(contact)}</b>${published ? ' · already published' : ''}</div>` : ''}${s.mapsLink && s.lat == null ? `<p class="small muted">Map link given: <a href="${esc(webUrl(s.mapsLink))}" target="_blank" rel="noopener">open it</a> and copy the numbers into Latitude and Longitude.</p>` : ''}${editorHTML({ ...s, brands:target?.brands, licenses:target?.licenses, videos:target?.videos, week:target?.week, verified: target ? !!target.verified : false })}
 ${prods.length ? `<div class="f" style="margin-top:14px">Products (${prods.length})<div class="plist">${prods.map((p) => `<div class="pli">${safeImg(p.image) ? `<img src="${esc(p.image)}" alt="">` : '<span></span>'}<span><b>${esc(p.name)}</b>${p.partNo ? ` · <span class="muted">${esc(p.partNo)}</span>` : ''}<br><small class="muted">${esc(p.description || '')}</small></span></div>`).join('')}</div><span class="muted small">After publishing you can edit products with Manage products on the company page.</span></div>` : ''}</div>
 <div class="fd"><button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button><span class="sp"></span><button class="btn" data-close>Cancel</button>${published ? `<a class="btn pri" href="#/c/${esc(s.companyId)}">Open live page</a>` : `<button class="btn pri" id="pub">${label}</button>`}</div>`);
   mountUploads(b, state); mountSpecs(b);
   $('#pub', b)?.addEventListener('click', async (e) => {
-    const data = readEditor(b); if (!data.name) return err(b, 'Type the business name.');
+    let data; try { data = readEditor(b); } catch (x) { return err(b,x.message); } if (!data.name) return err(b, 'Type the business name.');
     e.target.disabled = true; e.target.textContent = isUpdate ? 'Applying…' : 'Publishing…';
     try {
       const batch = writeBatch(db);
@@ -1958,12 +2175,15 @@ function productCard(c, p) {
   const ask = `Hello ${c.name}, I found "${p.name}"${p.partNo ? ` (${p.partNo})` : ''} on Marsa. Is it available, and what is the price?`;
   return `<div class="pc">${img ? `<button class="pci" data-img="${esc(p.id)}" aria-label="Open photo of ${esc(p.name)}"><img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy"></button>` : `<div class="pci none">${I('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 26, 1.6)}</div>`}
 <div class="pcb"><b>${esc(p.name)}</b>${p.partNo ? `<span class="chip gray">${esc(p.partNo)}</span>` : ''}${p.description ? `<p>${esc(p.description)}</p>` : ''}
+${offerView(p)}
 ${num ? `<a class="btn ${c.whatsapp ? 'green' : 'pri'} sm" ${trk(c.id, c.whatsapp ? 'whatsapp' : 'call')} href="${c.whatsapp ? waTo(c.whatsapp, ask) : 'tel:' + esc(digits(c.phone))}" ${c.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${I(c.whatsapp ? IC.wa : IC.phone, 14)}${c.whatsapp ? 'Ask on WhatsApp' : 'Call to ask'}</a>` : ''}</div></div>`;
 }
 async function drawProducts(c) {
   const box = $('#prods'); if (!box) return;
-  let list = []; try { list = await loadProducts(c.id); } catch {}
-  if (!$('#prods')) return;
+  let list = []; try { list = await loadProducts(c.id); } catch {
+    box.textContent = bi('Products could not be loaded.','تعذر تحميل المنتجات.'); return;
+  }
+  if (!box.isConnected) return;
   if (!list.length && !S.admin) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Products")}${list.length ? ` <span class="muted small">(${list.length})</span>` : ''}</h2><span class="row">${list.length > 6 ? '<input id="pq" type="search" placeholder="Search products" class="sel" style="height:36px;width:180px">' : ''}${S.admin ? `<button class="btn sm" id="mprods">${I(IC.edit, 14)} Manage products</button>` : ''}</span></div>
 <div class="pgrid" id="pgrid">${list.length ? list.map((p) => productCard(c, p)).join('') : '<p class="muted small">No products yet. Suppliers and manufacturers can list parts, equipment or boats here.</p>'}</div></div>`;
@@ -1973,11 +2193,11 @@ async function drawProducts(c) {
 }
 function productRows(list) {
   return list.map((p, i) => `<div class="prow" data-i="${i}"><label class="pimg">${p.image ? `<img src="${esc(p.image)}" alt="">` : '+ Photo'}<input type="file" accept="image/*" data-pimg="${i}" aria-label="Photo of product ${i + 1}"></label>
-<div class="pf"><input data-pk="name" maxlength="120" placeholder="Product name *" value="${esc(p.name)}" aria-label="Product ${i + 1} name"><input data-pk="partNo" maxlength="80" placeholder="Model or part no." value="${esc(p.partNo)}" aria-label="Product ${i + 1} part number"><textarea data-pk="description" maxlength="400" placeholder="Short description" aria-label="Product ${i + 1} description">${esc(p.description)}</textarea></div>
+<div class="pf"><input data-pk="name" maxlength="120" placeholder="Product name *" value="${esc(p.name)}" aria-label="Product ${i + 1} name"><input data-pk="partNo" maxlength="80" placeholder="Model or part no." value="${esc(p.partNo)}" aria-label="Product ${i + 1} part number"><textarea data-pk="description" maxlength="400" placeholder="Short description" aria-label="Product ${i + 1} description">${esc(p.description)}</textarea>${offerEditor(p)}</div>
 <div class="pbtn"><button type="button" class="x" data-up="${i}" aria-label="Move product ${i + 1} up" ${i ? '' : 'disabled'}>↑</button><button type="button" class="x" data-rm="${i}" aria-label="Remove product ${i + 1}">✕</button></div></div>`).join('');
 }
 function manageProducts(c, current) {
-  const list = current.map((p) => ({ name: p.name || '', partNo: p.partNo || '', description: p.description || '', image: safeImg(p.image) || null }));
+  const list = current.map((p) => ({ ...productOffer(p), name: p.name || '', partNo: p.partNo || '', description: p.description || '', image: safeImg(p.image) || null }));
   const b = modal(`<div class="hd"><h2>Products: ${esc(c.name)}</h2><button class="x" data-close aria-label="Close">✕</button></div>
 <div class="bd"><div id="prows"></div><button class="btn sm" id="padd" style="margin-top:10px">${I(IC.plus, 14)} Add product</button><div id="emsg"></div></div>
 <div class="fd"><span class="muted small" id="pcount"></span><span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="psave">Save products</button></div>`);
@@ -1992,8 +2212,9 @@ function manageProducts(c, current) {
   });
   $('#prows', b).addEventListener('change', async (e) => { const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return; try { list[+i].image = await shrink(e.target.files[0], 600, 160000, false); } catch (x) { toast(x.message); } draw(); });
   $('#psave', b).addEventListener('click', async (e) => {
-    const clean = list.map((p) => ({ ...p, name: p.name.trim(), partNo: p.partNo.trim(), description: p.description.trim() })).filter((p) => p.name || p.partNo || p.description || p.image);
+    const clean = list.map((p) => ({ ...p, name: p.name.trim(), partNo: p.partNo.trim(), description: p.description.trim() })).filter((p) => p.name || p.partNo || p.description || p.image || p.price || p.stock);
     if (clean.some((p) => !p.name)) return err(b, 'Every product needs a name.');
+    if (clean.some(p=>p.price && !productOffer(p).price)) return err(b,'Enter a non-negative price with up to two decimal places.');
     e.target.disabled = true;
     try { const batch = writeBatch(db); await writeProducts(batch, c.id, clean, true); batch.update(doc(db, 'companies', c.id), { productCount: clean.length, productIndex: productIndex(clean) }); await batch.commit(); $('#modal').innerHTML = ''; toast('Products saved'); viewCompany($('#view'), c.id, true); }
     catch (x) { e.target.disabled = false; err(b, `Could not save (${x.code || x.message})`); }
@@ -2001,7 +2222,7 @@ function manageProducts(c, current) {
 }
 async function writeProducts(batch, id, list, replace) {
   if (replace) (await getDocs(collection(db, 'companies', id, 'products'))).docs.forEach((d) => batch.delete(d.ref));
-  list.forEach((p, i) => { const d = { name: p.name, partNo: p.partNo || '', description: p.description || '', order: i }; if (p.image) d.image = p.image; batch.set(doc(db, 'companies', id, 'products', 'p' + String(i).padStart(2, '0')), d); });
+  list.forEach((p, i) => { const d = { ...productOffer(p), name: p.name, partNo: p.partNo || '', description: p.description || '', order: i }; if (p.image) d.image = p.image; batch.set(doc(db, 'companies', id, 'products', 'p' + String(i).padStart(2, '0')), d); });
 }
 
 // ---------- missing info ----------

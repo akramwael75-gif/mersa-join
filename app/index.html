@@ -812,6 +812,15 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .visitor .guide p{min-height:0}
 .visitor .guideArt{max-height:none;width:min(100%,300px);margin-inline:auto}
 }
+@media(max-width:480px){
+  .visitor .hero2.pic{padding:20px 16px}
+  .visitor .hero2 .stats{gap:6px;min-width:0}
+  .visitor .hero2 .stats div{min-width:0;padding:9px 3px;overflow-wrap:anywhere}
+  .visitor .hero2 .stats span{font-size:11px;white-space:normal}
+  .visitor .hn .lg.xxl{transform:none!important}
+  .visitor .directory-summary{border-radius:12px;padding-inline:6px}
+}
+[dir=rtl] .hn .lg.xxl,[dir=rtl] .hn .ht{transform-origin:100% 100%}
 </style>
 </head>
 <body class="visitor">
@@ -1132,7 +1141,7 @@ function bindFilterSheet(v) {
         btn.type = 'button';
         btn.className = 'btn' + (key === choice ? ' pri' : '');
         btn.setAttribute('aria-pressed',String(key === choice));
-        btn.textContent = tr(({all:'All', verified:'Verified',open:bi('Open now','مفتوح الآن'),247:'Open 24/7'})[key] || key);
+        btn.textContent = tr(({all:'All', verified:'Verified',open:bi('Open now','مفتوح الآن'),247:bi('24/7 emergencies','طوارئ ٢٤ ساعة')})[key] || key);
         btn.onclick = () => {
           choice = key;
           for (const b of box.children) {
@@ -1268,7 +1277,7 @@ function checkNet() {
   if (!navigator.onLine) setOffline(true); else if (!fromSaved) setOffline(false); else netTimer = setTimeout(() => setOffline(fromSaved), 5000);
 }
 function setOffline(off) {
-  $('#net').hidden = !off; $('#net span').textContent = S.companies.length ? 'No internet. Showing saved companies.' : 'No internet';
+  $('#net').hidden = !off; $('#net span').textContent = S.companies.length ? bi('No internet. Showing saved companies.','لا يوجد اتصال بالإنترنت. نعرض الشركات المحفوظة.') : tr('No internet');
   if (S.offline === off) return; S.offline = off;
   if (off) { refresh(); return; }
   if (route().name === 'c' ? !$('#rc')?.value && !$('#modal').innerHTML : true) { if (route().name === 'c') render(); else refresh(); }
@@ -1392,7 +1401,11 @@ drawer.onclick = e => {
   if (e.target.closest('[data-language]')) $('.language')?.click();
 };
 addEventListener('hashchange',()=>drawer.close());
-mobileNav.addEventListener('change',()=>drawer.close());
+mobileNav.addEventListener('change',()=>{
+  drawer.close();
+  if(!document.body.classList.contains('on-home')) gq.placeholder=mobileNav.matches?tr('Search'):tr('Search sectors, companies, products…');
+  if(!S.admin && route().name==='companies')viewCompanies($('#view'));
+});
 let swipeStart;
 document.addEventListener('touchstart', e => {
   swipeStart = null;
@@ -1766,21 +1779,21 @@ function viewCompanies(v) {
   const count = (f) => candidates.filter(f).length;
   const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]);
   if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
-  const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['open', `${bi('Open now','مفتوح الآن')} (${count(c=>officeStatus(c.week)?.open)})`], ['247', `${tr("Open 24/7")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
+  const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['open', `${bi('Open now','مفتوح الآن')} (${count(c=>officeStatus(c.week)?.open)})`], ['247', `${bi("24/7 emergencies","طوارئ ٢٤ ساعة")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
   const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers' };
   const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>${tr("Companies")}</h1></div>
 <div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : ``}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
 <div class="toolbar"><div class="seg" role="group">${[['cards', 'kanban', S.admin ? 'Board' : 'Cards'], ['table', 'table', 'Table'], ['map', 'map', 'Map']].filter(([key])=>key!=='table'||S.admin||!mobileNav.matches).map(([k, ic, t]) => `<button aria-pressed="${S.view === k}" class="${S.view === k ? 'on' : ''}" data-v="${k}">${I(IC[ic], 15)}${tr(t)}</button>`).join('')}</div>
-<div class="row"><button class="btn filterLaunch" id="openFilters" aria-haspopup="dialog">${I(IC.list,16)} ${tr("Filters")}${S.port || S.filter !== "all" ? " •" : ""}</button><span id="directoryPort"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select></span>${S.port? `<button class="btn sm filterLaunch" id="clearPort">${esc(tr(S.port))} ✕</button>`:''}${S.filter!=='all'?`<button class="btn sm filterLaunch" id="clearType">${esc(tr(({open:bi('Open now','مفتوح الآن'),verified:'Verified',247:'Open 24/7'})[S.filter]||S.filter))} ✕</button>`:''}${S.q ? `<button class="btn sm" id="clrq">${tr("Search")}: “${esc(S.q)}” ✕</button>` : ''}</div></div>
+<div class="row"><button class="btn filterLaunch" id="openFilters" aria-haspopup="dialog">${I(IC.list,16)} ${tr("Filters")}${S.port || S.filter !== "all" ? " •" : ""}</button><span id="directoryPort"><select class="sel" id="port" aria-label="${tr("Port")}"><option value="">${tr("All ports")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select></span>${S.port? `<button class="btn sm filterLaunch" id="clearPort">${esc(tr(S.port))} ✕</button>`:''}${S.filter!=='all'?`<button class="btn sm filterLaunch" id="clearType">${esc(tr(({open:bi('Open now','مفتوح الآن'),verified:'Verified',247:bi('24/7 emergencies','طوارئ ٢٤ ساعة')})[S.filter]||S.filter))} ✕</button>`:''}${S.q ? `<button class="btn sm" id="clrq">${tr("Search")}: “${esc(S.q)}” ✕</button>` : ''}</div></div>
 <div class="filters" id="directoryChips">${filters.map(([k, t]) => `<button class="${S.filter === k ? 'on' : ''}" aria-pressed="${S.filter === k}" data-f="${esc(k)}">${esc(t)}</button>`).join('')}</div>
 <div class="directory-summary">
   <strong role="status">${S.loaded ? plural(list.length, 'company', 'companies') : tr('Loading companies…')}</strong>
   ${S.q || S.port || S.filter !== 'all' ? `<button class="btn sm" id="resetDirectory">${tr("Clear all filters")}</button>` : ''}
   ${S.view === 'map' || list.length < 2 ? '' : `<label><span class="sortText">${tr("Sort by")}</span> <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${tr(label)}</option>`).join('')}</select></label>`}
 </div>
-${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(tr(TYPES[c.type] || ''))}</td><td>${esc(c.city || '')}</td><td>${esc((c.categories || []).slice(0, 2).join(', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : noCompanies())
+${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(tr(TYPES[c.type] || ''))}</td><td>${esc(tr(c.city || ''))}</td><td>${esc((c.categories || []).slice(0, 2).map(tr).join(arabic()?'، ':', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : noCompanies())
     : S.view === 'map' ? list.length ? `<div class="mapbox" id="map"></div>` : noCompanies()
     : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || `<p class="muted small" style="padding:0 6px">None yet</p>`}</div>`).join('')}</div>` : noCompanies()}
 </div>`;
@@ -1981,17 +1994,20 @@ function heroScroll(c) {
   const paint = () => {
     asked = false; if (!hero.isConnected) return;
     const t = Math.min(1, Math.max(0, scrollY / range)); hero.dataset.t = t.toFixed(2);
-    if (still || mobileNav.matches) return;
+    if (still || mobileNav.matches) {
+      lg.style.transform=ht.style.transform=hp.style.transform='';
+      return;
+    }
     hp.style.transform = `translate3d(0,${(t * range * 0.5).toFixed(1)}px,0) scale(${(1 + t * 0.06).toFixed(3)})`;
     const big = 1 - t; lg.style.transform = `translateY(${(-14 * big).toFixed(1)}px) scale(${(1 + 0.35 * big).toFixed(3)})`;
-    ht.style.transform = `translate(${(20 * big).toFixed(1)}px,${(-14 * big).toFixed(1)}px) scale(${(1 + (w - 1) * big).toFixed(3)})`;
+    ht.style.transform = `translate(${((arabic()?-20:20) * big).toFixed(1)}px,${(-14 * big).toFixed(1)}px) scale(${(1 + (w - 1) * big).toFixed(3)})`;
   };
   const on = () => { if (!asked) { asked = true; requestAnimationFrame(paint); } }, re = () => { size(); paint(); };
   size(); paint(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', re);
   cleanups.push(() => { removeEventListener('scroll', on); removeEventListener('resize', re); });
 }
 // Public profile fields are edited by admins. Keep the original free-text hours as notes.
-const bi = (en, ar) => arabic() ? ar : en;
+function bi(en,ar) { return arabic() ? ar : en; }
 const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const arDays = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const cairo = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'long',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
@@ -2316,7 +2332,7 @@ ${rs.length ? rs.map((r,index) => `<div class="review"><div class="row" style="j
 // a first filter for reviews; everything else can be reported to the admin
 const BAD_WORDS = /\b(f+u+c+k\w*|sh[i1]t\w*|b[i1]tch\w*|assh\w+|bastard\w*|cunt\w*|wh[o0]re\w*|slut\w*|n[i1]gg\w+|fag(?:got)?s?|dickheads?|kos ?om\w*|sharm[ou]+t\w*)\b|(?:^|\s)كس ?[اأ]م|شرموط|متناك|منيوك|(?:^|\s)قحب/i;
 function notAllowed(t) {
-  if (BAD_WORDS.test(t)) return bi('Please remove the offensive words, then post again.','يرجى حذف العبارات المسيئة قبل النشر.').toString();
+  if (BAD_WORDS.test(t)) return bi('Please remove the offensive words, then post again.','يرجى حذف العبارات المسيئة قبل النشر.');;
   if (/https?:\/\/|www\./i.test(t)) return bi('Links are not allowed in reviews.','الروابط غير مسموح بها في التقييمات.');;
   return '';
 }
@@ -2819,7 +2835,7 @@ function viewSpeciality(v, catSlug, subSlug) {
   const siblings = SUBS[cat].map(([s]) => [s, scope().filter((c) => inCat(c, cat) && hasSub(c, s)).length]).filter(([, n]) => n);
   v.innerHTML = `<div class="page">${crumb([['Sectors', '#/services'], [cat, `#/s/${slug(cat)}`], [title]])}
 <div class="ph"><div><h1>${esc(tr(title))}</h1><p>${plural(list.length, 'company', 'companies')}${sub ? ` · ${esc(tr(sub[1]))}` : ''}${S.port ? ` · ${esc(tr(S.port))}` : ''}</p></div>
-<div class="row">${portSelect()}<button class="tog ${S.sf247 ? 'on' : ''}" id="f247" aria-pressed="${!!S.sf247}">${tr("● Open 24/7")}</button><button class="tog ${S.sfver ? 'on' : ''}" id="fver" aria-pressed="${!!S.sfver}">${tr("✓ Verified")}</button>
+<div class="row">${portSelect()}<button class="tog ${S.sf247 ? 'on' : ''}" id="f247" aria-pressed="${!!S.sf247}">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</button><button class="tog ${S.sfver ? 'on' : ''}" id="fver" aria-pressed="${!!S.sfver}">${tr("✓ Verified")}</button>
 <div class="seg">${[['cards', 'Cards'], ['map', 'Map']].map(([k, t]) => `<button class="${(S.sview || 'cards') === k ? 'on' : ''}" data-sv="${k}">${tr(t)}</button>`).join('')}</div></div></div>
 ${siblings.length ? `<div class="filters" style="justify-content:flex-start"><a class="fchip ${sub ? '' : 'on'}" href="#/s/${slug(cat)}/all">${tr("All")}</a>${siblings.map(([s, n]) => `<a class="fchip ${sub && sub[0] === s ? 'on' : ''}" href="#/s/${slug(cat)}/${slug(s)}">${esc(tr(s))} (${n})</a>`).join('')}</div>` : ''}
 ${!list.length ? `<div class="empty"><h3>${tr("No companies match")}</h3><p class="muted">${S.sf247 || S.sfver || S.port ? tr('Try removing a filter or choosing All ports.') : tr('Be the first to list in this speciality.')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a></div>`

@@ -145,7 +145,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 16px}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
 .filters button.on{background:var(--p);border-color:var(--p);color:#fff}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;align-items:start}
 .board.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1000px){.board,.board.two{grid-template-columns:minmax(0,1fr)}}
 .col{background:#EDF2F7;border-radius:18px;padding:12px}
@@ -1919,7 +1919,7 @@ function viewCompanies(v) {
   if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
   const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['open', `${bi('Open now','مفتوح الآن')} (${count(c=>officeStatus(c.week)?.open)})`], ['247', `${bi("24/7 emergencies","طوارئ ٢٤ ساعة")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
   const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers', individual: 'Individuals' };
-  const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
+  const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50', '#007B90'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>${tr("Companies")}</h1></div>
 <div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : ``}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>

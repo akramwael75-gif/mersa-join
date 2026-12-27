@@ -611,7 +611,7 @@ function refresh() {
   $('pct').textContent = $('mpct').textContent = `${pct}% complete`;
   $('mbar').style.width = pct + '%';
   $('ringArc').setAttribute('stroke-dasharray', `${pct} 100`);
-  const missing = !val('name') ? 'Start with your public name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your business' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
+  const missing = !val('name') ? 'Start with your public name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your services or products' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
   $('pctMsg').textContent = missing;
   $('dcount').textContent = `${val('description').length} / 3000`;
   if (!wide.matches) return; // phones do not show the preview

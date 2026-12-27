@@ -254,3 +254,12 @@ test('a delayed directory response does not put an online device in offline mode
   await expect(page.locator('#view')).toContainText('Test Engines Co', {timeout:30000});
   await expect(page.locator('#net')).toBeHidden();
 });
+
+test('individual can list under a personal name without a company', async ({ page }) => {
+  await page.goto('/form.html'); await page.locator('[name=type][value=individual]').check({force:true});
+  await page.locator('[name=name]').fill('Test Person'); await page.locator('[name=cat]').first().check({ force: true });
+  await page.locator('textarea[name=description]').first().fill('We test forms.'); await page.locator('[name=phone]').fill('01000000000');
+  await page.locator('[name=city]').fill('Suez'); await page.locator('[name=contactName]').fill('Test Person'); await page.locator('[name=consent]').check({ force: true });
+  await page.locator('#send').click(); await expect(page.locator('#done')).toBeVisible();
+  expect(await list('submissions')).toMatchObject([{ name: 'Test Person', type: 'individual', status: 'new', city: 'Suez' }]);
+});

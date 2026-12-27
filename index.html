@@ -6,9 +6,9 @@ if (location.hostname === 'marsa.bluemarine-egypt.com' && location.pathname === 
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>List your business on Marsa</title>
-<meta name="description" content="Add your marine company, manufacturer or supplier to Marsa, the marine services directory. Free.">
-<meta property="og:title" content="List your business on Marsa">
+<title>Create a free Marsa listing</title>
+<meta name="description" content="Free marine directory listings for all companies and individuals.">
+<meta property="og:title" content="Create a free Marsa listing">
 <meta property="og:description" content="Free listing in the marine services directory. Takes about 5 minutes.">
 <meta property="og:image" content="https://akramwael75-gif.github.io/mersa-join/icon.png?v=4">
 <meta name="theme-color" content="#0A2A54">
@@ -85,7 +85,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 @media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 
 /* type cards */
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
 @media (max-width:600px){.types{grid-template-columns:minmax(0,1fr)}}
 .types label{position:relative;cursor:pointer}
 .types input{position:absolute;opacity:0;pointer-events:none}
@@ -246,13 +246,13 @@ footer a{color:var(--mute)}
 </head>
 <body>
 <div class="top"><div class="bar">
-<a class="back" id="back" href="app/" aria-label="Back to Marsa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="app/"><img src="icon.png?v=4" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Business listing</span>
+<a class="back" id="back" href="app/" aria-label="Back to Marsa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="app/"><img src="icon.png?v=4" alt="">Marsa</a><span class="sep" aria-hidden="true"></span><span class="sub">Free listing</span>
 <a class="help" href="mailto:akramwael75@gmail.com?subject=Marsa%20listing%20question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Need help?</a>
 </div></div>
 <div class="hero"><div class="in">
 <span class="eyebrow" id="eyebrow">FREE LISTING · ABOUT 5 MINUTES</span>
-<h1 id="heroTitle">List your marine business on Marsa</h1>
-<p id="heroText">Marsa helps boat owners and captains find marine companies by city and service. Share your details below. Our team reviews every listing before it goes live.</p>
+<h1 id="heroTitle">List your services or products on Marsa</h1>
+<p id="heroText">Marsa welcomes all companies and individuals in the marine industry. Independent professionals and private sellers can list under their own names. Our team reviews every listing before it goes live.</p>
 <div class="facts">
 <div><i>✓</i>Free, no fees</div>
 <div><i>☎</i>Customers call or WhatsApp you directly</div>
@@ -272,22 +272,23 @@ footer a{color:var(--mute)}
 <div id="errors" role="alert"></div>
 
 <section class="card s" id="s1">
-<div class="sh"><span class="num">1</span><div><h2>Your business</h2><p>The basics customers see first.</p></div><span class="tag req">Required</span></div>
-<label class="f" data-k="name"><span class="lab"><span>Business name <em>*</em></span></span>
-<span class="ctrl"><input type="text" name="name" maxlength="120" required autocomplete="organization" placeholder="e.g. Delta Marine Engineering"></span><span class="msg">Type the name of your business.</span></label>
-<div class="f"><span class="lab"><span>Type of business <em>*</em></span></span>
-<div class="types" role="radiogroup" aria-label="Type of business">
+<div class="sh"><span class="num">1</span><div><h2>Your listing</h2><p>The basics customers see first.</p></div><span class="tag req">Required</span></div>
+<label class="f" data-k="name"><span class="lab"><span>Company or individual name <em>*</em></span></span>
+<span class="ctrl"><input type="text" name="name" maxlength="120" required autocomplete="off" placeholder="e.g. Ahmed Ali or Delta Marine"></span><span class="msg">Enter your name or company name.</span></label>
+<div class="f"><span class="lab"><span>Listing type <em>*</em></span></span>
+<div class="types" role="radiogroup" aria-label="Listing type">
 <label><input type="radio" name="type" value="company" checked><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg></i><span><b>Service company</b><small>Repairs, maintenance, design, surveys…</small></span></span></label>
 <label><input type="radio" name="type" value="manufacturer"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V4h6v17zM7 18h2M12 18h2M17 18h2"/></svg></i><span><b>Manufacturer</b><small>You build boats, equipment or parts</small></span></span></label>
 <label><input type="radio" name="type" value="supplier"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></i><span><b>Supplier</b><small>Engines, equipment, electronics, upholstery…</small></span></span></label>
+<label><input type="radio" name="type" value="individual"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Individual</b><small>Independent professionals and private sellers</small></span></span></label>
 </div></div>
 <div class="f chipwrap" data-k="cats"><span class="lab"><span>What do you offer? <em>*</em></span><small>Pick all that apply</small></span>
 <div class="chips" id="cats"></div><span class="msg">Pick at least one service.</span></div>
 <div class="f" id="specWrap" hidden><span class="lab"><span>Your specialities</span><small>Customers find you by these</small></span><span class="hint">Pick what you do under each service you ticked.</span><div id="specs"></div></div>
-<label class="f" data-k="description"><span class="lab"><span>About your business <em>*</em></span></span>
+<label class="f" data-k="description"><span class="lab"><span>About your services or products <em>*</em></span></span>
 <span class="hint">What you do, for which vessels, and what makes you good. Customers read this first.</span>
 <span class="ctrl"><textarea name="description" maxlength="3000" required placeholder="We repair main and auxiliary engines for cargo ships and tugs up to 20,000 DWT, alongside or at anchor…"></textarea></span>
-<div class="count" id="dcount">0 / 3000</div><span class="msg">Write a short description of your business.</span></label>
+<div class="count" id="dcount">0 / 3000</div><span class="msg">Write a short description of your services or products.</span></label>
 <label class="f"><span class="lab"><span>Main services</span><small>One per line</small></span>
 <span class="ctrl"><textarea name="services" maxlength="2000" placeholder="Drydocking up to 30,000 DWT&#10;Main engine overhaul&#10;Repairs at anchor"></textarea></span></label>
 <div class="grid">
@@ -319,7 +320,7 @@ footer a{color:var(--mute)}
 <label class="f" data-k="country"><span class="lab"><span>Country <em>*</em></span></span><span class="ctrl"><input type="text" name="country" maxlength="80" required value="Egypt" autocomplete="country-name"></span><span class="msg">Type your country.</span></label>
 </div>
 <div class="f"><span class="lab"><span>Location on the map</span><small>So customers get directions</small></span>
-<div class="loc"><button type="button" class="btn sm" id="geo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Use my current location</button><span id="geoMsg" class="or">Best done from your business premises</span></div></div>
+<div class="loc"><button type="button" class="btn sm" id="geo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Use my current location</button><span id="geoMsg" class="or">Only share a location you want shown publicly</span></div></div>
 <label class="f"><span class="lab"><span>Or paste a Google Maps link</span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><input type="url" name="mapsLink" maxlength="500" placeholder="https://maps.google.com/…"></span></label>
 </section>
 
@@ -333,7 +334,7 @@ footer a{color:var(--mute)}
 </section>
 
 <section class="card s" id="s5">
-<div class="sh"><span class="num">5</span><div><h2>Products</h2><p>For suppliers and manufacturers: parts, equipment or boats you sell. Customers can search them and ask about each one on WhatsApp.</p></div><span class="tag">Optional</span></div>
+<div class="sh"><span class="num">5</span><div><h2>Products</h2><p>Parts, equipment or boats you sell. Customers can search them and ask about each one on WhatsApp.</p></div><span class="tag">Optional</span></div>
 <div class="prods" id="prods"></div>
 <button type="button" class="btn sm addp" id="addProd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a product</button>
 <span class="hint" id="prodHint">Up to 8 products. You can send more later.</span>
@@ -346,12 +347,12 @@ footer a{color:var(--mute)}
 <label class="f"><span class="lab"><span>Your role</span></span><span class="ctrl"><input type="text" name="contactRole" maxlength="80" placeholder="Owner, manager…"></span></label>
 </div>
 <label class="f"><span class="lab"><span>Your phone or WhatsApp</span></span><span class="ctrl"><input type="tel" name="contactPhone" maxlength="30"></span></label>
-<label class="consent" data-k="consent"><input type="checkbox" name="consent" required><span>I represent this business and agree that Marsa publishes these details and photos. <a href="privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
+<label class="consent" data-k="consent"><input type="checkbox" name="consent" required><span>I am listing for myself or a business I represent and agree that Marsa publishes these details and photos. <a href="privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
 </section>
 
 <div class="card submit">
-<div class="txt"><b id="readyTitle">Ready to send?</b><small>The Marsa team checks every business before publishing.</small></div>
-<button class="btn pri big" id="send" type="submit">Send my business details <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="txt"><b id="readyTitle">Ready to send?</b><small>The Marsa team checks every listing before publishing.</small></div>
+<button class="btn pri big" id="send" type="submit">Send my listing <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="progress" id="prog" hidden><div></div></div>
 <p id="status" class="or" style="margin:0;width:100%;text-align:center"></p>
 </div>
@@ -361,9 +362,9 @@ footer a{color:var(--mute)}
 <aside class="rail" aria-label="Your progress and preview">
 <div class="card">
 <h3>YOUR PROGRESS</h3>
-<div class="ring"><svg width="58" height="58" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#E8F1FA" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#0B4F8A" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="pct">0% complete</b><small id="pctMsg">Start with your business name</small></div></div>
+<div class="ring"><svg width="58" height="58" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#E8F1FA" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#0B4F8A" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="pct">0% complete</b><small id="pctMsg">Start with your public name</small></div></div>
 <ol class="steps" id="steps">
-<li data-s="1"><a href="#s1"><i></i>Your business<span>Required</span></a></li>
+<li data-s="1"><a href="#s1"><i></i>Your listing<span>Required</span></a></li>
 <li data-s="2"><a href="#s2"><i></i>Cities and approvals<span>Optional</span></a></li>
 <li data-s="3"><a href="#s3"><i></i>Contact and location<span>Required</span></a></li>
 <li data-s="4"><a href="#s4"><i></i>Logo and photos<span>Recommended</span></a></li>
@@ -375,7 +376,7 @@ footer a{color:var(--mute)}
 <h3>LIVE PREVIEW</h3>
 <div class="pv"><div class="cv" id="pvCover"></div><div class="bd">
 <div class="lg" id="pvLogo">?</div>
-<h4><span id="pvName">Your business name</span><span class="chip amber" id="pv247" hidden>24/7</span></h4>
+<h4><span id="pvName">Your public name</span><span class="chip amber" id="pv247" hidden>24/7</span></h4>
 <div class="meta" id="pvMeta">Service company</div>
 <div class="cs" id="pvCats"></div>
 <div class="d" id="pvDesc">Your description will appear here.</div>
@@ -394,10 +395,10 @@ footer a{color:var(--mute)}
 <section class="card done" id="done" hidden>
 <div class="tick"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
 <h2 id="doneTitle">Thank you! We received your details.</h2>
-<p>The Marsa team checks every business before publishing. We'll contact you if anything is missing.</p>
+<p>The Marsa team checks every listing before publishing. We'll contact you if anything is missing.</p>
 <div class="ref">Reference <code id="refId"></code></div>
 <ol class="next"><li>We review your details and photos.</li><li>We publish your page on Marsa.</li><li>Customers find you by city and service, and contact you directly.</li></ol>
-<div class="row"><a class="btn pri" href="app/">Open Marsa</a><button type="button" class="btn" id="again">Send another business</button></div>
+<div class="row"><a class="btn pri" href="app/">Open Marsa</a><button type="button" class="btn" id="again">Create another listing</button></div>
 </section>
 
 <footer>Marsa · marine services directory · <a href="mailto:akramwael75@gmail.com">akramwael75@gmail.com</a> · <a href="privacy/" target="_blank" rel="noopener">Privacy</a></footer>
@@ -409,7 +410,7 @@ const useDb = () => Promise.race([database, new Promise((_, no) => setTimeout(()
 const CATEGORIES = ["Boats & yachts", "Powering", "Equipment", "Service & maintenance", "Naval architecture", "Marina", "Marine toys", "For sale (used)"];
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
-const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
+const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier', individual: 'Individual' };
 const SUBS = {"Boats & yachts": ["Egyptian-made boats", "Egyptian-made yachts", "Egyptian-made RIBs", "International brands"], "Powering": ["Inboard", "Outboard", "In/out engines", "Electric"], "Equipment": ["Propulsion system", "Steering system", "Electrical", "Air conditioning", "Deck equipment", "Fresh water", "Grey & black systems", "Sound system", "Upholstery material", "Navigation system", "Life-saving equipment"], "Service & maintenance": ["Service center", "Individual technician"], "Naval architecture": ["Design office", "Classification society"], "Marina": ["Marina location", "Marina equipment"], "Marine toys": []};
 // topics used before Dec 2026, for companies updating an older page
 const OLD_CATS = {"Ship repair & drydock": "Service & maintenance", "Spare parts": "Equipment", "Engines & propulsion": "Powering", "Electronics & navigation": "Equipment", "Ship chandlery": "Equipment", "Safety & firefighting": "Equipment", "Surveying & inspection": "Naval architecture", "Bunkering & fuel": "Service & maintenance", "Diving & underwater": "Service & maintenance", "Shipping agency & logistics": "Service & maintenance", "Paints & coatings": "Equipment", "Crewing & manning": "Service & maintenance", "Yacht & boat services": "Boats & yachts", "Other": ""};
@@ -417,7 +418,7 @@ const OLD_SUBS = {"Main engines": "Inboard", "Auxiliary engines": "Inboard", "Ou
 // Google Apps Script that emails the Marsa admin when a form arrives (empty = no email).
 const ALERT_URL = 'https://script.google.com/macros/s/AKfycbxhAbaJL4fkBQeSJbk8vKV1IupCjDpJUMjt9rozB6y68cFy3YSxPuX6plDaZpYBo1kDDg/exec';
 const UPDATE_ID = new URLSearchParams(location.search).get('update');
-let SEND_LABEL = 'Send my business details ';
+let SEND_LABEL = 'Send my listing ';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -610,12 +611,12 @@ function refresh() {
   $('pct').textContent = $('mpct').textContent = `${pct}% complete`;
   $('mbar').style.width = pct + '%';
   $('ringArc').setAttribute('stroke-dasharray', `${pct} 100`);
-  const missing = !val('name') ? 'Start with your business name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your business' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
+  const missing = !val('name') ? 'Start with your public name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your business' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
   $('pctMsg').textContent = missing;
   $('dcount').textContent = `${val('description').length} / 3000`;
   if (!wide.matches) return; // phones do not show the preview
   // preview
-  $('pvName').textContent = val('name') || 'Your business name';
+  $('pvName').textContent = val('name') || 'Your public name';
   $('pvMeta').textContent = [TYPES[form.elements.type.value], val('city')].filter(Boolean).join(' · ');
   const lg = logo || initials(val('name'));
   if (lg !== pvL) { pvL = lg; $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(lg); }
@@ -656,9 +657,9 @@ form.addEventListener('submit', async (e) => {
   const v = (k) => (fd.get(k) || '').toString().trim();
   const cats = fd.getAll('cat');
   const errs = [];
-  if (!v('name')) errs.push(['name', 'Business name']);
+  if (!v('name')) errs.push(['name', 'Company or individual name']);
   if (!cats.length) errs.push(['cats', 'Pick at least one service you offer']);
-  if (!v('description')) errs.push(['description', 'About your business']);
+  if (!v('description')) errs.push(['description', 'About your services or products']);
   if (!v('phone')) errs.push(['phone', 'Phone']);
   if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) errs.push(['email', 'Email looks wrong']);
   if (!v('city')) errs.push(['city', 'City']);
@@ -721,7 +722,7 @@ form.addEventListener('submit', async (e) => {
 $('again').addEventListener('click', () => {
   if (UPDATE_ID) { location.href = location.pathname; return; }
   form.reset(); lat = lng = logo = null; photos = []; products = []; drawPhotos(); drawLogo(); drawProducts(); drawSpecs();
-  $('geoMsg').textContent = 'Best done from your business premises'; $('status').textContent = ''; $('send').disabled = false; $('send').firstChild.textContent = 'Send my business details '; $('prog').hidden = true;
+  $('geoMsg').textContent = 'Only share a location you want shown publicly'; $('status').textContent = ''; $('send').disabled = false; $('send').firstChild.textContent = 'Send my listing '; $('prog').hidden = true;
   $('layout').hidden = false; $('mprog').hidden = false; $('done').hidden = true; update(); window.scrollTo(0, 0);
 });
 // Tell the admin a form arrived. Fire and forget: the form is already saved.

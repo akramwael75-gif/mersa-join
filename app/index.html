@@ -949,14 +949,12 @@ const db = getFirestore(fb);
 const FORM_URL = 'https://marsa.bluemarine-egypt.com/index.html';
 const listingInvitation = () => `Hello,
 
-We’d like to invite your company to join Marsa, a free marine directory where boat owners and captains can find companies by city and service and contact them directly.
+Marsa welcomes all companies and individuals in the marine industry. Whether you run a business, work independently or sell used marine equipment, you can create a free listing. Boat owners and captains can find you by city and service and contact you directly.
 
-Create your free listing here:
+Create your free listing:
 ${FORM_URL}
 
-Tip: Include the cities you serve, a working WhatsApp number and a clear photo of your work.
-
-Our team reviews each listing before publication.
+Tip: Choose the cities you serve and add a clear photo of your work or item.
 
 The Marsa Team`;
 const SUPPORT = 'akramwael75@gmail.com';
@@ -964,7 +962,7 @@ const SUPPORT = 'akramwael75@gmail.com';
 const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture', 'Marina', 'Marine toys', 'For sale (used)'];
 const PORTS = ['Alexandria', 'Dekheila', 'Abu Qir', 'Damietta', 'Port Said', 'East Port Said', 'Suez', 'Ain Sokhna', 'Safaga', 'Hurghada'];
 const CLASSES = ['DNV', 'ABS', 'Bureau Veritas', "Lloyd's Register", 'ClassNK', 'RINA', 'Korean Register', 'Indian Register'];
-const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };
+const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier', individual: 'Individual' };
 const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E', '#334155', '#0E7490'];
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
@@ -978,7 +976,7 @@ const AR = {
   "Sectors": "القطاعات",
   "Account": "الحساب",
   "Sign in": "تسجيل الدخول",
-  "List your business": "أضف شركتك",
+  "Create a listing": "أضف إعلانك",
   "All cities": "كل المدن",
   "City": "المدينة",
   "Search": "بحث",
@@ -1030,6 +1028,7 @@ const AR = {
   "No reviews yet": "لا توجد تقييمات بعد",
   "Tap a city to see its companies": "اضغط على المدينة لعرض الشركات",
   "Marine companies, city by city": "الشركات البحرية حسب المدينة",
+  "Individual": "فرد",
   "Service company": "شركة خدمات",
   "Manufacturer": "مصنّع",
   "Supplier": "مورّد",
@@ -1484,7 +1483,7 @@ function drawChrome() {
   const msg = listingInvitation();
   $('#promo').innerHTML = S.admin
     ? `<span class="tag">Business form</span><p>Send the form to marine companies. Their details arrive in Forms for you to publish.</p><a class="btn light sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a>`
-    : `<span class="tag">For companies</span><p>Marine company, manufacturer or supplier? Get listed on Marsa for free.</p><a class="btn light sm" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a>`;
+    : `<span class="tag">For companies and individuals</span><p>Offer marine services or equipment? Get listed on Marsa for free.</p><a class="btn light sm" href="${FORM_URL}" target="_blank" rel="noopener">Create a listing</a>`;
   $('#pv')?.addEventListener('click', () => setPreview(true));
   $('#so')?.addEventListener('click', async () => { await signOut(auth); location.hash = '#/'; toast(bi('Signed out','تم تسجيل الخروج')); });
   const name = S.user ? (S.user.displayName || S.user.email) : '';
@@ -1507,7 +1506,7 @@ function showMenu() {
     <nav>${drawerLinks}</nav>
     <button class="utility" data-language>${I(IC.globe,21)} ${arabic()?'English':'العربية'}</button>
     <a class="utility" href="../privacy/">${I(IC.help,21)} ${tr('Help and privacy')}</a>
-    <a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus,18)} ${tr('List your business')}</a>`;
+    <a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.plus,18)} ${tr('Create a listing')}</a>`;
   drawer.querySelector('nav .on')?.setAttribute('aria-current','page');
   toggleMenu.setAttribute('aria-expanded','true');
   drawer.showModal();
@@ -1550,7 +1549,7 @@ function drawVisitorNav() {
   const on = (k) => r === k || (k === 'services' && r === 's') || (k === 'home' && r === 'login') || (k === 'account' && r === 'account');
   $('#vnav').innerHTML = VNAV.map(([k, h, t]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${tr(t)}</a>`).join('');
   drawerLinks = [...VNAV,['favorites','#/favorites',bi('Favorites','المفضلة'),'M12 21L3 12C-2 4 7 0 12 6C17 0 26 4 21 12Z'],['recent','#/recent',bi('Recently viewed','شوهدت مؤخرًا'),'M12 7v5l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'], ['account', S.user ? '#/account' : '#/login', S.user ? 'Account' : tr('Sign in'), 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']].map(([k, h, t, d]) => `<a href="${h}" class="${on(k) ? 'on' : ''}">${I(d, 22)}<span>${tr(t)}</span></a>`).join('');
-  $('#tbr').innerHTML = `<a class="btn sm vlist" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>` + (S.user ? `<a class="me" href="#/account" aria-label="${tr("Account")}"><span class="av">${esc(initials(S.user.displayName || S.user.email))}</span></a>` : `<a class="btn pri sm" href="#/login">${tr("Sign in")}</a>`);
+  $('#tbr').innerHTML = `<a class="btn sm vlist" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Create a listing")}</a>` + (S.user ? `<a class="me" href="#/account" aria-label="${tr("Account")}"><span class="av">${esc(initials(S.user.displayName || S.user.email))}</span></a>` : `<a class="btn pri sm" href="#/login">${tr("Sign in")}</a>`);
   installLanguageSwitch();
 }
 const side = $('#side'), scrim = $('#scrim');
@@ -1631,13 +1630,13 @@ function livingSea(box) {
 
 function viewVisitor(v) {
   const guideText = [
-    bi('Choose a city and search for a service, part or company.', 'اختر مدينتك وابحث عن خدمة أو قطعة غيار أو شركة.'),
+    bi('Choose a city and search by name, service or part.', 'اختر مدينتك وابحث بالاسم أو الخدمة أو قطعة الغيار.'),
     bi('Check working hours, cities served and customer reviews.', 'راجع مواعيد العمل والمدن المخدومة وتقييمات العملاء.'),
     bi('Call or message the provider to confirm price and availability.', 'اتصل بالشركة أو راسلها لتأكيد السعر والتوافر.')
   ];
   document.body.classList.add('on-home');
   v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
-<p>${bi('Marsa connects boat owners with local marine businesses.','مرسى يجمع أصحاب القوارب ومقدّمي الخدمات البحرية في مكان واحد.')}</p>
+<p>${bi('Marsa welcomes all companies and individuals in the marine industry.','مرسى يرحّب بجميع الشركات والأفراد في المجال البحري.')}</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("City")}"><option value="">${tr("All cities")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
 </div></div>
 <div class="page vpage">
@@ -1666,11 +1665,11 @@ function viewVisitor(v) {
 <g stroke="#a6f6ef" opacity=".75" stroke-linecap="round"><path d="M0 153h12"/><path d="M193 170h31"/><path d="M386 187h50"/><path d="M579 204h69"/><path d="M772 167h27"/><path d="M965 184h46"/><path d="M1158 201h65"/><path d="M151 164h23"/><path d="M344 181h42"/><path d="M537 198h61"/><path d="M730 161h19"/><path d="M923 178h38"/><path d="M1116 195h57"/><path d="M109 158h15"/><path d="M302 175h34"/><path d="M495 192h53"/><path d="M688 155h72"/><path d="M881 172h30"/><path d="M1074 189h49"/><path d="M67 206h68"/><path d="M260 169h26"/><path d="M453 186h45"/><path d="M646 203h64"/><path d="M839 166h22"/><path d="M1032 183h41"/><path d="M25 200h60"/><path d="M218 163h18"/><path d="M411 180h37"/><path d="M604 197h56"/><path d="M797 160h14"/><path d="M990 177h33"/><path d="M1183 194h52"/><path d="M176 157h71"/><path d="M369 174h29"/><path d="M562 191h48"/><path d="M755 154h67"/><path d="M948 171h25"/><path d="M1141 188h44"/><path d="M134 205h63"/><path d="M327 168h21"/><path d="M520 185h40"/></g>
 <g transform="translate(578 156)"><path fill="#c6faf7" d="M-70 7L-258 26L-64 20L25 26L121 18Z"/><path fill="#fdfbf1" d="M-106 -9L-68 -15L-50 -44H9L61 -13L130 -18L97 14H-86Z"/><path fill="#072f4b" d="M-92 7L115 -4L95 17H-82ZM-60 -16L-46 -38H4L43 -16Z"/><path fill="#3087a0" d="M-12 -38H4L43 -16H1Z"/><path fill="#fff" d="M-64 -43L-29 -54H5L18 -43Z"/><path stroke="#124463" stroke-width="3" d="M-24 -53V-74M-32 -64H-15"/><path stroke="#007d92" stroke-width="4" stroke-linecap="round" d="M-48 -4H-5M14 -5H42"/></g>
 </svg>
-<ol>${[[bi('Find','ابحث'),bi('Start a search','ابدأ البحث')],[bi('Check','تحقّق'),bi('How verification works','كيف يتم التحقق؟')],[bi('Contact','تواصل'),bi('Browse companies','تصفّح الشركات')]].map(([name,action],i)=>{
+<ol>${[[bi('Find','ابحث'),bi('Start a search','ابدأ البحث')],[bi('Check','تحقّق'),bi('How verification works','كيف يتم التحقق؟')],[bi('Contact','تواصل'),bi('Browse listings','تصفّح الدليل')]].map(([name,action],i)=>{
 const label=esc(action)+I('M4 12H20M13 5l7 7-7 7',16);
 return `<li><h3><span aria-hidden="true">0${i+1}</span>${name}</h3><p>${guideText[i]}</p>${i===2?`<a href="#/companies">${label}</a>`:`<button type="button" data-voyage="${i}">${label}</button>`}</li>`;
 }).join('')}</ol></section>
-<div class="guideTools"><details class="trustNote"><summary>${I("M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6")} ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified company’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
+<div class="guideTools"><details class="trustNote"><summary>${I("M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6")} ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified provider’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
 ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('cities served','مدن مخدومة')}</p>`:''}
 <nav class="quickLinks"><a href="#/favorites">${I("M12 21L3 12C-2 4 7 0 12 6C17 0 26 4 21 12Z",16)} ${bi('Favorites','المفضلة')}</a><a href="#/recent">${I("M12 7v5l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",16)}${bi('Recently viewed','شوهدت مؤخرًا')}</a></nav></div>
 <footer class="marine-footer">
@@ -1679,7 +1678,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
 <section><small>${bi("Powered by","بدعم من")}</small><h2 dir="ltr">Blue Marine</h2>
 <p class="bm-supervision">${bi('Under the supervision of <strong>Eng. Wael Nasr</strong><br>Owner of Blue Marine','تحت إشراف <strong>المهندس وائل نصر</strong><br>مالك بلو مارين')}</p></section>
 </div>
-<div class="marine-links"><span dir="ltr">© ${new Date().getFullYear()} Marsa</span><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></div>
+<div class="marine-links"><span dir="ltr">© ${new Date().getFullYear()} Marsa</span><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('Create a listing')}</a><a href="../privacy/">${tr('Help and privacy')}</a></div>
 </footer></div>`;
   v.querySelector('[data-voyage="0"]').onclick = () => {
     gq.focus();
@@ -1693,7 +1692,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
   };
   livingSea(v.querySelector('.vph'));
   $('#slot').append(sbox);
-  gq.placeholder = bi('Search companies or services','ابحث عن شركة أو خدمة');
+  gq.placeholder = bi('Search names or services','ابحث بالاسم أو الخدمة');
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });
   $('#vgo').addEventListener('click', submitDirectorySearch);
 
@@ -1732,7 +1731,7 @@ ${S.admin ? `<a class="kpi t3" href="#/forms"><span class="go">${I(IC.arrow, 15)
 <div class="g2">
 <div class="panel"><h2>Companies added per week</h2><div class="pills">${weeks.map((w, i) => `<div>${w.n ? `<em>${w.n}</em><i class="${i === 4 ? 'lite' : ''}" style="height:${Math.max(18, Math.round((w.n / wmax) * 110))}px"></i>` : '<i class="empty"></i>'}<span>${fmtDate(w.start)}</span></div>`).join('')}</div></div>
 <div class="panel"><div class="bars"><div><h2>By city</h2>${portCounts.length ? portCounts.map(([p, k], i) => bar(p, k, n, ['#C2253B', '#E07A1F', '#1769B0', '#00739E'][i])).join('') : '<p class="muted small">No cities yet</p>'}</div>
-<div><h2>By type</h2>${typeCounts.map(([t, k], i) => bar(t, k, n, ['#0B4F8A', '#7C3AED', '#1E8E50'][i])).join('')}</div></div></div>
+<div><h2>By type</h2>${typeCounts.map(([t, k], i) => bar(t, k, n, ['#0B4F8A', '#7C3AED', '#1E8E50', '#007b90'][i])).join('')}</div></div></div>
 </div>
 ${S.admin ? '<div class="g2" id="dcontacts"><div class="panel"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div></div>' : ''}
 <div class="g3">
@@ -1919,7 +1918,7 @@ function viewCompanies(v) {
   const usedCats = CATS.map((c) => [c, count((x) => (x.categories || []).includes(c))]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]);
   if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
   const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['open', `${bi('Open now','مفتوح الآن')} (${count(c=>officeStatus(c.week)?.open)})`], ['247', `${bi("24/7 emergencies","طوارئ ٢٤ ساعة")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
-  const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers' };
+  const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers', individual: 'Individuals' };
   const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50'][i], items: list.filter((c) => (c.type || 'company') === k) }));
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>${tr("Companies")}</h1></div>
@@ -1963,7 +1962,7 @@ ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll
   if (S.admin && S.view === 'table') allContacts().then((all) => v.querySelectorAll('[data-cc]').forEach((td) => { const st = all[td.dataset.cc]; td.textContent = st ? `${st.month} this month` : '—'; }));
   if ($('#map')) drawMap($('#map'), list);
 }
-const emptyBox = () => S.offline && !S.companies.length ? `<div class="empty"><h3>${tr("No internet")}</h3><p class="muted">${arabic() ? "اتصل بالإنترنت مرة واحدة لحفظ الشركات على هاتفك." : "Connect once and the companies stay saved on your phone."}</p></div>` : `<div class="empty"><h3>${S.companies.length ? tr('No companies match') : tr('No companies listed yet')}</h3><p class="muted">${S.companies.length ? tr('Try another filter, city or search.') : S.admin ? 'Send the business form to marine companies, then publish them from Forms.' : tr('List your business')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Open the business form")}</a></div>`;
+const emptyBox = () => S.offline && !S.companies.length ? `<div class="empty"><h3>${tr("No internet")}</h3><p class="muted">${arabic() ? "اتصل بالإنترنت مرة واحدة لحفظ الشركات على هاتفك." : "Connect once and the companies stay saved on your phone."}</p></div>` : `<div class="empty"><h3>${S.companies.length ? tr('No companies match') : tr('No companies listed yet')}</h3><p class="muted">${S.companies.length ? tr('Try another filter, city or search.') : S.admin ? 'Send the business form to marine companies, then publish them from Forms.' : tr('Create a listing')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Open the business form")}</a></div>`;
 function exportCsv(list) {
   const cols = ['name', 'type', 'categories', 'description', 'services', 'ports', 'classes', 'hours', 'allDay', 'founded', 'phone', 'whatsapp', 'email', 'website', 'address', 'city', 'country', 'lat', 'lng', 'verified'];
   const cell = (v) => { let s = Array.isArray(v) ? v.join('; ') : v == null ? '' : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -2016,7 +2015,7 @@ function drawMap(el, list, single = false) {
   m.on('click', closeCard);
   function portCard(ps, got) {
     m.setView(PORT_AT[ps[0]].slice(0, 2), 9, { animate: false }); closeCard(); now.port = ps;
-    const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(tr(ps[0]))}</b><small>${got.length ? plural(got.length, 'company', 'companies') : tr('No companies here yet')}${others.length ? ` · ${arabic() ? "مع" : "with"} ${esc(others.map(tr).join(arabic() ? " و" : " and "))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? `<button class="btn pri" data-see>${arabic() ? "عرض الشركات" : "See companies"}</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a>`}<button class="btn" data-back>${arabic() ? "الخريطة كاملة" : "Whole map"}</button></div>`);
+    const others = ps.slice(1), b = card(`<div class="mh"><div><b>${esc(tr(ps[0]))}</b><small>${got.length ? plural(got.length, 'company', 'companies') : tr('No companies here yet')}${others.length ? ` · ${arabic() ? "مع" : "with"} ${esc(others.map(tr).join(arabic() ? " و" : " and "))}` : ''}</small></div></div>${got.length ? `<div class="ls">${got.slice(0, 6).map((c) => logo(c, 'xl')).join('')}</div>` : ''}<div class="ma">${got.length ? `<button class="btn pri" data-see>${arabic() ? "عرض الشركات" : "See companies"}</button>` : `<a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Create a listing")}</a>`}<button class="btn" data-back>${arabic() ? "الخريطة كاملة" : "Whole map"}</button></div>`);
     b.querySelector('[data-see]')?.addEventListener('click', () => {
       if(route().name==='map'){S.q=gq.value='';S.filter='all';}
       if(!S.port || route().name==='map' || !ps.includes(S.port)) S.port=ps.find(p=>at([p]).length===got.length)||ps.join(' / ');
@@ -2604,7 +2603,7 @@ function viewForms(v) {
 <div class="d">${esc(s.description || '')}</div>
 <div class="ft">${logo({ name: s.name, logoData: s.logo })}<span>${esc(s.contactName || '')}${s.city ? ' • ' + esc(s.city) : ''}</span><span class="r">${isNew(d) ? (when ? 'Sent ' + fmtDate(when) : '') : '✓ Live'}</span></div></button>`; };
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>Forms</h1><p>Businesses that filled in the Marsa form. Review, edit and publish.</p></div>
-<div class="row">${'Notification' in window && Notification.permission !== 'granted' ? `<button class="btn" id="alerts">${I(IC.bell, 16)} Turn on alerts</button>` : ''}<a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I(IC.wa, 16)} Send form on WhatsApp</a><button class="btn" id="copy">${I(IC.link, 16)} Copy form link</button><button class="btn" id="copyInvite">Copy invitation</button><a class="btn" href="mailto:?subject=List%20your%20company%20on%20Marsa&body=${encodeURIComponent(msg)}">Email invitation</a></div></div>
+<div class="row">${'Notification' in window && Notification.permission !== 'granted' ? `<button class="btn" id="alerts">${I(IC.bell, 16)} Turn on alerts</button>` : ''}<a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I(IC.wa, 16)} Send form on WhatsApp</a><button class="btn" id="copy">${I(IC.link, 16)} Copy form link</button><button class="btn" id="copyInvite">Copy invitation</button><a class="btn" href="mailto:?subject=Create%20a%20free%20Marsa%20listing&body=${encodeURIComponent(msg)}">Email invitation</a></div></div>
 ${subs.length ? `<div class="board two">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${col.t}<span>${col.items.length}</span></h3>${col.items.map(card).join('') || '<p class="muted small" style="padding:0 6px">Nothing here</p>'}</div>`).join('')}</div>`
     : `<div class="empty"><h3>No forms yet</h3><p class="muted">Send the form link to marine companies. Their details and photos appear here.</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the form</a></div>`}</div>`;
   $('#copyInvite').addEventListener('click', async () => {
@@ -2837,7 +2836,7 @@ function updateMessage(c) {
   const names = { WhatsApp: 'WhatsApp number', Email: 'email address', Cities: 'cities you serve', Products: 'products' };
   const g = gaps(c).map((x) => names[x.label] || x.label.toLowerCase());
   const list = g.length > 1 ? `${g.slice(0, -1).join(', ')} and ${g[g.length - 1]}` : g[0];
-  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${list} helps customers choose you.` : ''}\n\nMarsa helps boat owners and captains find your company by city and service. Please review your prefilled listing here:\n${FORM_URL}?update=${encodeURIComponent(c.id)}\n\nTip: Check your service cities, WhatsApp number and photos. Our team reviews changes before publication.\n\nThank you!`;
+  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${list} helps customers choose you.` : ''}\n\nMarsa helps boat owners and captains find you by city and service. Please review your prefilled listing here:\n${FORM_URL}?update=${encodeURIComponent(c.id)}\n\nTip: Check your service cities, WhatsApp number and photos. Our team reviews changes before publication.\n\nThank you!`;
 }
 function viewHealth(v) {
   if (!S.admin) { v.innerHTML = '<div class="page"><div class="empty"><h3>Admins only</h3></div></div>'; return; }
@@ -2984,7 +2983,7 @@ function viewSpeciality(v, catSlug, subSlug) {
 <div class="row">${portSelect()}<button class="tog ${S.sf247 ? 'on' : ''}" id="f247" aria-pressed="${!!S.sf247}">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</button><button class="tog ${S.sfver ? 'on' : ''}" id="fver" aria-pressed="${!!S.sfver}">${tr("✓ Verified")}</button>
 <div class="seg">${[['cards', 'Cards'], ['map', 'Map']].map(([k, t]) => `<button class="${(S.sview || 'cards') === k ? 'on' : ''}" data-sv="${k}">${tr(t)}</button>`).join('')}</div></div></div>
 ${siblings.length ? `<div class="filters" style="justify-content:flex-start"><a class="fchip ${sub ? '' : 'on'}" href="#/s/${slug(cat)}/all">${tr("All")}</a>${siblings.map(([s, n]) => `<a class="fchip ${sub && sub[0] === s ? 'on' : ''}" href="#/s/${slug(cat)}/${slug(s)}">${esc(tr(s))} (${n})</a>`).join('')}</div>` : ''}
-${!list.length ? `<div class="empty"><h3>${tr("No companies match")}</h3><p class="muted">${S.sf247 || S.sfver || S.port ? tr('Try removing a filter or choosing All cities.') : tr('Be the first to list in this speciality.')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("List your business")}</a></div>`
+${!list.length ? `<div class="empty"><h3>${tr("No companies match")}</h3><p class="muted">${S.sf247 || S.sfver || S.port ? tr('Try removing a filter or choosing All cities.') : tr('Be the first to list in this speciality.')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Create a listing")}</a></div>`
     : (S.sview || 'cards') === 'map' ? `<div class="mapbox" id="map"></div>` : `<div class="cgrid">${list.map((c) => companyCard(c, sub ? sub[0] : cat)).join('')}</div>`}</div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewSpeciality(v, catSlug, subSlug); });
   $('#f247').addEventListener('click', () => { S.sf247 = !S.sf247; viewSpeciality(v, catSlug, subSlug); });

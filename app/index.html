@@ -833,9 +833,6 @@ body:has(#visitorMenu[open]){overflow:hidden}
 
 .marine-footer{margin:32px 0 calc(24px + env(safe-area-inset-bottom));border-radius:20px;background:white;overflow:hidden;box-shadow:0 0 0 1px #dce7ee,0 8px 28px #092e5109}
 .bm-credit{display:flex;align-items:center;justify-content:center;gap:32px;padding:26px 5%;background:linear-gradient(110deg,#eef9fc,white 28%,white 72%,#eef9fc);color:#102e4c}
-.bm-credit a{display:block;flex:none}
-.bm-credit img{display:block;width:144px;height:153px;object-fit:contain}
-.bm-credit section{border-inline-start:1px solid #cbdfe8;padding-inline-start:32px}
 .bm-credit small{display:block;color:#006d83;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
 .bm-credit small:lang(ar){letter-spacing:normal;font-size:15px}
 .bm-credit h2{font-size:28px;line-height:1.3;margin:5px 0 10px;color:#073761}
@@ -849,8 +846,6 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .marine-links a:focus-visible{outline-color:#79e3ec}
 @media(max-width:700px){
 .bm-credit{flex-direction:column;gap:12px;text-align:center;padding:20px 14px 24px;background:white}
-.bm-credit img{width:124px;height:132px}
-.bm-credit section{border:0;padding:0}
 .bm-credit h2{font-size:24px;margin:4px 0 8px}
 .bm-supervision{font-size:13px}
 .marine-links{justify-content:center;flex-wrap:wrap;gap:0 20px;font-size:12px;padding:4px 10px 14px}
@@ -890,7 +885,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 [dir=rtl] .voyage svg:not(.dawn){transform:scaleX(-1)}
 .visitor .guideTools{padding:12px 0;border-bottom:1px solid #dce7ee}
 .visitor .marine-footer{margin-top:18px;box-shadow:none}
-.visitor .bm-credit{background:white;padding:12px 4% 24px}
+.visitor .bm-credit{text-align:center;background:white;padding:12px 4% 24px}
 @media(max-width:740px){
 .voyage{margin-top:20px;border-radius:18px}
 .voyage .dawn{width:138%;max-width:none;margin-inline-start:-15%}
@@ -1674,8 +1669,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
 <nav class="quickLinks"><a href="#/favorites">${I("M12 21L3 12C-2 4 7 0 12 6C17 0 26 4 21 12Z",16)} ${bi('Favorites','المفضلة')}</a><a href="#/recent">${I("M12 7v5l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",16)}${bi('Recently viewed','شوهدت مؤخرًا')}</a></nav></div>
 <footer class="marine-footer">
 <div class="bm-credit">
-<a href="https://bluemarine-egypt.com/" target="_blank" rel="noopener"><img src="blue-marine.png" width="144" height="153" alt="Blue Marine" loading="lazy" decoding="async"></a>
-<section><small>${bi("Powered by","بدعم من")}</small><h2 dir="ltr">Blue Marine</h2>
+<section><small>${bi("Powered by","بدعم من")}</small><h2 dir="ltr"><a href="https://bluemarine-egypt.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Blue Marine</a></h2>
 <p class="bm-supervision">${bi('Under the supervision of <strong>Eng. Wael Nasr</strong><br>Owner of Blue Marine','تحت إشراف <strong>المهندس وائل نصر</strong><br>مالك بلو مارين')}</p></section>
 </div>
 <div class="marine-links"><span dir="ltr">© ${new Date().getFullYear()} Marsa</span><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('Create a listing')}</a><a href="../privacy/">${tr('Help and privacy')}</a></div>

@@ -404,7 +404,7 @@ footer a{color:var(--mute)}
 // The form works at once; the database arrives by itself in the script after this one.
 const database = new Promise((ok) => { window.marsaDb = ok; });
 const useDb = () => Promise.race([database, new Promise((_, no) => setTimeout(() => no(new Error('no connection')), 25000))]);
-const CATEGORIES = ["Boats & yachts", "Powering", "Equipment", "Service & maintenance", "Naval architecture", "Marina", "Marine toys"];
+const CATEGORIES = ["Boats & yachts", "Powering", "Equipment", "Service & maintenance", "Naval architecture", "Marina", "Marine toys", "For sale (used)"];
 const PORTS = ['Alexandria','Dekheila','Abu Qir','Damietta','Port Said','East Port Said','Suez','Ain Sokhna','Safaga','Hurghada'];
 const CLASSES = ['DNV','ABS','Bureau Veritas',"Lloyd's Register",'ClassNK','RINA','Korean Register','Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier' };

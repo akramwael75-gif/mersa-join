@@ -947,6 +947,18 @@ const fb = initializeApp({
 const auth = getAuth(fb);
 const db = getFirestore(fb);
 const FORM_URL = 'https://marsa.bluemarine-egypt.com/index.html';
+const listingInvitation = () => `Hello,
+
+We’d like to invite your company to join Marsa, a free marine directory where boat owners and captains can find companies by city and service and contact them directly.
+
+Create your free listing here:
+${FORM_URL}
+
+Tip: Include the cities you serve, a working WhatsApp number and a clear photo of your work.
+
+Our team reviews each listing before publication.
+
+The Marsa Team`;
 const SUPPORT = 'akramwael75@gmail.com';
 
 const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance', 'Naval architecture', 'Marina', 'Marine toys', 'For sale (used)'];
@@ -1469,7 +1481,7 @@ function drawChrome() {
   $('#nav2').innerHTML = `<a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="../privacy/">${I(IC.help, 19)}Help &amp; privacy</a>`
     + (S.admin ? `<button id="pv">${I('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 19)}View as visitor</button>` : '')
     + (S.user ? `<button id="so">${I(IC.out, 19)}Sign out</button>` : `<a href="#/login" class="${r === 'login' ? 'on' : ''}">${I(IC.inn, 19)}Sign in</a>`);
-  const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
+  const msg = listingInvitation();
   $('#promo').innerHTML = S.admin
     ? `<span class="tag">Business form</span><p>Send the form to marine companies. Their details arrive in Forms for you to publish.</p><a class="btn light sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a>`
     : `<span class="tag">For companies</span><p>Marine company, manufacturer or supplier? Get listed on Marsa for free.</p><a class="btn light sm" href="${FORM_URL}" target="_blank" rel="noopener">List your business</a>`;
@@ -2585,16 +2597,20 @@ function viewForms(v) {
   const q = S.q.trim().toLowerCase();
   const shown = subs.filter((d) => !q || JSON.stringify([d.data().name, d.data().city, d.data().categories]).toLowerCase().includes(q));
   const cols = [{ t: 'New forms', dot: '#C2253B', items: shown.filter(isNew) }, { t: 'Published', dot: '#1E8E50', items: shown.filter((d) => !isNew(d)) }];
-  const msg = `List your business on Marsa, the marine services directory. Fill in your details and photos here: ${FORM_URL}`;
+  const msg = listingInvitation();
   const card = (d) => { const s = d.data(), cat = (s.categories || [])[0], when = ts(s.createdAt);
     return `<button class="tc" data-open="${esc(d.id)}"><div class="top">${cat ? `<span class="chip ${CAT_CHIP(cat)}">${esc(cat)}</span>` : '<span></span>'}<span class="id">${formRef(d.id)}</span></div>
 <div class="ttl" style="${isNew(d) ? '' : 'text-decoration:line-through;color:#5B6B7C'}">${s.updateOf ? '<span class="chip amber" style="font-size:11px">Update</span>' : ''}${esc(s.name)}${s.productCount ? `<span class="chip gray" style="font-size:11px">${s.productCount} product${s.productCount > 1 ? 's' : ''}</span>` : ''}${(s.photoCount || 0) ? `<span class="chip blue" style="font-size:11px">${s.photoCount} photo${s.photoCount > 1 ? 's' : ''}</span>` : ''}</div>
 <div class="d">${esc(s.description || '')}</div>
 <div class="ft">${logo({ name: s.name, logoData: s.logo })}<span>${esc(s.contactName || '')}${s.city ? ' • ' + esc(s.city) : ''}</span><span class="r">${isNew(d) ? (when ? 'Sent ' + fmtDate(when) : '') : '✓ Live'}</span></div></button>`; };
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>Forms</h1><p>Businesses that filled in the Marsa form. Review, edit and publish.</p></div>
-<div class="row">${'Notification' in window && Notification.permission !== 'granted' ? `<button class="btn" id="alerts">${I(IC.bell, 16)} Turn on alerts</button>` : ''}<a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I(IC.wa, 16)} Send form on WhatsApp</a><button class="btn" id="copy">${I(IC.link, 16)} Copy form link</button></div></div>
+<div class="row">${'Notification' in window && Notification.permission !== 'granted' ? `<button class="btn" id="alerts">${I(IC.bell, 16)} Turn on alerts</button>` : ''}<a class="btn green" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I(IC.wa, 16)} Send form on WhatsApp</a><button class="btn" id="copy">${I(IC.link, 16)} Copy form link</button><button class="btn" id="copyInvite">Copy invitation</button><a class="btn" href="mailto:?subject=List%20your%20company%20on%20Marsa&body=${encodeURIComponent(msg)}">Email invitation</a></div></div>
 ${subs.length ? `<div class="board two">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${col.t}<span>${col.items.length}</span></h3>${col.items.map(card).join('') || '<p class="muted small" style="padding:0 6px">Nothing here</p>'}</div>`).join('')}</div>`
     : `<div class="empty"><h3>No forms yet</h3><p class="muted">Send the form link to marine companies. Their details and photos appear here.</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">Open the form</a></div>`}</div>`;
+  $('#copyInvite').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(msg); toast('Invitation copied'); }
+    catch { window.prompt('Copy the invitation', msg); }
+  });
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(FORM_URL); toast('Form link copied'); } catch { toast(FORM_URL); } });
   $('#alerts')?.addEventListener('click', async () => { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Alerts on. Keep this page open to get them.' : 'Alerts are blocked in this browser.'); viewForms(v); });
   v.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => reviewForm(subs.find((d) => d.id === b.dataset.open))));
@@ -2821,7 +2837,7 @@ function updateMessage(c) {
   const names = { WhatsApp: 'WhatsApp number', Email: 'email address', Cities: 'cities you serve', Products: 'products' };
   const g = gaps(c).map((x) => names[x.label] || x.label.toLowerCase());
   const list = g.length > 1 ? `${g.slice(0, -1).join(', ')} and ${g[g.length - 1]}` : g[0];
-  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${list} helps customers choose you.` : ''}\n\nYou can update it here in 2 minutes (your current details are already filled in): ${FORM_URL}?update=${c.id}\n\nThank you!`;
+  return `Hello ${c.name},\n\nThis is the Marsa team. Your Marsa page is ${scoreOf(c)}% complete.${g.length ? ` Adding your ${list} helps customers choose you.` : ''}\n\nMarsa helps boat owners and captains find your company by city and service. Please review your prefilled listing here:\n${FORM_URL}?update=${encodeURIComponent(c.id)}\n\nTip: Check your service cities, WhatsApp number and photos. Our team reviews changes before publication.\n\nThank you!`;
 }
 function viewHealth(v) {
   if (!S.admin) { v.innerHTML = '<div class="page"><div class="empty"><h3>Admins only</h3></div></div>'; return; }

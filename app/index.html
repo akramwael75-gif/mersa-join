@@ -7,8 +7,17 @@
 <meta name="description" content="Find boat and yacht builders, engines, equipment, service centers and naval architects in Egypt. Call or WhatsApp in one tap.">
 <link rel="icon" href="../favicon.png?v=4">
 <!--web-only--><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="touch-icon.png"><meta name="apple-mobile-web-app-title" content="Marsa"><!--/web-only-->
+<!--web-only-->
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
+<link rel="preload" as="image" href="sea-phone.jpg" media="(max-width:600px)">
+<link rel="preload" as="image" href="sea-wide.jpg" media="(min-width:601px)">
+<!--/web-only-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--p:#0B4F8A;--p2:#1769B0;--pd:#083B68;--pl:#E8F1FA;--sea:#00739E;--bg:#F3F6F9;--ink:#0F1E2E;--mute:#5B6B7C;--line:#E3E9EF;--amber:#B45309;--amber-l:#FFF6E6;--rose:#C2253B;--rose-l:#FDEFF1;--ok:#15803D;--ok-l:#E8F6EC;--side:248px}
@@ -853,7 +862,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 <dialog id="visitorMenu"></dialog>
 <div id="modal"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail, sendEmailVerification, EmailAuthProvider, reauthenticateWithCredential, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -1265,25 +1274,47 @@ async function shrink(file, maxSide, maxChars, square) {
 }
 
 // ---------- data ----------
-let fromSaved = true, netTimer = null;
+// Firestore can serve cached data while the device is online.
+let syncing = true, syncTimer, syncFailed = false;
 onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved')), { includeMetadataChanges: true }, (snap) => {
-  const first = !S.loaded, changed = first || snap.docChanges().length > 0;
-  fromSaved = snap.metadata.fromCache;
-  S.companies = snap.docs.map((d) => modern({ id: d.id, ...d.data() })); S.loaded = true; if (changed) refresh(); checkNet();
-}, () => { S.loaded = true; refresh(); });
-// Offline when the phone says so, or when only saved data has answered for a few seconds
+  const changed = !S.loaded || snap.docChanges().length > 0;
+  syncing = snap.metadata.fromCache;
+  if (changed) {
+    S.companies = snap.docs.map((d) => modern({ id: d.id, ...d.data() }));
+    S.loaded = true;
+    refresh();
+  }
+  checkNet();
+}, () => {
+  syncFailed = true;
+  S.loaded = true;
+  refresh();
+  checkNet();
+});
 function checkNet() {
-  clearTimeout(netTimer); netTimer = null;
-  if (!navigator.onLine) setOffline(true); else if (!fromSaved) setOffline(false); else netTimer = setTimeout(() => setOffline(fromSaved), 5000);
-}
-function setOffline(off) {
-  $('#net').hidden = !off; $('#net span').textContent = S.companies.length ? bi('No internet. Showing saved companies.','لا يوجد اتصال بالإنترنت. نعرض الشركات المحفوظة.') : tr('No internet');
+  clearTimeout(syncTimer);
+  const off = !navigator.onLine;
+  const banner = $('#net'), label = $('#net span');
+  banner.hidden = !off && !syncFailed;
+  label.textContent = '';
+  if (off) {
+    label.textContent = S.companies.length ? bi('No internet. Showing saved companies.','لا يوجد اتصال بالإنترنت. نعرض الشركات المحفوظة.') : tr('No internet');
+  } else if (syncFailed) {
+    label.textContent = bi('Directory unavailable. Reload to retry.', 'الدليل غير متاح. أعد تحميل الصفحة.');
+  } else if (syncing) {
+    syncTimer = setTimeout(() => {
+      label.textContent = S.companies.length ? bi('Updating saved companies…','جارٍ تحديث الشركات المحفوظة…') : bi('Still loading companies…','جارٍ تحميل الشركات…');
+      banner.hidden = false;
+    }, 12000);
+  }
   if (S.offline === off) return; S.offline = off;
   if (off) { refresh(); return; }
   if (route().name === 'c' ? !$('#rc')?.value && !$('#modal').innerHTML : true) { if (route().name === 'c') render(); else refresh(); }
 }
 // for anything that must reach the server now: says so instead of waiting without an answer
-function needNet() { if (S.offline || !navigator.onLine) { toast(bi('You need internet for this','تحتاج إلى اتصال بالإنترنت')); return true; } return false; }
+function needNet() { if (!navigator.onLine) { toast(bi('You need internet for this','تحتاج إلى اتصال بالإنترنت')); return true; } return false; }
+addEventListener('pageshow', checkNet);
+addEventListener('visibilitychange', () => { if (!document.hidden) checkNet(); });
 addEventListener('online', checkNet); addEventListener('offline', checkNet); setTimeout(checkNet, 0);
 function watchSubs() {
   if (subsUnsub) { subsUnsub(); subsUnsub = null; }
@@ -2159,7 +2190,7 @@ async function viewCompany(v, id, fresh = false) {
   const saved = () => S.companies.find((x) => x.id === id);
   if (S.offline || !fresh) c = saved(); // the list is kept up to date by itself, so the page can open at once
   if (!c) v.innerHTML = loader();
-  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = `<div class="page"><div class="empty"><h3>${tr("No internet")}</h3><p class="muted">Connect to the internet to open this company.</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; } }
+  if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = `<div class="page"><div class="empty"><h3>${navigator.onLine ? bi('Company unavailable','الشركة غير متاحة') : tr("No internet")}</h3><p class="muted">${bi('Please try again shortly.','حاول مرة أخرى بعد قليل.')}</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; } }
   if (!c) { v.innerHTML = `<div class="page"><div class="empty"><h3>${bi("This company is not on Marsa","هذه الشركة غير موجودة على مرسى")}</h3><p class="muted">${bi("It may have been removed or not published yet.","ربما حُذفت أو لم تُنشر بعد.")}</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; }
   if (route().name !== 'c' || route().id !== id) return; // the person already moved on
   rememberCompany(c.id);
@@ -2904,7 +2935,7 @@ function viewReports(v) {
 }
 
 // ---------- sign in / account ----------
-const authCopy = () => ( { 'auth/invalid-email': bi('That email address is not valid.','البريد الإلكتروني غير صالح.'), 'auth/invalid-credential': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/wrong-password': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/user-not-found': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/email-already-in-use': bi('An account already exists for that email. Use Sign in instead.','هذا البريد مسجل بالفعل. سجّل الدخول.'), 'auth/weak-password': bi('Use a password of at least 6 characters.','استخدم كلمة مرور من ستة أحرف على الأقل.'), 'auth/network-request-failed': bi('No internet connection.','لا يوجد اتصال بالإنترنت.'), 'auth/too-many-requests': bi('Too many tries. Wait a few minutes and try again.','محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.') });
+const authCopy = () => ( { 'auth/invalid-email': bi('That email address is not valid.','البريد الإلكتروني غير صالح.'), 'auth/invalid-credential': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/wrong-password': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/user-not-found': bi('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'), 'auth/email-already-in-use': bi('An account already exists for that email. Use Sign in instead.','هذا البريد مسجل بالفعل. سجّل الدخول.'), 'auth/weak-password': bi('Use a password of at least 6 characters.','استخدم كلمة مرور من ستة أحرف على الأقل.'), 'auth/network-request-failed': bi('Could not reach sign-in. Try again.','تعذر الاتصال بخدمة تسجيل الدخول. حاول مجدداً.'), 'auth/too-many-requests': bi('Too many tries. Wait a few minutes and try again.','محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.') });
 function openSignIn() {
   if (S.user) { location.hash = '#/account'; return; }
   let mode = 'in';

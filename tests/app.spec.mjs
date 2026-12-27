@@ -238,3 +238,18 @@ test('search indexed products, save, revisit and remove a company', async ({page
   await page.locator('#clearRecent').click();
   await expect(page.locator('.cc')).toHaveCount(0);
 });
+
+test('a delayed directory response does not put an online device in offline mode', async ({page}) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(/127\.0\.0\.1:8080/, async route => { await gate; await route.continue(); });
+  try {
+    await open(page, 'companies');
+    await expect(page.locator('#view')).toBeVisible();
+    await page.waitForTimeout(6200); // exceed the old five-second offline threshold
+    expect(await page.evaluate(() => navigator.onLine)).toBe(true);
+    await expect(page.locator('#net')).toBeHidden();
+  } finally { release(); }
+  await expect(page.locator('#view')).toContainText('Test Engines Co', {timeout:30000});
+  await expect(page.locator('#net')).toBeHidden();
+});

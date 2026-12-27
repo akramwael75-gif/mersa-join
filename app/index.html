@@ -831,13 +831,31 @@ body:has(#visitorMenu[open]){overflow:hidden}
 }
 [dir=rtl] .hn .lg.xxl,[dir=rtl] .hn .ht{transform-origin:100% 100%}
 
-.visitor .vpage .vfoot {padding-bottom:16px}
-.bm-credit{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.bm-credit a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--pd);font-weight:700}
-.bm-credit img{width:72px;height:76px;border-radius:6px;background:white;object-fit:contain}
-.bm-supervision{flex:0 0 100%;margin:0;text-align:center;line-height:1.6;text-wrap:balance}
-.bm-supervision strong{color:var(--ink);white-space:nowrap}
-.bm-credit a:focus-visible{outline:2px solid var(--p);outline-offset:4px}
+.marine-footer{margin:32px 0 calc(24px + env(safe-area-inset-bottom));border-radius:20px;background:white;overflow:hidden;box-shadow:0 0 0 1px #dce7ee,0 8px 28px #092e5109}
+.bm-credit{display:flex;align-items:center;justify-content:center;gap:32px;padding:26px 5%;background:linear-gradient(110deg,#eef9fc,white 28%,white 72%,#eef9fc);color:#102e4c}
+.bm-credit a{display:block;flex:none}
+.bm-credit img{display:block;width:144px;height:153px;object-fit:contain}
+.bm-credit section{border-inline-start:1px solid #cbdfe8;padding-inline-start:32px}
+.bm-credit small{display:block;color:#006d83;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.bm-credit small:lang(ar){letter-spacing:normal;font-size:15px}
+.bm-credit h2{font-size:28px;line-height:1.3;margin:5px 0 10px;color:#073761}
+.bm-supervision{margin:0;line-height:1.7;color:#486078;font-size:14px;text-wrap:balance}
+.bm-supervision strong{color:#123757;white-space:nowrap}
+.marine-links{display:flex;align-items:center;gap:26px;padding:7px 4%;background:#092f51;color:#c1d9e9;font-size:13px}
+.marine-links span{margin-inline-end:auto}
+[dir="rtl"] .marine-links span{margin-inline: auto 0}
+.marine-links a{display:flex;align-items:center;min-height:44px;color:white;font-weight:600;text-decoration:none}
+.marine-links a:hover{text-decoration:underline}
+.marine-links a:focus-visible{outline-color:#79e3ec}
+@media(max-width:700px){
+.bm-credit{flex-direction:column;gap:12px;text-align:center;padding:20px 14px 24px;background:white}
+.bm-credit img{width:124px;height:132px}
+.bm-credit section{border:0;padding:0}
+.bm-credit h2{font-size:24px;margin:4px 0 8px}
+.bm-supervision{font-size:13px}
+.marine-links{justify-content:center;flex-wrap:wrap;gap:0 20px;font-size:12px;padding:4px 10px 14px}
+.marine-links span{order:1;width:100%;text-align:center;font-size:11px;margin-top:4px}
+}
 </style>
 </head>
 <body class="visitor">
@@ -1585,7 +1603,14 @@ function viewVisitor(v) {
 <details class="trustNote"><summary>✓ ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified company’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
 ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('ports served','موانئ مخدومة')}</p>`:''}
 <nav class="quickLinks"><a href="#/favorites">♡ ${bi('Favorites','المفضلة')}</a><a href="#/recent">${bi('Recently viewed','شوهدت مؤخرًا')}</a></nav>
-<footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></footer><div class="bm-credit"><span>${bi("Powered by","بدعم من")}</span><a href="https://bluemarine-egypt.com/" target="_blank" rel="noopener"><img src="blue-marine.png" width="72" height="76" alt="Blue Marine" loading="lazy" decoding="async"></a><p class="bm-supervision">${bi('Under the supervision of <strong>Eng. Wael Nasr</strong> (owner of Blue Marine)','تحت إشراف <strong>المهندس وائل نصر</strong> (مالك بلو مارين)')}</p></div></div>`;
+<footer class="marine-footer">
+<div class="bm-credit">
+<a href="https://bluemarine-egypt.com/" target="_blank" rel="noopener"><img src="blue-marine.png" width="144" height="153" alt="Blue Marine" loading="lazy" decoding="async"></a>
+<section><small>${bi("Powered by","بدعم من")}</small><h2 dir="ltr">Blue Marine</h2>
+<p class="bm-supervision">${bi('Under the supervision of <strong>Eng. Wael Nasr</strong><br>Owner of Blue Marine','تحت إشراف <strong>المهندس وائل نصر</strong><br>مالك بلو مارين')}</p></section>
+</div>
+<div class="marine-links"><span dir="ltr">© ${new Date().getFullYear()} Marsa</span><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></div>
+</footer></div>`;
   const steps = v.querySelectorAll('[data-guide]');
   steps.forEach(btn => btn.onclick = () => {
     guideStep = Number(btn.dataset.guide);

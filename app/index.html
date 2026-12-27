@@ -835,6 +835,8 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .bm-credit{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .bm-credit a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--pd);font-weight:700}
 .bm-credit img{width:72px;height:76px;border-radius:6px;background:white;object-fit:contain}
+.bm-supervision{flex:0 0 100%;margin:0;text-align:center;line-height:1.6;text-wrap:balance}
+.bm-supervision strong{color:var(--ink);white-space:nowrap}
 .bm-credit a:focus-visible{outline:2px solid var(--p);outline-offset:4px}
 </style>
 </head>
@@ -1583,7 +1585,7 @@ function viewVisitor(v) {
 <details class="trustNote"><summary>✓ ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified company’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
 ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('ports served','موانئ مخدومة')}</p>`:''}
 <nav class="quickLinks"><a href="#/favorites">♡ ${bi('Favorites','المفضلة')}</a><a href="#/recent">${bi('Recently viewed','شوهدت مؤخرًا')}</a></nav>
-<footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></footer><div class="bm-credit"><span>${bi("Powered by","بدعم من")}</span><a href="https://bluemarine-egypt.com/" target="_blank" rel="noopener"><img src="blue-marine.png" width="72" height="76" alt="Blue Marine" loading="lazy" decoding="async"></a></div></div>`;
+<footer class="vfoot"><a href="${FORM_URL}" target="_blank" rel="noopener">${tr('List your business')}</a><a href="../privacy/">${tr('Help and privacy')}</a></footer><div class="bm-credit"><span>${bi("Powered by","بدعم من")}</span><a href="https://bluemarine-egypt.com/" target="_blank" rel="noopener"><img src="blue-marine.png" width="72" height="76" alt="Blue Marine" loading="lazy" decoding="async"></a><p class="bm-supervision">${bi('Under the supervision of <strong>Eng. Wael Nasr</strong> (owner of Blue Marine)','تحت إشراف <strong>المهندس وائل نصر</strong> (مالك بلو مارين)')}</p></div></div>`;
   const steps = v.querySelectorAll('[data-guide]');
   steps.forEach(btn => btn.onclick = () => {
     guideStep = Number(btn.dataset.guide);

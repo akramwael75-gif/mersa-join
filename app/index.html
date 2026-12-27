@@ -1275,11 +1275,11 @@ async function shrink(file, maxSide, maxChars, square) {
 
 // ---------- data ----------
 // Firestore can serve cached data while the device is online.
-let syncing = true, syncTimer, syncFailed = false;
+let syncing = true, syncTimer, syncStarted, syncFailed = false;
 onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved')), { includeMetadataChanges: true }, (snap) => {
   const changed = !S.loaded || snap.docChanges().length > 0;
   syncing = snap.metadata.fromCache;
-  if (changed) {
+  if (changed && !(syncing && snap.empty && navigator.onLine && !S.loaded)) {
     S.companies = snap.docs.map((d) => modern({ id: d.id, ...d.data() }));
     S.loaded = true;
     refresh();
@@ -1294,6 +1294,7 @@ onSnapshot(query(collection(db, 'companies'), where('status', '==', 'approved'))
 function checkNet() {
   clearTimeout(syncTimer);
   const off = !navigator.onLine;
+  if (off || syncFailed || !syncing) syncStarted = undefined;
   const banner = $('#net'), label = $('#net span');
   banner.hidden = !off && !syncFailed;
   label.textContent = '';
@@ -1302,10 +1303,11 @@ function checkNet() {
   } else if (syncFailed) {
     label.textContent = bi('Directory unavailable. Reload to retry.', 'الدليل غير متاح. أعد تحميل الصفحة.');
   } else if (syncing) {
+    syncStarted ??= performance.now();
     syncTimer = setTimeout(() => {
       label.textContent = S.companies.length ? bi('Updating saved companies…','جارٍ تحديث الشركات المحفوظة…') : bi('Still loading companies…','جارٍ تحميل الشركات…');
       banner.hidden = false;
-    }, 12000);
+    }, Math.max(0, 12000 - (performance.now() - syncStarted)));
   }
   if (S.offline === off) return; S.offline = off;
   if (off) { refresh(); return; }

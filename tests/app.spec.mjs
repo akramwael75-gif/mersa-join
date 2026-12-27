@@ -249,6 +249,7 @@ test('a delayed directory response does not put an online device in offline mode
     await page.waitForTimeout(6200); // exceed the old five-second offline threshold
     expect(await page.evaluate(() => navigator.onLine)).toBe(true);
     await expect(page.locator('#net')).toBeHidden();
+    await expect(page.locator('#net')).toContainText('Still loading companies', {timeout:9500});
   } finally { release(); }
   await expect(page.locator('#view')).toContainText('Test Engines Co', {timeout:30000});
   await expect(page.locator('#net')).toBeHidden();

@@ -2084,7 +2084,7 @@ function profileFields(b) {
   if (verified && !field('verified').defaultChecked && !field('confirmCheck').checked) throw Error('Confirm that you verified this company today.');
   return {brands:lines('brands',/[,،]/), licenses:lines('licenses'), videos, week, ...stamp};
 }
-function profileUrl(c) { return new URL('app/', FORM_URL).href + '#/c/' + encodeURIComponent(c.id); }
+function profileUrl(c) { return 'https://marsa.bluemarine-egypt.com/app/#/c/' + encodeURIComponent(c.id); }
 async function sharePanel(c) {
   const url = profileUrl(c);
   const box = modal(`<div class="hd"><h2>${esc(c.name)}</h2><button class="x" data-close aria-label="${tr('Close')}">✕</button></div>

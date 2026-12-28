@@ -898,7 +898,13 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .voyage p{font-size:14px;margin:6px 0 0}
 }
 </style>
-</head>
+<!--web-only--><style>.brand img{object-fit:contain;border-radius:0}
+.visitor .topbar{background:#073551;border-color:#073551}
+.visitor .vnav a{color:#fff}
+.visitor .vnav a:is(.on,:hover){background:#18516c;color:#fff}
+.visitor .topbar .vlist,.visitor .topbar .backb{background:white;color:#073551}
+#visitorMenu header{background:#073551;padding:12px 16px;margin:-4px -4px 12px;border-radius:14px}
+.side>.brand img{filter:brightness(0) saturate(100%) invert(17%) sepia(32%) saturate(1500%) hue-rotate(160deg)}</style><!--/web-only--></head>
 <body class="visitor">
 <div id="net" role="status" hidden><span></span></div>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
@@ -906,7 +912,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
 <div class="shell">
 <aside class="side" id="side">
-<a class="brand" href="#/"><img src="../icon.png?v=gold1" alt="Marsa"></a>
+<a class="brand" href="#/"><picture style="display:flex"><!--web-only--><source srcset="../marsa-white.png"><!--/web-only--><img src="../icon.png?v=gold1" alt="Marsa"></picture></a>
 <div class="grp">MENU</div>
 <nav class="nav" id="nav1"></nav>
 <div class="grp">GENERAL</div>
@@ -918,7 +924,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 <header class="topbar">
 <button class="iconbtn" id="menuToggle" aria-controls="visitorMenu" aria-expanded="false" aria-haspopup="dialog" aria-label="Open menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg></button>
 <button class="iconbtn backb" id="back" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<a class="brand vbrand" aria-label="Marsa" href="#/"><img src="../icon.png?v=gold1" alt="Marsa"></a><nav class="vnav" id="vnav" aria-label="Main"></nav>
+<a class="brand vbrand" aria-label="Marsa" href="#/"><picture style="display:flex"><!--web-only--><source srcset="../marsa-white.png"><!--/web-only--><img src="../icon.png?v=gold1" alt="Marsa"></picture></a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search sectors, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
@@ -1496,7 +1502,7 @@ function showMenu() {
   if (S.admin || !mobileNav.matches || drawer.open || $('#modal').innerHTML || $('dialog[open]')) return;
   $('#sug').hidden = true;
   drawer.setAttribute('aria-label',tr('Main'));
-  drawer.innerHTML = `<header><a class="brand" href="#/"><img src="../icon.png?v=gold1" alt="Marsa"></a>
+  drawer.innerHTML = `<header><a class="brand" href="#/"><picture style="display:flex"><!--web-only--><source srcset="../marsa-white.png"><!--/web-only--><img src="../icon.png?v=gold1" alt="Marsa"></picture></a>
     <button class="iconbtn" autofocus data-dismiss aria-label="${tr('Close')}">✕</button></header>
     <nav>${drawerLinks}</nav>
     <button class="utility" data-language>${I(IC.globe,21)} ${arabic()?'English':'العربية'}</button>

@@ -14,6 +14,7 @@ function local(html) { // Firebase comes from the app itself, not from the inter
   html = html.replace('<script type="module">', `<script type="module">\nimport { ${used.join(', ')} } from './fb.js';`);
   return html.replace(/<link rel="preconnect"[^>]*>\n?/g, '').replace(/<link[^>]*fonts\.googleapis\.com\/css2[^>]*>/, '<link rel="stylesheet" href="font.css">');
 }
+const nativePage = html => html.replace(/<!--web-only-->[^]*?<!--\/web-only-->\n?/g, '');
 let app = local(readFileSync('../app/index.html', 'utf8'));
 app = must(app, 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet/leaflet.css');
 app = must(app, 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'leaflet/leaflet.js');
@@ -38,8 +39,8 @@ if (test) app = app.replace(/const FORM_URL = '[^']*'/, "const FORM_URL = 'form.
 writeFileSync(`${out}/index.html`, app);
 mkdirSync(`${out}/vendor`, { recursive: true });
 cpSync('../app/vendor/qrcode.mjs', `${out}/vendor/qrcode.mjs`);
-writeFileSync(`${out}/privacy.html`, must(readFileSync('../privacy/index.html', 'utf8'), '../app/', 'index.html').replaceAll('../', '').replace('</head>', '<link rel="stylesheet" href="font.css"></head>'));
-if (test) writeFileSync(`${out}/form.html`, local(readFileSync('../index.html', 'utf8')).replace(/const ALERT_URL = '[^']*'/, "const ALERT_URL = ''"));
+writeFileSync(`${out}/privacy.html`, must(nativePage(readFileSync('../privacy/index.html', 'utf8')), '../app/', 'index.html').replaceAll('../', '').replace('</head>', '<link rel="stylesheet" href="font.css"></head>'));
+if (test) writeFileSync(`${out}/form.html`, local(nativePage(readFileSync('../index.html', 'utf8'))).replace(/const ALERT_URL = '[^']*'/, "const ALERT_URL = ''"));
 for (const f of ['icon.png', 'favicon.png']) cpSync(`../${f}`, `${out}/${f}`);
 for (const f of ['sea-map.json', 'sea-phone.mp4', 'sea-phone.jpg', 'sea-wide.mp4', 'sea-wide.jpg']) cpSync(`../app/${f}`, `${out}/${f}`); mkdirSync(`${out}/leaflet`); cpSync(nm + 'leaflet/dist/leaflet.css', `${out}/leaflet/leaflet.css`); cpSync(nm + 'leaflet/dist/leaflet.js', `${out}/leaflet/leaflet.js`); cpSync(nm + 'leaflet/dist/images', `${out}/leaflet/images`, { recursive: true });
 cpSync(nm + '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', `${out}/font.woff2`);

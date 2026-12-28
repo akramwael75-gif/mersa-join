@@ -342,7 +342,7 @@ test('a customer requests two offers, a provider replies and prices compare',asy
   await expect(page.locator('.qcOffer').first()).toContainText('999.50');
 });
 
-test('five fictional companies independently answer a single request',async({page})=>{
+test('five fictional companies independently answer a single request',async({page,browser},info)=>{
   test.setTimeout(100000);
   const names=['Coral Finch','Tide Lantern','Azure Otter','Reef Comet','Wave Acorn','Spare Buoy'];
   const prices=[1500,1250,1800,1100,1350],days=[3,4,1,6,2];
@@ -355,7 +355,6 @@ test('five fictional companies independently answer a single request',async({pag
     await put('quoteAgents/demo'+i,{uid});
     await put('quoteDirectory/demo'+i,{active:true});
   }
-  const leave=async()=>{await go(page,'account');await page.click('#out');await expect(page.locator('#qNeed')).toBeVisible();};
   await signIn(page,buyer);await go(page,'quotes/new');
   await page.fill('#qcForm textarea',request);
   const pick=i=>page.locator('.qcPicks [value=demo'+i+']');
@@ -363,18 +362,24 @@ test('five fictional companies independently answer a single request',async({pag
   await expect(pick(5)).toBeDisabled();
   await page.click('#qcForm button');
   await expect(page.locator('.qcCompare')).toContainText('0 / 5 received');
+  const buyerPage=page;
   for(let i=0;i<6;i++){
-    await leave();await signIn(page,'demo'+i+'@example.com');await go(page,'quotes/inbox');
+    const page=await browser.newPage(info.project.use);
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route((u) => !['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http'), (r) => { outside.add(new URL(r.request().url()).hostname); return r.abort(); });
+    await signIn(page,'demo'+i+'@example.com');await go(page,'quotes/inbox');
     await expect(page.locator('.qc article h2')).toContainText(names[i]);
-    if(i===5){await expect(page.locator('.qc article')).toContainText('No requests yet');break;}
+    if(i===5){await expect(page.locator('.qc article')).toContainText('No requests yet');await page.close();break;}
     const f=page.locator('.qcReply');await expect(f).toHaveCount(1);
     await expect(page.locator('.qc details')).toContainText(request);
     await f.locator('[name=price]').fill(String(prices[i]));
     await f.locator('[name=days]').fill(String(days[i]));
     await f.locator('textarea').fill('Demo terms '+i);
     await f.locator('button').click();await expect(f).toBeHidden();
+    await expect(buyerPage.locator('.qcCompare')).toContainText((i+1)+' / 5 received');
+    await page.close();
   }
-  await leave();await signIn(page,buyer);await go(page,'quotes/mine');
+  await page.reload();
   await expect(page.locator('.qcCompare')).toContainText('5 / 5 received');
   await expect(page.locator('.qcOffer.best')).toContainText('Reef Comet');
   for(const [rank,i] of [3,1,4,0,2].entries()){

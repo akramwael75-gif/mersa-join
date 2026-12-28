@@ -1666,7 +1666,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
     if (city.value) lines.push(tr('City') + ': ' + tr(city.value));
     if (what) lines.push(bi('Request: ', 'المطلوب: ') + what);
     lines.push(bi('Could you confirm availability and send me a quote? Thank you.', 'هل يمكنكم تأكيد التوافر وإرسال عرض سعر؟ شكرًا لكم.'));
-    message.textContent = lines.join('\\n');
+    message.textContent = lines.join('\n');
   }
   composeQuote();
   sector.onchange = () => { quoteDraft.sector = sector.value; composeQuote(); };

@@ -13,8 +13,8 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
-<link rel="preload" as="image" href="sea-phone.jpg" media="(max-width:600px)">
-<link rel="preload" as="image" href="sea-wide.jpg" media="(min-width:601px)">
+<link rel="preload" as="image" href="sea-phone.jpg?v=yacht" media="(max-width:600px)">
+<link rel="preload" as="image" href="sea-wide.jpg?v=yacht" media="(min-width:601px)">
 <!--/web-only-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -416,7 +416,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 .vhero{position:relative;background:linear-gradient(180deg,#0C376C,#062B5E);color:#fff;padding:64px 28px 104px;min-height:clamp(440px,33vw,640px);display:flex;align-items:center}
 .vhero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:#F3F6F9}
 /* sea film and its first picture: Mixkit clip 5363 (free licence) */
-.vph{position:absolute;inset:0 0 0 21%;background:url("sea-wide.jpg") 50% 50%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
+.vph{position:absolute;inset:0 0 0 21%;background:url("sea-wide.jpg?v=yacht") 50% 50%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
 .vph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.vph video.on{opacity:1}
 .vhero .scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px}
 .vin{position:relative;width:100%;max-width:1240px;margin:0 auto;z-index:5}.vin>*{max-width:640px}
@@ -464,7 +464,7 @@ div.empty::before{content:"";position:absolute;left:50%;top:22px;width:56px;heig
 @media (min-width:601px) and (max-width:1000px){.vhero{display:block;min-height:0;padding:44px 28px clamp(210px,36vw,360px)}.vph{inset:auto 0 0;height:clamp(310px,54vw,540px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}.vcats{grid-template-columns:repeat(4,minmax(0,1fr))}.vcats .vcat{aspect-ratio:auto;height:250px}.vcats .vcat:first-child{grid-column:span 2;aspect-ratio:auto}}
 @media (max-width:600px){
   .vhero{display:block;min-height:0;padding:22px 16px 118px;background:linear-gradient(180deg,#0A2A54,#0B4F8A 75%)}.vhero .scene{height:22px}
-  .vph{inset:auto 0 0;height:236px;background-image:url("sea-phone.jpg");-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+  .vph{inset:auto 0 0;height:236px;background-image:url("sea-phone.jpg?v=yacht");-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
   .vin p{font-size:15.5px;margin:10px 0 18px}
   .vin p{margin:8px 0 16px;font-size:15.5px}.vq{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}.vq::-webkit-scrollbar{display:none}.vq>*{flex:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;background:rgba(10,50,100,.62)}.vs:first-child .vsh{margin-bottom:10px}.vpage{padding-top:14px!important}
   .vsearch{flex-wrap:wrap}#slot{flex:1 1 100%}.vsearch select{flex:1;border-left:0;height:46px}.vsearch .btn{flex:1}
@@ -947,7 +947,12 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .visitor .vnav a:is(.on,:hover){background:#18516c;color:#fff}
 .visitor .topbar .vlist,.visitor .topbar .backb{background:white;color:#073551}
 #visitorMenu header{background:#073551;padding:12px 16px;margin:-4px -4px 12px;border-radius:14px}
-.side>.brand img{filter:brightness(0) saturate(100%) invert(17%) sepia(32%) saturate(1500%) hue-rotate(160deg)}</style><!--/web-only--></head>
+.side>.brand img{filter:brightness(0) saturate(100%) invert(17%) sepia(32%) saturate(1500%) hue-rotate(160deg)}</style><!--/web-only--><style>
+.visitor.on-home .vph{overflow:hidden}
+@media(min-width:1001px){.visitor.on-home .vph{background-size:64% auto;background-position:right center}.visitor.on-home .vph:after{background:linear-gradient(90deg,#042640 36%,#042640b0 48%,transparent 72%)}}
+@media(max-width:600px){.visitor.on-home .vhero{padding-bottom:62vw}.visitor.on-home .vph{inset:auto 0 0;height:72vw;mask-image:linear-gradient(transparent,#000 24%);-webkit-mask-image:linear-gradient(transparent,#000 24%)}.visitor.on-home .vph:after{background:none}}
+@media(prefers-reduced-motion:no-preference){.visitor.on-home .vph{animation:yachtDrift 14s ease-in-out infinite alternate}@keyframes yachtDrift{to{transform:scale(1.045)}}}
+</style></head>
 <body class="visitor">
 <div id="net" role="status" hidden><span></span></div>
 <div id="peek" hidden><span>You are seeing Marsa as a visitor</span><button>Back to admin</button></div>
@@ -1221,7 +1226,7 @@ const AR = {
   "company": "شركة",
   "companies": "شركات",
   "Search sectors, companies, products…": "ابحث عن قطاع أو شركة أو منتج…",
-  "Boat crossing a turquoise sea": "قارب يبحر في مياه فيروزية",
+  "Luxury yacht cruising on the sea": "يخت فاخر يبحر في البحر",
   "Breadcrumb": "مسار التنقل",
 };
 let language = 'en';
@@ -1655,29 +1660,12 @@ function render() {
 }
 
 // ---------- living sea: a short film over the still picture; the picture stays when internet is weak ----------
-let sea = null;
-const seaEyes = new IntersectionObserver((es) => es.forEach((e) => { if (!sea || !sea.isConnected) return; if (e.isIntersecting) sea.play().catch(seaOff); else sea.pause(); }));
-function seaOff(e) { if (e?.name === 'AbortError') return; sea?.classList.remove('on'); } // e.g. iPhone low power mode: show the picture
-function livingSea(box) {
-  const net = navigator.connection || {};
-  if (net.saveData || /2g/.test(net.effectiveType || '') || S.offline || !navigator.onLine || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  if (!sea) {
-    sea = document.createElement('video'); sea.muted = sea.loop = sea.playsInline = true; sea.setAttribute('muted', ''); sea.setAttribute('playsinline', ''); sea.setAttribute('aria-hidden', 'true'); sea.tabIndex = -1; sea.disablePictureInPicture = true;
-    sea.addEventListener('playing', () => sea.classList.add('on')); sea.addEventListener('error', () => { sea.remove(); sea.dataset.bad = '1'; });
-    const start = () => setTimeout(() => { sea.src = innerWidth <= 600 || net.effectiveType === '3g' ? 'sea-phone.mp4' : 'sea-wide.mp4'; if (sea.isConnected) sea.play().catch(seaOff); }, 300); // after everything else has loaded
-    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-  }
-  if (sea.dataset.bad) return;
-  box.append(sea); seaEyes.disconnect(); seaEyes.observe(box);
-  if (sea.currentSrc) sea.play().catch(seaOff);
-}
-
 // ---------- visitor home ----------
 
 const quoteDraft = { selected:new Map(), opened:new Set(), lastMessage:'', sector:'', city:null, need:'' };
 function viewVisitor(v) {
   document.body.classList.add('on-home');
-  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
+  v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Luxury yacht cruising on the sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
 <p>${bi('Marsa welcomes all companies and individuals in the marine industry.','مرسى يرحّب بجميع الشركات والأفراد في المجال البحري.')}</p>
 <div class="vsearch"><div id="slot"></div><select id="port" aria-label="${tr("City")}"><option value="">${tr("All cities")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option value="${esc(p)}" ${S.port === p ? 'selected' : ''}>${esc(tr(p))}</option>`).join('')}</select><button class="btn pri" id="vgo">${tr("Search")}</button></div>
 </div></div>
@@ -1781,7 +1769,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
     S.q = gq.value = ''; $('#sug').hidden = true;
     location.hash = '#/companies';
   };
-  livingSea(v.querySelector('.vph'));
+
   $('#slot').append(sbox);
   gq.placeholder = bi('Search names or services','ابحث بالاسم أو الخدمة');
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; render(); });

@@ -281,15 +281,39 @@ test('quote builder keeps details in the draft and uses city and sector in the d
 test('WhatsApp quote targets the selected provider and clears a stale recipient',async ({page})=>{
   await open(page);
   await page.selectOption('#qSector','Powering');
-  await page.selectOption('#qRecipient','engines');
+  await page.locator('#qRecipient input[value="engines"]').check();
   await page.fill('#qNeed','90 HP & parts + oil?');
-  const link=page.locator('#qWhats');
+  const link=page.locator('#qChats a');
   const url=new URL(await link.getAttribute('href'));
   expect(url.origin+url.pathname).toBe('https://wa.me/200000000001');
   expect(url.searchParams.get('text')).toBe(await page.locator('#qMessage').textContent());
-  expect(url.searchParams.get('text')).toContain('Test Engines Co');
+  expect(url.searchParams.get('text')).not.toContain('Test Engines Co');
   expect(url.searchParams.get('text')).toContain('90 HP & parts + oil?');
   await page.selectOption('#qCity','Suez');
-  await expect(link).not.toHaveAttribute('href',/.+/);
-  await expect(page.locator('#qRecipient')).toHaveValue('');
+  await expect(link).toHaveCount(0);
+  await expect(page.locator('#qRecipient input:checked')).toHaveCount(0);
+});
+
+test('five private WhatsApp quotes share one draft and track each chat once',async ({page})=>{
+  const base=await get('companies/engines');
+  for(let n=1;n<=6;n++) await put('companies/batch'+n,{...base,name:'Batch '+n,whatsapp:'+20100000000'+n});
+  await open(page);
+  await page.fill('#qNeed','Haul & repair');
+  const pick=n=>page.locator('#qRecipient input[value="batch'+n+'"]');
+  for(let n=1;n<=5;n++) await pick(n).check();
+  await expect(pick(6)).toBeDisabled();
+  const links=page.locator('#qChats a');
+  await expect(links).toHaveCount(5);
+  for(let n=0;n<5;n++){
+    const url=new URL(await links.nth(n).getAttribute('href'));
+    expect(url.pathname).toBe('/20100000000'+(n+1));
+    expect(url.searchParams.get('text')).toBe(await page.locator('#qMessage').textContent());
+  }
+  await page.locator('#qChats').evaluate(el=>el.addEventListener('click',e=>e.preventDefault(),true));
+  await links.first().click(); await links.first().click();
+  await expect(page.locator('#qStatus')).toContainText('1 / 5');
+  await page.fill('#qNeed','New request');
+  await expect(page.locator('#qStatus')).toContainText('0 / 5');
+  await pick(1).uncheck();await expect(pick(6)).toBeEnabled();
+  await page.click('#qClear');await expect(links).toHaveCount(0);
 });

@@ -880,7 +880,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .qFields{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 .qFields label{font-size:13px;font-weight:700}
 .qFields label:nth-child(n+3){grid-column:1/-1}
-.qFields select,.qFields input{display:block;background:#fff;color:#113653;min-height:46px;font-size:16px;width:100%;margin-top:6px;border-radius:11px;border:none;padding:10px 12px;font-weight:500}
+.qFields select,.qFields input[type=text]{display:block;background:#fff;color:#113653;min-height:46px;font-size:16px;width:100%;margin-top:6px;border-radius:11px;border:none;padding:10px 12px;font-weight:500}
 .qFields input::placeholder{color:#627687}
 .qPaper{position:relative;border-radius:18px;background:#fff;color:#073551;box-shadow:0 18px 50px #00172640}
 .qPaper header{padding:20px 24px 0;color:#006e69;font-size:14px}
@@ -888,11 +888,27 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .qMessage{padding:16px 24px 22px;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 .qActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 24px;border-top:2px dashed #d7e6ec}
 .qActions button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;font-weight:700;font-size:14px;border:1px solid #bad1db;border-radius:12px;min-height:46px;padding:9px 10px;background:white;color:#073551}
-#qWhats{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 0 100%;background:#067554;color:white;min-height:48px;border-radius:12px;font-size:15px;font-weight:750;text-decoration:none}
-#qWhats[href]:hover{background:#035e44}
-#qWhats[aria-disabled=true]{background:#e3eeeb;color:#46625b;cursor:default}
-#qWhats:focus-visible{outline:3px solid #1087ae}
-#qRecipient:disabled{opacity:1;color:#45596c}
+.qPeople{grid-column:1/-1;font-size:13px}
+.qLine,.qChat{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#qCount{color:#99f6e7;font-weight:700}
+#qRecipient{margin-top:6px;background:white;color:#173c53;border-radius:12px;max-height:196px;overflow:auto;overscroll-behavior:contain}
+#qRecipient label,#qRecipient>span{display:flex;gap:10px;align-items:center;cursor:pointer;padding:10px 12px;min-height:46px;overflow-wrap:anywhere}
+#qRecipient label+label{border-top:1px solid #deebef}
+#qRecipient label:has(:checked){background:#dbf7f1;color:#005a50}
+#qRecipient label:has(:disabled){opacity:.58;cursor:default}
+#qRecipient input{accent-color:#00776b;flex:none;width:19px;height:19px;margin:0;min-height:0;padding:0}
+#qBatch{flex:1 0 100%;font-size:13px}
+#qClear{border:0;min-height:38px;padding:4px;flex:none;font-size:12px;color:#006e68}
+#qMeter{display:block;width:100%;height:8px;accent-color:#078571;margin:4px 0 12px;border:0;border-radius:8px;overflow:hidden;background:#e5f1f3}
+#qMeter::-webkit-progress-bar{background:#e5f1f3}
+#qMeter::-webkit-progress-value{background:#078571}
+.qChat{min-height:45px;background:#067554;color:white;border-radius:11px;padding:10px 12px;margin-bottom:6px;font-weight:700;text-decoration:none}
+.qChat span{overflow-wrap:anywhere}
+.qChat b{display:flex;align-items:center;gap:5px;flex:none;font-size:12px}
+.qChat.opened{background:#e4f6f0;color:#06604b}
+.qChat:hover{box-shadow:0 2px 8px #082b4433}
+.qChat:focus-visible{outline:3px solid #1087ae}
+#qChats small{display:block;color:#46625b;font-size:13px;margin-bottom:6px}
 .qActions button:hover{box-shadow:0 3px 10px #082b4422;transform:translateY(-1px)}
 .qActions button:focus-visible{outline-color:#0785a0}
 @media(max-width:900px){.quoteBay{grid-template-columns:1fr;gap:22px}.quoteBay p{max-width:none}}
@@ -1628,7 +1644,7 @@ function livingSea(box) {
 
 // ---------- visitor home ----------
 
-const quoteDraft = { recipient:'', sector:'', city:null, need:'' };
+const quoteDraft = { selected:new Map(), opened:new Set(), lastMessage:'', sector:'', city:null, need:'' };
 function viewVisitor(v) {
   document.body.classList.add('on-home');
   v.innerHTML = `<div class="vhero"><div class="vph" role="img" aria-label="${tr("Boat crossing a turquoise sea")}"></div><div class="vin"><h1>${bi('Marine services','الخدمات البحرية')}<em>${bi('across Egypt','في مصر')}</em></h1>
@@ -1639,16 +1655,16 @@ function viewVisitor(v) {
 <section class="quoteBay" aria-labelledby="quoteTitle">
 <div><div class="qLabel">${I('M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6',20)} ${bi('Marsa message builder','مساعد مرسى للرسائل')}</div>
 <h2 id="quoteTitle">${bi('Need a quote?','تحتاج إلى عرض سعر؟')}</h2>
-<p>${bi('Choose a provider and describe your request. Review the message, then tap Send in WhatsApp.','اختر مقدم الخدمة واكتب طلبك، ثم راجع الرسالة واضغط على إرسال في واتساب.')}</p>
+<p>${bi('Choose up to 5 providers. Open each private WhatsApp chat and tap Send, then return here for the next one.','اختر حتى ٥ مقدمي خدمات. افتح كل محادثة واتساب على حدة واضغط على إرسال، ثم عُد هنا لفتح المحادثة التالية.')}</p>
 <div class="qFields">
 <label>${bi('Sector','القطاع')}<select id="qSector"><option value="">${bi('All sectors','كل القطاعات')}</option>${CATS.map(c=>`<option value="${esc(c)}">${esc(tr(c))}</option>`).join('')}</select></label>
 <label>${tr('City')}<select id="qCity"><option value="">${tr('All cities')}</option>${PORTS.map(c=>`<option value="${esc(c)}">${esc(tr(c))}</option>`).join('')}</select></label>
-<label>${bi('Company or individual','الشركة أو الفرد')}<select id="qRecipient"></select></label>
+<div class="qPeople"><div class="qLine"><b id="qLabel">${bi('Companies and individuals','الشركات والأفراد')}</b><span id="qCount" aria-live="polite"></span></div><div id="qRecipient" role="group" aria-labelledby="qLabel"></div></div>
 <label>${bi('What do you need?','ماذا تحتاج؟')}<input type="text" dir="auto" maxlength="240" id="qNeed" placeholder="${bi('e.g. Service for a 90 HP outboard','مثال: صيانة محرك خارجي ٩٠ حصان')}"></label>
 </div></div>
 <div class="qPaper"><header>${bi('Your message','رسالتك')}${I('M22 2L11 13M22 2l-7 20-4-9-9-4z',22)}</header>
 <div id="qMessage" class="qMessage"></div>
-<div class="qActions"><a id="qWhats" target="_blank" rel="noopener noreferrer" aria-disabled="true">${I(IC.wa,19)}${bi("Open WhatsApp","فتح واتساب")}</a><button type="button" id="qCopy">${I('M9 9h12v12H9zM5 15H3V3h12v2',17)}${bi('Copy message','نسخ الرسالة')}</button><button type="button" id="qFind">${I('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',17)}${bi('Find providers','ابحث في الدليل')}</button></div></div>
+<div class="qActions"><div id="qBatch"><div class="qLine"><strong id="qStatus" role="status"></strong><button type="button" id="qClear">${bi('Clear selection','مسح الاختيار')}</button></div><progress id="qMeter" aria-labelledby="qStatus" max="5" value="0"></progress><div id="qChats"></div></div><button type="button" id="qCopy">${I('M9 9h12v12H9zM5 15H3V3h12v2',17)}${bi('Copy message','نسخ الرسالة')}</button><button type="button" id="qFind">${I('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',17)}${bi('Find providers','ابحث في الدليل')}</button></div></div>
 </section>
 <div class="guideTools"><details class="trustNote"><summary>${I("M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6")} ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified provider’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
 ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('cities served','مدن مخدومة')}</p>`:''}
@@ -1664,7 +1680,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
   sector.value = quoteDraft.sector;
   city.value = quoteDraft.city ?? (PORTS.includes(S.port) ? S.port : '');
   need.value = quoteDraft.need;
-  const recipient = $('#qRecipient'), waLink = $('#qWhats');
+  const recipient = $('#qRecipient'), {selected, opened} = quoteDraft, limit = 5;
   const numberFor = c => {
     const raw = String(c.whatsapp || '').trim().replace(/[٠-٩]/g, d => String(d.charCodeAt(0)-1632)).replace(/[\s().-]/g,'');
     if (!/^\+?\d+$/.test(raw)) return '';
@@ -1675,35 +1691,53 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
   let recipients = [];
   function fillRecipients(){
     recipients = S.companies.filter(c => numberFor(c) && (!sector.value || inCat(c,sector.value)) && (!city.value || inPort(c,city.value))).sort((a,b)=>a.name.localeCompare(b.name));
-    const hint = !S.loaded ? bi('Loading…','جارٍ التحميل…') : recipients.length ? bi('Choose a WhatsApp contact','اختر جهة اتصال واتساب') : bi('No WhatsApp matches','لا توجد نتائج واتساب');
-    recipient.replaceChildren(new Option(hint,''), ...recipients.map(c=>new Option(c.name + (c.city ? ' · '+tr(c.city) : ''),c.id)));
-    recipient.disabled = !recipients.length;
-    if (!recipients.some(c=>c.id===quoteDraft.recipient)) quoteDraft.recipient='';
-    recipient.value=quoteDraft.recipient;
+    const valid = new Map(recipients.map(c=>[c.id,numberFor(c)]));
+    for (const [id,num] of selected) if (valid.get(id)!==num) { selected.delete(id); opened.delete(id); }
+    recipient.innerHTML = recipients.length ? recipients.map(c =>
+      `<label><input type="checkbox" value="${esc(c.id)}" ${selected.has(c.id)?'checked':''}><span>${esc(c.name)}${c.city?' · '+esc(tr(c.city)):''}</span></label>`
+    ).join('') : '<span>'+(!S.loaded ? bi('Loading…','جارٍ التحميل…') : bi('No WhatsApp matches. Try another city or sector.','لا توجد نتائج واتساب. جرّب مدينة أو قطاعًا آخر.'))+'</span>';
     composeQuote();
+  }
+  function progress() {
+    $('#qStatus').textContent = selected.size ? bi('Chats opened: ','المحادثات المفتوحة: ') + opened.size + ' / ' + selected.size : bi('Choose a WhatsApp contact','اختر جهة اتصال واتساب');
+    $('#qMeter').max=selected.size || limit;
+    $('#qMeter').value=opened.size;
+    $('#qClear').hidden=!selected.size;
+    $('#qClear').style.display=selected.size?'':'none';
   }
   function composeQuote() {
     const what = need.value.trim();
-    const target = recipients.find(c=>c.id===recipient.value);
-    const lines = [target ? hello(target).trim() : bi('Hello, I found you on Marsa.', 'مرحبًا، وجدتكم عبر مرسى.')];
+    const lines = [bi('Hello, I found you on Marsa.', 'مرحبًا، وجدتكم عبر مرسى.')];
     if (sector.value) lines.push(bi('Sector: ', 'القطاع: ') + tr(sector.value));
     if (city.value) lines.push(tr('City') + ': ' + tr(city.value));
     if (what) lines.push(bi('Request: ', 'المطلوب: ') + what);
     lines.push(bi('Could you confirm availability and send me a quote? Thank you.', 'هل يمكنكم تأكيد التوافر وإرسال عرض سعر؟ شكرًا لكم.'));
     message.textContent = lines.join('\n');
-    waLink.removeAttribute('href');
-    waLink.removeAttribute('data-track');
-    waLink.removeAttribute('data-cid');
-    waLink.setAttribute('aria-disabled','true');
-    if (target && (sector.value || what)) {
-      waLink.href=waTo(numberFor(target), message.textContent);
-      waLink.dataset.track='whatsapp';
-      waLink.dataset.cid=target.id;
-      waLink.removeAttribute('aria-disabled');
-    }
+    if (quoteDraft.lastMessage !== message.textContent) opened.clear();
+    quoteDraft.lastMessage = message.textContent;
+    $('#qCount').textContent = selected.size + ' / ' + limit;
+    recipient.querySelectorAll('input').forEach(el=>el.disabled=!el.checked && selected.size>=limit);
+    progress();
+    $('#qChats').innerHTML = !what && !sector.value && selected.size ? '<small>'+bi('Describe your request or select a sector.','اكتب طلبك أو اختر قطاعًا.')+'</small>' :
+      recipients.filter(c=>selected.has(c.id)).map(c=>`<a class="qChat${opened.has(c.id)?' opened':''}" ${trk(c.id,'whatsapp')} href="${esc(waTo(selected.get(c.id),message.textContent))}" target="_blank" rel="noopener noreferrer"><span>${esc(c.name)}</span><b>${opened.has(c.id)?'✓ '+bi('Reopen','فتح مجددًا'):I(IC.wa,17)+bi('WhatsApp','واتساب')}</b></a>`).join('');
   }
   fillRecipients();
-  recipient.onchange = () => { quoteDraft.recipient=recipient.value; composeQuote(); };
+  recipient.onchange = ({target:el}) => {
+    const c=recipients.find(c=>c.id===el.value);
+    if (!c) return;
+    if (el.checked && selected.size<limit) selected.set(c.id,numberFor(c));
+    else { el.checked=false; selected.delete(c.id); opened.delete(c.id); }
+    composeQuote();
+  };
+  $('#qClear').onclick=()=>{ selected.clear(); opened.clear(); fillRecipients(); };
+  $('#qChats').onclick=e=>{
+    const link=e.target.closest('a.qChat');
+    if (!link || !selected.has(link.dataset.cid)) return;
+    opened.add(link.dataset.cid);
+    link.classList.add('opened');
+    link.querySelector('b').textContent='✓ '+bi('Reopen','فتح مجددًا');
+    progress();
+  };
   sector.onchange = () => { quoteDraft.sector = sector.value; fillRecipients(); };
   city.onchange = () => { quoteDraft.city = city.value; fillRecipients(); };
   need.oninput = () => { quoteDraft.need = need.value; composeQuote(); };

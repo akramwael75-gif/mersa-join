@@ -277,3 +277,19 @@ test('quote builder keeps details in the draft and uses city and sector in the d
   await page.goBack();
   await expect(page.locator('#qNeed')).toHaveValue('Service for a 90 HP outboard');
 });
+
+test('WhatsApp quote targets the selected provider and clears a stale recipient',async ({page})=>{
+  await open(page);
+  await page.selectOption('#qSector','Powering');
+  await page.selectOption('#qRecipient','engines');
+  await page.fill('#qNeed','90 HP & parts + oil?');
+  const link=page.locator('#qWhats');
+  const url=new URL(await link.getAttribute('href'));
+  expect(url.origin+url.pathname).toBe('https://wa.me/200000000001');
+  expect(url.searchParams.get('text')).toBe(await page.locator('#qMessage').textContent());
+  expect(url.searchParams.get('text')).toContain('Test Engines Co');
+  expect(url.searchParams.get('text')).toContain('90 HP & parts + oil?');
+  await page.selectOption('#qCity','Suez');
+  await expect(link).not.toHaveAttribute('href',/.+/);
+  await expect(page.locator('#qRecipient')).toHaveValue('');
+});

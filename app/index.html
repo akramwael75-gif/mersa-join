@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marsa · marine services directory</title>
 <meta name="description" content="Find boat and yacht builders, engines, equipment, service centers and naval architects in Egypt. Call or WhatsApp in one tap.">
-<link rel="icon" href="../favicon.png?v=4">
-<!--web-only--><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="touch-icon.png"><meta name="apple-mobile-web-app-title" content="Marsa"><!--/web-only-->
+<link rel="icon" href="../favicon.png?v=gold1">
+<!--web-only--><link rel="manifest" href="app.webmanifest?v=gold1"><link rel="apple-touch-icon" href="touch-icon.png?v=gold1"><meta name="apple-mobile-web-app-title" content="Marsa"><!--/web-only-->
 <!--web-only-->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 .shell{display:flex;min-height:100vh}
 .side{width:var(--side);flex:none;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:900;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;padding:0 8px 18px}
-.brand img{width:36px;height:36px;border-radius:10px}
+.brand img{width:96px;height:46px;object-fit:cover;border-radius:10px}@media(max-width:560px){.brand img{width:80px;height:40px}.visitor:not(.on-home) .topbar .vbrand img{width:56px;height:34px}}
 .grp{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#8A99A8;margin:14px 10px 6px}
 .nav a,.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;color:#33475B;text-decoration:none;font-weight:600;border:0;background:none;cursor:pointer;text-align:left;position:relative;min-height:44px}
 .nav a:hover,.nav button:hover{background:#F3F6F9}
@@ -906,7 +906,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 <div id="ptr" aria-hidden="true"><div class="boatl"><svg class="boat" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 4v20" stroke="#0A2A54" stroke-width="2.4"/><path d="M31 5l12 6-12 5z" fill="#E0566B"/><path d="M14 22h26v8H14z" fill="#fff" stroke="#0A2A54" stroke-width="2"/><path d="M18 25h3M24 25h3M30 25h3" stroke="#0A2A54" stroke-width="2"/><path d="M4 30h56l-7 11H11z" fill="#0B4F8A"/><path d="M4 30h56" stroke="#0A2A54" stroke-width="2"/></svg><div class="wv"></div></div></div>
 <div class="shell">
 <aside class="side" id="side">
-<a class="brand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a>
+<a class="brand" href="#/"><img src="../icon.png?v=gold1" alt="Marsa"></a>
 <div class="grp">MENU</div>
 <nav class="nav" id="nav1"></nav>
 <div class="grp">GENERAL</div>
@@ -918,7 +918,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 <header class="topbar">
 <button class="iconbtn" id="menuToggle" aria-controls="visitorMenu" aria-expanded="false" aria-haspopup="dialog" aria-label="Open menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg></button>
 <button class="iconbtn backb" id="back" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<a class="brand vbrand" aria-label="Marsa" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a><nav class="vnav" id="vnav" aria-label="Main"></nav>
+<a class="brand vbrand" aria-label="Marsa" href="#/"><img src="../icon.png?v=gold1" alt="Marsa"></a><nav class="vnav" id="vnav" aria-label="Main"></nav>
 <button class="iconbtn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A99A8" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Search sectors, companies, products…" aria-label="Search" autocomplete="off"></label><div class="sug" id="sug" hidden role="listbox"></div></div>
 <div class="tb-right" id="tbr"></div>
@@ -1496,7 +1496,7 @@ function showMenu() {
   if (S.admin || !mobileNav.matches || drawer.open || $('#modal').innerHTML || $('dialog[open]')) return;
   $('#sug').hidden = true;
   drawer.setAttribute('aria-label',tr('Main'));
-  drawer.innerHTML = `<header><a class="brand" href="#/"><img src="../icon.png?v=4" alt="">Marsa</a>
+  drawer.innerHTML = `<header><a class="brand" href="#/"><img src="../icon.png?v=gold1" alt="Marsa"></a>
     <button class="iconbtn" autofocus data-dismiss aria-label="${tr('Close')}">✕</button></header>
     <nav>${drawerLinks}</nav>
     <button class="utility" data-language>${I(IC.globe,21)} ${arabic()?'English':'العربية'}</button>
@@ -2864,7 +2864,7 @@ function noticeNewForms(docs) {
     for (const d of fresh) {
       const s = d.data(), title = s.updateOf ? `Update from ${s.name}` : `New business form: ${s.name}`;
       toast(title);
-      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=4', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
+      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=gold1', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
     }
   }
   knownSubs = ids;
@@ -3050,7 +3050,7 @@ function openSignIn() {
   const draw = (msg = '') => {
     const old = $('#af'), kept = old && { name: old.elements.name?.value, email: old.elements.email.value, pw: old.elements.pw.value, terms: old.elements.terms?.checked };
     const b = modal(`<div class="hd" style="justify-content:flex-end;padding-bottom:0"><button class="x" data-close aria-label="${tr("Close")}">✕</button></div><div class="bd">
-<img src="../icon.png?v=4" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? tr('Sign in to Marsa') : tr('Create your Marsa account')}</h2>
+<img src="../icon.png?v=gold1" alt="" style="width:60px;height:60px;border-radius:16px"><h2 style="font-size:20px;font-weight:800;margin-top:10px">${mode === 'in' ? tr('Sign in to Marsa') : tr('Create your Marsa account')}</h2>
 <p class="muted small" style="margin:4px 0 6px">${mode === 'in' ? tr('Use the email and password of your account') : tr('Write reviews and report wrong listings')}</p>
 <form id="af" novalidate>${mode === 'up' ? `<label class="f">${tr("Your name")}<input name="name" autocomplete="name"></label>` : ''}
 <label class="f">${tr("Email")}<input name="email" type="email" autocomplete="email"></label><label class="f">${tr("Password")}<input name="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>

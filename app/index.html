@@ -932,7 +932,7 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .qc .qcPicks label:has(:disabled){opacity:.55}
 .qc .qcBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .qc .qcBar b{color:#00766b}
-.qc .qcOffer{display:grid;align-items:start;grid-template-columns:1.15fr 1fr .7fr 1.3fr;gap:12px;border-top:1px solid #dce8ed;padding:16px 10px}
+.qc .qcOffer{display:grid;align-items:start;grid-template-columns:1.15fr 1fr 1.6fr;gap:12px;border-top:1px solid #dce8ed;padding:16px 10px}
 .qc .qcOffer small{color:#4f697c;display:block;margin-bottom:4px;font-size:12px}
 .qc .qcOffer.best{background:#e5f8f3;color:#045a50}
 .qc .qcOffer span,.qc .requestText{white-space:pre-wrap}
@@ -3249,7 +3249,7 @@ function viewQuotes(v,tab) {
           card.lastElementChild.innerHTML=`<div class="qcBar"><h2>${t('Compare offers','مقارنة العروض')}</h2><b>${n} / ${rows.length} ${t('received','مستلمة')}</b></div>`+rows.map(x=>{
             const best=n>1&&x.price===rows[0].price;
             return `<div class="qcOffer${best?' best':''}"><strong><a href="#/c/${encodeURIComponent(x.cid)}">${companyName(x.cid)}</a></strong>
-            ${x.price?`<span><small>${best?t('Lowest price','أقل سعر'):t('Total price','السعر الإجمالي')}</small><b>${price(x.price)}</b></span><span><small>${t('Lead time','مدة التنفيذ')}</small>${x.days} ${t('days','أيام')}</span><span><small>${t('Notes','ملاحظات')}</small>${esc(x.notes||'—')}</span>`:`<span>${t('Awaiting reply','بانتظار الرد')}</span>`}</div>`;
+            ${x.price?`<span><small>${best?t('Lowest price','أقل سعر'):t('Total price','السعر الإجمالي')}</small><b>${price(x.price)}</b></span><span><small>${t('Notes','ملاحظات')}</small>${esc(x.notes||'—')}</span>`:`<span>${t('Awaiting reply','بانتظار الرد')}</span>`}</div>`;
           }).join('');
         }
         paint();
@@ -3273,16 +3273,16 @@ function viewQuotes(v,tab) {
             if(row){row.querySelector('summary').textContent=data.price?t('Offer sent','تم إرسال العرض'):t('New request','طلب جديد');continue;}
             row=document.createElement('details');row.dataset.id=item.id;row.open=!data.price;
             row.innerHTML=`<summary>${data.price?t('Offer sent','تم إرسال العرض'):t('New request','طلب جديد')}</summary>${head(data)}
-            <form class="qcReply"><div class="qcGrid"><label>${t('Total price (EGP)','السعر الإجمالي بالجنيه')}<input type="number" required min="0.01" max="1000000000" step="0.01" name="price" value="${data.price?data.price/100:''}"></label>
-            <label>${t('Lead time (days)','مدة التنفيذ بالأيام')}<input type="number" required min="0" max="3650" step="1" name="days" value="${data.days??''}"></label></div>
+            <form class="qcReply"><label>${t('Total price (EGP)','السعر الإجمالي بالجنيه')}<input type="number" required min="0.01" max="1000000000" step="0.01" name="price" value="${data.price?data.price/100:''}"></label>
             <label>${t('Notes and terms','ملاحظات وشروط')}<textarea name="notes" maxlength="500" dir="auto">${esc(data.notes||'')}</textarea></label>
             <button class="btn pri" type="submit">${t('Send offer','إرسال العرض')}</button></form>`;
             list.append(row);
             const f=row.querySelector('form');
             f.onsubmit=async e=>{
               e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;
-              const {price,days,notes}=f.elements;
-              try{await setDoc(item.ref,{price:Math.round(price.valueAsNumber*100),days:days.valueAsNumber,notes:notes.value.trim(),answered:serverTimestamp()},{merge:true});if(live()){row.open=false;toast(t('Offer sent','تم إرسال العرض'));}}
+              const {price,notes}=f.elements;
+              // Legacy Firestore validation requires an integer. Keep prior values on edits.
+              try{await setDoc(item.ref,{price:Math.round(price.valueAsNumber*100),days:data.days??0,notes:notes.value.trim(),answered:serverTimestamp()},{merge:true});if(live()){row.open=false;toast(t('Offer sent','تم إرسال العرض'));}}
               catch{fail();}finally{b.disabled=false;}
             };
           }

@@ -47,7 +47,7 @@ test('the company can tell that a customer came from Marsa', async ({ page }) =>
   await box.locator('[data-close]').click(); await expect(page.locator('#modal .modal')).toHaveCount(0);
 });
 test('a tap on the map shows a port, and nothing says None yet', async ({ page }) => {
-  await open(page, ''); await expect(page.locator('#guideTitle')).toContainText('How Marsa works'); await expect(page.locator('#view')).not.toContainText('None yet');
+  await open(page, ''); await expect(page.locator('#quoteTitle')).toContainText('Need a quote?'); await expect(page.locator('#view')).not.toContainText('None yet');
   await open(page, 'map'); await page.locator('.pb', { hasText: 'Hurghada' }).first().click();
   await expect(page.locator('.mcard')).toContainText('Hurghada'); await page.locator('.mcard [data-back]').click(); await expect(page.locator('.mcard')).toHaveCount(0);
 });
@@ -57,7 +57,7 @@ test('the form answers a tap even before the database arrives', async ({ page })
 });
 test('the back button goes to the page before, or one level up from a shared link', async ({ page }) => {
   const at = () => page.evaluate(() => location.hash), back = page.locator('#back');
-  await open(page, ''); await expect(page.locator('#guideTitle')).toContainText('How Marsa works'); await expect(back).toBeHidden();
+  await open(page, ''); await expect(page.locator('#quoteTitle')).toContainText('Need a quote?'); await expect(back).toBeHidden();
   await go(page, 'companies'); await expect(page.locator('#view')).toContainText('Test Engines Co');
   await go(page, 'c/engines'); await expect(page.locator('#view h1')).toContainText('Test Engines Co');
   await back.click(); await expect.poll(at).toBe('#/companies'); await back.click(); await expect(back).toBeHidden();
@@ -262,4 +262,17 @@ test('individual can list under a personal name without a company', async ({ pag
   await page.locator('[name=city]').fill('Suez'); await page.locator('[name=contactName]').fill('Test Person'); await page.locator('[name=consent]').check({ force: true });
   await page.locator('#send').click(); await expect(page.locator('#done')).toBeVisible();
   expect(await list('submissions')).toMatchObject([{ name: 'Test Person', type: 'individual', status: 'new', city: 'Suez' }]);
+});
+
+test('quote builder keeps details in the draft and uses city and sector in the directory', async ({page})=>{
+  await open(page);
+  await page.selectOption('#qCity','Alexandria');
+  await page.selectOption('#qSector','Powering');
+  await page.fill('#qNeed','Service for a 90 HP outboard');
+  await expect(page.locator('#qMessage')).toContainText('90 HP');
+  await page.click('#qFind');
+  await expect(page.locator('#port')).toHaveValue('Alexandria');
+  await expect(page.locator('#gq')).toHaveValue('');
+  await page.goBack();
+  await expect(page.locator('#qNeed')).toHaveValue('Service for a 90 HP outboard');
 });

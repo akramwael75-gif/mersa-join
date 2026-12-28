@@ -317,3 +317,27 @@ test('five private WhatsApp quotes share one draft and track each chat once',asy
   await pick(1).uncheck();await expect(pick(6)).toBeEnabled();
   await page.click('#qClear');await expect(links).toHaveCount(0);
 });
+
+test('a customer requests two offers, a provider replies and prices compare',async({page})=>{
+  const vendor=await person('provider@example.com','Provider');
+  await person('customer@example.com','Customer');
+  for(const cid of ['engines','marina']){
+    await put('quoteAgents/'+cid,{uid:vendor});
+    await put('quoteDirectory/'+cid,{active:true});
+  }
+  const leave=async()=>{await go(page,'account');await page.click('#out');await expect(page.locator('#qNeed')).toBeVisible();};
+  await signIn(page,'customer@example.com');await go(page,'quotes/new');
+  await page.fill('#qcForm textarea','Replacement parts');
+  await page.check('.qcPicks [value=engines]');await page.check('.qcPicks [value=marina]');
+  await page.click('#qcForm button');await expect(page.locator('.qcOffer')).toHaveCount(2);
+  await leave();await signIn(page,'provider@example.com');await go(page,'quotes/inbox');
+  await expect(page.locator('.qcReply')).toHaveCount(2);
+  for(const [i,amount] of ['1500','999.50'].entries()){
+    const f=page.locator('.qcReply').nth(i);
+    await f.locator('[name=price]').fill(amount);await f.locator('[name=days]').fill('3');
+    await f.locator('button').click();await expect(f).toBeHidden();
+  }
+  await leave();await signIn(page,'customer@example.com');await go(page,'quotes/mine');
+  await expect(page.locator('.qcCompare')).toContainText('2 / 2 received');
+  await expect(page.locator('.qcOffer').first()).toContainText('999.50');
+});

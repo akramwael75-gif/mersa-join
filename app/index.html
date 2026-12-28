@@ -912,7 +912,35 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .qActions button:hover{box-shadow:0 3px 10px #082b4422;transform:translateY(-1px)}
 .qActions button:focus-visible{outline-color:#0785a0}
 @media(max-width:900px){.quoteBay{grid-template-columns:1fr;gap:22px}.quoteBay p{max-width:none}}
-@media(max-width:550px){.quoteBay{margin-top:20px;padding:20px 16px;gap:18px}.qFields{grid-template-columns:1fr;gap:12px}.qPaper header{padding:16px 16px 0}.qMessage{padding:12px 16px 16px;font-size:15px}.qActions{padding:14px;gap:8px}.qActions button{font-size:13px}.qFields input{font-size:16px}.quoteBay p{font-size:14px}}</style>
+@media(max-width:550px){.quoteBay{margin-top:20px;padding:20px 16px;gap:18px}.qFields{grid-template-columns:1fr;gap:12px}.qPaper header{padding:16px 16px 0}.qMessage{padding:12px 16px 16px;font-size:15px}.qActions{padding:14px;gap:8px}.qActions button{font-size:13px}.qFields input{font-size:16px}.quoteBay p{font-size:14px}}.qc{max-width:1120px;margin:auto;overflow-wrap:anywhere}
+.qc h1{font-size:clamp(26px,4vw,38px);line-height:1.2}
+.qc h2{font-size:20px;margin:0 0 12px}
+.qc p{margin:7px 0 14px;line-height:1.55}
+.qc article,.qc details{padding:20px;border:1px solid #dce8ed;border-radius:18px;margin:16px 0;background:white}
+.qc summary{cursor:pointer;font-weight:700;color:#006c65}
+.qc .qcTabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.qc .qcTabs a{padding:10px 14px;border-radius:12px;color:#244961;background:#e9f1f6;font-size:14px;font-weight:700;text-decoration:none}
+.qc .qcTabs [aria-current]{background:#063653;color:white}
+.qc label{display:block;font-size:14px;font-weight:700;margin:12px 0}
+.qc :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;padding:12px;border:1px solid #bdced9;font:inherit;font-size:16px;font-weight:400;margin-top:5px;border-radius:10px;background:white;color:#102e45}
+.qc textarea{min-height:96px;resize:vertical}
+.qc .qcGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.qc .qcPicks{max-height:248px;overflow:auto;border-block:1px solid #dce8ed;margin:12px 0}
+.qc .qcPicks label{padding:10px 4px;display:flex;gap:10px;align-items:center;min-height:46px;margin:0;cursor:pointer}
+.qc input[type=checkbox]{width:20px;height:20px;accent-color:#00786d;flex:none}
+.qc .qcPicks label:has(:checked){background:#edf9f6}
+.qc .qcPicks label:has(:disabled){opacity:.55}
+.qc .qcBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qc .qcBar b{color:#00766b}
+.qc .qcOffer{display:grid;align-items:start;grid-template-columns:1.15fr 1fr .7fr 1.3fr;gap:12px;border-top:1px solid #dce8ed;padding:16px 10px}
+.qc .qcOffer small{color:#4f697c;display:block;margin-bottom:4px;font-size:12px}
+.qc .qcOffer.best{background:#e5f8f3;color:#045a50}
+.qc .qcOffer span,.qc .requestText{white-space:pre-wrap}
+.qc .qcHint{background:#eef7fb;color:#254862;border-radius:12px;padding:14px}
+.qc [role=alert]{color:#a02f25}
+#qcLaunch{display:flex;flex:1 0 100%;justify-content:center;align-items:center;background:#073551;min-height:46px;border-radius:12px;color:white;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
+@media(max-width:670px){.qc .qcGrid{display:block}.qc .qcOffer{grid-template-columns:1fr 1fr}.qc .qcOffer>*:first-child,.qc .qcOffer>*:last-child{grid-column:1/-1}.qc article,.qc details{padding:15px}.qc .qcTabs a{padding:10px;font-size:13px}}
+</style>
 <!--web-only--><style>.brand img{object-fit:contain;border-radius:0}
 .visitor .topbar{background:#073551;border-color:#073551}
 .visitor .vnav a{color:#fff}
@@ -985,6 +1013,7 @@ const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS
 const S = { user: null, admin: false, companies: [], loaded: false, subs: [], q: '', port: '', view: 'cards', filter: 'all', cstats: {}, hfilter: 'gaps', sf247: false, sfver: false, sview: 'cards', blocked: new Set(), offline: !navigator.onLine };
 // Localize display strings only. Routes, filters and stored company data use canonical keys.
 const AR = {
+  "Quote Center": "مركز عروض الأسعار",
   "Engine repair":"إصلاح المحركات",
   "Home": "الرئيسية",
   "Companies": "الشركات",
@@ -1493,7 +1522,7 @@ function drawChrome() {
   const a = (key, href, ic, label, extra = '', also = []) => `<a href="${href}" class="${r === key || also.includes(r) ? 'on' : ''}">${I(IC[ic], 19)}${label}${extra}</a>`;
   $('#nav1').innerHTML = a('home', '#/', 'dash', 'Dashboard') + a('services', '#/services', 'grid', 'Sectors', '', ['s']) + a('companies', '#/companies', 'list', 'Companies') + a('map', '#/map', 'map', 'Map')
     + (S.admin ? a('forms', '#/forms', 'form', 'Forms', newForms() ? `<span class="badge">${newForms()}</span>` : '') + a('health', '#/health', 'help', 'Missing info', needWork() ? `<span class="badge" style="background:#E07A1F">${needWork()}</span>` : '') + a('reports', '#/reports', 'flag', 'Reports') : '');
-  $('#nav2').innerHTML = `<a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="../privacy/">${I(IC.help, 19)}Help &amp; privacy</a>`
+  $('#nav2').innerHTML = `<a href="#/quotes">${I(IC.form,19)}Quote Center</a><a href="${FORM_URL}" target="_blank" rel="noopener">${I(IC.link, 19)}Business form</a><a href="../privacy/">${I(IC.help, 19)}Help &amp; privacy</a>`
     + (S.admin ? `<button id="pv">${I('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 19)}View as visitor</button>` : '')
     + (S.user ? `<button id="so">${I(IC.out, 19)}Sign out</button>` : `<a href="#/login" class="${r === 'login' ? 'on' : ''}">${I(IC.inn, 19)}Sign in</a>`);
   const msg = listingInvitation();
@@ -1509,7 +1538,7 @@ function drawChrome() {
       : '<a class="btn pri sm" href="#/login">Sign in</a>');
 }
 // visitors get a website-style top menu and a phone bottom menu; only the admin gets the sidebar
-const VNAV = [['home', '#/', 'Home', 'M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5'], ['services', '#/services', 'Sectors', IC.grid], ['companies', '#/companies', 'Companies', IC.list], ['map', '#/map', 'Map', IC.map]];
+const VNAV = [['home', '#/', 'Home', 'M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5'], ['services', '#/services', 'Sectors', IC.grid], ['companies', '#/companies', 'Companies', IC.list], ['map', '#/map', 'Map', IC.map],['quotes','#/quotes','Quote Center',IC.form]];
 let drawerLinks = '';
 const drawer = $('#visitorMenu'), toggleMenu = $('#menuToggle');
 const mobileNav = matchMedia('(max-width:980px)');
@@ -1618,6 +1647,7 @@ function render() {
   if (r.name === 'forms') return viewForms(v);
   if (r.name === 'reports') return viewReports(v);
   if (r.name === 'health') return viewHealth(v);
+  if (r.name === 'quotes') return viewQuotes(v,r.id);
   if (r.name === 'account') return viewAccount(v);
   if (!authSeen) { v.innerHTML = loader(); return; } // don't flash either home before we know who this is
   if (S.admin) viewHome(v); else { viewVisitor(v); if (typing) gq.focus(); }
@@ -1664,7 +1694,7 @@ function viewVisitor(v) {
 </div></div>
 <div class="qPaper"><header>${bi('Your message','رسالتك')}${I('M22 2L11 13M22 2l-7 20-4-9-9-4z',22)}</header>
 <div id="qMessage" class="qMessage"></div>
-<div class="qActions"><div id="qBatch"><div class="qLine"><strong id="qStatus" role="status"></strong><button type="button" id="qClear">${bi('Clear selection','مسح الاختيار')}</button></div><progress id="qMeter" aria-labelledby="qStatus" max="5" value="0"></progress><div id="qChats"></div></div><button type="button" id="qCopy">${I('M9 9h12v12H9zM5 15H3V3h12v2',17)}${bi('Copy message','نسخ الرسالة')}</button><button type="button" id="qFind">${I('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',17)}${bi('Find providers','ابحث في الدليل')}</button></div></div>
+<div class="qActions"><a id="qcLaunch" href="#/quotes/new">${bi("Compare offers in Quote Center","قارن العروض في مركز عروض الأسعار")}</a><div id="qBatch"><div class="qLine"><strong id="qStatus" role="status"></strong><button type="button" id="qClear">${bi('Clear selection','مسح الاختيار')}</button></div><progress id="qMeter" aria-labelledby="qStatus" max="5" value="0"></progress><div id="qChats"></div></div><button type="button" id="qCopy">${I('M9 9h12v12H9zM5 15H3V3h12v2',17)}${bi('Copy message','نسخ الرسالة')}</button><button type="button" id="qFind">${I('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',17)}${bi('Find providers','ابحث في الدليل')}</button></div></div>
 </section>
 <div class="guideTools"><details class="trustNote"><summary>${I("M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6")} ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified provider’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
 ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('cities served','مدن مخدومة')}</p>`:''}
@@ -3140,11 +3170,148 @@ ${msg}<button class="btn pri" style="width:100%;margin-top:16px;min-height:46px"
   };
   draw();
 }
+// Quote Center. Only the private customer document contains the recipient list.
+function viewQuotes(v,tab) {
+  if (!authSeen) { v.innerHTML=loader(); return; }
+  const t=bi, user=S.user, uid=user?.uid;
+  const title=t('Quote Center','مركز عروض الأسعار');
+  v.innerHTML=`<div class="page qc"><h1>${title}</h1><p class="muted">${t('Send one request to up to five providers and compare their replies here.','أرسل طلبًا واحدًا إلى خمسة مقدمي خدمات بحد أقصى وقارن ردودهم هنا.')}</p><div id="qcMain"></div></div>`;
+  const main=$('#qcMain');
+  if(!user || !user.emailVerified) {
+    main.innerHTML=`<article><p>${user?t('Verify your email in Account before sending or reading quotes.','أكد بريدك الإلكتروني في الحساب قبل استخدام عروض الأسعار.'):t('Sign in with a verified account to keep your requests and offers private.','سجّل الدخول بحساب موثّق بالبريد لحماية طلباتك وعروضك.')}</p><a class="btn pri" href="#/${user?'account':'login'}">${user?tr('Account'):tr('Sign in')}</a></article>`;
+    return;
+  }
+  const tabs=[['new',t('New request','طلب جديد')],['mine',t('My requests','طلباتي')],['inbox',t('Provider inbox','صندوق الوارد')]];
+  if(S.admin) tabs.push(['manage','Assign inboxes']);
+  if(!tabs.some(([k])=>k===tab)) tab='new';
+  main.innerHTML=`<nav class="qcTabs">${tabs.map(([key,label])=>`<a href="#/quotes/${key}" ${tab===key?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div id="qcBody">${loader()}</div><p id="qcError" role="alert"></p>`;
+  const body=$('#qcBody'), err=$('#qcError');
+  const live=()=>body.isConnected && S.user?.uid===uid;
+  const fail=()=>{if(live()){err.textContent=t('Could not complete this action. Check your connection and account access, then try again.','تعذّر إكمال العملية. تحقق من الاتصال وصلاحية الحساب ثم حاول مجددًا.');if(!body.querySelector('article,details')) body.textContent='';}};
+  const listen=(ref,cb)=>{if(live()) cleanups.push(onSnapshot(ref,s=>{if(live())cb(s);},fail));};
+  const inbox=(cid,id)=>doc(db,'companies',cid,'quoteInbox',id);
+  const byDate=(x,y)=>(y.data().created?.seconds||0)-(x.data().created?.seconds||0);
+  const listing=id=>S.companies.find(c=>c.id===id);
+  const companyName=id=>esc(listing(id)?.name||t('Unavailable listing','إعلان غير متاح'));
+  const head=d=>`<small class="muted">${esc([d.created?.toDate()?.toLocaleDateString(arabic()?'ar-EG':'en-GB'),tr(d.sector),tr(d.city)].filter(Boolean).join(' · '))}</small><p class="requestText"><strong>${esc(d.need)}</strong></p>`;
+  const empty=msg=>`<p class="qcHint">${msg}</p>`;
+  const options=values=>values.map(x=>`<option value="${esc(x)}">${esc(tr(x))}</option>`).join('');
+  const price=x=>new Intl.NumberFormat(arabic()?'ar-EG':'en-EG',{style:'currency',currency:'EGP'}).format(x/100);
+  async function start(){
+    if(!S.loaded){await new Promise(resolve=>setTimeout(resolve,350));if(live())return start();return;}
+    if(tab==='new'){
+      const [dir,own]=await Promise.all([getDocs(collection(db,'quoteDirectory')),getDocs(query(collection(db,'quoteAgents'),where('uid','==',uid)))]);
+      if(!live())return;
+      const mine=new Set(own.docs.map(d=>d.id));
+      const providers=dir.docs.filter(d=>d.data().active&&!mine.has(d.id)).map(d=>listing(d.id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
+      if(!providers.length){body.innerHTML=empty(t('No other providers have activated an inbox yet. You can still request quotes via WhatsApp.','لم يفعّل مقدمو الخدمات الآخرون صندوق الوارد بعد. يمكنك طلب عروض عبر واتساب.'))+`<a class="btn" href="#/">${tr('Home')}</a>`;return;}
+      body.innerHTML=`<article><form id="qcForm"><h2>${tabs[0][1]}</h2><div class="qcGrid"><label>${t('Sector','القطاع')}<select name="sector"><option value="">${t('All sectors','كل القطاعات')}</option>${options(CATS)}</select></label><label>${tr('City')}<select name="city"><option value="">${tr('All cities')}</option>${options(PORTS)}</select></label></div>
+      <label>${t('What do you need?','ماذا تحتاج؟')}<textarea dir="auto" required maxlength="600" name="need"></textarea></label>
+      <p class="muted">${t('Only selected providers receive the details above. Leave out private contact information.','يتلقى مقدمو الخدمات المختارون فقط التفاصيل أعلاه. تجنّب ذكر معلومات اتصال خاصة.')}</p>
+      <div class="qcBar"><strong>${t('Providers with an active inbox','مقدمو الخدمات بصندوق وارد نشط')}</strong><b id="qcCount" role="status"></b></div>
+      <div class="qcPicks"></div><button class="btn pri" type="submit">${t('Send request','إرسال الطلب')}</button></form></article>`;
+      const f=$('#qcForm'), {city,sector,need}=f.elements, picks=f.querySelector('.qcPicks'),send=f.querySelector('button');
+      city.value=quoteDraft.city??(PORTS.includes(S.port)?S.port:'');sector.value=quoteDraft.sector;need.value=quoteDraft.need;
+      const chosen=new Set([...quoteDraft.selected.keys()].slice(0,5));
+      const update=()=>{picks.querySelectorAll('input').forEach(el=>el.disabled=!el.checked&&chosen.size>=5);$('#qcCount').textContent=chosen.size+' / 5';send.disabled=!chosen.size||!need.value.trim();};
+      const filter=()=>{
+        const list=providers.filter(c=>(!city.value||inPort(c,city.value))&&(!sector.value||inCat(c,sector.value)));
+        for(const id of chosen)if(!list.some(c=>c.id===id))chosen.delete(id);
+        picks.innerHTML=list.map(c=>`<label><input type="checkbox" value="${esc(c.id)}" ${chosen.has(c.id)?'checked':''}>${esc(c.name)} · ${esc(tr(c.city||''))}</label>`).join('')||empty(t('No matches. Try another city or sector.','لا توجد نتائج. جرّب مدينة أو قطاعًا آخر.'));
+        update();
+      };
+      city.onchange=sector.onchange=filter;need.oninput=update;
+      picks.onchange=({target:x})=>{if(x.checked&&chosen.size<5)chosen.add(x.value);else{chosen.delete(x.value);x.checked=false;}update();};filter();
+      let busy=false;
+      f.onsubmit=async e=>{
+        e.preventDefault();if(busy||!chosen.size||chosen.size>5||!need.value.trim())return;
+        busy=true;send.disabled=true;err.textContent='';
+        const group=doc(collection(db,'quoteGroups')),batch=writeBatch(db);
+        const data={city:city.value,sector:sector.value,need:need.value.trim(),created:serverTimestamp()};
+        batch.set(group,{...data,customer:uid,targets:[...chosen]});
+        for(const cid of chosen)batch.set(inbox(cid,group.id),data);
+        try{await batch.commit();if(live()){location.hash='#/quotes/mine';toast(t('Request sent','تم إرسال الطلب'));}}
+        catch{busy=false;fail();update();}
+      };
+    }
+    if(tab==='mine'){
+      const snap=await getDocs(query(collection(db,'quoteGroups'),where('customer','==',uid)));
+      if(!live())return;
+      body.innerHTML=snap.empty?empty(t('No requests yet. Start a new request to compare offers.','ليس لديك طلبات بعد. أرسل طلبًا لمقارنة العروض.')):'';
+      for(const group of snap.docs.sort(byDate)){
+        const d=group.data(), card=document.createElement('article');
+        card.innerHTML=head(d)+'<div class="qcCompare" aria-live="polite"></div>';
+        body.append(card);
+        const offers=new Map();
+        function paint(){
+          const rows=d.targets.map(cid=>({cid,...offers.get(cid)})).sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+          const n=rows.filter(x=>x.price).length;
+          card.lastElementChild.innerHTML=`<div class="qcBar"><h2>${t('Compare offers','مقارنة العروض')}</h2><b>${n} / ${rows.length} ${t('received','مستلمة')}</b></div>`+rows.map(x=>{
+            const best=n>1&&x.price===rows[0].price;
+            return `<div class="qcOffer${best?' best':''}"><strong><a href="#/c/${encodeURIComponent(x.cid)}">${companyName(x.cid)}</a></strong>
+            ${x.price?`<span><small>${best?t('Lowest price','أقل سعر'):t('Total price','السعر الإجمالي')}</small><b>${price(x.price)}</b></span><span><small>${t('Lead time','مدة التنفيذ')}</small>${x.days} ${t('days','أيام')}</span><span><small>${t('Notes','ملاحظات')}</small>${esc(x.notes||'—')}</span>`:`<span>${t('Awaiting reply','بانتظار الرد')}</span>`}</div>`;
+          }).join('');
+        }
+        paint();
+        for(const cid of d.targets)listen(inbox(cid,group.id),s=>{offers.set(cid,s.data()||{});paint();});
+      }
+    }
+    if(tab==='inbox'){
+      const agents=await getDocs(query(collection(db,'quoteAgents'),where('uid','==',uid)));
+      if(!live())return;
+      body.innerHTML=empty(t('To connect your listing, give this account ID to the Marsa team for verification.','لربط إعلانك أرسل معرّف الحساب التالي إلى فريق مرسى للتحقق.')+`<br><code dir="ltr">${esc(uid)}</code>`);
+      for(const agent of agents.docs){
+        const cid=agent.id, box=document.createElement('article');
+        box.innerHTML=`<h2>${companyName(cid)}</h2><div>${loader()}</div>`;body.append(box);
+        const list=box.lastElementChild;
+        listen(collection(db,'companies',cid,'quoteInbox'),snap=>{
+          if(snap.empty){list.innerHTML=empty(t('No requests yet.','لا توجد طلبات بعد.'));return;}
+          if(!list.querySelector('details'))list.innerHTML='';
+          for(const item of snap.docs.sort(byDate)){
+            const data=item.data();
+            let row=[...list.children].find(el=>el.dataset.id===item.id);
+            if(row){row.querySelector('summary').textContent=data.price?t('Offer sent','تم إرسال العرض'):t('New request','طلب جديد');continue;}
+            row=document.createElement('details');row.dataset.id=item.id;row.open=!data.price;
+            row.innerHTML=`<summary>${data.price?t('Offer sent','تم إرسال العرض'):t('New request','طلب جديد')}</summary>${head(data)}
+            <form class="qcReply"><div class="qcGrid"><label>${t('Total price (EGP)','السعر الإجمالي بالجنيه')}<input type="number" required min="0.01" max="1000000000" step="0.01" name="price" value="${data.price?data.price/100:''}"></label>
+            <label>${t('Lead time (days)','مدة التنفيذ بالأيام')}<input type="number" required min="0" max="3650" step="1" name="days" value="${data.days??''}"></label></div>
+            <label>${t('Notes and terms','ملاحظات وشروط')}<textarea name="notes" maxlength="500" dir="auto">${esc(data.notes||'')}</textarea></label>
+            <button class="btn pri" type="submit">${t('Send offer','إرسال العرض')}</button></form>`;
+            list.append(row);
+            const f=row.querySelector('form');
+            f.onsubmit=async e=>{
+              e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;
+              const {price,days,notes}=f.elements;
+              try{await setDoc(item.ref,{price:Math.round(price.valueAsNumber*100),days:days.valueAsNumber,notes:notes.value.trim(),answered:serverTimestamp()},{merge:true});if(live()){row.open=false;toast(t('Offer sent','تم إرسال العرض'));}}
+              catch{fail();}finally{b.disabled=false;}
+            };
+          }
+        });
+      }
+    }
+    if(tab==='manage'){
+      const snap=await getDocs(collection(db,'quoteAgents'));if(!live())return;
+      const map=new Map(snap.docs.map(d=>[d.id,d.data().uid]));
+      body.innerHTML=`<article><h2>Company inbox access</h2><p>Verify the representative through the company’s established contact before granting access. This account can read and answer all past and future requests for the listing.</p><form id="qcAssign"><label>Listing<select required name="cid"><option value="">Choose a listing</option>${S.companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.city||'')} (${esc(c.id)})</option>`).join('')}</select></label><label>Verified representative’s account ID<input name="agent" maxlength="128" required pattern="[a-zA-Z0-9_\\-]{8,128}"></label><div class="qcBar"><button class="btn pri">Assign inbox</button><button class="btn" type="button" id="qcRemove">Disable inbox</button></div></form></article>`;
+      const f=$('#qcAssign'),{cid,agent}=f.elements;
+      cid.onchange=()=>{agent.value=map.get(cid.value)||'';$('#qcRemove').disabled=!map.has(cid.value);};cid.onchange();
+      async function assign(remove){
+        const id=cid.value;if(!id||!confirm((remove?'Disable':'Assign')+' inbox for '+listing(id).name+'?'))return;
+        const batch=writeBatch(db),access=doc(db,'quoteAgents',id),dir=doc(db,'quoteDirectory',id);
+        if(remove){batch.delete(access);batch.delete(dir);}else{batch.set(access,{uid:agent.value.trim()});batch.set(dir,{active:true});}
+        try{await batch.commit();if(live()){toast('Inbox updated');render();}}catch{fail();}
+      }
+      f.onsubmit=e=>{e.preventDefault();assign(false);};$('#qcRemove').onclick=()=>assign(true);
+    }
+  }
+  start().catch(fail);
+}
+
 function viewAccount(v) {
   if (!S.user) { location.hash = '#/login'; return; }
   v.innerHTML = `<div class="page"><div class="ph"><div><h1>${tr("Account")}</h1><p>${tr("Your Marsa account.")}</p></div></div><div class="panel" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(S.user.displayName || S.user.email))}</span><div><b style="font-size:18px">${esc(S.user.displayName || 'Your account')}</b><div class="muted" style="overflow-wrap:anywhere">${esc(S.user.email)}</div></div></div>
 <p>${S.admin ? '<span class="chip ok">Administrator</span> You can publish forms, add and edit companies.' : `<span class="chip blue">${tr("Member")}</span> ${arabic() ? "يمكنك كتابة التقييمات والإبلاغ عن البيانات الخاطئة." : "You can write reviews and report listings."}`}</p>${mustConfirm() ? confirmBox() : ''}
-<p class="small muted" style="overflow-wrap:anywhere">${bi("Account ID","معرّف الحساب")} <code>${esc(S.user.uid)}</code></p><div class="row"><button class="btn" id="out">${tr("Sign out")}</button><a class="btn" href="../privacy/">${tr("Privacy and help")}</a></div>
+<p class="small muted" style="overflow-wrap:anywhere">${bi("Account ID","معرّف الحساب")} <code>${esc(S.user.uid)}</code></p><div class="row"><a class="btn" href="#/quotes">${tr("Quote Center")}</a><button class="btn" id="out">${tr("Sign out")}</button><a class="btn" href="../privacy/">${tr("Privacy and help")}</a></div>
 ${S.blocked.size ? `<div class="acs"><b>${bi("Blocked people","المستخدمون المحظورون")}</b><p>${arabic()?`لن تظهر تقييمات المستخدمين المحظورين (${S.blocked.size}).`:`${plural(S.blocked.size,'person','people')} blocked. You do not see their reviews.`}</p><button class="btn sm" id="unblock">${bi("Unblock everyone","إلغاء حظر الجميع")}</button></div>` : ''}
 ${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Removes your account and your reviews for good.")}</p><button class="btn sm danger" id="delacc">${tr("Delete my account")}</button></div>`}</div></div>`;
   $('#unblock')?.addEventListener('click', async () => { if (needNet()) return; await setDoc(doc(db, 'users', S.user.uid), { blocked: [] }); S.blocked = new Set(); toast(bi('Everyone is unblocked','تم إلغاء حظر الجميع')); viewAccount(v); });

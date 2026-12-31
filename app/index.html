@@ -953,11 +953,11 @@ body:has(#visitorMenu[open]){overflow:hidden}
 @media(max-width:600px){.visitor.on-home .vhero{padding-bottom:62vw}.visitor.on-home .vph{inset:auto 0 0;height:72vw;mask-image:linear-gradient(transparent,#000 24%);-webkit-mask-image:linear-gradient(transparent,#000 24%)}.visitor.on-home .vph:after{background:none}}
 @media(prefers-reduced-motion:no-preference){.visitor.on-home .vph{animation:yachtDrift 14s ease-in-out infinite alternate}@keyframes yachtDrift{to{transform:scale(1.045)}}}
 </style><style>
-.qMessage{background:linear-gradient(#fff,#effaf7);line-height:1.9}
+.qMessage{background:linear-gradient(#fff,#effaf7);line-height:1.55}
 .qMessage strong{color:#006763;font-weight:800}
-.qMessage .waTitle{display:inline-block;background:#073551;border-radius:12px;padding:8px 14px;margin-bottom:10px;line-height:1.55}
+.qMessage .waTitle{display:inline-block;background:#073551;border-radius:12px;padding:8px 14px;margin-bottom:0;line-height:1.55}
 .qMessage .waTitle strong{color:#ffda85}
-.qMessage .waAsk{display:inline-block;padding-top:10px;margin-top:10px;border-top:1px solid #b7dfd8;line-height:1.55}
+.qMessage .waAsk{display:inline-block;line-height:1.55}
 </style></head>
 <body class="visitor">
 <div id="net" role="status" hidden><span></span></div>
@@ -1688,7 +1688,7 @@ function viewVisitor(v) {
 </div></div>
 <div class="qPaper"><header>${bi('WhatsApp preview','معاينة رسالة واتساب')}${I('M22 2L11 13M22 2l-7 20-4-9-9-4z',22)}</header>
 <div id="qMessage" class="qMessage"></div>
-<div class="qActions"><a id="qcLaunch" href="#/quotes/new">${bi("Compare offers in Quote Center","قارن العروض في مركز عروض الأسعار")}</a><div id="qBatch"><div class="qLine"><strong id="qStatus" role="status"></strong><button type="button" id="qClear">${bi('Clear selection','مسح الاختيار')}</button></div><progress id="qMeter" aria-labelledby="qStatus" max="5" value="0"></progress><div id="qChats"></div></div><button type="button" id="qCopy">${I('M9 9h12v12H9zM5 15H3V3h12v2',17)}${bi('Copy message','نسخ الرسالة')}</button><button type="button" id="qFind">${I('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',17)}${bi('Find providers','ابحث في الدليل')}</button></div></div>
+<details id="waCard" style="padding:12px 16px;background:#effaf7"><summary style="cursor:pointer;font-weight:800;color:#006763">${bi('🎨 Create a color quote card','🎨 إنشاء بطاقة طلب ملونة')}</summary><p style="color:#164660;font-size:14px">${bi('Share as an image to keep colors and fonts. Choose WhatsApp and the recipient yourself, or download and attach it.','شارك البطاقة كصورة للاحتفاظ بالألوان والخطوط. اختر واتساب والمستلم أو نزّل الصورة وأرفقها.')}</p><img id="wcPreview" hidden style="width:100%;border-radius:14px" alt="${bi('Quote card','بطاقة الطلب')}"><div class="qActions" style="padding:10px 0"><button id="wcShare" type="button" style="background:#00665d;color:white">${bi('Share image','مشاركة الصورة')}</button><button id="wcSave" type="button">${bi('Download PNG','تنزيل الصورة')}</button></div><small id="wcNote" role="status"></small></details><div class="qActions"><a id="qcLaunch" href="#/quotes/new">${bi("Compare offers in Quote Center","قارن العروض في مركز عروض الأسعار")}</a><div id="qBatch"><div class="qLine"><strong id="qStatus" role="status"></strong><button type="button" id="qClear">${bi('Clear selection','مسح الاختيار')}</button></div><progress id="qMeter" aria-labelledby="qStatus" max="5" value="0"></progress><div id="qChats"></div></div><button type="button" id="qCopy">${I('M9 9h12v12H9zM5 15H3V3h12v2',17)}${bi('Copy message','نسخ الرسالة')}</button><button type="button" id="qFind">${I('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',17)}${bi('Find providers','ابحث في الدليل')}</button></div></div>
 </section>
 <div class="guideTools"><details class="trustNote"><summary>${I("M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6")} ${bi('What does verified mean?','ماذا تعني علامة التحقق؟')}</summary><p>${bi('Marsa checks a verified provider’s identity and contact details. A verified review means an admin checked evidence of service. Ratings reflect customer opinions.','يتحقق فريق مرسى من هوية الشركة وبيانات الاتصال. يعني توثيق التقييم أن المشرف راجع دليل تقديم الخدمة. تعبّر التقييمات عن آراء العملاء.')}</p></details>
 ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('demo-')) ? `<p class="small muted">${plural(S.companies.length,'company','companies')} · ${PORTS.filter(p=>S.companies.some(c=>inPort(c,p))).length} ${bi('cities served','مدن مخدومة')}</p>`:''}
@@ -1733,12 +1733,12 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
     const what = need.value.trim();
     const strong = label => '<span hidden>*</span><strong>'+esc(label)+'</strong><span hidden>*</span>';
     const lines = ['<span class="waTitle">⚓ '+strong(bi('Marsa • Quote request','مرسى • طلب عرض سعر'))+'</span>'];
-    const detail = (icon,label,value)=>lines.push(icon+' '+strong(label+':')+' <bdi dir="auto">'+esc(value)+'</bdi>');
+    lines.push('',bi('Hello! I found you on Marsa.','مرحبًا! وجدتكم عبر مرسى.')); if(what||city.value||sector.value)lines.push(''); const detail = (icon,label,value)=>lines.push(icon+' '+strong(label+':')+' <bdi dir="auto">'+esc(value)+'</bdi>');
     if (sector.value) detail('⚙️',bi('Sector','القطاع'),tr(sector.value));
     if (city.value) detail('📍',tr('City'),tr(city.value));
     if (what) detail('📝',bi('Request','المطلوب'),what);
-    lines.push('<span class="waAsk">'+bi('Hello! Could you confirm availability and send me a quote? Thank you.','مرحبًا! هل يمكنكم تأكيد التوافر وإرسال عرض سعر؟ شكرًا لكم.')+'</span>');
-    message.innerHTML = lines.join('\n');
+    lines.push('','<span class="waAsk">'+bi('Could you confirm availability and send me a quote? Thank you.','هل يمكنكم تأكيد التوافر وإرسال عرض سعر؟ شكرًا لكم.')+'</span>');
+    message.innerHTML = lines.join('\n'); quoteCard(what,city.value,sector.value);
     if (quoteDraft.lastMessage !== message.textContent) opened.clear();
     quoteDraft.lastMessage = message.textContent;
     $('#qCount').textContent = selected.size + ' / ' + limit;
@@ -1767,7 +1767,7 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
   sector.onchange = () => { quoteDraft.sector = sector.value; fillRecipients(); };
   city.onchange = () => { quoteDraft.city = city.value; fillRecipients(); };
   need.oninput = () => { quoteDraft.need = need.value; composeQuote(); };
-  $('#qCopy').onclick = async () => {
+  cleanups.push(()=>{const box=message.parentElement.querySelector('#waCard');if(box?.url)URL.revokeObjectURL(box.url)}); $('#qCopy').onclick = async () => {
     if (!need.value.trim() && !sector.value) { need.focus(); toast(bi('Add a request or choose a sector.', 'اكتب طلبك أو اختر قطاعًا.')); return; }
     try { await navigator.clipboard.writeText(message.textContent); toast(bi('Message copied','تم نسخ الرسالة')); }
     catch { const range = document.createRange(); range.selectNodeContents(message); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); toast(bi('Copy the selected message','انسخ الرسالة المحددة')); }
@@ -3337,6 +3337,56 @@ ${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Rem
     ind.classList.remove('busy'); ind.style.transform = '';
   });
 })();
+
+function quoteCard(need,city,sector){
+ const box=$('#waCard'),img=$('#wcPreview'),send=$('#wcShare'),save=$('#wcSave'),note=$('#wcNote');
+ if(!box)return;
+ clearTimeout(box.pending);
+ const rev=box.rev=(box.rev||0)+1;
+ img.hidden=true;send.disabled=save.disabled=true;
+ note.textContent=need?'':bi('Enter your request first.','اكتب طلبك أولًا.');
+ box.ontoggle=()=>{if(box.open)build()};
+ if(box.open)box.pending=setTimeout(build,170);
+ function build(){
+ if(!need||rev!==box.rev||!box.isConnected)return;
+ const ar=arabic(),x=ar?995:85,canvas=document.createElement('canvas');canvas.width=1080;
+ const c=canvas.getContext('2d'),font='700 50px "Plus Jakarta Sans",Arial,sans-serif';c.font=font;
+ const rows=[];let row='';
+ for(const w of need.split(/\s+/)){
+ let next=row?row+' '+w:w;
+ if(c.measureText(next).width<=900){row=next;continue}
+ if(row)rows.push(row);row='';
+ for(const ch of w){if(c.measureText(row+ch).width>900){rows.push(row);row=''}row+=ch}
+ }
+ if(row)rows.push(row);
+ const h=canvas.height=740+rows.length*77+([city,sector].filter(Boolean).length*82);
+ let bg=c.createLinearGradient(0,0,950,h);bg.addColorStop(0,'#073c58');bg.addColorStop(1,'#01172c');c.fillStyle=bg;c.fillRect(0,0,1080,h);
+ c.strokeStyle='#64e3d644';c.lineWidth=2;
+ for(let j=0;j<15;j++){c.beginPath();c.arc(ar?30:1050,-130,205+j*19,0,Math.PI*2);c.stroke()}
+ c.direction=ar?'rtl':'ltr';c.textAlign=ar?'right':'left';
+ function line(s,y,f,color){c.font=f;c.fillStyle=color;c.fillText(s,x,y,908)}
+ const gold='#ffda86',mint='#83f2dc',small='bold 36px Arial';
+ line('MARSA   /   مرسى',105,small,mint);
+ line(bi('Quote request','طلب عرض سعر'),245,ar?'bold 94px Arial':'italic bold 110px Georgia,serif',gold);
+ c.fillStyle=gold;c.fillRect(x-(ar?112:0),295,112,6);
+ line(bi('REQUEST','المطلوب'),405,small,mint);
+ let y=491;for(const r of rows){line(r,y,font,'white');y+=77}
+ c.fillStyle='#396073';c.fillRect(85,y,910,2);y+=77;
+ for(let [k,v] of [[bi('City','المدينة'),city],[bi('Sector','القطاع'),sector]])if(v){line(k+'  •  '+tr(v),y,'bold 43px Arial',gold);y+=82}
+ c.fillStyle='#a1f5e2';c.fillRect(0,h-150,1080,150);
+ line(bi('Please confirm availability and price.','يرجى تأكيد التوافر والسعر.'),h-59,'bold 45px Arial','#062e44');
+ canvas.toBlob(blob=>{
+ if(rev!==box.rev||!box.isConnected)return;
+ if(!blob){note.textContent=bi('Use the text message instead.','استخدم الرسالة النصية.');return}
+ if(box.url)URL.revokeObjectURL(box.url);
+ const url=box.url=URL.createObjectURL(blob);img.src=url;img.hidden=false;
+ save.disabled=false;save.onclick=()=>{const a=document.createElement('a');a.href=url;a.download='Marsa-Quote.png';a.click()};
+ const files=[new File([blob],'Marsa-Quote.png',{type:'image/png'})];
+ send.style.display=navigator.share&&navigator.canShare?.({files})?'flex':'none';send.disabled=false;
+ send.onclick=async()=>{try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')note.textContent=bi('Download the card and attach it in WhatsApp.','نزّل البطاقة وأرفقها في واتساب.')}}
+ },'image/png')
+ }
+}
 
 render();
 </script>

@@ -270,7 +270,10 @@ test('quote builder keeps details in the draft and uses city and sector in the d
   await page.selectOption('#qSector','Powering');
   await page.fill('#qNeed','Service for a 90 HP outboard');
   await expect(page.locator('#qMessage')).toContainText('90 HP');
-  expect((await page.locator('#qMessage').textContent()).split('\n')).toHaveLength(5);
+  expect(await page.locator('#qMessage').textContent()).toContain('Marsa.\n\n⚙️');
+  await page.locator('#waCard summary').click();
+  await expect(page.locator('#wcSave')).toBeEnabled();
+  await expect(page.locator('#wcPreview')).toBeVisible();
   await page.click('#qFind');
   await expect(page.locator('#port')).toHaveValue('Alexandria');
   await expect(page.locator('#gq')).toHaveValue('');

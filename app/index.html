@@ -3347,34 +3347,48 @@ function quoteCard(need,city,sector){
  note.textContent=need?'':bi('Enter your request first.','اكتب طلبك أولًا.');
  box.ontoggle=()=>{if(box.open)build()};
  if(box.open)box.pending=setTimeout(build,170);
- function build(){
+ async function build(){
  if(!need||rev!==box.rev||!box.isConnected)return;
- const ar=arabic(),x=ar?995:85,canvas=document.createElement('canvas');canvas.width=1080;
- const c=canvas.getContext('2d'),font='700 50px "Plus Jakarta Sans",Arial,sans-serif';c.font=font;
+ const ar=arabic(),canvas=document.createElement('canvas'),c=canvas.getContext('2d');
+ canvas.width=1080;
+ const mark=box.mark ||= new Image();
+ if(!mark.src)mark.src='../icon.png?v=gold1';
+ const family='"Plus Jakarta Sans",Arial,sans-serif';
+ await Promise.allSettled([mark.decode(),document.fonts.load('800 56px '+family)]);
+ if(rev!==box.rev||!box.isConnected)return;
+ const ink='#10334b',sea='#006d70',brass='#92501f',font='800 56px '+family;
+ c.font=font;
  const rows=[];let row='';
  for(const w of need.split(/\s+/)){
- let next=row?row+' '+w:w;
- if(c.measureText(next).width<=900){row=next;continue}
+ const next=row?row+' '+w:w;
+ if(c.measureText(next).width<=912){row=next;continue}
  if(row)rows.push(row);row='';
- for(const ch of w){if(c.measureText(row+ch).width>900){rows.push(row);row=''}row+=ch}
+ for(const ch of w){if(c.measureText(row+ch).width>912){rows.push(row);row=''}row+=ch}
  }
  if(row)rows.push(row);
- const h=canvas.height=740+rows.length*77+([city,sector].filter(Boolean).length*82);
- let bg=c.createLinearGradient(0,0,950,h);bg.addColorStop(0,'#073c58');bg.addColorStop(1,'#01172c');c.fillStyle=bg;c.fillRect(0,0,1080,h);
- c.strokeStyle='#64e3d644';c.lineWidth=2;
- for(let j=0;j<15;j++){c.beginPath();c.arc(ar?30:1050,-130,205+j*19,0,Math.PI*2);c.stroke()}
- c.direction=ar?'rtl':'ltr';c.textAlign=ar?'right':'left';
- function line(s,y,f,color){c.font=f;c.fillStyle=color;c.fillText(s,x,y,908)}
- const gold='#ffda86',mint='#83f2dc',small='bold 36px Arial';
- line('MARSA   /   مرسى',105,small,mint);
- line(bi('Quote request','طلب عرض سعر'),245,ar?'bold 94px Arial':'italic bold 110px Georgia,serif',gold);
- c.fillStyle=gold;c.fillRect(x-(ar?112:0),295,112,6);
- line(bi('REQUEST','المطلوب'),405,small,mint);
- let y=491;for(const r of rows){line(r,y,font,'white');y+=77}
- c.fillStyle='#396073';c.fillRect(85,y,910,2);y+=77;
- for(let [k,v] of [[bi('City','المدينة'),city],[bi('Sector','القطاع'),sector]])if(v){line(k+'  •  '+tr(v),y,'bold 43px Arial',gold);y+=82}
- c.fillStyle='#a1f5e2';c.fillRect(0,h-150,1080,150);
- line(bi('Please confirm availability and price.','يرجى تأكيد التوافر والسعر.'),h-59,'bold 45px Arial','#062e44');
+ const fields=[[bi('CITY','المدينة'),city],[bi('SECTOR','القطاع'),sector]].filter(p=>p[1]);
+ const base=460+rows.length*81,h=canvas.height=base+fields.length*91+354;
+ const grad=(x,y,u,v,colors)=>{const g=c.createLinearGradient(x,y,u,v);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g};
+ c.fillStyle=grad(0,0,1080,h,['#fff8e9','#fffef9','#e3f4f2']);c.fillRect(0,0,1080,h);
+ c.fillStyle=grad(0,0,1080,0,['#af702d','#ffdc88','#ac6621']);c.fillRect(0,0,1080,15);
+ const pos=x=>ar?1080-x:x;
+ function line(s,x,y,f,color,width=914){c.direction=ar?'rtl':'ltr';c.textAlign=ar?'right':'left';c.font=f;c.fillStyle=color;c.fillText(s,pos(x),y,width)}
+ function rule(y){c.fillStyle='#b9ccc9';c.fillRect(80,y,920,2)}
+ c.save();c.translate(pos(1005),100);c.strokeStyle='#11797c1c';c.lineWidth=2;
+ for(let d of [115,149,176,201,234,267]){c.beginPath();c.arc(0,0,d,0,Math.PI*2);c.stroke()}
+ for(let i=0;i<72;i++){c.rotate(Math.PI/36);c.beginPath();c.moveTo(0,177);c.lineTo(0,i%3?187:200);c.stroke()}c.restore();
+ if(mark.naturalWidth){c.save();c.beginPath();c.roundRect(ar?804:80,66,196,196,40);c.clip();c.drawImage(mark,ar?804:80,66,196,196);c.restore()}
+ else line('Marsa',80,180,'bold 65px Georgia',sea,195);
+ line(bi('MARINE DIRECTORY','دليل الخدمات البحرية'),319,127,'800 29px '+family,sea,675);
+ line(bi('Quote request','طلب عرض سعر'),315,222,ar?'bold 78px Arial':'bold 87px Georgia,serif',ink,688);
+ rule(321);
+ line(bi('REQUEST DETAILS','تفاصيل الطلب'),80,409,'800 33px '+family,brass);
+ rows.forEach((s,n)=>line(s,80,495+n*81,font,ink));
+ rule(base);
+ fields.forEach(([key,v],i)=>{let y=base+91*i+62;line(key,80,y,'800 31px '+family,sea,215);line(tr(v),320,y,'700 42px '+family,ink,675)});
+ for(let i=0;i<3;i++){let y=h-234+30*i;c.fillStyle=[grad(0,0,1080,0,['#d59845','#ffdf92']), '#259e9d',grad(0,y,1080,h,['#073854','#005b68'])][i];c.beginPath();c.moveTo(0,y);c.bezierCurveTo(360,y-158+i*31,710,y+100-i*16,1080,y-53);c.lineTo(1080,h);c.lineTo(0,h);c.fill()}
+ c.textAlign='center';c.fillStyle='#ffffff';c.font='800 43px '+family;c.fillText(bi('Please confirm availability and price.','يرجى تأكيد التوافر والسعر.'),540,h-98,970);
+ c.direction='ltr';c.fillStyle='#ffe6ad';c.font='600 30px '+family;c.fillText('marsa.bluemarine-egypt.com',540,h-39);
  canvas.toBlob(blob=>{
  if(rev!==box.rev||!box.isConnected)return;
  if(!blob){note.textContent=bi('Use the text message instead.','استخدم الرسالة النصية.');return}

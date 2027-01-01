@@ -88,7 +88,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
 @media (max-width:600px){.types{grid-template-columns:minmax(0,1fr)}}
 .types label{position:relative;cursor:pointer}
-.types input{position:absolute;opacity:0;pointer-events:none}
+.types input{position:absolute;top:14px;right:12px;width:20px;height:20px;margin:0;accent-color:var(--p);cursor:pointer}
+.types label .tc{padding-right:42px}
+.bad .types .tc{border-color:var(--err)}
 .types .tc{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;height:100%;transition:border-color .15s,background .15s}
 .types .tc i{width:38px;height:38px;border-radius:11px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;flex:none;color:#4A5C6E}
 .types b{display:block;font-size:14.5px}
@@ -275,13 +277,14 @@ footer a{color:var(--mute)}
 <div class="sh"><span class="num">1</span><div><h2>Your listing</h2><p>The basics customers see first.</p></div><span class="tag req">Required</span></div>
 <label class="f" data-k="name"><span class="lab"><span>Company or individual name <em>*</em></span></span>
 <span class="ctrl"><input type="text" name="name" maxlength="120" required autocomplete="off" placeholder="e.g. Ahmed Ali or Delta Marine"></span><span class="msg">Enter your name or company name.</span></label>
-<div class="f"><span class="lab"><span>Listing type <em>*</em></span></span>
-<div class="types" role="radiogroup" aria-label="Listing type">
-<label><input type="radio" name="type" value="company" checked><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg></i><span><b>Service company</b><small>Repairs, maintenance, design, surveys…</small></span></span></label>
-<label><input type="radio" name="type" value="manufacturer"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V4h6v17zM7 18h2M12 18h2M17 18h2"/></svg></i><span><b>Manufacturer</b><small>You build boats, equipment or parts</small></span></span></label>
-<label><input type="radio" name="type" value="supplier"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></i><span><b>Supplier</b><small>Engines, equipment, electronics, upholstery…</small></span></span></label>
-<label><input type="radio" name="type" value="individual"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Individual</b><small>Independent professionals and private sellers</small></span></span></label>
-</div></div>
+<div class="f" data-k="type"><span class="lab"><span>Listing types <em>*</em></span></span>
+<span class="hint" id="typeHelp">Select all that apply. You can be both a manufacturer and a supplier.</span>
+<div class="types" role="group" aria-label="Listing types" aria-describedby="typeHelp">
+<label><input type="checkbox" name="type" value="company"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg></i><span><b>Service company</b><small>Repairs, maintenance, design, surveys…</small></span></span></label>
+<label><input type="checkbox" name="type" value="manufacturer"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V4h6v17zM7 18h2M12 18h2M17 18h2"/></svg></i><span><b>Manufacturer</b><small>You build boats, equipment or parts</small></span></span></label>
+<label><input type="checkbox" name="type" value="supplier"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></i><span><b>Supplier</b><small>Engines, equipment, electronics, upholstery…</small></span></span></label>
+<label><input type="checkbox" name="type" value="individual"><span class="tc"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Individual</b><small>Independent professionals and private sellers</small></span></span></label>
+</div><span class="msg">Select at least one listing type.</span></div>
 <div class="f chipwrap" data-k="cats"><span class="lab"><span>What do you offer? <em>*</em></span><small>Pick all that apply</small></span>
 <div class="chips" id="cats"></div><span class="msg">Pick at least one service.</span></div>
 <div class="f" id="specWrap" hidden><span class="lab"><span>Your specialities</span><small>Customers find you by these</small></span><span class="hint">Pick what you do under each service you ticked.</span><div id="specs"></div></div>
@@ -448,7 +451,7 @@ let lat = null, lng = null, logo = null, photos = [], products = [];
 
 document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the pressed look of buttons
 $('back').addEventListener('click', (e) => {
-  const typed = !$('layout').hidden && (photos.length || logo || products.length || [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')].some((x) => x.value !== x.defaultValue) || form.querySelector('[name="cat"]:checked'));
+  const typed = !$('layout').hidden && (photos.length || logo || products.length || [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')].some((x) => x.value !== x.defaultValue) || form.querySelector('[name=type]:checked,[name=cat]:checked'));
   if (typed && !confirm('Leave the form? What you filled in will be lost.')) e.preventDefault();
 });
 
@@ -595,29 +598,29 @@ function update() { if (!queued) { queued = true; requestAnimationFrame(() => { 
 const wide = matchMedia('(min-width:1001px)'); wide.addEventListener('change', update);
 let pvL, pvC;
 function refresh() {
-  const cats = checked('cat');
+  const cats = checked('cat'), types = checked('type');
   const done = {
-    1: !!(val('name') && cats.length && val('description')),
+    1: !!(val('name') && types.length && cats.length && val('description')),
     2: !!(checked('port').length || val('otherPorts')),
     3: !!(val('phone') && val('city') && val('country')),
     4: !!(logo || photos.length),
     5: products.length > 0 && products.every((p) => p.name.trim()),
     6: !!(val('contactName') && form.elements.consent.checked),
   };
-  const req = [val('name'), cats.length, val('description'), val('phone'), val('city'), val('country'), val('contactName'), form.elements.consent.checked];
+  const req = [val('name'), types.length, cats.length, val('description'), val('phone'), val('city'), val('country'), val('contactName'), form.elements.consent.checked];
   const extra = [done[2], logo, photos.length, val('whatsapp'), checked('cat').length > 0 && val('services')];
   const pct = Math.round(((req.filter(Boolean).length / req.length) * 80) + ((extra.filter(Boolean).length / extra.length) * 20));
   for (const [s, ok] of Object.entries(done)) { $('s' + s).classList.toggle('complete', ok); document.querySelector(`#steps li[data-s="${s}"]`).classList.toggle('done', ok); }
   $('pct').textContent = $('mpct').textContent = `${pct}% complete`;
   $('mbar').style.width = pct + '%';
   $('ringArc').setAttribute('stroke-dasharray', `${pct} 100`);
-  const missing = !val('name') ? 'Start with your public name' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your services or products' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
+  const missing = !val('name') ? 'Start with your public name' : !types.length ? 'Select a listing type' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your services or products' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
   $('pctMsg').textContent = missing;
   $('dcount').textContent = `${val('description').length} / 3000`;
   if (!wide.matches) return; // phones do not show the preview
   // preview
   $('pvName').textContent = val('name') || 'Your public name';
-  $('pvMeta').textContent = [TYPES[form.elements.type.value], val('city')].filter(Boolean).join(' · ');
+  $('pvMeta').textContent = [types.map(k => TYPES[k]).join(', '), val('city')].filter(Boolean).join(' · ');
   const lg = logo || initials(val('name'));
   if (lg !== pvL) { pvL = lg; $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(lg); }
   if (photos[0] !== pvC) { pvC = photos[0]; $('pvCover').style.backgroundImage = pvC ? `url("${pvC}")` : ''; }
@@ -655,9 +658,10 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(form);
   const v = (k) => (fd.get(k) || '').toString().trim();
-  const cats = fd.getAll('cat');
+  const cats = fd.getAll('cat'), types = fd.getAll('type');
   const errs = [];
   if (!v('name')) errs.push(['name', 'Company or individual name']);
+  if (!types.length) errs.push(['type', 'Select at least one listing type']);
   if (!cats.length) errs.push(['cats', 'Pick at least one service you offer']);
   if (!v('description')) errs.push(['description', 'About your services or products']);
   if (!v('phone')) errs.push(['phone', 'Phone']);
@@ -679,7 +683,7 @@ form.addEventListener('submit', async (e) => {
     const { db, collection, doc, addDoc, setDoc, serverTimestamp } = await useDb(), user = await session();
     const data = {
       uid: user.uid, status: 'new', createdAt: serverTimestamp(),
-      name: v('name'), type: fd.get('type') || 'company', categories: cats,
+      name: v('name'), type: types[0], types, categories: cats,
       specialities: fd.getAll('spec').filter((sp) => cats.some((c) => (SUBS[c] || []).includes(sp))).slice(0, 40),
       description: v('description'),
       services: v('services').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 30),
@@ -710,7 +714,7 @@ form.addEventListener('submit', async (e) => {
       await setDoc(doc(db, 'submissions', ref.id, 'products', String(i)), pd);
     }
     bar.style.width = '100%';
-    alertAdmin({ ref: 'MRS-' + ref.id.slice(0, 6).toUpperCase(), name: data.name, city: data.city, type: TYPES[data.type], photos: photos.length, products: prods.length, update: !!UPDATE_ID });
+    alertAdmin({ ref: 'MRS-' + ref.id.slice(0, 6).toUpperCase(), name: data.name, city: data.city, type: types.map(k => TYPES[k]).join(', '), photos: photos.length, products: prods.length, update: !!UPDATE_ID });
     $('refId').textContent = 'MRS-' + ref.id.slice(0, 6).toUpperCase();
     $('layout').hidden = true; $('mprog').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
   } catch (err) {
@@ -728,7 +732,7 @@ $('again').addEventListener('click', () => {
 // Tell the admin a form arrived. Fire and forget: the form is already saved.
 function alertAdmin(info) {
   if (!ALERT_URL) return;
-  try { fetch(ALERT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(info) }); } catch {}
+  try { fetch(ALERT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(info) }).catch(() => {}); } catch {}
 }
 
 // ---- update mode: ?update=<companyId> fills the form from the live Marsa page ----
@@ -751,7 +755,8 @@ async function loadUpdate(id) {
     const setv = (n, v) => { const el = form.elements[n]; if (el && v != null) el.value = v; };
     for (const k of ['name', 'description', 'founded', 'hours', 'phone', 'whatsapp', 'email', 'website', 'address', 'city', 'country']) setv(k, c[k]);
     setv('services', (c.services || []).join('\n'));
-    const radio = form.querySelector(`input[name=type][value="${c.type || 'company'}"]`); if (radio) radio.checked = true;
+    const roles = Array.isArray(c.types) && c.types.length ? c.types : [c.type || 'company'];
+    for (const box of form.querySelectorAll('[name=type]')) box.checked = roles.includes(box.value);
     const tick = (name, vals) => { const rest = []; for (const v of vals || []) { const box = [...form.querySelectorAll(`input[name=${name}]`)].find((x) => x.value === v); if (box) box.checked = true; else rest.push(v); } return rest; };
     const parent = Object.fromEntries(Object.entries(SUBS).flatMap(([k, l]) => l.map((x) => [x, k])));
     const specs = (c.specialities || []).map((x) => (parent[x] ? x : OLD_SUBS[x])).filter(Boolean);

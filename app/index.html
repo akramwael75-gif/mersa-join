@@ -1018,6 +1018,11 @@ const CATS = ['Boats & yachts', 'Powering', 'Equipment', 'Service & maintenance'
 const PORTS = ['Alexandria', 'Dekheila', 'Abu Qir', 'Damietta', 'Port Said', 'East Port Said', 'Suez', 'Ain Sokhna', 'Safaga', 'Hurghada'];
 const CLASSES = ['DNV', 'ABS', 'Bureau Veritas', "Lloyd's Register", 'ClassNK', 'RINA', 'Korean Register', 'Indian Register'];
 const TYPES = { company: 'Service company', manufacturer: 'Manufacturer', supplier: 'Supplier', individual: 'Individual' };
+function listingTypes(c) {
+  const roles = Object.keys(TYPES).filter(k => Array.isArray(c.types) && c.types.includes(k));
+  return roles.length ? roles : [Object.hasOwn(TYPES, c.type) ? c.type : 'company'];
+}
+const typeLabel = c => listingTypes(c).map(k => tr(TYPES[k])).join(arabic() ? '، ' : ', ');
 const PALETTE = ['#0B4F8A', '#1E8E50', '#B45309', '#7C3AED', '#C2253B', '#00739E', '#334155', '#0E7490'];
 const CAT_CHIP = (c) => ['blue', 'amber', 'rose', 'ok', 'gray'][Math.max(0, CATS.indexOf(c)) % 5];
 
@@ -1796,7 +1801,7 @@ function viewHome(v) {
   const weeks = [...Array(5)].map((_, i) => { const end = new Date(now); end.setDate(end.getDate() - (4 - i) * 7); const start = new Date(end); start.setDate(end.getDate() - 7); return { start, n: all.filter((c) => { const t = ts(c.createdAt); return t && t > start && t <= end; }).length }; });
   const wmax = Math.max(1, ...weeks.map((w) => w.n));
   const portCounts = PORTS.map((p) => [p, all.filter((c) => inPort(c, p)).length]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  const typeCounts = Object.entries(TYPES).map(([k, t]) => [t, all.filter((c) => (c.type || 'company') === k).length]);
+  const typeCounts = Object.entries(TYPES).map(([k, t]) => [t, all.filter((c) => listingTypes(c).includes(k)).length]);
   const svc = CATS.map((c) => { const list = all.filter((x) => (x.categories || []).includes(c)); return { c, n: list.length, v: list.filter((x) => x.verified).length, a: list.filter((x) => x.allDay && !x.verified).length }; }).filter((s) => s.n).sort((a, b) => b.n - a.n).slice(0, 4);
   const complete = (c) => !!((c.logoData || c.logoUrl) && c.photoCount && c.lat != null && c.description);
   const pct = n ? Math.round((all.filter(complete).length / n) * 100) : 0;
@@ -1823,7 +1828,7 @@ ${S.admin ? `<a class="kpi t3" href="#/forms"><span class="go">${I(IC.arrow, 15)
 ${S.admin ? '<div class="g2" id="dcontacts"><div class="panel"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div></div>' : ''}
 <div class="g3">
 <div class="panel"><div class="ph2"><h2>Latest companies</h2>${S.admin ? `<button class="btn sm" id="addc">${I(IC.plus, 15)} Add company</button>` : ''}</div>
-<div class="people">${latest.length ? latest.map((c) => `<a class="it" href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span class="n"><b>${esc(c.name)}</b><small>${esc(TYPES[c.type] || 'Company')}${c.city ? ' • ' + esc(tr(c.city)) : ''}</small></span>${c.verified ? '<span class="chip blue">✓ Verified</span>' : c.allDay ? '<span class="chip amber">24/7</span>' : `<span class="chip gray">${esc(stars(c))}</span>`}</a>`).join('') : `<p class="muted">No companies yet.${S.admin ? ' Send the business form or add one.' : ''}</p>`}</div></div>
+<div class="people">${latest.length ? latest.map((c) => `<a class="it" href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span class="n"><b>${esc(c.name)}</b><small>${esc(typeLabel(c))}${c.city ? ' • ' + esc(tr(c.city)) : ''}</small></span>${c.verified ? '<span class="chip blue">✓ Verified</span>' : c.allDay ? '<span class="chip amber">24/7</span>' : `<span class="chip gray">${esc(stars(c))}</span>`}</a>`).join('') : `<p class="muted">No companies yet.${S.admin ? ' Send the business form or add one.' : ''}</p>`}</div></div>
 <div class="panel freq"><h2>Top sectors</h2>${svc.length ? svc.map((s) => `<div class="r"><div class="l">${esc(s.c)}<span>${s.n} ${s.n === 1 ? 'company' : 'companies'}</span></div><div class="stack"><b style="width:${(s.v / s.n) * 100}%;background:#0B4F8A"></b><b style="width:${(s.a / s.n) * 100}%;background:#4FA3E0"></b><b style="width:${((s.n - s.v - s.a) / s.n) * 100}%;background:#F0B429"></b></div></div>`).join('') + '<div class="legend"><span><i style="background:#0B4F8A"></i>Verified</span><span><i style="background:#4FA3E0"></i>24/7</span><span><i style="background:#F0B429"></i>Other</span></div>' : '<p class="muted small">Sectors appear when companies are listed.</p>'}</div>
 <div class="panel"><h2>Profile quality</h2><div class="gauge">${gauge(pct)}<div class="legend" style="justify-content:center"><span><i style="background:#0B4F8A"></i>Complete ${pct}%</span><span><i style="background:#4FA3E0"></i>On the map ${withLoc}%</span></div><p class="small muted" style="text-align:center;margin:8px 0 0">Complete = logo, photos, description and map location.</p></div></div>
 </div></div>`;
@@ -1870,7 +1875,7 @@ function matchesTerms(hay,terms) {
   return terms.length>0 && terms.every(options=>options.some(word=>word==='ac'?/\bac\b/.test(hay):hay.includes(word)));
 }
 function matchesCompany(c,terms) {
-  const fields=[c.name,c.description,c.city,...strings(c.brands),...strings(c.categories),...strings(c.services),
+  const fields=[c.name,c.description,c.city,...listingTypes(c).map(k=>TYPES[k]),...strings(c.brands),...strings(c.categories),...strings(c.services),
     ...strings(c.ports),...strings(c.specialities),...strings(c.productIndex)];
   return matchesTerms(normalized(fields.flatMap(t=>[t,translation(t)]).join(' ')),terms);
 }
@@ -1982,7 +1987,7 @@ function companyCard(c, pref) {
 <div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}>${favoriteButton(c)}<div class="badges">${officeStatus(c.week)?.open ? `<span>${bi("Open now","مفتوح الآن")}</span>` : ""}${c.verified ? `<span>${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="a">${bi("Emergency 24/7","طوارئ ٢٤ ساعة")}</span>` : ''}</div></div>
 <div class="bd"><div class="hd">${logo(c)}</div>
 <div class="nm">${esc(c.name)}${c.verified ? VER : ''}</div>
-<div class="mt">${esc(tr(TYPES[c.type] || 'Service company'))}${c.city ? ' · ' + esc(tr(c.city)) : ''}${c.founded ? (arabic() ? ' · منذ ' : ' · Since ') + esc(c.founded) : ''}</div>
+<div class="mt">${esc(typeLabel(c))}${c.city ? ' · ' + esc(tr(c.city)) : ''}${c.founded ? (arabic() ? ' · منذ ' : ' · Since ') + esc(c.founded) : ''}</div>
 <div class="d">${productHit? `<strong>${tr('Product')} · ${esc(productHit)}</strong>`:esc(tr(c.description) || (c.services || []).join(' • '))}</div>
 <div class="tags">${(() => { const sp = [...(c.specialities || [])].sort((a, b) => (b === pref || SUB_PARENT[b] === pref) - (a === pref || SUB_PARENT[a] === pref)), t = sp.length ? sp : cats; return t.slice(0, 2).map((x) => `<span class="chip ${CAT_CHIP(SUB_PARENT[x] || x)}">${esc(tr(x))}</span>`).join('') + (t.length > 2 ? `<span class="chip gray">+${t.length - 2}</span>` : ''); })()}</div>
 <div class="ft"><span class="rt">${avg ? `<b>★</b> ${avg} <span>(${c.ratingCount})</span>` : `<span>${tr("No reviews yet")}</span>`}${c.productCount ? `<span>· ${c.productCount} ${arabic() ? 'منتج' : c.productCount > 1 ? 'products' : 'product'}</span>` : nPorts ? `<span>· ${nPorts} ${arabic() ? (nPorts > 1 && nPorts < 11 ? 'مدن' : 'مدينة') : nPorts > 1 ? 'cities' : 'city'}</span>` : ''}</span>
@@ -2006,7 +2011,7 @@ function viewCompanies(v) {
   if (CATS.includes(S.filter) && !usedCats.some(([c]) => c === S.filter)) usedCats.push([S.filter, 0]);
   const filters = [['all', `${tr("All")} (${candidates.length})`], ['verified', `${tr("Verified")} (${count((c) => c.verified)})`], ['open', `${bi('Open now','مفتوح الآن')} (${count(c=>officeStatus(c.week)?.open)})`], ['247', `${bi("24/7 emergencies","طوارئ ٢٤ ساعة")} (${count((c) => c.allDay)})`], ...usedCats.map(([c, k]) => [c, `${tr(c)} (${k})`])];
   const PLURAL = { company: 'Service companies', manufacturer: 'Manufacturers', supplier: 'Suppliers', individual: 'Individuals' };
-  const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50', '#007B90'][i], items: list.filter((c) => (c.type || 'company') === k) }));
+  const cols = Object.entries(TYPES).map(([k, t], i) => ({ t, p: PLURAL[k], dot: ['#C2253B', '#E07A1F', '#1E8E50', '#007B90'][i], items: list.filter((c) => listingTypes(c).includes(k)) }));
   v.innerHTML = `<div class="page">
 <div class="ph"><div><h1>${tr("Companies")}</h1></div>
 <div class="row">${S.admin ? `<button class="btn pri" id="addc">${I(IC.plus, 16)} Add company</button>` : ``}${S.admin ? `<button class="btn" id="exp">${I(IC.down, 16)} Export Excel</button>` : ''}</div></div>
@@ -2018,7 +2023,7 @@ function viewCompanies(v) {
   ${S.q || S.port || S.filter !== 'all' ? `<button class="btn sm" id="resetDirectory">${tr("Clear all filters")}</button>` : ''}
   ${S.view === 'map' || list.length < 2 ? '' : `<label><span class="sortText">${tr("Sort by")}</span> <select class="sel" id="directorySort">${[['recommended','Recommended'],['name','Name A–Z'],['reviews','Most reviewed']].map(([key,label]) => `<option value="${key}" ${directorySort === key ? 'selected' : ''}>${tr(label)}</option>`).join('')}</select></label>`}
 </div>
-${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(tr(TYPES[c.type] || ''))}</td><td>${esc(tr(c.city || ''))}</td><td>${esc((c.categories || []).slice(0, 2).map(tr).join(arabic()?'، ':', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : noCompanies())
+${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>${tr("Company")}</th><th>${tr("Type")}</th><th>${tr("City")}</th><th>${tr("Sectors")}</th><th>${tr("Phone")}</th><th>${tr("Rating")}</th>${S.admin ? `<th>Contacts</th>` : ''}</tr></thead><tbody>${list.map((c) => `<tr data-id="${esc(c.id)}"><td><span class="row" style="flex-wrap:nowrap">${logo(c)}<a href="#/c/${esc(c.id)}"><b>${esc(c.name)}</b></a>${c.verified ? VER : ''}</span></td><td>${esc(typeLabel(c))}</td><td>${esc(tr(c.city || ''))}</td><td>${esc((c.categories || []).slice(0, 2).map(tr).join(arabic()?'، ':', '))}</td><td>${esc(c.phone || '')}</td><td>${esc(stars(c))}</td>${S.admin ? `<td data-cc="${esc(c.id)}">…</td>` : ''}</tr>`).join('')}</tbody></table></div>` : noCompanies())
     : S.view === 'map' ? list.length ? `<div class="mapbox" id="map"></div>` : noCompanies()
     : list.length && !S.admin ? `<div class="cgrid">${list.map((c) => companyCard(c)).join('')}</div>` : list.length ? `<div class="board">${cols.map((col) => `<div class="col"><h3><i style="background:${col.dot}"></i>${esc(col.p)}<span>${col.items.length}</span></h3>${col.items.map(companyCard).join('') || `<p class="muted small" style="padding:0 6px">None yet</p>`}</div>`).join('')}</div>` : noCompanies()}
 </div>`;
@@ -2053,7 +2058,7 @@ const emptyBox = () => S.offline && !S.companies.length ? `<div class="empty"><h
 function exportCsv(list) {
   const cols = ['name', 'type', 'categories', 'description', 'services', 'ports', 'classes', 'hours', 'allDay', 'founded', 'phone', 'whatsapp', 'email', 'website', 'address', 'city', 'country', 'lat', 'lng', 'verified'];
   const cell = (v) => { let s = Array.isArray(v) ? v.join('; ') : v == null ? '' : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const csv = '\ufeff' + [cols.join(','), ...list.map((c) => cols.map((k) => cell(c[k])).join(','))].join('\n');
+  const csv = '\ufeff' + [cols.join(','), ...list.map((c) => cols.map((k) => cell(k === 'type' ? listingTypes(c) : c[k])).join(','))].join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `marsa-companies-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast(`Exported ${list.length} companies`);
 }
@@ -2113,7 +2118,7 @@ function drawMap(el, list, single = false) {
   }
   async function companyCardOnMap(c, mk) {
     closeCard(); now.co = c.id; mk.getElement()?.classList.add('on'); const wa = digits(c.whatsapp);
-    const b = card(`<div class="mh">${logo(c, 'xl')}<div><b>${esc(c.name)}</b><small>${[esc(tr(TYPES[c.type] || 'Service company')), esc(tr(c.city || ''))].filter(Boolean).join(' · ')}${c.allDay ? ' · ' + tr('Open 24/7') : ''}</small></div></div><div class="ma">${c.phone ? `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}${tr("Call")}</a>` : ''}${wa ? `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, waGreeting(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}${tr("WhatsApp")}</a>` : ''}<a class="btn" href="#/c/${esc(c.id)}">${arabic() ? "فتح" : "Open"}</a></div>`);
+    const b = card(`<div class="mh">${logo(c, 'xl')}<div><b>${esc(c.name)}</b><small>${[esc(typeLabel(c)), esc(tr(c.city || ''))].filter(Boolean).join(' · ')}${c.allDay ? ' · ' + tr('Open 24/7') : ''}</small></div></div><div class="ma">${c.phone ? `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}${tr("Call")}</a>` : ''}${wa ? `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, waGreeting(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}${tr("WhatsApp")}</a>` : ''}<a class="btn" href="#/c/${esc(c.id)}">${arabic() ? "فتح" : "Open"}</a></div>`);
     if (c.photoCount > 0) { const src = await coverOf(c.id); if (src && b.isConnected) b.querySelector('.mh .lg').outerHTML = `<img class="ph0" src="${esc(src)}" alt="">`; }
   }
   const pts = [];
@@ -2398,14 +2403,14 @@ async function viewCompany(v, id, fresh = false) {
     c.lat != null && `<a class="btn" ${trk(c.id, 'directions')} href="https://www.google.com/maps/dir/?api=1&destination=${+c.lat},${+c.lng}" target="_blank" rel="noopener">${I(IC.dir, 16)}${tr("Directions")}</a>`,
   ].filter(Boolean);
   const facts = [
-    ['Type', esc(tr(TYPES[c.type] || 'Service company'))],
+    ['Type', esc(typeLabel(c))],
     ['Experience', years != null && years >= 0 ? `${years} ${arabic() ? 'سنة' : years === 1 ? 'year' : 'years'}` : c.founded ? 'Since ' + esc(c.founded) : '—'],
     ['Cities served', (c.ports || []).length ? String(c.ports.length) : '—'],
     ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : tr('No reviews yet')],
   ];
   v.innerHTML = `<div class="page">
 <div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : `<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>`}</div>
-<div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(tr(TYPES[c.type] || 'Service company'))}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
+<div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(typeLabel(c))}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
 <div class="co-top">
 <div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${validWeek(c.week) ? '<span id="officeBadge" role="status"></span>' : ''}${c.allDay ? `<span class="chip amber">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</span>` : ''}${c.hours && !validWeek(c.week) ? `<span class="muted">${esc(c.hours)}</span>` : ''}${S.admin?`<span class="muted small">${short(c.id)}</span>`:''}</div>
 <div class="cta">${favoriteButton(c)}${acts.slice(0, 2).join('')}<button class="btn" id="share">${I(IC.link, 16)}${tr("Share")} · QR</button>${S.admin ? `<button class="btn" id="ulink">${I(IC.link, 15)} Update link</button><button class="btn pri" id="edit">${I(IC.edit, 15)} Details &amp; edit</button>` : ''}</div></div>
@@ -2592,7 +2597,7 @@ function editorHTML(d) {
   const others = (list, known) => (list || []).filter((x) => !known.includes(x)).join(', ');
   return `<div class="fg">
 <label class="f full">Business name *<input name="name" maxlength="120" value="${esc(d.name)}" required></label>
-<label class="f">Type<select name="type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${(d.type || 'company') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+<div class="f full" role="group" aria-label="Listing types">Listing types * · Select all that apply<div class="ck">${Object.entries(TYPES).map(([k,t]) => `<label><input type="checkbox" name="type" value="${k}" ${listingTypes(d).includes(k) ? "checked" : ""}><span>${esc(tr(t))}</span></label>`).join("")}</div></div>
 <label class="f">City<input name="city" maxlength="80" value="${esc(d.city)}"></label>
 <div class="f full">Services offered${chips('cat', CATS, d.categories || [])}</div>
 <div class="f full" id="specbox" data-sel="${esc(JSON.stringify(d.specialities || []))}"></div>
@@ -2617,8 +2622,9 @@ function readEditor(b) {
   const all = (n) => [...b.querySelectorAll(`[name="${n}"]:checked`)].map((x) => x.value);
   const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
   const num = (s) => (s === '' || isNaN(+s) ? null : +s);
-  const name = v('name');
-  return { ...profileFields(b), name, nameLower: name.toLowerCase(), type: v('type') || 'company', city: v('city'), categories: all('cat'), specialities: all('spec').filter((x) => all('cat').includes(SUB_PARENT[x])), description: v('description'),
+  const name = v('name'), types = all('type');
+  if (!types.length) throw Error('Select at least one listing type.');
+  return { ...profileFields(b), name, nameLower: name.toLowerCase(), type: types[0], types, city: v('city'), categories: all('cat'), specialities: all('spec').filter((x) => all('cat').includes(SUB_PARENT[x])), description: v('description'),
     services: v('services').split('\n').map((x) => x.trim()).filter(Boolean), ports: [...all('port'), ...list(v('otherPorts'))], classes: [...all('cls'), ...list(v('otherClasses'))],
     phone: v('phone'), whatsapp: v('whatsapp'), email: v('email'), website: v('website'), hours: v('hours'), founded: v('founded'), address: v('address'), country: v('country'),
     lat: num(v('lat')), lng: num(v('lng')), allDay: f('allDay').checked, verified: f('verified').checked };
@@ -2915,7 +2921,7 @@ const CHECKS = [
   ['hours', 'Working hours', (c) => !!c.hours || !!c.allDay],
   ['ports', 'Cities', (c) => (c.ports || []).length > 0],
   ['specs', 'Specialities', (c) => !(c.categories || []).some((x) => SUBS[x]?.length) || (c.specialities || []).length > 0],
-  ['products', 'Products', (c) => c.type === 'company' || (c.productCount || 0) > 0],
+  ['products', 'Products', (c) => listingTypes(c).includes('company') || (c.productCount || 0) > 0],
 ];
 function gaps(c) { return CHECKS.filter(([, , ok]) => !ok(c)).map(([k, label]) => ({ k, label })); }
 const scoreOf = (c) => Math.round(((CHECKS.length - gaps(c).length) / CHECKS.length) * 100);
@@ -2939,7 +2945,7 @@ function viewHealth(v) {
 <div class="kpi t2"><div class="t">Need work</div><div class="v">${rows.filter((r) => r.g.length).length}</div><div class="s">at least one gap</div></div>
 <div class="kpi t3"><div class="t">Most common gap</div><div class="v" style="font-size:22px;margin-top:12px">${common ? esc(common[0]) : '—'}</div><div class="s">${common ? `missing on ${common[1]} page${common[1] === 1 ? '' : 's'}` : 'all complete'}</div></div></div>
 <div class="toolbar" style="margin-top:16px"><div class="seg">${[['gaps', `Needs work (${rows.filter((r) => r.g.length).length})`], ['all', `All (${rows.length})`]].map(([k, t]) => `<button class="${(S.hfilter || 'gaps') === k ? 'on' : ''}" data-h="${k}">${t}</button>`).join('')}</div></div>
-${shown.length ? `<div class="scroll"><table class="tbl htbl"><thead><tr><th>Company</th><th>Complete</th><th>Missing</th><th>Ask the company</th></tr></thead><tbody>${shown.map(({ c, g, s }) => { const num = c.whatsapp || c.phone, msg = updateMessage(c); return `<tr><td><a class="row" style="flex-wrap:nowrap;text-decoration:none;color:inherit" href="#/c/${esc(c.id)}">${logo(c)}<span><b>${esc(c.name)}</b><br><small class="muted">${esc(TYPES[c.type] || '')}${c.city ? ' · ' + esc(tr(c.city)) : ''}</small></span></a></td>
+${shown.length ? `<div class="scroll"><table class="tbl htbl"><thead><tr><th>Company</th><th>Complete</th><th>Missing</th><th>Ask the company</th></tr></thead><tbody>${shown.map(({ c, g, s }) => { const num = c.whatsapp || c.phone, msg = updateMessage(c); return `<tr><td><a class="row" style="flex-wrap:nowrap;text-decoration:none;color:inherit" href="#/c/${esc(c.id)}">${logo(c)}<span><b>${esc(c.name)}</b><br><small class="muted">${esc(typeLabel(c))}${c.city ? ' · ' + esc(tr(c.city)) : ''}</small></span></a></td>
 <td style="min-width:120px"><div class="bar" style="margin:0"><div class="l">${s}%</div><div class="tr"><b style="width:${s}%;background:${s >= 80 ? '#1E8E50' : s >= 50 ? '#E07A1F' : '#C2253B'}"></b></div></div></td>
 <td>${g.length ? g.map((x) => `<span class="chip rose" style="margin:2px">${esc(x.label)}</span>`).join('') : '<span class="chip ok">✓ Complete</span>'}</td>
 <td><span class="row" style="flex-wrap:nowrap">${num ? `<a class="btn green sm" href="${waTo(num, msg)}" target="_blank" rel="noopener" title="Send on WhatsApp">${I(IC.wa, 14)}</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Update your Marsa page')}&body=${encodeURIComponent(msg)}" title="Send by email">${I(IC.mail, 14)}</a>` : ''}<button class="btn sm" data-link="${esc(c.id)}" title="Copy update link">${I(IC.link, 14)}</button></span></td></tr>`; }).join('')}</tbody></table></div>`
@@ -2958,7 +2964,7 @@ function noticeNewForms(docs) {
     for (const d of fresh) {
       const s = d.data(), title = s.updateOf ? `Update from ${s.name}` : `New business form: ${s.name}`;
       toast(title);
-      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [TYPES[s.type], s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=gold1', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
+      try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body: [typeLabel(s), s.city].filter(Boolean).join(' · '), icon: '../icon.png?v=gold1', tag: d.id }); n.onclick = () => { window.focus(); location.hash = '#/forms'; }; } } catch {}
     }
   }
   knownSubs = ids;
@@ -3034,7 +3040,7 @@ function viewServices(v) {
 <div class="hull"><div class="tps" role="tablist" aria-label="${tr("Marine sectors")}">${CATS.map((c, i) => `<button class="tp" role="tab" id="tp${i}" aria-controls="stage" aria-selected="${c === cat}" tabindex="${c === cat ? 0 : -1}" data-topic="${esc(c)}">${icon3d(c)}<span class="lab"><b>${esc(tr(c))}</b>${count(inTopic(c).length) ? `<small>${count(inTopic(c).length)}</small>` : ''}</span></button>`).join('')}</div></div>
 <div class="stage" id="stage" role="tabpanel" aria-labelledby="tp${CATS.indexOf(cat)}">
 <div class="sph" style="background-image:url('${topicPhoto(cat, 1100)}');background-position:${TOPIC_ART[cat][3]}"><div><h2>${esc(tr(cat))}</h2><p>${esc(tr(CAT_META[cat][3]))}</p>${n ? `<a class="btn light" href="#/s/${slug(cat)}/all">${tr(tr('All companies'))} (${n})</a>` : `<a class="btn light" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Be the first to list")}</a>`}</div></div>
-<div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(tr(x))}</b><small>${esc(tr(hint))}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} ${bi("listed here.","مسجلة هنا.")}` : bi('Companies will appear here once they are listed.','ستظهر الشركات هنا بعد إضافتها.')}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>${arabic() ? "شركات في" : "Companies in"} ${esc(tr(cat))}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([tr(TYPES[c.type]), tr(c.city)].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
+<div class="sls">${subs.length ? subs.map(([x, hint]) => { const k = inTopic(cat).filter((c) => hasSub(c, x)).length; return `<a class="sl" href="#/s/${slug(cat)}/${slug(x)}"><span><b>${esc(tr(x))}</b><small>${esc(tr(hint))}</small></span>${k ? `<i>${plural(k, 'company', 'companies')}</i>` : ''}${I('M9 6l6 6-6 6', 18)}</a>`; }).join('') : `<div class="sln">${icon3d(cat, 150)}<p>${n ? `${count(n)} ${bi("listed here.","مسجلة هنا.")}` : bi('Companies will appear here once they are listed.','ستظهر الشركات هنا بعد إضافتها.')}</p></div>`}${subs.length && subs.length < 5 && n ? `<div class="slc"><h3>${arabic() ? "شركات في" : "Companies in"} ${esc(tr(cat))}</h3>${[...inTopic(cat)].sort(rank).slice(0, 3).map((c) => `<a href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span><b>${esc(c.name)}</b><small>${esc([typeLabel(c), tr(c.city)].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div>` : ''}</div></div></div>`;
   $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewServices(v); });
   const tabs = [...v.querySelectorAll('.tp')], bar = v.querySelector('.tps');
   const pick = (i) => { const x = bar.scrollLeft; S.topic = CATS[i]; viewServices(v); const nb = v.querySelector('.tps'), t = v.querySelectorAll('.tp')[i]; nb.scrollLeft = x; t.focus({ preventScroll: true }); nb.scrollTo({ left: t.offsetLeft - (nb.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); v.querySelector('.stage').classList.add('swap'); };
@@ -3106,7 +3112,7 @@ function suggest(q) {
   const cats = CATS.filter((c) => searchKey(c + ' ' + translation(c)).includes(q)).slice(0, 2).map((c) => ({ href: `#/s/${slug(c)}`, ic: c, title: mark(tr(c)), sub: tr('Sector'), k: plural(available.filter((x) => inCat(x, c)).length, 'company', 'companies') }));
   const prods = available.flatMap((c) => (c.productIndex || []).filter((p) => matchesTerms(normalized(p),terms)).slice(0, 1).map((p) => ({ href: `#/c/${c.id}`, prod: true, title: mark(p), sub: `${esc(c.name)}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: tr('Product') }))).slice(0, 3);
   const comps = available.filter(c=>matchesCompany(c,terms)).sort(rank).slice(0,4)
-    .map((c) => ({ href: `#/c/${c.id}`, co: c, title: mark(c.name), sub: `${esc(tr(TYPES[c.type] || ''))}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: c.verified ? tr('✓ Verified') : '' }));
+    .map((c) => ({ href: `#/c/${c.id}`, co: c, title: mark(c.name), sub: `${esc(typeLabel(c))}${c.city ? ' · ' + esc(tr(c.city)) : ''}`, k: c.verified ? tr('✓ Verified') : '' }));
   const alternatives=related(q).filter(t=>available.some(c=>matchesTopic(c,t))).map(t=>({href:topicLink(t),ic:SUB_PARENT[t]||t,title:esc(tr(t)),sub:bi('Related service','خدمة ذات صلة')}));
   const groups = [['SPECIALITIES', subs], ['SERVICES', cats], ['PRODUCTS', prods], ['COMPANIES', comps],[bi('RELATED','خدمات ذات صلة'),alternatives]].filter(([, l]) => l.length);
   sugItems = groups.flatMap(([, l]) => l); sugIdx = -1;

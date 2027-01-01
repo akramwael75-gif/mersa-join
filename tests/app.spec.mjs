@@ -175,11 +175,14 @@ test('the admin account cannot be deleted by mistake', async ({ page }) => {
 });
 test('business form: missing details are pointed out, then it arrives for the admin', async ({ page }) => {
   await page.goto('/form.html'); await page.locator('#send').click(); expect(await list('submissions')).toEqual([]);
+  await expect(page.locator('[data-k=type] .msg')).toBeVisible();
+  await page.locator('[name=type][value=manufacturer]').check();
+  await page.locator('[name=type][value=supplier]').check();
   await page.locator('[name=name]').fill('Form Test Co'); await page.locator('[name=cat]').first().check({ force: true });
   await page.locator('textarea[name=description]').first().fill('We test forms.'); await page.locator('[name=phone]').fill('01000000000');
   await page.locator('[name=city]').fill('Suez'); await page.locator('[name=contactName]').fill('Test Person'); await page.locator('[name=consent]').check({ force: true });
   await page.locator('#send').click(); await expect(page.locator('#done')).toBeVisible();
-  expect(await list('submissions')).toMatchObject([{ name: 'Form Test Co', status: 'new', city: 'Suez' }]);
+  expect(await list('submissions')).toMatchObject([{ name: 'Form Test Co', type: 'manufacturer', types: ['manufacturer','supplier'], status: 'new', city: 'Suez' }]);
 });
 
 // ---------- without internet ----------

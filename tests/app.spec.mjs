@@ -430,15 +430,36 @@ test('WhatsApp product enquiry offers a branded JPEG and a direct text fallback'
 
 test('admin dashboard filters contact taps and opens matching companies', async ({ page })=>{
   await person('admin@example.com','Admin Test',{admin:true});
+  for(const [i,event] of [{visitor:'a'},{visitor:'a'},{visitor:'b'},{company:'engines'},{company:'engines'}].entries())
+    await put('traffic/test'+i,{...event,at:new Date()});
+  await put('traffic/old',{company:'engines',at:new Date(Date.now()-10*86400000)});
   await put('companies/engines/contacts/sample',{kind:'call',at:new Date(),uid:'demo'});
   await signIn(page,'admin@example.com');
   await go(page,'');
   await expect(page.locator('.dash #dcontacts .big')).toHaveText('1');
+  await expect(page.locator('#visitorCount')).toHaveText('2');
+  await expect(page.locator('#openCount')).toHaveText('3');
+  await expect(page.locator('#viewCount')).toHaveText('3');
   await page.selectOption('#range','7');
+  await page.selectOption('#rank','views');
+  await expect(page.locator('#ranking tbody tr:first-child td:nth-child(2)')).toHaveText('2');
   await expect(page.locator('[data-day]')).toHaveCount(7);
   await page.selectOption('#port','Hurghada');
   await expect(page.locator('.dash #dcontacts .big')).toHaveText('0');
+  await expect(page.locator('#viewCount')).toHaveText('0');
+  await expect(page.locator('#visitorCount')).toHaveText('2');
   await expect(page.locator('#ranking tbody tr')).toHaveCount(1);
   await page.locator('.dash .metric').first().click();
   await expect(page.locator('#modal .it')).toContainText('Test Marina');
+});
+
+test('repeat company visits count separately from app opens', async ({page})=>{
+  await open(page,'c/engines');
+  const views=async()=> (await list('traffic')).filter(d=>d.company==='engines').length;
+  await expect.poll(views).toBe(1);
+  await go(page,'companies');
+  await expect(page.locator('#view')).toContainText('Test Marina');
+  await go(page,'c/engines');
+  await expect.poll(views).toBe(2);
+  expect((await list('traffic')).filter(d=>d.visitor)).toHaveLength(1);
 });

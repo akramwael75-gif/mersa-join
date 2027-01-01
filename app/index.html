@@ -992,6 +992,11 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .dash .chart i{width:100%;max-width:42px;min-height:4px;border-radius:6px 6px 1px 1px;display:block;background:linear-gradient(#10ad9a,#067574)}
 .dash .chart button:is(:hover,:focus-visible,[aria-pressed=true]) i{background:#d48b24}
 .dash .chart i.zero{background:#bbcdd7}
+.dash .audience{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.dash .audience div{padding:14px;border-radius:14px;background:#edf6fb;color:#0b4462;font-weight:700}
+.dash .audience div:first-child{background:#daf6ef;color:#00665d}
+.dash .audience strong,.dash .audience small{display:block;overflow-wrap:anywhere}
+.dash .audience small{font-weight:500}
 .dash .big{font-size:32px;letter-spacing:-1px;color:var(--deep)}
 .dash .ring{flex:none;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;margin:10px auto}
 .dash .ring b{width:86px;height:86px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center;font-size:24px}
@@ -1553,14 +1558,35 @@ function watchSubs() {
   if (!S.admin) return;
   subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs.map((d) => ({ id: d.id, ref: d.ref, data: () => modern(d.data()) })); S.formState='ready'; noticeNewForms(S.subs); refresh(); }, () => { S.formState='error'; refresh(); });
 }
-let authSeen = false;
+let trafficCache;
+let authSeen = false, audienceReady = false, opened = false, viewed = '';
+// A browser token counts repeat opens without attaching an identity to profile views.
+function recordTraffic(company = '') {
+  if (!audienceReady || S.realAdmin || S.admin || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  try {
+    if (!opened && route().name !== 'login') {
+      let visitor = Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');
+      try {
+        const saved = localStorage.getItem('marsa:audience');
+        if (/^[a-f0-9]{32}$/.test(saved)) visitor = saved;
+        else localStorage.setItem('marsa:audience', visitor);
+      } catch {}
+      opened = true;
+      addDoc(collection(db,'traffic'), {visitor,at:serverTimestamp()}).catch(()=>{opened=false});
+    }
+    if (company && company !== viewed) {
+      viewed = company;
+      addDoc(collection(db,'traffic'), {company,at:serverTimestamp()}).catch(()=>{if(viewed===company)viewed=''});
+    }
+  } catch {} // Analytics must never interrupt navigation.
+}
 function previewOn() { try { return sessionStorage.getItem('marsa:visitor') === '1'; } catch { return false; } }
 function setPreview(on) { try { if (on) sessionStorage.setItem('marsa:visitor', '1'); else sessionStorage.removeItem('marsa:visitor'); } catch {} location.hash = '#/'; location.reload(); }
 $('#peek button').addEventListener('click', () => setPreview(false));
 onAuthStateChanged(auth, async (u) => {
   const nu = u && !u.isAnonymous ? u : null;
   if (authSeen && (nu?.uid || '') === (S.user?.uid || '')) return; // e.g. the anonymous session used to count contacts
-  authSeen = true;
+  authSeen = true; audienceReady = false; trafficCache = null;
   S.user = nu; S.admin = false; S.cstats = {}; S.blocked = new Set();
   if (S.user) { try { S.admin = (await getDoc(doc(db, 'admins', S.user.uid))).exists(); } catch {} }
   if (S.user) { try { S.blocked = new Set((await getDoc(doc(db, 'users', S.user.uid))).data()?.blocked || []); } catch {} }
@@ -1570,6 +1596,7 @@ onAuthStateChanged(auth, async (u) => {
   // the admin can look at Marsa exactly as a signed-out visitor does
   const peek = S.realAdmin && previewOn(); if (peek) { S.admin = false; S.user = null; }
   $('#peek').hidden = !peek;
+  audienceReady = true; recordTraffic();
   watchSubs(); render();
 });
 function refresh() { const n = route().name; drawChrome(); drawVisitorNav(); if (['favorites','recent','home', 'login', 'companies', 'map', 'forms', 'health', 'services', 's'].includes(n) && !$('#modal').innerHTML) render(); }
@@ -1583,6 +1610,8 @@ history.scrollRestoration = 'manual';
 window.addEventListener('scroll', () => { if (!moving) scrolls[step] = scrollY; }, { passive: true });
 document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the pressed look of buttons
 window.addEventListener('hashchange', () => {
+  if (route().name !== 'c' || route().id !== viewed) viewed = '';
+  recordTraffic();
   let y = 0;
   const was = step;
   if (history.state?.n == null) history.replaceState({ n: ++step }, ''); else { step = history.state.n; y = scrolls[step] || 0; }
@@ -1877,6 +1906,15 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
 function inPort(c, p) { if(p.includes(' / '))return p.split(' / ').some(x=>inPort(c,x)); const lp = p.toLowerCase(); return (c.ports || []).some((x) => x.toLowerCase() === lp) || (c.city || '').toLowerCase() === lp; }
 function bar(label, n, total, color) { const p = total ? Math.round((n / total) * 100) : 0; return `<div class="bar"><div class="l">${esc(label)}<span>${n} (${p}%)</span></div><div class="tr"><b style="width:${p}%;background:${color}"></b></div></div>`; }
 let dashRange = 30, dashGroup = 'Sectors';
+// Reuse the same request across dashboard redraws and city changes.
+function readTraffic(since,force){
+  const time=Date.now();
+  if(!force && trafficCache?.since===+since && time-trafficCache.time<60000)return trafficCache.request;
+  const request=getDocs(query(collection(db,'traffic'),where('at','>=',since)))
+    .then(s=>s.metadata?.fromCache?null:s.docs.map(d=>d.data())).catch(()=>null);
+  trafficCache={since:+since,time,request};
+  return request;
+}
 function viewHome(v) {
   if (!S.admin) return;
   const companies = S.companies, all = companies.filter(c=>!S.port || inPort(c,S.port));
@@ -1930,6 +1968,7 @@ function viewHome(v) {
     </div>
     <div class="dg"><section class="dbox">
       <div class="dr"><h2>Customer activity</h2><select class="sel" id="range" aria-label="Activity period">${[7,30].map(d=>`<option value="${d}" ${d===dashRange?'selected':''}>Last ${d} days</option>`).join('')}</select></div>
+      <div id="audience" aria-live="polite">Loading visits…</div>
       <div id="dcontacts" aria-live="polite"><p>Loading contact taps…</p></div></section>
       <section class="dbox"><div class="dr"><h2>Needs attention</h2><small>All cities</small></div>
       ${queue('forms','Forms waiting',S.formState==='ready'?`${pending.length-updates} new · ${updates} updates`:'Open forms to review',S.formState==='ready'?pending.length:S.formState==='error'?'Unavailable':'…')}
@@ -1947,7 +1986,7 @@ function viewHome(v) {
     </section><section class="dbox"><div class="dr"><h2>Profile gaps</h2><a href="#/health">Manage all</a></div>
     <div class="drows">${missing.map(([label,rows])=>track(label,rows.length,n,drill('Missing '+label,rows),'#bd6b23')).join('')||`<p>${n?'All profiles are complete.':'No listings in this city.'}</p>`}</div></section></div>
     <section class="dbox"><div class="dr"><h2>Company performance</h2><div class="actions"><button class="btn sm" id="refreshStats">Refresh activity</button><button class="btn sm" id="exportStats">Export CSV</button></div></div>
-    <div class="dr"><small id="rankNote"></small><select id="rank" class="sel" aria-label="Sort companies"><option value="recent">Newest first</option><option value="count">Most contacted</option><option value="score">Least complete</option><option value="products">Most products</option><option value="reviews">Most reviews</option></select></div>
+    <div class="dr"><small id="rankNote"></small><select id="rank" class="sel" aria-label="Sort companies"><option value="recent">Newest first</option><option value="views">Most viewed</option><option value="count">Most contacted</option><option value="score">Least complete</option><option value="products">Most products</option><option value="reviews">Most reviews</option></select></div>
     <div id="ranking" class="drows"></div></section>
   </div>`;
   const root=$('.dash',v), el=id=>root.querySelector('#'+id);
@@ -1964,14 +2003,15 @@ function viewHome(v) {
   const drawGroups=()=>{el('groups').innerHTML=groups[dashGroup].slice().sort((a,b)=>b[1].length-a[1].length).map(([label,rows])=>track(label,rows.length,n,drill(label,rows))).join('')};
   el('groupBy').onchange=e=>{dashGroup=e.target.value;drawGroups()};drawGroups();
   let counts=new Map(),stats=null;
-  const columns=['Company','Verified','24/7','Products','Reviews','Complete','Contact taps'];
+  let events=null, views=new Map();
+  const columns=['Company','Profile views','Verified','24/7','Products','Reviews','Complete','Contact taps'];
   function table(download=false){
-    const rows=newest.map(c=>({c,count:counts.get(c.id),score:scoreOf(c),products:c.productCount||0,reviews:c.ratingCount||0}));
+    const rows=newest.map(c=>({c,views:views.get(c.id),count:counts.get(c.id),score:scoreOf(c),products:c.productCount||0,reviews:c.ratingCount||0}));
     const sort=el('rank').value;
     if(sort!=='recent')rows.sort((a,b)=>sort==='score'?a.score-b.score:(b[sort]??-1)-(a[sort]??-1));
-    const values=r=>[r.c.verified?'Yes':'No',r.c.allDay?'Yes':'No',r.products,r.reviews,r.score+'%',r.count??'—'];
+    const values=r=>[r.views??'—',r.c.verified?'Yes':'No',r.c.allDay?'Yes':'No',r.products,r.reviews,r.score+'%',r.count??'—'];
     const label='Last '+dashRange+' days';
-    el('rankNote').textContent='Contact taps · '+label+' · Select a company to view details';
+    el('rankNote').textContent='Views and contact taps · '+label+' · Select a company to view details';
     if(download){
       const cell=s=>'"'+String(s).replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
       const matrix=[[...columns,'Period'],...rows.map(r=>[r.c.name,...values(r),label])];
@@ -1983,8 +2023,30 @@ function viewHome(v) {
   }
   el('rank').onchange=()=>table();el('exportStats').onclick=()=>table(true);table();
 
+  function audience(){
+    views.clear();
+    if(!events){
+      el('audience').innerHTML='<p class="warn">Traffic unavailable. Refresh activity to retry.</p>';
+      return;
+    }
+    const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dashRange+1);
+    const browsers=new Set();
+    let opens=0, total=0;
+    for(const c of all)views.set(c.id,0);
+    for(const event of events){
+      if(!event.at || event.at.toDate()<start)continue;
+      if(event.visitor){opens++;browsers.add(event.visitor)}
+      else if(views.has(event.company)){total++;views.set(event.company,views.get(event.company)+1)}
+    }
+    el('audience').innerHTML=`<div class="audience">
+      <div>Visitors<strong class="big" id="visitorCount">${browsers.size}</strong><small>Unique browsers · app-wide</small></div>
+      <div>App opens<strong class="big" id="openCount">${opens}</strong><small>Includes reloads · app-wide</small></div>
+      <div>Profile views<strong class="big" id="viewCount">${total}</strong><small>${esc(S.port||'All cities')} · includes repeats</small></div>
+    </div><p>Visitors are estimated by browser. See views by company in the table below.</p>`;
+  }
   function chart(){
     if(!stats)return;
+    audience();
     const days=Array.from({length:dashRange},(_,i)=>({date:new Date(now.getFullYear(),now.getMonth(),now.getDate()-dashRange+i+1),hits:[]}));
     const key=d=>d.toDateString(), byDay=new Map(days.map(d=>[key(d.date),d]));
     const kinds=Object.fromEntries(Object.keys(KINDS).map(k=>[k,[]]));
@@ -2024,7 +2086,9 @@ function viewHome(v) {
   el('range').onchange=e=>{dashRange=Number(e.target.value);chart()};
   async function load(force){
     const btn=el('refreshStats');btn.disabled=el('exportStats').disabled=true;btn.textContent='Refreshing…';
-    stats=await allContacts(all,force);
+    now.setTime(Date.now());
+    const since=new Date(now.getFullYear(),now.getMonth(),now.getDate()-29);
+    [stats,events]=await Promise.all([allContacts(all,force),readTraffic(since,force)]);
     if(!root.isConnected||!S.admin)return;
     chart();btn.disabled=el('exportStats').disabled=false;btn.textContent='Refresh activity';
   }
@@ -2590,6 +2654,7 @@ async function viewCompany(v, id, fresh = false) {
   if (!c) try { const d = await getDoc(doc(db, 'companies', id)); if (d.exists()) c = { id: d.id, ...d.data() }; } catch { c = saved(); if (!c) { if (route().id === id) v.innerHTML = `<div class="page"><div class="empty"><h3>${navigator.onLine ? bi('Company unavailable','الشركة غير متاحة') : tr("No internet")}</h3><p class="muted">${bi('Please try again shortly.','حاول مرة أخرى بعد قليل.')}</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; } }
   if (!c) { v.innerHTML = `<div class="page"><div class="empty"><h3>${bi("This company is not on Marsa","هذه الشركة غير موجودة على مرسى")}</h3><p class="muted">${bi("It may have been removed or not published yet.","ربما حُذفت أو لم تُنشر بعد.")}</p><a class="btn" href="#/companies">${bi("Back to companies","العودة إلى الشركات")}</a></div></div>`; return; }
   if (route().name !== 'c' || route().id !== id) return; // the person already moved on
+  if (c.status === 'approved') recordTraffic(c.id);
   rememberCompany(c.id);
   const wa = digits(c.whatsapp), avg = c.ratingCount ? c.ratingSum / c.ratingCount : 0;
   const years = /^\d{4}$/.test(String(c.founded || '')) ? new Date().getFullYear() - +c.founded : null;

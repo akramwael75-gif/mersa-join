@@ -420,7 +420,7 @@ test('WhatsApp product enquiry offers a branded JPEG and a direct text fallback'
   const card=page.locator('.productInquiry');
   await expect(card.locator('#wcPreview')).toBeVisible();
   await expect(card.locator('#wcSave')).toBeEnabled();
-  const message=new URL(await card.locator('a').getAttribute('href')).searchParams.get('text');
+  const message=new URL(await card.locator('a:not(#wcChat)').getAttribute('href')).searchParams.get('text');
   for (const value of ['Test Engines Co','Pump & fittings','FX-12']) expect(message).toContain(value);
   expect(message).not.toContain('�');
   await expect(card.locator('#wcPreview')).toHaveAttribute('src', /^data:image\/jpeg;/);

@@ -362,7 +362,7 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
 .productInquiry .inquiryActions{display:flex;flex-wrap:wrap;gap:8px}
 .productInquiry .inquiryActions button{flex:1 1 auto}
 .productInquiry .btn{white-space:normal;text-align:center;height:auto;min-height:44px}
-.productInquiry [role=status]:empty{display:none}
+.productInquiry [hidden],.productInquiry [role=status]:empty{display:none}
 .pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
 .pci{border:0;padding:0;aspect-ratio:4/3;background:#EEF3F8;cursor:zoom-in;display:block;width:100%}
 .pci img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2908,12 +2908,13 @@ function productInquiry(c,p) {
   const box = modal(`<div class="hd"><h2>${bi('Product inquiry','استفسار عن منتج')}</h2><button class="x" data-close aria-label="${bi('Close','إغلاق')}">✕</button></div>
   <div class="bd">
     <img id="wcPreview" hidden alt="${esc(p.name)}">
-    <p class="small muted">${bi('Choose WhatsApp and select','اختر واتساب ثم حدد')} <bdi>${esc(c.name)}</bdi> (<bdi dir="ltr">${esc(c.whatsapp)}</bdi>). ${bi('Or download the JPG and attach it in the chat.','أو نزّل الصورة وأرفقها في المحادثة.')}</p>
+    <p class="small muted"><bdi>${esc(c.name)}</bdi> · <bdi dir="ltr">${esc(c.whatsapp)}</bdi><br><span id="wcHelp"></span></p>
     <div class="inquiryActions">
-      <button type="button" class="btn green" id="wcShare" disabled>${I(IC.wa,17)}${bi('Share JPG','مشاركة الصورة')}</button>
-      <button type="button" class="btn pri" id="wcSave" disabled>${I(IC.down,17)}${bi('Download JPG','تنزيل JPG')}</button>
+      <button type="button" class="btn green" id="wcShare" disabled>${I(IC.wa,17)}${bi('Share image','مشاركة الصورة')}</button>
+      <button type="button" class="btn" id="wcSave" disabled>${I(IC.down,17)}${bi('Download JPG','تنزيل JPG')}</button>
     </div>
     <small id="wcNote" role="status"></small>
+    <a id="wcChat" class="btn green" hidden ${trk(c.id,'whatsapp')} href="https://wa.me/${esc(digits(c.whatsapp).replace('+',''))}" target="_blank" rel="noopener">${I(IC.wa,17)}${bi('Open WhatsApp to paste','افتح واتساب للصق الصورة')}</a>
     <a class="btn" ${trk(c.id,'whatsapp')} href="${esc(waTo(c.whatsapp,text))}" target="_blank" rel="noopener">${bi('Open WhatsApp with text only','فتح واتساب برسالة نصية فقط')}</a>
   </div>`, 'productInquiry');
   box.querySelector('[data-close]').focus();
@@ -3409,6 +3410,47 @@ ${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Rem
   });
 })();
 
+function enableProductSharing(box,canvas,files) {
+  const send = $('#wcShare',box), note = $('#wcNote',box), chat = $('#wcChat',box), help = $('#wcHelp',box);
+  const manual = () => {
+    help.textContent = bi('Press and hold the image or right-click it to copy or share it.','اضغط مطولًا على الصورة أو انقر بزر الفأرة الأيمن لنسخها أو مشاركتها.');
+    send.hidden = true;
+    chat.hidden = false;
+  };
+  function copyMode() {
+    if (!navigator.clipboard?.write || !window.ClipboardItem) return manual();
+    help.textContent = bi('Copy the image, then open the company chat and paste it.','انسخ الصورة ثم افتح محادثة الشركة والصقها.');
+    send.disabled = true;
+    send.innerHTML = I('M9 9h12v12H9zM5 15H3V3h12v2',17)+bi('Copy image','نسخ الصورة');
+    // Prepare the PNG before the tap so clipboard access stays within the user gesture.
+    canvas.toBlob(png => {
+      if (!box.isConnected) return;
+      if (!png) return manual();
+      send.disabled = false;
+      send.onclick = async () => {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+          note.textContent = bi('Image copied. Paste it in WhatsApp and tap Send.','تم نسخ الصورة. الصقها في واتساب واضغط إرسال.');
+          chat.hidden = false;
+          chat.focus();
+        } catch {
+          note.textContent = bi('Your browser blocked copying.','منع المتصفح النسخ.');
+          manual();
+        }
+      };
+    },'image/png');
+  }
+  let supported = false;
+  try { supported = !!navigator.share && (!navigator.canShare || navigator.canShare({files})); } catch {}
+  if (!supported) return copyMode();
+  help.textContent = bi('Tap Share image, then choose WhatsApp and the recipient.','اضغط على مشاركة الصورة ثم اختر واتساب والمستلم.');
+  send.disabled = false;
+  send.onclick = async () => {
+    try { await navigator.share({files}); }
+    catch (e) { if (e.name !== 'AbortError' && box.isConnected) copyMode(); }
+  };
+}
+
 function quoteCard(need,city,sector,product=null){
  const box=product?.box || $('#waCard');
  if(!box)return;
@@ -3472,6 +3514,7 @@ function quoteCard(need,city,sector,product=null){
  img.src=url;img.hidden=false;
  save.disabled=false;save.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=filename;a.click()};
  const files=[new File([blob],filename,{type:mime})];
+ if(product){enableProductSharing(box,canvas,files);return}
  send.style.display=navigator.share&&navigator.canShare?.({files})?'flex':'none';send.disabled=false;
  send.onclick=async()=>{try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')note.textContent=bi('Download the card and attach it in WhatsApp.','نزّل البطاقة وأرفقها في واتساب.')}}
  },mime,.94)

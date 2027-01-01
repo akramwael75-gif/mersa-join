@@ -427,3 +427,18 @@ test('WhatsApp product enquiry offers a branded JPEG and a direct text fallback'
   await card.locator('[data-close]').click();
   await expect(card).toHaveCount(0);
 });
+
+test('admin dashboard filters contact taps and opens matching companies', async ({ page })=>{
+  await person('admin@example.com','Admin Test',{admin:true});
+  await put('companies/engines/contacts/sample',{kind:'call',at:new Date(),uid:'demo'});
+  await signIn(page,'admin@example.com');
+  await go(page,'');
+  await expect(page.locator('.dash #dcontacts .big')).toHaveText('1');
+  await page.selectOption('#range','7');
+  await expect(page.locator('[data-day]')).toHaveCount(7);
+  await page.selectOption('#port','Hurghada');
+  await expect(page.locator('.dash #dcontacts .big')).toHaveText('0');
+  await expect(page.locator('#ranking tbody tr')).toHaveCount(1);
+  await page.locator('.dash .metric').first().click();
+  await expect(page.locator('#modal .it')).toContainText('Test Marina');
+});

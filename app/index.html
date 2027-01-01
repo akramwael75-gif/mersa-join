@@ -958,6 +958,72 @@ body:has(#visitorMenu[open]){overflow:hidden}
 .qc [role=alert]{color:#a02f25}
 #qcLaunch{display:flex;flex:1 0 100%;justify-content:center;align-items:center;background:#073551;min-height:46px;border-radius:12px;color:white;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
 @media(max-width:670px){.qc .qcGrid{display:block}.qc .qcOffer{grid-template-columns:1fr 1fr}.qc .qcOffer>*:first-child,.qc .qcOffer>*:last-child{grid-column:1/-1}.qc article,.qc details{padding:15px}.qc .qcTabs a{padding:10px;font-size:13px}}
+
+/* Administrator overview */
+.dash{max-width:1540px;margin:auto;--ocean:#006964;--deep:#092f49;--dim:#526a7d;font-variant-numeric:tabular-nums}
+.dash h1,.dash h2,.dash p{margin:0}
+.dash .dh,.dash .dr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dash .dh{padding:10px 0 18px}
+.dash h1{font-size:30px;letter-spacing:-1px}
+.dash h2{font-size:17px;letter-spacing:-.35px}
+.dash small,.dash p{font-size:12.5px;line-height:1.6;color:var(--dim)}
+.dash .dr small{display:block}
+.dash .sel{min-width:0;max-width:100%;font-size:14px}
+.dash .dg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.dash .dk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dash .dbox,.dash .metric{background:white;border:1px solid #dae5ed;border-radius:19px;padding:20px;min-width:0;box-shadow:0 3px 8px #092f4904}
+.dash .metric{font-size:14px;font-weight:700;color:var(--deep);text-align:left;cursor:pointer;position:relative}
+.dash .metric strong{display:block;font-size:34px;line-height:1.35;letter-spacing:-1px;margin:6px 0}
+.dash .metric small{display:block;font-weight:500}
+.dash .metric:after{content:'↗';position:absolute;top:14px;right:16px;color:var(--ocean);font-size:19px}
+.dash .metric:first-child{background:radial-gradient(circle at 100% 115%,#007f81,transparent 64%),#082e4b;color:white;border-color:transparent}
+.dash .metric:first-child small,.dash .metric:first-child:after{color:#b4f4e8}
+.dash .metric:hover,.dash .dbox button:hover{border-color:#14998c}
+.dash .actions{display:flex;gap:8px;flex-wrap:wrap}
+.dash .dlist{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-width:0;padding:12px 0;color:var(--deep);background:none;border:0;border-bottom:1px solid #eaf0f4;text-decoration:none;font-size:14px;font-weight:700;cursor:pointer}
+.dash .dlist:last-child{border-bottom:0}
+.dash .dlist:hover{color:var(--ocean);background:#f5fbfb}
+.dash .dlist span:not(.lg){flex:1;min-width:0;overflow-wrap:anywhere}
+.dash .dlist small{display:block;font-weight:500}
+.dash .dlist em{font-style:normal;background:#e6f6f2;color:#075c58;border-radius:10px;padding:5px 10px}
+.dash .dlist em.hot{background:#fff1d9;color:#834807}
+.dash .chart{display:flex;align-items:stretch;height:152px;gap:3px;margin:15px 0 4px;background:repeating-linear-gradient(to top,#e3ebf0 0 1px,transparent 1px 33.333%)}
+.dash .chart button{border:0;background:none;cursor:pointer;flex:1;min-width:0;padding:0;display:flex;align-items:end;justify-content:center}
+.dash .chart i{width:100%;max-width:42px;min-height:4px;border-radius:6px 6px 1px 1px;display:block;background:linear-gradient(#10ad9a,#067574)}
+.dash .chart button:is(:hover,:focus-visible,[aria-pressed=true]) i{background:#d48b24}
+.dash .chart i.zero{background:#bbcdd7}
+.dash .big{font-size:32px;letter-spacing:-1px;color:var(--deep)}
+.dash .ring{flex:none;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;margin:10px auto}
+.dash .ring b{width:86px;height:86px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center;font-size:24px}
+.dash .breakdown{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.dash .tracks{flex:1 1 180px;min-width:0}
+.dash .track{color:inherit;background:none;text-align:left;display:block;width:100%;border:0;padding:8px 0;cursor:pointer;font-size:13px;font-weight:600}
+.dash .track span{display:flex;gap:10px;justify-content:space-between;overflow-wrap:anywhere}
+.dash .track i{height:7px;background:#eaf0f5;display:block;border-radius:9px;margin-top:6px;overflow:hidden}
+.dash .track i b{height:100%;display:block;border-radius:9px;background:var(--ocean)}
+.dash .track:hover i{background:#ccdee7}
+.dash .drows{max-height:345px;overflow:auto;margin-top:8px}
+.dash .dbox>.dr:first-child{margin-bottom:10px}
+.dash .dr .btn{flex:none}
+.dash .warn{color:#8d4f00;background:#fff3df;padding:9px;border-radius:9px;margin:10px 0}
+.dash .detailTable{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+.dash .detailTable td,.dash .detailTable th{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+.dash .detailTable :is(td,th):first-child{text-align:left;position:sticky;left:0;background:white;max-width:205px;white-space:normal;overflow-wrap:anywhere}
+.dash .detailTable a{color:#075984;font-weight:700}
+.dash .detailTable th{font-size:12px;color:var(--dim)}
+@media(max-width:1180px){.dash .metric{padding:15px}.dash .metric:after{display:none}.dash .dg{gap:12px}}
+@media(max-width:1080px){.dash .dk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dash .dg:not(.dk){grid-template-columns:minmax(0,1fr)}.dash .dbox{padding:15px}.dash .metric{padding:13px;font-size:13px}.dash .metric strong{font-size:27px}.dash .metric small{font-size:11px}.dash .dh .actions{width:100%}.dash .dh select{flex:1}.dash .chart{gap:2px;height:130px}.dash .detailTable :is(td,th):first-child{max-width:125px}.dash .sel{font-size:16px}}
+
+
+body:not(.visitor) .topbar :is(.sbox,.search,.search input){min-width:0}
+.dash .metric strong{font-weight:800}
+.dash .metric small{font-weight:600}
+.dash .dbox a:not(.btn):not(.dlist){font-weight:700;font-size:13px;color:#006964}
+.dash .chart button:focus-visible{outline:2px solid #075984}
+@media(max-width:400px){.dash .chart{height:118px}.dash .dbox>.dr:first-child{gap:8px}.dash .dk{gap:8px}.dash .metric{padding:11px}.dash .detailTable :is(td,th):first-child{max-width:108px}}
+body:not(.visitor) .topbar .tb-right,body:not(.visitor) .topbar .me{flex:none}
+
 </style>
 <!--web-only--><style>.brand img{object-fit:contain;border-radius:0}
 .visitor .topbar{background:#073551;border-color:#073551}
@@ -1483,9 +1549,9 @@ addEventListener('visibilitychange', () => { if (!document.hidden) checkNet(); }
 addEventListener('online', checkNet); addEventListener('offline', checkNet); setTimeout(checkNet, 0);
 function watchSubs() {
   if (subsUnsub) { subsUnsub(); subsUnsub = null; }
-  S.subs = []; knownSubs = null;
+  S.subs = []; S.formState='loading'; knownSubs = null;
   if (!S.admin) return;
-  subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs.map((d) => ({ id: d.id, ref: d.ref, data: () => modern(d.data()) })); noticeNewForms(S.subs); refresh(); }, () => {});
+  subsUnsub = onSnapshot(query(collection(db, 'submissions'), orderBy('createdAt', 'desc')), (snap) => { S.subs = snap.docs.map((d) => ({ id: d.id, ref: d.ref, data: () => modern(d.data()) })); S.formState='ready'; noticeNewForms(S.subs); refresh(); }, () => { S.formState='error'; refresh(); });
 }
 let authSeen = false;
 function previewOn() { try { return sessionStorage.getItem('marsa:visitor') === '1'; } catch { return false; } }
@@ -1810,59 +1876,162 @@ ${S.loaded && S.companies.length>=10 && !S.companies.every(c=>c.id.startsWith('d
 // ---------- dashboard ----------
 function inPort(c, p) { if(p.includes(' / '))return p.split(' / ').some(x=>inPort(c,x)); const lp = p.toLowerCase(); return (c.ports || []).some((x) => x.toLowerCase() === lp) || (c.city || '').toLowerCase() === lp; }
 function bar(label, n, total, color) { const p = total ? Math.round((n / total) * 100) : 0; return `<div class="bar"><div class="l">${esc(label)}<span>${n} (${p}%)</span></div><div class="tr"><b style="width:${p}%;background:${color}"></b></div></div>`; }
+let dashRange = 30, dashGroup = 'Sectors';
 function viewHome(v) {
-  const all = S.port ? S.companies.filter((c) => inPort(c, S.port)) : S.companies;
-  const n = all.length, ver = all.filter((c) => c.verified).length, d247 = all.filter((c) => c.allDay).length;
-  const now = new Date(), monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-  const thisMonth = all.filter((c) => (ts(c.createdAt) || 0) >= monthStart).length;
-  const weeks = [...Array(5)].map((_, i) => { const end = new Date(now); end.setDate(end.getDate() - (4 - i) * 7); const start = new Date(end); start.setDate(end.getDate() - 7); return { start, n: all.filter((c) => { const t = ts(c.createdAt); return t && t > start && t <= end; }).length }; });
-  const wmax = Math.max(1, ...weeks.map((w) => w.n));
-  const portCounts = PORTS.map((p) => [p, all.filter((c) => inPort(c, p)).length]).filter(([, k]) => k).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  const typeCounts = Object.entries(TYPES).map(([k, t]) => [t, all.filter((c) => listingTypes(c).includes(k)).length]);
-  const svc = CATS.map((c) => { const list = all.filter((x) => (x.categories || []).includes(c)); return { c, n: list.length, v: list.filter((x) => x.verified).length, a: list.filter((x) => x.allDay && !x.verified).length }; }).filter((s) => s.n).sort((a, b) => b.n - a.n).slice(0, 4);
-  const complete = (c) => !!((c.logoData || c.logoUrl) && c.photoCount && c.lat != null && c.description);
-  const pct = n ? Math.round((all.filter(complete).length / n) * 100) : 0;
-  const withLoc = n ? Math.round((all.filter((c) => c.lat != null).length / n) * 100) : 0;
-  const latest = [...all].sort((a, b) => (ts(b.createdAt) || 0) - (ts(a.createdAt) || 0)).slice(0, 5);
-  const waiting = newForms();
-  const portsCovered = PORTS.filter((p) => S.companies.some((c) => inPort(c, p))).length;
-  v.innerHTML = `<div class="page">
-<div class="ph"><div><h1>Dashboard</h1><p>Marine companies, forms and activity at a glance.</p></div>
-<div class="row"><select class="sel" id="port" aria-label="${tr("City")}"><option value="">${tr("All cities")}</option>${(S.port.includes(" / ")?[S.port,...PORTS]:PORTS).map((p) => `<option ${S.port === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
-<span class="pill-date">${I(IC.cal, 16)}${now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div></div>
-<div class="kpis">
-<a class="kpi main" href="#/companies" data-f="all"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Total companies</div><div class="v">${S.loaded ? n : '…'}</div><div class="s">↗ ${thisMonth} new this month</div></a>
-<a class="kpi t1" href="#/companies" data-f="verified"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Verified companies</div><div class="v">${ver}</div><div class="s">${n ? Math.round((ver / n) * 100) : 0}% of all listings</div></a>
-<a class="kpi t2" href="#/companies" data-f="247"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Open 24/7</div><div class="v">${d247}</div><div class="s">answer emergencies day and night</div></a>
-${S.admin ? `<a class="kpi t3" href="#/forms"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Forms waiting</div><div class="v">${waiting}</div><div class="s">${waiting ? 'new businesses to review' : 'all forms reviewed'}</div></a>`
-    : `<a class="kpi t3" href="#/map"><span class="go">${I(IC.arrow, 15)}</span><div class="t">Cities covered</div><div class="v">${portsCovered}</div><div class="s">see them on the map</div></a>`}
-</div>
-<div class="g2">
-<div class="panel"><h2>Companies added per week</h2><div class="pills">${weeks.map((w, i) => `<div>${w.n ? `<em>${w.n}</em><i class="${i === 4 ? 'lite' : ''}" style="height:${Math.max(18, Math.round((w.n / wmax) * 110))}px"></i>` : '<i class="empty"></i>'}<span>${fmtDate(w.start)}</span></div>`).join('')}</div></div>
-<div class="panel"><div class="bars"><div><h2>By city</h2>${portCounts.length ? portCounts.map(([p, k], i) => bar(p, k, n, ['#C2253B', '#E07A1F', '#1769B0', '#00739E'][i])).join('') : '<p class="muted small">No cities yet</p>'}</div>
-<div><h2>By type</h2>${typeCounts.map(([t, k], i) => bar(t, k, n, ['#0B4F8A', '#7C3AED', '#1E8E50', '#007b90'][i])).join('')}</div></div></div>
-</div>
-${S.admin ? '<div class="g2" id="dcontacts"><div class="panel"><h2>Customer contacts</h2><p class="muted small">Loading…</p></div></div>' : ''}
-<div class="g3">
-<div class="panel"><div class="ph2"><h2>Latest companies</h2>${S.admin ? `<button class="btn sm" id="addc">${I(IC.plus, 15)} Add company</button>` : ''}</div>
-<div class="people">${latest.length ? latest.map((c) => `<a class="it" href="#/c/${esc(c.id)}">${logo(c, 'xl')}<span class="n"><b>${esc(c.name)}</b><small>${esc(typeLabel(c))}${c.city ? ' • ' + esc(tr(c.city)) : ''}</small></span>${c.verified ? '<span class="chip blue">✓ Verified</span>' : c.allDay ? '<span class="chip amber">24/7</span>' : `<span class="chip gray">${esc(stars(c))}</span>`}</a>`).join('') : `<p class="muted">No companies yet.${S.admin ? ' Send the business form or add one.' : ''}</p>`}</div></div>
-<div class="panel freq"><h2>Top sectors</h2>${svc.length ? svc.map((s) => `<div class="r"><div class="l">${esc(s.c)}<span>${s.n} ${s.n === 1 ? 'company' : 'companies'}</span></div><div class="stack"><b style="width:${(s.v / s.n) * 100}%;background:#0B4F8A"></b><b style="width:${(s.a / s.n) * 100}%;background:#4FA3E0"></b><b style="width:${((s.n - s.v - s.a) / s.n) * 100}%;background:#F0B429"></b></div></div>`).join('') + '<div class="legend"><span><i style="background:#0B4F8A"></i>Verified</span><span><i style="background:#4FA3E0"></i>24/7</span><span><i style="background:#F0B429"></i>Other</span></div>' : '<p class="muted small">Sectors appear when companies are listed.</p>'}</div>
-<div class="panel"><h2>Profile quality</h2><div class="gauge">${gauge(pct)}<div class="legend" style="justify-content:center"><span><i style="background:#0B4F8A"></i>Complete ${pct}%</span><span><i style="background:#4FA3E0"></i>On the map ${withLoc}%</span></div><p class="small muted" style="text-align:center;margin:8px 0 0">Complete = logo, photos, description and map location.</p></div></div>
-</div></div>`;
-  $('#port').addEventListener('change', (e) => { S.port = e.target.value; viewHome(v); });
-  v.querySelectorAll('[data-f]').forEach((a) => a.addEventListener('click', () => { S.filter = a.dataset.f; }));
-  $('#addc')?.addEventListener('click', () => editCompany(null));
-  if (S.admin) drawDashContacts();
+  if (!S.admin) return;
+  const companies = S.companies, all = companies.filter(c=>!S.port || inPort(c,S.port));
+  const n = all.length, sum = key => all.reduce((a,c)=>a+(Number(c[key])||0),0);
+  const verified = all.filter(c=>c.verified), emergency = all.filter(c=>c.allDay);
+  const reviewCount = sum('ratingCount'), totalProducts = sum('productCount');
+  const complete = n ? Math.round(all.reduce((a,c)=>a+scoreOf(c),0)/n) : 0;
+  const attention = companies.filter(c=>gaps(c).length);
+  const cities = [...new Set([...PORTS,S.port,...companies.flatMap(c=>[c.city,...strings(c.ports)])].filter(Boolean))];
+  const pending = S.subs.filter(d=>d.data().status!=='published');
+  const updates = pending.filter(d=>d.data().updateOf).length;
+  const date = d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const actions = new Map();
+  function drill(title, rows, caption=c=>[typeLabel(c),c.city].filter(Boolean).join(' · ')) {
+    const i = String(actions.size); actions.set(i,()=>{
+      const box = modal(`<div class="hd"><h2>${esc(title)} (${rows.length})</h2><button class="x" data-close aria-label="Close">✕</button></div>
+        <div class="bd people">${rows.map(c=>`<a class="it" href="#/c/${esc(c.id)}">${logo(c)}<span class="n"><b>${esc(c.name)}</b><small>${esc(caption(c))}</small></span>${I(IC.arrow,16)}</a>`).join('')||'<p>No matching companies.</p>'}</div>`);
+      box.querySelector('[data-close]').focus();
+    });
+    return `type="button" data-detail="${esc(i)}"`;
+  }
+  function metric(title,value,detail,rows,caption){
+    return `<button class="metric" ${drill(title,rows,caption)}>${title}<strong>${S.loaded?value:'…'}</strong><small>${detail}</small></button>`;
+  }
+  const track = (label,count,total,attrs,color='#087b78') => `<button class="track" ${attrs}><span>${esc(label)}<b>${count}</b></span><i><b style="width:${total?Math.min(100,100*count/total):0}%;background:${color}"></b></i></button>`;
+  const queue = (href,title,description,value)=>`<a class="dlist" href="#/${href}"><span>${title}<small>${description}</small></span><em class="${Number(value)?'hot':''}">${value}</em>${I(IC.arrow,15)}</a>`;
+  const newest = [...all].sort((a,b)=>(ts(b.createdAt)||0)-(ts(a.createdAt)||0));
+  const groups = {
+    Sectors: CATS.map(k=>[k,all.filter(c=>strings(c.categories).includes(k))]),
+    Cities: cities.filter(k=>!k.includes(' / ')).map(k=>[k,all.filter(c=>inPort(c,k))]),
+    Status: [['Verified',verified],['Unverified',all.filter(c=>!c.verified)],['24/7 emergencies',emergency],['Has products',all.filter(c=>c.productCount>0)],['Has reviews',all.filter(c=>c.ratingCount>0)]],
+    Types: Object.entries(TYPES).map(([k,t])=>[t,all.filter(c=>listingTypes(c).includes(k))])
+  };
+  const missing = CHECKS.map(([,label,ok])=>[label,all.filter(c=>!ok(c))]).filter(([,r])=>r.length).sort((a,b)=>b[1].length-a[1].length);
+  const now = new Date();
+  const weeks = Array.from({length:6},(_,i)=>{
+    const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-41+i*7),end=new Date(start);
+    end.setDate(end.getDate()+7);
+    return [date(start),all.filter(c=>{const t=ts(c.createdAt);return t && t>=start && t<end && t<=now})];
+  });
+  const weekMax=Math.max(1,...weeks.map(([,r])=>r.length));
+  v.innerHTML = `<div class="page dash">
+    <header class="dh"><div><h1>Dashboard</h1><p>${date(now)} ${now.getFullYear()} · ${S.offline?'Saved directory':'Marsa administration'}</p></div>
+    <div class="actions"><select id="port" class="sel" aria-label="City"><option value="">All cities</option>${cities.map(p=>`<option ${S.port===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+    <button class="btn pri" id="addc">${I(IC.plus,16)} Add company</button></div></header>
+    <div class="dg dk">
+    ${metric('Companies',n,verified.length+' verified · '+emergency.length+' on call 24/7',all)}
+    ${metric('Products',totalProducts,'Across '+all.filter(c=>c.productCount>0).length+' listings',all.filter(c=>c.productCount>0),c=>c.productCount+' products')}
+    ${metric('Reviews',reviewCount,reviewCount?(sum('ratingSum')/reviewCount).toFixed(1)+' / 5 average rating':'No reviews yet',all.filter(c=>c.ratingCount>0),c=>(c.ratingSum/c.ratingCount).toFixed(1)+' / 5 · '+c.ratingCount+' reviews')}
+    ${metric('Profile completeness',n?complete+'%':'—',n?all.filter(c=>!gaps(c).length).length+' of '+n+' complete':'No listings',all.slice().sort((a,b)=>scoreOf(a)-scoreOf(b)),c=>scoreOf(c)+'% · '+(gaps(c).map(g=>g.label).join(', ')||'Complete'))}
+    </div>
+    <div class="dg"><section class="dbox">
+      <div class="dr"><h2>Customer activity</h2><select class="sel" id="range" aria-label="Activity period">${[7,30].map(d=>`<option value="${d}" ${d===dashRange?'selected':''}>Last ${d} days</option>`).join('')}</select></div>
+      <div id="dcontacts" aria-live="polite"><p>Loading contact taps…</p></div></section>
+      <section class="dbox"><div class="dr"><h2>Needs attention</h2><small>All cities</small></div>
+      ${queue('forms','Forms waiting',S.formState==='ready'?`${pending.length-updates} new · ${updates} updates`:'Open forms to review',S.formState==='ready'?pending.length:S.formState==='error'?'Unavailable':'…')}
+      <div id="dReports">${queue('reports','Reports','Flagged listings and reviews','…')}</div>
+      ${queue('health','Missing information','Profiles with incomplete details',attention.length)}
+      ${pending.length?`<div class="drows">${pending.slice(0,3).map(d=>`<button class="dlist" data-review="${esc(d.id)}"><span>${esc(d.data().name)}<small>${d.data().updateOf?'Update':'New listing'} · ${esc(d.data().city||'No city')}</small></span>Review ↗</button>`).join('')}</div>`:''}
+      <div class="actions" style="margin-top:14px"><a href="#/forms" class="btn sm">Invite companies</a><a href="#/quotes" class="btn sm">Quote Center</a></div>
+      </section></div>
+    <div class="dg">
+      <section class="dbox"><div class="dr"><h2>Contact channels</h2><small id="periodLabel"></small></div><div id="channels"></div></section>
+      <section class="dbox"><div class="dr"><h2>Listings by category</h2><select class="sel" id="groupBy" aria-label="Group companies by">${Object.keys(groups).map(g=>`<option ${dashGroup===g?'selected':''}>${g}</option>`).join('')}</select></div><div class="drows" id="groups"></div><p>A company can appear in several groups.</p></section>
+    </div>
+    <div class="dg"><section class="dbox"><div class="dr"><h2>New listings</h2><small>Six weeks · week starting</small></div>
+    ${weeks.map(([label,rows])=>track(label,rows.length,weekMax,drill('Added in the week of '+label,rows),'#166395')).join('')}
+    </section><section class="dbox"><div class="dr"><h2>Profile gaps</h2><a href="#/health">Manage all</a></div>
+    <div class="drows">${missing.map(([label,rows])=>track(label,rows.length,n,drill('Missing '+label,rows),'#bd6b23')).join('')||`<p>${n?'All profiles are complete.':'No listings in this city.'}</p>`}</div></section></div>
+    <section class="dbox"><div class="dr"><h2>Company performance</h2><div class="actions"><button class="btn sm" id="refreshStats">Refresh activity</button><button class="btn sm" id="exportStats">Export CSV</button></div></div>
+    <div class="dr"><small id="rankNote"></small><select id="rank" class="sel" aria-label="Sort companies"><option value="recent">Newest first</option><option value="count">Most contacted</option><option value="score">Least complete</option><option value="products">Most products</option><option value="reviews">Most reviews</option></select></div>
+    <div id="ranking" class="drows"></div></section>
+  </div>`;
+  const root=$('.dash',v), el=id=>root.querySelector('#'+id);
+  root.onclick=e=>{
+    const target=e.target.closest('[data-detail],[data-review]');
+    if(!target||!S.admin)return;
+    if(target.dataset.review)reviewForm(S.subs.find(d=>d.id===target.dataset.review));
+    else actions.get(target.dataset.detail)?.();
+  };
+  el('port').onchange=e=>{S.port=e.target.value;render()};
+  el('addc').onclick=()=>editCompany(null);
+  const reportCount=val=>{if(root.isConnected)el('dReports').innerHTML=queue('reports','Reports','Flagged listings and reviews',val)};
+  cleanups.push(onSnapshot(collection(db,'reports'),snap=>reportCount(snap.size),()=>reportCount('Unavailable')));
+  const drawGroups=()=>{el('groups').innerHTML=groups[dashGroup].slice().sort((a,b)=>b[1].length-a[1].length).map(([label,rows])=>track(label,rows.length,n,drill(label,rows))).join('')};
+  el('groupBy').onchange=e=>{dashGroup=e.target.value;drawGroups()};drawGroups();
+  let counts=new Map(),stats=null;
+  const columns=['Company','Verified','24/7','Products','Reviews','Complete','Contact taps'];
+  function table(download=false){
+    const rows=newest.map(c=>({c,count:counts.get(c.id),score:scoreOf(c),products:c.productCount||0,reviews:c.ratingCount||0}));
+    const sort=el('rank').value;
+    if(sort!=='recent')rows.sort((a,b)=>sort==='score'?a.score-b.score:(b[sort]??-1)-(a[sort]??-1));
+    const values=r=>[r.c.verified?'Yes':'No',r.c.allDay?'Yes':'No',r.products,r.reviews,r.score+'%',r.count??'—'];
+    const label='Last '+dashRange+' days';
+    el('rankNote').textContent='Contact taps · '+label+' · Select a company to view details';
+    if(download){
+      const cell=s=>'"'+String(s).replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+      const matrix=[[...columns,'Period'],...rows.map(r=>[r.c.name,...values(r),label])];
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob(['\ufeff'+matrix.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+      a.download='Marsa-performance-'+dashRange+'d.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return;
+    }
+    el('ranking').innerHTML=rows.length?`<table class="detailTable"><thead><tr>${columns.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td><a href="#/c/${esc(r.c.id)}">${esc(r.c.name)}</a></td>${values(r).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>No companies match this city.</p>';
+  }
+  el('rank').onchange=()=>table();el('exportStats').onclick=()=>table(true);table();
+
+  function chart(){
+    if(!stats)return;
+    const days=Array.from({length:dashRange},(_,i)=>({date:new Date(now.getFullYear(),now.getMonth(),now.getDate()-dashRange+i+1),hits:[]}));
+    const key=d=>d.toDateString(), byDay=new Map(days.map(d=>[key(d.date),d]));
+    const kinds=Object.fromEntries(Object.keys(KINDS).map(k=>[k,[]]));
+    let missing=0,total=0;counts.clear();
+    for(const c of all){
+      const st=stats[c.id];if(!st){missing++;continue}
+      let taps=0;
+      for(const e of st.events){
+        const day=byDay.get(key(e.at));if(!day || !kinds[e.kind])continue;
+        day.hits.push(c);kinds[e.kind].push(c);taps++;
+      }
+      counts.set(c.id,taps);total+=taps;
+    }
+    table();
+    el('periodLabel').textContent='Last '+dashRange+' days';
+    if(missing && missing===n){
+      el('dcontacts').innerHTML='<p class="warn">Contact activity unavailable. Check your connection and retry.</p>';
+      el('channels').innerHTML='<p>No activity data available.</p>';return;
+    }
+    const peak=Math.max(1,...days.map(d=>d.hits.length));
+    el('dcontacts').innerHTML=`<div class="dr"><span><strong class="big">${total}</strong> contact taps</span><small>${[...counts.values()].filter(Boolean).length} listings with taps</small></div>
+    ${missing?`<p class="warn">Partial data · ${missing} listings unavailable</p>`:''}
+    <div class="chart">${days.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="false" aria-label="${date(d.date)}, ${d.hits.length} taps" title="${date(d.date)} · ${d.hits.length} taps"><i class="${d.hits.length?'':'zero'}" style="height:${d.hits.length*100/peak}%"></i></button>`).join('')}</div>
+    <div class="dr"><small>${date(days[0].date)}</small><small>Today</small></div><p id="dayDetail">${total?'Select a day to see its contact taps.':'No contact taps recorded in this period.'}</p>`;
+    el('dcontacts').querySelectorAll('[data-day]').forEach(btn=>btn.onclick=()=>{
+      const d=days[btn.dataset.day], ids=new Set(d.hits);
+      el('dcontacts').querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+      el('dayDetail').textContent=date(d.date)+' · '+d.hits.length+' taps · '+(ids.size?[...ids].slice(0,3).map(c=>c.name).join(', ')+(ids.size>3?' +'+(ids.size-3):''):'No activity');
+    });
+    let offset=0;
+    const parts=Object.keys(KINDS).map(k=>{const from=offset;offset+=100*kinds[k].length/(total||1);return KIND_COLOR[k]+' '+from+'% '+offset+'%'});
+    el('channels').innerHTML=`<div class="breakdown"><div class="ring" style="background:${total?'conic-gradient('+parts.join(',')+')':'#eaf0f5'}"><b>${total}<small>taps</small></b></div><div class="tracks">${Object.entries(KINDS).map(([k,t])=>{
+      const hit=new Map();for(const c of kinds[k])hit.set(c,(hit.get(c)||0)+1);
+      return track(t,kinds[k].length,total,drill(t,[...hit.keys()].sort((a,b)=>hit.get(b)-hit.get(a)),c=>hit.get(c)+' taps'),KIND_COLOR[k])
+    }).join('')}</div></div><p>Button taps measure interest. They do not confirm a call, message or sale.</p>`;
+  }
+  el('range').onchange=e=>{dashRange=Number(e.target.value);chart()};
+  async function load(force){
+    const btn=el('refreshStats');btn.disabled=el('exportStats').disabled=true;btn.textContent='Refreshing…';
+    stats=await allContacts(all,force);
+    if(!root.isConnected||!S.admin)return;
+    chart();btn.disabled=el('exportStats').disabled=false;btn.textContent='Refresh activity';
+  }
+  el('refreshStats').onclick=()=>load(true);load(false);
 }
-function gauge(p) {
-  const r = 80, cx = 100, cy = 100, a = Math.PI * (p / 100), x = cx - r * Math.cos(a), y = cy - r * Math.sin(a);
-  return `<svg width="220" height="130" viewBox="0 0 200 118" role="img" aria-label="${p}% of profiles complete">
-<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E8F1FA"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9CC7EC" stroke-width="2.5"/></pattern></defs>
-<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#hatch)" stroke-width="26"/>
-${p >= 100 ? '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#0B4F8A" stroke-width="26"/>' : p > 0 ? `<path d="M20 100 A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#0B4F8A" stroke-width="26"/>` : ''}
-<text x="100" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="#0F1E2E" font-family="Plus Jakarta Sans">${p}%</text>
-<text x="100" y="112" text-anchor="middle" font-size="11" fill="#5B6B7C" font-family="Plus Jakarta Sans">profiles complete</text></svg>`;
-}
+
+
 
 // ---------- companies ----------
 // Keep explicit product matches separate from related service suggestions.
@@ -2080,7 +2249,7 @@ ${!S.loaded ? loader() : S.view === 'table' ? (list.length ? `<div class="scroll
   $('#addc')?.addEventListener('click', () => editCompany(null));
   $('#exp')?.addEventListener('click', () => exportCsv(list));
   mountCards(v);
-  if (S.admin && S.view === 'table') allContacts().then((all) => v.querySelectorAll('[data-cc]').forEach((td) => { const st = all[td.dataset.cc]; td.textContent = st ? `${st.month} this month` : '—'; }));
+  if (S.admin && S.view === 'table') allContacts(list).then((all) => v.querySelectorAll('[data-cc]').forEach((td) => { const st = all[td.dataset.cc]; td.textContent = st ? `${st.month} this month` : '—'; }));
   if ($('#map')) drawMap($('#map'), list);
 }
 const emptyBox = () => S.offline && !S.companies.length ? `<div class="empty"><h3>${tr("No internet")}</h3><p class="muted">${arabic() ? "اتصل بالإنترنت مرة واحدة لحفظ الشركات على هاتفك." : "Connect once and the companies stay saved on your phone."}</p></div>` : `<div class="empty"><h3>${S.companies.length ? tr('No companies match') : tr('No companies listed yet')}</h3><p class="muted">${S.companies.length ? tr('Try another filter, city or search.') : S.admin ? 'Send the business form to marine companies, then publish them from Forms.' : tr('Create a listing')}</p><a class="btn pri" href="${FORM_URL}" target="_blank" rel="noopener">${tr("Open the business form")}</a></div>`;
@@ -2843,18 +3012,33 @@ const monthStart = (d = new Date(), back = 0) => new Date(d.getFullYear(), d.get
 async function contactsOf(id, force) {
   const hit = S.cstats[id];
   if (hit && !force && Date.now() - hit.t < 120000) return hit;
-  const since = monthStart(new Date(), 1), m0 = monthStart();
+  const m0 = monthStart(), start = new Date();
+  start.setHours(0,0,0,0); start.setDate(start.getDate()-29);
+  const since = new Date(Math.min(monthStart(new Date(),1),start));
   const docs = (await getDocs(query(collection(db, 'companies', id, 'contacts'), where('at', '>=', since)))).docs.map((d) => d.data());
-  const st = { t: Date.now(), month: 0, last: 0, kinds: {}, days: {}, log: [] };
+  const st = { t: Date.now(), month: 0, last: 0, kinds: {}, days: {}, events: [], log: [] };
   for (const x of docs) {
     const at = ts(x.at); if (!at) continue;
+    if (!Object.hasOwn(KINDS,x.kind)) continue;
+    st.events.push({kind:x.kind,at});
     if (LOGGED[x.kind]) st.log.push({ kind: x.kind, at });
-    if (at >= m0) { st.month++; st.kinds[x.kind] = (st.kinds[x.kind] || 0) + 1; } else st.last++;
+    if (at >= m0) { st.month++; st.kinds[x.kind] = (st.kinds[x.kind] || 0) + 1; } else if (at>=monthStart(m0,1)) st.last++;
     const day = at.toISOString().slice(0, 10); st.days[day] = (st.days[day] || 0) + 1;
   }
   st.log.sort((a, b) => b.at - a.at); S.cstats[id] = st; return st;
 }
-async function allContacts() { const out = {}; await Promise.all(S.companies.map(async (c) => { try { out[c.id] = await contactsOf(c.id); } catch { out[c.id] = null; } })); return out; }
+async function allContacts(companies, force) {
+  const result = Object.create(null);
+  let index=0;
+  async function next() {
+    while (index<companies.length && S.admin) {
+      const id=companies[index++].id;
+      try { result[id]=await contactsOf(id,force); } catch { result[id]=null; }
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(6,companies.length)},next));
+  return result;
+}
 const monthName = (back = 0) => monthStart(new Date(), back).toLocaleDateString('en-GB', { month: 'long' });
 const LOGGED = { call: 'Call', whatsapp: 'WhatsApp', email: 'Email' };
 const when = (d) => d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -2879,19 +3063,6 @@ async function drawCompanyStats(c) {
 ${st.log.length ? `<h3 class="lgh">Latest customers</h3><ul class="lgs">${st.log.slice(0, 6).map((x) => `<li><i style="background:${KIND_COLOR[x.kind]}"></i><b>${LOGGED[x.kind]}</b><span>${esc(when(x.at))}</span></li>`).join('')}</ul>` : ''}
 <div class="acts" style="margin-top:6px">${c.whatsapp || c.phone ? `<a class="btn green sm" href="${waTo(c.whatsapp || c.phone, msg)}" target="_blank" rel="noopener">${I(IC.wa, 15)}Send to company</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Your Marsa page this month')}&body=${encodeURIComponent(msg)}">${I(IC.mail, 15)}Email stats</a>` : ''}<button class="btn sm" id="copyStats">${I(IC.link, 15)}Copy</button></div>`;
   box.querySelector('#copyStats').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copied'); } catch { toast('Could not copy'); } });
-}
-async function drawDashContacts() {
-  const box = $('#dcontacts'); if (!box) return;
-  let all; try { all = await allContacts(); } catch { return; }
-  if (!$('#dcontacts')) return;
-  const rows = S.companies.map((c) => ({ c, st: all[c.id] })).filter((r) => r.st);
-  const total = rows.reduce((a, r) => a + r.st.month, 0), last = rows.reduce((a, r) => a + r.st.last, 0);
-  const kinds = {}; rows.forEach((r) => Object.entries(r.st.kinds).forEach(([k, n]) => { kinds[k] = (kinds[k] || 0) + n; }));
-  const top = rows.filter((r) => r.st.month).sort((a, b) => b.st.month - a.st.month).slice(0, 5);
-  box.innerHTML = `<div class="panel"><div class="ph2"><h2>Customer contacts in ${monthName()}</h2><span class="chip ${total >= last ? 'ok' : 'rose'}">${last} last month</span></div>
-<div class="row" style="gap:22px;align-items:flex-start"><div style="min-width:120px"><div style="font-size:40px;font-weight:800;line-height:1">${total}</div><span class="muted small">taps on Call, WhatsApp, Email, Website or Directions</span></div>
-<div style="flex:1 1 240px">${Object.keys(KINDS).map((k) => bar(KINDS[k], kinds[k] || 0, total, KIND_COLOR[k])).join('')}</div></div></div>
-<div class="panel"><h2>Most contacted companies</h2><div class="people">${top.length ? top.map((r) => `<a class="it" href="#/c/${esc(r.c.id)}">${logo(r.c, 'xl')}<span class="n"><b>${esc(r.c.name)}</b><small>${Object.entries(r.st.kinds).map(([k, n]) => `${kindText(k, n)}`).join(' · ')}</small></span><span class="chip blue">${r.st.month}</span></a>`).join('') : '<p class="muted small">No contacts yet this month. They appear when visitors tap Call or WhatsApp on a company.</p>'}</div></div>`;
 }
 
 // ---------- products ----------
@@ -2984,7 +3155,7 @@ const CHECKS = [
   ['map', 'Map pin', (c) => c.lat != null && c.lng != null],
   ['wa', 'WhatsApp', (c) => !!digits(c.whatsapp)],
   ['email', 'Email', (c) => !!c.email],
-  ['hours', 'Working hours', (c) => !!c.hours || !!c.allDay],
+  ['hours', 'Working hours', (c) => !!c.hours || !!c.allDay || (validWeek(c.week) && c.week.some(Boolean))],
   ['ports', 'Cities', (c) => (c.ports || []).length > 0],
   ['specs', 'Specialities', (c) => !(c.categories || []).some((x) => SUBS[x]?.length) || (c.specialities || []).length > 0],
   ['products', 'Products', (c) => listingTypes(c).includes('company') || (c.productCount || 0) > 0],

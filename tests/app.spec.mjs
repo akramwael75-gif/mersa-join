@@ -411,3 +411,19 @@ test('five fictional companies independently answer a single request',async({pag
     for(const value of [names[i],prices[i].toLocaleString('en-US'),'Demo terms '+i])await expect(row).toContainText(value);
   }
 });
+
+test('WhatsApp product enquiry offers a branded JPEG and a direct text fallback', async ({page})=>{
+  await put('companies/engines/products/pump', {name:'Pump & fittings', partNo:'FX-12'});
+  await put('companies/engines', {...(await get('companies/engines')),productCount:1});
+  await open(page,'c/engines');
+  await page.locator('[data-inquiry]').click();
+  const card=page.locator('.productInquiry');
+  await expect(card.locator('#wcPreview')).toBeVisible();
+  await expect(card.locator('#wcSave')).toBeEnabled();
+  const message=new URL(await card.locator('a').getAttribute('href')).searchParams.get('text');
+  for (const value of ['Test Engines Co','Pump & fittings','FX-12']) expect(message).toContain(value);
+  expect(message).not.toContain('�');
+  await expect(card.locator('#wcPreview')).toHaveAttribute('src', /^data:image\/jpeg;/);
+  await card.locator('[data-close]').click();
+  await expect(card).toHaveCount(0);
+});

@@ -74,6 +74,23 @@ test('a phone photo is added the right way up and the form asks before leaving',
   let asked = ''; page.once('dialog', (d) => { asked = d.message(); d.dismiss(); });
   await page.locator('#back').click(); expect(asked).toContain('Leave the form'); await expect(page).toHaveURL(/form\.html/);
 });
+test('logo stays uncropped and the cover is separate from the gallery', async ({ page }) => {
+  await page.goto('/form.html');
+  const file = new URL('./turned.jpg', import.meta.url).pathname;
+  await page.locator('#logoIn').setInputFiles(file);
+  const logo = page.locator('#logoBox img');
+  await expect(logo).toHaveCSS('object-fit','contain');
+  await expect.poll(() => logo.evaluate(i => i.naturalHeight > i.naturalWidth)).toBe(true);
+  await page.locator('#coverIn').setInputFiles(file);
+  await expect(page.locator('.coverPreview')).toBeVisible();
+  await expect(page.locator('#photoGrid img')).toHaveCount(0);
+  await page.locator('#photoIn').setInputFiles(file);
+  await expect(page.locator('#photoGrid img')).toHaveCount(1);
+  await page.locator('#removeCover').click();
+  await expect(page.locator('.coverPreview')).toHaveCount(0);
+  await expect(page.locator('#photoGrid img')).toHaveCount(1);
+  await expect(logo).toBeVisible();
+});
 test('the company photo shrinks to a slim bar that keeps the name in view', async ({ page }) => {
   await put('companies/engines/photos/0', { data: PIC }); await put('companies/engines', { ...(await get('companies/engines')), photoCount: 1, description: 'Long text. '.repeat(400) });
   await open(page, 'companies'); await page.locator('.cc[data-id=engines] .nm').click();

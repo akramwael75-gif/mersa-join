@@ -128,8 +128,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .state-err{color:var(--err);font-weight:700}
 
 /* uploads */
-.media{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;margin-top:10px}
-@media (max-width:600px){.media{grid-template-columns:minmax(0,1fr)}}
 .drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:1.5px dashed #9FB3C8;border-radius:16px;padding:18px 14px;cursor:pointer;background:#FAFCFD;min-height:170px;transition:border-color .15s,background .15s}
 @media (hover:hover){.drop:hover{border-color:var(--p2);background:#F5F9FD}}.drop.over{border-color:var(--p2);background:#F5F9FD}
 .drop:focus-within{outline:3px solid #9CC7EC}
@@ -137,10 +135,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .drop .ico{width:46px;height:46px;border-radius:14px;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center}
 .drop b{font-size:14.5px}
 .drop small{color:var(--mute);font-size:12.5px}
-.drop img.lp{width:110px;height:110px;border-radius:24px;object-fit:cover;box-shadow:0 4px 14px rgba(15,30,46,.15)}
+.drop img.lp{width:110px;height:110px;border-radius:24px;object-fit:contain;padding:9px;background:white;box-shadow:0 4px 14px rgba(15,30,46,.15)}
 .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .ph figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#E3EAF1}
-.ph figure.cover::after{content:"Cover";position:absolute;left:6px;bottom:6px;background:rgba(15,30,46,.75);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+
+.fitCover{isolation:isolate;overflow:hidden;position:relative;background-position:center;background-size:cover}
+.fitCover::before,.fitCover::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:inherit;background-position:center;background-repeat:no-repeat}
+.fitCover::before{background-size:cover;filter:blur(16px) brightness(.64);inset:-30px}
+.fitCover::after{background-size:contain}
+
+.coverPreview{width:100%;aspect-ratio:3/1;border-radius:12px;display:block}
+.removeMedia{margin-top:12px}
+
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(15,30,46,.8);color:#fff;font-size:14px;cursor:pointer}
 .ph .wait,.pimg.wait{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{background:#CFE2F3}}
@@ -207,7 +213,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 
 .pv .cv{height:86px;background:linear-gradient(120deg,#0A2A54,#0B4F8A 60%,#1769B0);background-size:cover;background-position:center}
 .pv .bd{padding:0 14px 14px}
 .pv .lg{width:56px;height:56px;border-radius:15px;margin-top:-28px;border:3px solid #fff;background:#0B4F8A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(15,30,46,.15)}
-.pv .lg img{width:100%;height:100%;object-fit:cover}
+.pv .lg img{width:100%;height:100%;object-fit:contain;background:white;padding:6%}
 .pv h4{margin:8px 0 0;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pv .meta{color:var(--mute);font-size:12.5px;margin-top:2px}
 .pv .d{font-size:13px;color:#33475B;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -327,24 +333,32 @@ footer a{color:var(--mute)}
 <label class="f"><span class="lab"><span>Or paste a Google Maps link</span></span><span class="ctrl ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><input type="url" name="mapsLink" maxlength="500" placeholder="https://maps.google.com/…"></span></label>
 </section>
 
+
 <section class="card s" id="s4">
-<div class="sh"><span class="num">4</span><div><h2>Logo and photos</h2><p>Pages with photos of the yard, workshop, products or team get more calls.</p></div><span class="tag">Recommended</span></div>
-<div class="media">
-<label class="drop" id="logoDrop"><input type="file" id="logoIn" accept="image/*"><span id="logoBox" style="display:contents"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 8h.01"/></svg></span><b>Add your logo</b><small>Square image, PNG or JPG</small></span></label>
-<div><label class="drop" id="photoDrop" style="min-height:120px"><input type="file" id="photoIn" accept="image/*" multiple><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg></span><b>Add up to 4 photos</b><small>Drag them here, or tap to choose. The first one is your cover.</small></label>
+<div class="sh"><span class="num">4</span><div><h2>Company logo</h2><p>Your whole logo will fit inside the square, including wide and tall designs.</p></div><span class="tag">Recommended</span></div>
+<label class="drop" id="logoDrop"><input type="file" id="logoIn" accept="image/*"><span id="logoBox" style="display:contents"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 8h.01"/></svg></span><b>Add your logo</b><small>PNG or JPG · Any shape</small></span></label>
+<button class="btn sm removeMedia" type="button" id="removeLogo" hidden>Remove logo</button>
+</section>
+<section class="card s" id="s5">
+<div class="sh"><span class="num">5</span><div><h2>Cover photo</h2><p>Choose a banner for your profile. A wide photo works best.</p></div><span class="tag">Recommended</span></div>
+<label class="drop" id="coverDrop"><input type="file" id="coverIn" accept="image/*"><span id="coverBox" style="display:contents"></span></label>
+<button class="btn sm removeMedia" type="button" id="removeCover" hidden>Remove cover</button>
+</section>
+<section class="card s" id="s6">
+<div class="sh"><span class="num">6</span><div><h2>Photo gallery</h2><p>Show your work, workshop or team. The cover stays separate.</p></div><span class="tag">Recommended</span></div>
+<div><label class="drop" id="photoDrop" style="min-height:120px"><input type="file" id="photoIn" accept="image/*" multiple><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg></span><b>Add up to 4 photos</b><small>Drag them here, or tap to choose.</small></label>
 <div class="ph" id="photoGrid"></div></div>
-</div>
 </section>
 
-<section class="card s" id="s5">
-<div class="sh"><span class="num">5</span><div><h2>Products</h2><p>Parts, equipment or boats you sell. Customers can search them and ask about each one on WhatsApp.</p></div><span class="tag">Optional</span></div>
+<section class="card s" id="s7">
+<div class="sh"><span class="num">7</span><div><h2>Products</h2><p>Parts, equipment or boats you sell. Customers can search them and ask about each one on WhatsApp.</p></div><span class="tag">Optional</span></div>
 <div class="prods" id="prods"></div>
 <button type="button" class="btn sm addp" id="addProd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a product</button>
 <span class="hint" id="prodHint">Up to 8 products. You can send more later.</span>
 </section>
 
-<section class="card s" id="s6">
-<div class="sh"><span class="num">6</span><div><h2>Contact person</h2><p>Only the Marsa team sees this, in case we have a question.</p></div><span class="tag req">Required</span></div>
+<section class="card s" id="s8">
+<div class="sh"><span class="num">8</span><div><h2>Contact person</h2><p>Only the Marsa team sees this, in case we have a question.</p></div><span class="tag req">Required</span></div>
 <div class="grid">
 <label class="f" data-k="contactName"><span class="lab"><span>Your name <em>*</em></span></span><span class="ctrl"><input type="text" name="contactName" maxlength="80" required autocomplete="name"></span><span class="msg">Type your name.</span></label>
 <label class="f"><span class="lab"><span>Your role</span></span><span class="ctrl"><input type="text" name="contactRole" maxlength="80" placeholder="Owner, manager…"></span></label>
@@ -370,9 +384,11 @@ footer a{color:var(--mute)}
 <li data-s="1"><a href="#s1"><i></i>Your listing<span>Required</span></a></li>
 <li data-s="2"><a href="#s2"><i></i>Cities and approvals<span>Optional</span></a></li>
 <li data-s="3"><a href="#s3"><i></i>Contact and location<span>Required</span></a></li>
-<li data-s="4"><a href="#s4"><i></i>Logo and photos<span>Recommended</span></a></li>
-<li data-s="5"><a href="#s5"><i></i>Products<span>Optional</span></a></li>
-<li data-s="6"><a href="#s6"><i></i>Contact person<span>Required</span></a></li>
+<li data-s="4"><a href="#s4"><i></i>Company logo<span>Recommended</span></a></li>
+<li data-s="5"><a href="#s5"><i></i>Cover photo<span>Recommended</span></a></li>
+<li data-s="6"><a href="#s6"><i></i>Photo gallery<span>Recommended</span></a></li>
+<li data-s="7"><a href="#s7"><i></i>Products<span>Optional</span></a></li>
+<li data-s="8"><a href="#s8"><i></i>Contact person<span>Required</span></a></li>
 </ol>
 </div>
 <div class="card">
@@ -447,11 +463,11 @@ function drawSpecs(extra = []) {
 $('cats').addEventListener('change', () => drawSpecs());
 
 const form = $('f');
-let lat = null, lng = null, logo = null, photos = [], products = [];
+let lat = null, lng = null, logo = null, cover = null, photos = [], products = [];
 
 document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the pressed look of buttons
 $('back').addEventListener('click', (e) => {
-  const typed = !$('layout').hidden && (photos.length || logo || products.length || [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')].some((x) => x.value !== x.defaultValue) || form.querySelector('[name=type]:checked,[name=cat]:checked'));
+  const typed = !$('layout').hidden && (photos.length || logo || cover || products.length || [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')].some((x) => x.value !== x.defaultValue) || form.querySelector('[name=type]:checked,[name=cat]:checked'));
   if (typed && !confirm('Leave the form? What you filled in will be lost.')) e.preventDefault();
 });
 
@@ -460,10 +476,9 @@ $('back').addEventListener('click', (e) => {
 let photoWorker, jobs = 0; const waiting = {};
 function besidePage(file, o) {
   if (photoWorker === undefined) try {
-    const code = `onmessage = async ({ data: { id, file, tall, maxSide, maxChars, square } }) => { try {
+    const code = `onmessage = async ({ data: { id, file, tall, maxSide, maxChars } }) => { try {
       const img = await createImageBitmap(file, { imageOrientation: 'from-image' }); let sw = img.width, sh = img.height, sx = 0, sy = 0;
       if (sw !== sh && (sh > sw) !== tall) throw 0; // photo came out sideways
-      if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
       let base, side = maxSide, q = 0.82, blob;
       for (let i = 0; i < 8; i++) {
         const src = base || img, [x, y, w, h] = base ? [0, 0, base.width, base.height] : [sx, sy, sw, sh], k = Math.min(1, side / Math.max(w, h));
@@ -493,11 +508,10 @@ function loadImage(file) {
     img.src = url;
   });
 }
-async function shrink(file, maxSide, maxChars, square) {
+async function shrink(file, maxSide, maxChars) {
   const img = await loadImage(file);
-  const quick = await besidePage(file, { tall: img.naturalHeight > img.naturalWidth, maxSide, maxChars, square: !!square }); if (quick) return quick;
+  const quick = await besidePage(file, { tall: img.naturalHeight > img.naturalWidth, maxSide, maxChars }); if (quick) return quick;
   let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
-  if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
   const draw = (src, x, y, w, h, side) => {
     const k = Math.min(1, side / Math.max(w, h)), c = document.createElement('canvas');
     c.width = Math.round(w * k); c.height = Math.round(h * k);
@@ -516,40 +530,73 @@ async function shrink(file, maxSide, maxChars, square) {
 async function setLogo(file) {
   if (!file) return;
   $('logoBox').innerHTML = '<b>Adding your logo…</b>';
-  try { logo = await shrink(file, 400, 120000, true); update(); } catch (err) { alert(err.message); }
+  try { logo = await shrink(file, 600, 120000); update(); } catch (err) { alert(err.message); }
   drawLogo();
 }
 function drawLogo() {
+  $('removeLogo').hidden = !logo;
   $('logoBox').innerHTML = logo
     ? `<img class="lp" src="${logo}" alt="Your logo"><b>Logo added</b><small>Tap to change</small>`
-    : '<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 8h.01"/></svg></span><b>Add your logo</b><small>Square image, PNG or JPG</small>';
+    : '<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 8h.01"/></svg></span><b>Add your logo</b><small>PNG or JPG · Any shape</small>';
 }
+function drawCover() {
+  $('removeCover').hidden = !cover;
+  $('coverBox').innerHTML = cover
+    ? '<span class="coverPreview fitCover" role="img" aria-label="Cover preview"></span><b>Cover added</b><small>Tap to change</small>'
+    : '<span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 16 6-6 4 4 3-3 6 6"/></svg></span><b>Add a cover photo</b><small>Automatically fitted to your banner</small>';
+  if (cover) $('coverBox').firstElementChild.style.backgroundImage = 'url("' + cover + '")';
+}
+async function setCover(file) {
+  if (!file) return;
+  $('coverBox').innerHTML = '<b>Fitting your cover…</b>';
+  try { cover = await shrink(file, 1600, 420000); update(); } catch (err) { alert(err.message); }
+  drawCover();
+}
+let pendingImages = 0;
+async function prepareImage(task) {
+  pendingImages++;
+  $('send').disabled = true;
+  try { await task(); }
+  finally { if (!--pendingImages) $('send').disabled = false; }
+}
+$('removeLogo').onclick = () => { logo = null; drawLogo(); update(); };
+$('removeCover').onclick = () => { cover = null; drawCover(); update(); };
+drawCover();
 async function addPhotos(files) {
   for (const f of [...files]) {
-    if (photos.length >= 4) break;
+    if (photos.length >= 4) { alert('Your gallery holds up to four photos. Remove one to add another.'); break; }
     if (!f.type.startsWith('image/')) continue;
     $('photoGrid').children[photos.length]?.classList.add('wait');
-    try { photos.push(await shrink(f, 1280, 420000, false)); } catch (err) { alert(err.message); }
+    try { photos.push(await shrink(f, 1280, 420000)); } catch (err) { alert(err.message); }
     drawPhotos();
   }
   update();
 }
 function drawPhotos() {
-  const slots = photos.map((p, i) => `<figure class="${i === 0 ? 'cover' : ''}"><img src="${p}" decoding="async" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`);
+  const slots = photos.map((p, i) => `<figure><img src="${p}" decoding="async" alt="Photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`);
   for (let i = photos.length; i < 4; i++) slots.push('<figure class="slot" aria-hidden="true"></figure>');
   $('photoGrid').innerHTML = slots.join('');
 }
-$('logoIn').addEventListener('change', (e) => { setLogo(e.target.files[0]); e.target.value = ''; });
-$('photoIn').addEventListener('change', (e) => { addPhotos(e.target.files); e.target.value = ''; });
 $('photoGrid').addEventListener('click', (e) => {
   const i = e.target.closest('button')?.dataset.i; if (i === undefined) return;
   photos.splice(Number(i), 1); drawPhotos(); update();
 });
-for (const [id, fn] of [['logoDrop', (fs) => setLogo(fs[0])], ['photoDrop', addPhotos]]) {
-  const el = $(id);
+for (const [id, fn] of [['logoDrop', (fs) => setLogo(fs[0])], ['coverDrop', (fs) => setCover(fs[0])], ['photoDrop', addPhotos]]) {
+  const el = $(id), input = el.querySelector('input');
+  const upload = files => {
+    if (!files.length || input.disabled) return;
+    input.disabled = true;
+    const remove = el.parentElement.querySelector('.removeMedia');
+    if (remove) remove.disabled = true;
+    prepareImage(() => fn(files)).finally(() => {
+      input.disabled = false;
+      if (remove) remove.disabled = false;
+    });
+  };
+  input.onchange = () => { upload([...input.files]); input.value = ''; };
   el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); });
   el.addEventListener('dragleave', () => el.classList.remove('over'));
-  el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); fn(e.dataTransfer.files); });
+  el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); upload([...e.dataTransfer.files]); });
 }
 drawPhotos();
 
@@ -570,7 +617,10 @@ $('prods').addEventListener('click', (e) => { const i = e.target.closest('[data-
 $('prods').addEventListener('change', async (e) => {
   const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return;
   e.target.closest('.pimg').classList.add('wait');
-  try { products[+i].image = await shrink(e.target.files[0], 600, 160000, false); } catch (err) { alert(err.message); }
+  const product = products[+i], file = e.target.files[0];
+  await prepareImage(async () => {
+    try { product.image = await shrink(file, 600, 160000); } catch (err) { alert(err.message); }
+  });
   drawProducts(); update();
 });
 drawProducts();
@@ -603,18 +653,18 @@ function refresh() {
     1: !!(val('name') && types.length && cats.length && val('description')),
     2: !!(checked('port').length || val('otherPorts')),
     3: !!(val('phone') && val('city') && val('country')),
-    4: !!(logo || photos.length),
-    5: products.length > 0 && products.every((p) => p.name.trim()),
-    6: !!(val('contactName') && form.elements.consent.checked),
+    4: !!logo, 5: !!cover, 6: !!photos.length,
+    7: products.length > 0 && products.every((p) => p.name.trim()),
+    8: !!(val('contactName') && form.elements.consent.checked),
   };
   const req = [val('name'), types.length, cats.length, val('description'), val('phone'), val('city'), val('country'), val('contactName'), form.elements.consent.checked];
-  const extra = [done[2], logo, photos.length, val('whatsapp'), checked('cat').length > 0 && val('services')];
+  const extra = [done[2], logo, cover, photos.length, val('whatsapp'), checked('cat').length > 0 && val('services')];
   const pct = Math.round(((req.filter(Boolean).length / req.length) * 80) + ((extra.filter(Boolean).length / extra.length) * 20));
   for (const [s, ok] of Object.entries(done)) { $('s' + s).classList.toggle('complete', ok); document.querySelector(`#steps li[data-s="${s}"]`).classList.toggle('done', ok); }
   $('pct').textContent = $('mpct').textContent = `${pct}% complete`;
   $('mbar').style.width = pct + '%';
   $('ringArc').setAttribute('stroke-dasharray', `${pct} 100`);
-  const missing = !val('name') ? 'Start with your public name' : !types.length ? 'Select a listing type' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your services or products' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || photos.length) ? 'Add a logo and photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
+  const missing = !val('name') ? 'Start with your public name' : !types.length ? 'Select a listing type' : !cats.length ? 'Pick the services you offer' : !val('description') ? 'Describe your services or products' : !val('phone') ? 'Add a phone number' : !val('city') ? 'Add your city' : !(logo || cover || photos.length) ? 'Add a logo, cover or photos' : !val('contactName') ? 'Add your name' : !form.elements.consent.checked ? 'Tick the agreement box' : 'Looks great, ready to send';
   $('pctMsg').textContent = missing;
   $('dcount').textContent = `${val('description').length} / 3000`;
   if (!wide.matches) return; // phones do not show the preview
@@ -623,7 +673,7 @@ function refresh() {
   $('pvMeta').textContent = [types.map(k => TYPES[k]).join(', '), val('city')].filter(Boolean).join(' · ');
   const lg = logo || initials(val('name'));
   if (lg !== pvL) { pvL = lg; $('pvLogo').innerHTML = logo ? `<img src="${logo}" alt="">` : esc(lg); }
-  if (photos[0] !== pvC) { pvC = photos[0]; $('pvCover').style.backgroundImage = pvC ? `url("${pvC}")` : ''; }
+  if (cover !== pvC) { pvC = cover; $('pvCover').classList.toggle('fitCover', !!cover); $('pvCover').style.backgroundImage = cover ? 'url("' + cover + '")' : ''; }
   const sps = checked('spec'), tg = sps.length ? sps : cats;
   $('pvCats').innerHTML = tg.slice(0, 3).map((c) => `<span class="chip">${esc(c)}</span>`).join('') + (tg.length > 3 ? `<span class="chip">+${tg.length - 3}</span>` : '');
   $('pvDesc').textContent = val('description') || 'Your description will appear here.';
@@ -656,6 +706,7 @@ $('errors').addEventListener('click', (e) => {
 });
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (pendingImages) return;
   const fd = new FormData(form);
   const v = (k) => (fd.get(k) || '').toString().trim();
   const cats = fd.getAll('cat'), types = fd.getAll('type');
@@ -694,16 +745,20 @@ form.addEventListener('submit', async (e) => {
       address: v('address'), city: v('city'), country: v('country'),
       lat: la, lng: ln, mapsLink: v('mapsLink'),
       contactName: v('contactName'), contactRole: v('contactRole'), contactPhone: v('contactPhone'),
-      photoCount: photos.length,
+      hasCover: !!cover, photoCount: photos.length,
       productCount: products.filter((p) => p.name.trim()).length,
     };
     if (UPDATE_ID) data.updateOf = UPDATE_ID;
     if (logo) data.logo = logo;
     const ref = await addDoc(collection(db, 'submissions'), data);
     bar.style.width = '35%';
+    if (cover) {
+      status.textContent = 'Uploading your cover…';
+      await setDoc(doc(db, 'submissions', ref.id, 'photos', '0'), { data: cover });
+    }
     for (let i = 0; i < photos.length; i++) {
       status.textContent = `Uploading photo ${i + 1} of ${photos.length}…`;
-      await setDoc(doc(db, 'submissions', ref.id, 'photos', String(i)), { data: photos[i] });
+      await setDoc(doc(db, 'submissions', ref.id, 'photos', String(i + (cover ? 1 : 0))), { data: photos[i] });
       bar.style.width = `${35 + Math.round((65 * (i + 1)) / photos.length)}%`;
     }
     const prods = products.filter((p) => p.name.trim());
@@ -725,7 +780,7 @@ form.addEventListener('submit', async (e) => {
 });
 $('again').addEventListener('click', () => {
   if (UPDATE_ID) { location.href = location.pathname; return; }
-  form.reset(); lat = lng = logo = null; photos = []; products = []; drawPhotos(); drawLogo(); drawProducts(); drawSpecs();
+  form.reset(); lat = lng = logo = cover = null; drawCover(); photos = []; products = []; drawPhotos(); drawLogo(); drawProducts(); drawSpecs();
   $('geoMsg').textContent = 'Only share a location you want shown publicly'; $('status').textContent = ''; $('send').disabled = false; $('send').firstChild.textContent = 'Send my listing '; $('prog').hidden = true;
   $('layout').hidden = false; $('mprog').hidden = false; $('done').hidden = true; update(); window.scrollTo(0, 0);
 });
@@ -768,7 +823,11 @@ async function loadUpdate(id) {
     if (c.lat != null && c.lng != null) { lat = c.lat; lng = c.lng; $('geoMsg').innerHTML = `<span class="state-ok">✓ Location already on the map</span> (${lat}, ${lng})`; }
     if (c.logoData) { logo = c.logoData; drawLogo(); }
     const [ph, pr] = await Promise.all([getDocs(collection(db, 'companies', id, 'photos')), getDocs(collection(db, 'companies', id, 'products'))]);
-    photos = ph.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => d.data().data).filter(Boolean).slice(0, 4);
+    const pictures = ph.docs.slice().sort((a,b) => a.id.localeCompare(b.id));
+    const first = pictures.find(p => p.id === '0');
+    cover = c.hasCover === false ? null : first?.data().data || null;
+    photos = pictures.filter(p => !c.hasCover || p.id !== '0').map(p => p.data().data).filter(Boolean).slice(0,4);
+    drawCover();
     products = pr.docs.map((d) => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).slice(0, MAX_PRODUCTS)
       .map((p) => ({ name: p.name || '', partNo: p.partNo || '', description: p.description || '', image: p.image || null }));
     drawPhotos(); drawProducts(); update();

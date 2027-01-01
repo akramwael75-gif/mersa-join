@@ -186,7 +186,17 @@ h1,h2,h3{margin:0;line-height:1.2}
 .cc .qa a.w{background:#E6F4EC;color:#1E8E50}
 .cc .qa a:hover{filter:brightness(.95)}
 .lg{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10.5px;font-weight:800;overflow:hidden;flex:none}
-.lg img{width:100%;height:100%;object-fit:cover}
+.lg img{width:100%;height:100%;object-fit:contain;padding:6%;background:#fff}
+
+.fitCover{isolation:isolate;overflow:hidden;background-position:center;background-size:cover}
+.fitCover::before,.fitCover::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:inherit;background-position:center;background-repeat:no-repeat}
+.fitCover::before{background-size:cover;filter:blur(16px) brightness(.64);inset:-30px}
+.fitCover::after{background-size:contain}
+
+.upl .th.brandImage img{object-fit:contain;background:white}
+.upl .th.brandImage{width:112px;height:90px}
+.upl .th.brandImage button{box-shadow:0 0 0 1px white}
+
 .lg.xl{width:44px;height:44px;border-radius:12px;font-size:15px}
 .lg.xxl{width:96px;height:96px;border-radius:24px;font-size:30px;border:4px solid #fff;box-shadow:0 6px 18px rgba(15,30,46,.15)}
 .tbl{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
@@ -1402,12 +1412,11 @@ function showPhoto(src) {
   o.addEventListener('click', (e) => { if (e.target === o || e.target.closest('.x')) o.remove(); });
   document.body.append(o);
 }
-async function shrink(file, maxSide, maxChars, square) {
+async function shrink(file, maxSide, maxChars) {
   const url = URL.createObjectURL(file);
   const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Could not read that image')); i.src = url; });
   URL.revokeObjectURL(url);
   let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
-  if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
   let side = maxSide, q = 0.82, out = '';
   for (let i = 0; i < 8; i++) {
     const k = Math.min(1, side / Math.max(sw, sh)); const c = document.createElement('canvas');
@@ -1960,7 +1969,19 @@ function filteredCompanies(filter = S.filter) {
     return (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || (b.ratingCount || 0) - (a.ratingCount || 0) || byName;
   });
 }
-// first photo of a company, loaded once and only when its card is on screen
+// Explicit covers use photo 0. Legacy listings used that photo in both places.
+const hasBanner = c => c.hasCover ?? (c.photoCount > 0);
+function splitPictures(docs, record) {
+  const sorted = docs.slice().sort((a,b) => a.id.localeCompare(b.id));
+  const cover = record.hasCover === false ? null : safeImg(sorted.find(d => d.id === '0')?.data().data) || null;
+  const photos = sorted.filter(d => !record.hasCover || d.id !== '0').map(d => safeImg(d.data().data)).filter(Boolean);
+  return { cover, photos };
+}
+function savePictures(batch, id, state) {
+  const images = state.cover ? [state.cover, ...state.photos] : state.photos;
+  images.forEach((data, i) => batch.set(doc(db, 'companies', id, 'photos', String(i)), { data }));
+}
+function forgetCover(id) { covers.delete(id); coverNow.delete(id); }
 const covers = new Map(), coverNow = new Map();
 async function coverOf(id) {
   if (!covers.has(id)) covers.set(id, getDoc(doc(db, 'companies', id, 'photos', '0')).then((d) => { const src = safeImg(d.data()?.data); if (src) coverNow.set(id, src); return src; }).catch(() => ''));
@@ -1968,10 +1989,10 @@ async function coverOf(id) {
 }
 const coverObs = new IntersectionObserver((ents) => ents.forEach(async (e) => {
   if (!e.isIntersecting) return; coverObs.unobserve(e.target);
-  const src = await coverOf(e.target.dataset.cover); if (src) { e.target.style.backgroundImage = `url("${src}")`; e.target.classList.remove('wave'); }
+  const src = await coverOf(e.target.dataset.cover); if (src) { e.target.style.backgroundImage = `url("${src}")`; e.target.classList.replace('wave','fitCover'); }
 }), { rootMargin: '200px' });
 function mountCards(root) {
-  root.querySelectorAll('[data-cover]').forEach((el) => { const src = coverNow.get(el.dataset.cover); if (src) { el.style.backgroundImage = `url("${src}")`; el.classList.remove('wave'); } else coverObs.observe(el); });
+  root.querySelectorAll('[data-cover]').forEach((el) => { const src = coverNow.get(el.dataset.cover); if (src) { el.style.backgroundImage = `url("${src}")`; el.classList.replace('wave','fitCover'); } else coverObs.observe(el); });
   root.querySelectorAll('.cc').forEach((card) => {
     const go = () => { location.hash = `#/c/${card.dataset.id}`; };
     card.addEventListener('click', (e) => { if (!e.target.closest('a,button')) go(); });
@@ -1984,7 +2005,7 @@ function companyCard(c, pref) {
   const nPorts = (c.ports || []).length;
   const productHit=route().name==='companies' && S.q && strings(c.productIndex).find(p=>matchesTerms(normalized(p),searchTerms(S.q)));
   return `<article class="cc" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">
-<div class="cv wave" ${c.photoCount ? `data-cover="${esc(c.id)}"` : ''}>${favoriteButton(c)}<div class="badges">${officeStatus(c.week)?.open ? `<span>${bi("Open now","مفتوح الآن")}</span>` : ""}${c.verified ? `<span>${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="a">${bi("Emergency 24/7","طوارئ ٢٤ ساعة")}</span>` : ''}</div></div>
+<div class="cv wave" ${hasBanner(c) ? `data-cover="${esc(c.id)}"` : ''}>${favoriteButton(c)}<div class="badges">${officeStatus(c.week)?.open ? `<span>${bi("Open now","مفتوح الآن")}</span>` : ""}${c.verified ? `<span>${tr("✓ Verified")}</span>` : ''}${c.allDay ? `<span class="a">${bi("Emergency 24/7","طوارئ ٢٤ ساعة")}</span>` : ''}</div></div>
 <div class="bd"><div class="hd">${logo(c)}</div>
 <div class="nm">${esc(c.name)}${c.verified ? VER : ''}</div>
 <div class="mt">${esc(typeLabel(c))}${c.city ? ' · ' + esc(tr(c.city)) : ''}${c.founded ? (arabic() ? ' · منذ ' : ' · Since ') + esc(c.founded) : ''}</div>
@@ -2119,7 +2140,7 @@ function drawMap(el, list, single = false) {
   async function companyCardOnMap(c, mk) {
     closeCard(); now.co = c.id; mk.getElement()?.classList.add('on'); const wa = digits(c.whatsapp);
     const b = card(`<div class="mh">${logo(c, 'xl')}<div><b>${esc(c.name)}</b><small>${[esc(typeLabel(c)), esc(tr(c.city || ''))].filter(Boolean).join(' · ')}${c.allDay ? ' · ' + tr('Open 24/7') : ''}</small></div></div><div class="ma">${c.phone ? `<a class="btn pri" ${trk(c.id, 'call')} href="tel:${esc(digits(c.phone))}">${I(IC.phone, 16)}${tr("Call")}</a>` : ''}${wa ? `<a class="btn green" ${trk(c.id, 'whatsapp')} href="${waTo(wa, waGreeting(c))}" target="_blank" rel="noopener">${I(IC.wa, 16)}${tr("WhatsApp")}</a>` : ''}<a class="btn" href="#/c/${esc(c.id)}">${arabic() ? "فتح" : "Open"}</a></div>`);
-    if (c.photoCount > 0) { const src = await coverOf(c.id); if (src && b.isConnected) b.querySelector('.mh .lg').outerHTML = `<img class="ph0" src="${esc(src)}" alt="">`; }
+    if (hasBanner(c)) { const src = await coverOf(c.id); if (src && b.isConnected) b.querySelector('.mh .lg').outerHTML = `<img class="ph0" src="${esc(src)}" alt="">`; }
   }
   const pts = [];
   for (const c of list) {
@@ -2213,12 +2234,12 @@ function viewMap(v) {
 // ---------- company page ----------
 function setHero(src) {
   const hp = $('#hp'); if (!hp) return; const old = hp.dataset.src; if (old === src) return; hp.dataset.src = src;
-  $('#hero').classList.add('photo'); hp.innerHTML = ''; hp.style.backgroundImage = `url("${src}")`;
+  $('#hero').classList.add('photo'); hp.innerHTML = ''; hp.classList.add('fitCover'); hp.style.backgroundImage = `url("${src}")`;
 }
 // t = 0 full photo, 1 slim bar. Only transforms change, so scrolling stays smooth.
 function heroScroll(c) {
   const hero = $('#hero'), hp = $('#hp'), lg = hero.querySelector('.hn .lg'), ht = hero.querySelector('.ht'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if (c.photoCount > 0) { if (coverNow.has(c.id)) setHero(coverNow.get(c.id)); else coverOf(c.id).then((src) => { if (src && route().id === c.id) setHero(src); }); }
+  if (hasBanner(c)) { if (coverNow.has(c.id)) setHero(coverNow.get(c.id)); else coverOf(c.id).then((src) => { if (src && route().id === c.id) setHero(src); }); }
   let asked = false, top0 = 0, range = 1, w = 0;
   const size = () => { ht.style.transform = ''; document.documentElement.style.setProperty('--tb', $('.topbar').offsetHeight + 'px'); range = Math.max(1, hero.offsetHeight - parseFloat(getComputedStyle(hero).getPropertyValue('--slim'))); const r = document.createRange(); r.selectNodeContents(ht); const kids = [...ht.children].map((x) => { r.selectNodeContents(x); return r.getBoundingClientRect().width; }); w = Math.min(1.4, Math.max(1, (ht.clientWidth - 22) / Math.max(1, ...kids))); };
   const paint = () => {
@@ -2374,7 +2395,7 @@ function attachReviewPhoto(box,mine) {
     save.disabled = file.disabled = true;
     try {
       if (!/^image\/(png|jpeg|webp)$/.test(image.type) || image.size>10000000) throw Error();
-      const src = reviewImage(await shrink(image,900,90000,false));
+      const src = reviewImage(await shrink(image,900,90000));
       if (!src) throw Error();
       photo=src; draw();
     } catch {file.value='';toast(bi('Choose a JPG, PNG or WebP up to 10 MB.','اختر صورة JPG أو PNG أو WebP حتى ١٠ ميجابايت.'));}
@@ -2409,7 +2430,7 @@ async function viewCompany(v, id, fresh = false) {
     ['Rating', avg ? `<span style="color:#F0A500">★</span> ${avg.toFixed(1)} <span class="muted small">(${c.ratingCount})</span>` : tr('No reviews yet')],
   ];
   v.innerHTML = `<div class="page">
-<div class="co-hero ${c.photoCount > 0 ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${c.photoCount > 0 ? '' : `<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>`}</div>
+<div class="co-hero ${hasBanner(c) ? 'photo' : ''}" id="hero"><div class="hp" id="hp">${hasBanner(c) ? '' : `<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M980 205V90M980 90h120M980 90l-50 28M1090 90v40" fill="none" stroke="#3A86C8" stroke-width="7" stroke-linecap="round"/><path d="M700 195h250l-28 24H728z" fill="#06203F"/><path d="M760 195v-30h64v30M836 195v-18h36v18" fill="#06203F"/><path d="M0 204c160-20 300 10 480-6s360-22 720-6v30H0z" fill="#00739E"/></svg>`}</div>
 <div class="hn">${logo(c, 'xxl')}<div class="ht"><h1>${esc(c.name)}</h1><div class="hs">${esc(typeLabel(c))}${place(c) ? ' · ' + esc(place(c)) : ''}</div></div><div class="hc">${acts.slice(0, 2).join('')}</div></div></div>
 <div class="co-top">
 <div class="co-head"><div class="who row">${c.verified ? `<span class="chip blue">${tr("✓ Verified")}</span>` : ''}${validWeek(c.week) ? '<span id="officeBadge" role="status"></span>' : ''}${c.allDay ? `<span class="chip amber">${bi("24/7 emergencies","طوارئ ٢٤ ساعة")}</span>` : ''}${c.hours && !validWeek(c.week) ? `<span class="muted">${esc(c.hours)}</span>` : ''}${S.admin?`<span class="muted small">${short(c.id)}</span>`:''}</div>
@@ -2453,10 +2474,10 @@ ${S.admin ? `<div class="panel" id="cstats"><h2>Customer contacts</h2><p class="
   });
   if (c.lat != null) { drawMap($('#map'), [c], true); map?.setView([c.lat, c.lng], 14, { animate: false }); }
   if (c.photoCount > 0) getDocs(collection(db, 'companies', c.id, 'photos')).then((s) => {
-    const ph = s.docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => safeImg(d.data().data)).filter(Boolean);
+    const { photos: ph } = splitPictures(s.docs, c);
     if (!ph.length || !$('#gal')) return;
     if (route().id !== c.id) return;
-    coverNow.set(c.id, ph[0]); setHero(ph[0]);
+    if (c.hasCover == null) { coverNow.set(c.id, ph[0]); setHero(ph[0]); }
     $('#gal').innerHTML = `<div class="panel"><div class="ph2"><h2>${tr("Photos")}</h2><span class="muted small">${ph.length}</span></div><div class="mosaic ${ph.length === 1 ? 'one' : ''}">${ph.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p)}" alt="Photo ${i + 1} of ${esc(c.name)}"></button>`).join('')}</div></div>`;
     $('#gal').querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => gallery(ph,+b.dataset.i,c.name)));
   }).catch(() => {});
@@ -2612,7 +2633,7 @@ ${profileEditor(d)}
 <label class="f full">Address<input name="address" value="${esc(d.address)}"></label>
 <label class="f">Country<input name="country" value="${esc(d.country || 'Egypt')}"></label><label class="f">Latitude<input name="lat" inputmode="decimal" value="${d.lat ?? ''}"></label><label class="f">Longitude<input name="lng" inputmode="decimal" value="${d.lng ?? ''}"></label>
 </div>
-<div class="f" style="margin-top:12px">Logo and photos<div class="upl" id="upl"></div></div>
+<div class="f" style="margin-top:12px">Logo, cover and gallery<div class="upl" id="upl"></div></div>
 <div class="row" style="margin-top:14px;gap:22px"><label class="check"><input type="checkbox" name="allDay" ${d.allDay ? 'checked' : ''}> Open 24/7 for emergencies</label><label class="check"><input type="checkbox" name="verified" ${d.verified ? 'checked' : ''}> ${VER} Verified</label></div>
 <label class="check"><input type="checkbox" name="confirmCheck"> I verified this business and its contact details today</label>
 <div id="emsg"></div>`;
@@ -2632,17 +2653,23 @@ function readEditor(b) {
 function mountUploads(b, state) {
   const box = $('#upl', b);
   const draw = () => {
-    box.innerHTML = `${state.logo ? `<div class="th" title="Logo"><img src="${esc(state.logo)}" alt="Logo"><button type="button" data-rm="logo" aria-label="Remove logo">✕</button></div>` : '<label class="add">+ Logo<input type="file" accept="image/*" data-up="logo"></label>'}
+    box.innerHTML = `${state.logo ? `<div class="th brandImage" title="Logo"><img src="${esc(state.logo)}" alt="Logo"><button type="button" data-rm="logo" aria-label="Remove logo">✕</button></div>` : '<label class="add">+ Logo<input type="file" accept="image/*" data-up="logo"></label>'}
+${state.cover ? `<div class="th brandImage" title="Cover"><img src="${esc(state.cover)}" alt="Cover"><button type="button" data-rm="cover" aria-label="Remove cover">✕</button></div>` : '<label class="add">+ Cover<input type="file" accept="image/*" data-up="cover"></label>'}
 ${state.photos.map((p, i) => `<div class="th"><img src="${esc(p)}" alt="Photo ${i + 1}"><button type="button" data-rm="${i}" aria-label="Remove photo ${i + 1}">✕</button></div>`).join('')}
 ${state.photos.length < 4 ? '<label class="add">+ Photo<input type="file" accept="image/*" multiple data-up="photo"></label>' : ''}`;
-    box.querySelectorAll('[data-rm]').forEach((x) => x.addEventListener('click', () => { if (x.dataset.rm === 'logo') state.logo = null; else state.photos.splice(+x.dataset.rm, 1); state.changed = true; draw(); }));
+    box.querySelectorAll('[data-rm]').forEach((x) => x.addEventListener('click', () => { if (['logo','cover'].includes(x.dataset.rm)) state[x.dataset.rm] = null; else state.photos.splice(+x.dataset.rm, 1); state.changed = true; draw(); }));
     box.querySelectorAll('[data-up]').forEach((inp) => inp.addEventListener('change', async () => {
       try {
+        box.inert = true;
+        b.querySelectorAll('#save,#pub').forEach(el => el.disabled = true);
         for (const file of inp.files) {
-          if (inp.dataset.up === 'logo') state.logo = await shrink(file, 400, 120000, true);
-          else if (state.photos.length < 4) state.photos.push(await shrink(file, 1280, 420000, false));
+          if (inp.dataset.up === 'logo') state.logo = await shrink(file, 600, 120000);
+          else if (inp.dataset.up === 'cover') state.cover = await shrink(file, 1600, 420000);
+          else if (state.photos.length < 4) state.photos.push(await shrink(file, 1280, 420000));
         }
       } catch (e) { toast(e.message); }
+      box.inert = false;
+      b.querySelectorAll('#save,#pub').forEach(el => el.disabled = false);
       state.changed = true; draw();
     }));
   };
@@ -2651,7 +2678,10 @@ ${state.photos.length < 4 ? '<label class="add">+ Photo<input type="file" accept
 const err = (b, m) => { $('#emsg', b).innerHTML = `<div class="alert err">${esc(m)}</div>`; };
 async function editCompany(c) {
   const state = { logo: c ? safeImg(c.logoData) || null : null, photos: [], changed: false };
-  if (c?.photoCount) { try { state.photos = (await getDocs(collection(db, 'companies', c.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((d) => d.data().data); } catch { toast('Could not load company photos. Please retry.'); return; } }
+  if (c && (c.photoCount || c.hasCover)) {
+    try { Object.assign(state, splitPictures((await getDocs(collection(db,'companies',c.id,'photos'))).docs,c)); }
+    catch { toast('Could not load company photos. Please retry.'); return; }
+  }
   const b = modal(`<div class="hd"><h2>${c ? `Details &amp; edit: ${short(c.id)}` : 'Add company'}</h2><button class="x" data-close aria-label="Close">✕</button></div>
 <div class="bd">${editorHTML(c || { verified: false })}</div>
 <div class="fd">${c ? `<button class="btn danger" id="del">${I(IC.trash, 15)} Delete</button>` : ''}<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="save">${c ? 'Save changes' : 'Add company'}</button></div>`);
@@ -2662,13 +2692,13 @@ async function editCompany(c) {
     try {
       const batch = writeBatch(db);
       const ref = c ? doc(db, 'companies', c.id) : doc(collection(db, 'companies'));
-      const data = { ...d, logoData: state.logo || null, photoCount: state.photos.length };
+      const data = { ...d, logoData: state.logo || null, photoCount: state.photos.length, ...((state.changed || !c) ? { hasCover: !!state.cover } : {}) };
       if (c) batch.update(ref, data); else batch.set(ref, { ...data, logoUrl: null, status: 'approved', ownerId: S.user.uid, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
       if (state.changed || !c) {
         if (c) (await getDocs(collection(db, 'companies', c.id, 'photos'))).docs.forEach((p) => batch.delete(p.ref));
-        state.photos.forEach((p, i) => batch.set(doc(db, 'companies', ref.id, 'photos', String(i)), { data: p }));
+        savePictures(batch, ref.id, state);
       }
-      await batch.commit(); $('#modal').innerHTML = ''; toast(c ? 'Changes saved' : 'Company added');
+      await batch.commit(); forgetCover(ref.id); $('#modal').innerHTML = ''; toast(c ? 'Changes saved' : 'Company added');
       if (route().name === 'c' && route().id === ref.id) viewCompany($('#view'), ref.id); else location.hash = `#/c/${ref.id}`;
     } catch (x) { e.target.disabled = false; err(b, `Could not save (${x.code || x.message})`); }
   });
@@ -2713,7 +2743,11 @@ async function reviewForm(d) {
   const isUpdate = !!s.updateOf;
   const state = { logo: safeImg(s.logo) || null, photos: [], changed: true };
   let prods = [];
-  try { state.photos = (await getDocs(collection(db, 'submissions', d.id, 'photos'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data().data); } catch { toast('Could not load submitted photos. Please retry.'); return; }
+  try { Object.assign(state, splitPictures((await getDocs(collection(db,'submissions',d.id,'photos'))).docs,s)); }
+  catch { toast('Could not load submitted photos. Please retry.'); return; }
+  if ((s.hasCover && !state.cover) || state.photos.length < (s.photoCount || 0)) {
+    toast('Some photos are still missing. Please retry before publishing.'); return;
+  }
   try { prods = (await getDocs(collection(db, 'submissions', d.id, 'products'))).docs.sort((a, b) => a.id.localeCompare(b.id)).map((x) => x.data()); } catch { toast('Could not load submitted products. Please retry.'); return; }
   // The public update form does not supply stock or prices. Keep them for unchanged products.
   if (target && prods.length) {
@@ -2738,17 +2772,17 @@ ${prods.length ? `<div class="f" style="margin-top:14px">Products (${prods.lengt
     try {
       const batch = writeBatch(db);
       const ref = target ? doc(db, 'companies', target.id) : doc(collection(db, 'companies'));
-      const common = { ...data, logoData: state.logo || null, photoCount: state.photos.length, mapsLink: s.mapsLink || '', productCount: prods.length, productIndex: productIndex(prods) };
+      const common = { ...data, logoData: state.logo || null, photoCount: state.photos.length, hasCover: !!state.cover, mapsLink: s.mapsLink || '', productCount: prods.length, productIndex: productIndex(prods) };
       if (target) {
         batch.update(ref, { ...common, updatedAt: serverTimestamp(), lastUpdateForm: d.id });
         (await getDocs(collection(db, 'companies', target.id, 'photos'))).docs.forEach((p) => batch.delete(p.ref));
       } else {
         batch.set(ref, { ...common, logoUrl: null, status: 'approved', ownerId: S.user.uid, fromSubmission: d.id, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
       }
-      state.photos.forEach((p, i) => batch.set(doc(db, 'companies', ref.id, 'photos', String(i)), { data: p }));
+      savePictures(batch, ref.id, state);
       await writeProducts(batch, ref.id, prods, !!target);
       batch.update(d.ref, { status: 'published', companyId: ref.id });
-      await batch.commit(); delete S.cstats[ref.id]; $('#modal').innerHTML = ''; toast(target ? 'Update applied' : 'Published on Marsa'); location.hash = `#/c/${ref.id}`;
+      await batch.commit(); forgetCover(ref.id); delete S.cstats[ref.id]; $('#modal').innerHTML = ''; toast(target ? 'Update applied' : 'Published on Marsa'); location.hash = `#/c/${ref.id}`;
     } catch (x) { e.target.disabled = false; e.target.textContent = label; err(b, `Could not ${isUpdate ? 'apply' : 'publish'} (${x.code || x.message})`); }
   });
   $('#del', b).addEventListener('click', async () => {
@@ -2895,7 +2929,7 @@ function manageProducts(c, current) {
     if (rm !== undefined) { list.splice(+rm, 1); draw(); }
     if (up !== undefined && +up > 0) { const i = +up; [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); }
   });
-  $('#prows', b).addEventListener('change', async (e) => { const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return; try { list[+i].image = await shrink(e.target.files[0], 600, 160000, false); } catch (x) { toast(x.message); } draw(); });
+  $('#prows', b).addEventListener('change', async (e) => { const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return; try { list[+i].image = await shrink(e.target.files[0], 600, 160000); } catch (x) { toast(x.message); } draw(); });
   $('#psave', b).addEventListener('click', async (e) => {
     const clean = list.map((p) => ({ ...p, name: p.name.trim(), partNo: p.partNo.trim(), description: p.description.trim() })).filter((p) => p.name || p.partNo || p.description || p.image || p.price || p.stock);
     if (clean.some((p) => !p.name)) return err(b, 'Every product needs a name.');
@@ -3337,7 +3371,7 @@ ${S.admin ? '' : `<div class="acs"><b>${tr("Delete my account")}</b><p>${tr("Rem
     ind.classList.remove('show', 'ready');
     if (!go) { ind.style.transform = ''; return; }
     ind.classList.add('busy'); ind.style.transform = 'translate(-50%, 18px)';
-    S.cstats = {}; covers.clear();
+    S.cstats = {}; covers.clear(); coverNow.clear();
     await new Promise((r) => setTimeout(r, 900));
     animNext = true; render();
     ind.classList.remove('busy'); ind.style.transform = '';
